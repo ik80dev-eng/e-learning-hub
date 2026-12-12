@@ -282,6 +282,14 @@ export const SKROTY = {
   VM: "Virtual Machine (maszyna wirtualna z własnym jądrem)",
   VPN: "Virtual Private Network (szyfrowany tunel do innej sieci)",
   ZGC: "Z Garbage Collector (odśmiecacz JVM z bardzo krótkimi pauzami)",
+  // R-89: Spring na poziomie seniora
+  E2E: "End-to-End (test całej aplikacji od strony użytkownika)",
+  ECS: "Elastic Common Schema (standard pól logów w JSON)",
+  JDBC: "Java Database Connectivity (standardowe łączenie Javy z bazą)",
+  JEP: "JDK Enhancement Proposal (propozycja zmiany w Javie)",
+  MAT: "Memory Analyzer Tool (narzędzie Eclipse do analizy zrzutu sterty)",
+  SEO: "Search Engine Optimization (pozycjonowanie w wyszukiwarkach)",
+  XSRF: "inna nazwa CSRF (Cross-Site Request Forgery)",
 };
 
 /** Skrót w tekście → klucz słownika: „AES-256” → AES, „PIN-u” → PIN, „JSON-em” → JSON. */

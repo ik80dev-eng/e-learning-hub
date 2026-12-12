@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.36.0",
+      "date": "2026-12-12",
+      "title": "Spring na poziomie seniora",
+      "changes": [
+        "Spring i Spring Boot: 10 nowych zestawów — 120 pytań (było 48, jest 168): kontener, konfiguracja, Web MVC, transakcje, Security, produkcja, współbieżność",
+        "Incydenty z prawdziwymi logami startu i błędów, znajdź błąd w kodzie Javy, projektowanie i kompromisy",
+        "Diagram kolejności źródeł ustawień, 20 kart z kodem i logami, rozwinięcia 7 nowych skrótów"
+      ]
+    },
+    {
       "version": "1.35.0",
       "date": "2026-12-12",
       "title": "Docker na poziomie seniora",

@@ -1738,7 +1738,7 @@ Tematy dostarczane po kolei, każdy w osobnym PR:
 | Temat | Było | Jest | Status |
 |---|---|---|---|
 | Docker (`it-docker`) | 48 | 168 | zrobione (1.35.0) |
-| Spring i Spring Boot | 48 | | do zrobienia |
+| Spring i Spring Boot (`it-spring`) | 48 | 168 | zrobione (1.36.0) |
 | JWT, JWS, JWE i SD-JWT | 36 | | do zrobienia |
 | OAuth 2.0 i OpenID Connect | 36 | | do zrobienia |
 | Sieci | 48 | | do zrobienia |
@@ -1763,8 +1763,23 @@ Tematy dostarczane po kolei, każdy w osobnym PR:
 
 Obrazki: 3 diagramy (indeks OCI, droga pakietu przez DNAT, SIGTERM i SIGKILL), 6 kart z kodem do przeglądu, 10 kart z logami. Rozwinięcia 20 nowych skrótów (R-81).
 
+**Spring i Spring Boot (1.36.0)** — 10 nowych zestawów (120 pytań), bez powtórek z tematem „Spring: 5 modułów”:
+- **kontener i cykl życia:** moment tworzenia proxy, runnery a ApplicationReadyEvent, @EventListener, ObjectProvider, nadpisywanie beanów, @Qualifier a @Primary, prototype i @PreDestroy, zasięg request w singletonie, leniwa inicjalizacja, raport warunków, SmartLifecycle, konstruktor;
+- **konfiguracja i profile:** kolejność źródeł, plik obok JAR-a a profil, zmienne środowiskowe, grupy profili, configtree, @Validated, Duration, @ConfigurationProperties a @Value, ukrywanie wartości w env, sekrety poza JAR-em, grupy loggerów, logi JSON;
+- **Web MVC w praktyce:** walidacja i 400, ProblemDetail, nieznane pola JSON, filtr a interceptor, limit uploadu, CORS z Security, ETag, ResponseEntity, CompletableFuture, encje a DTO, @JsonIgnore, negocjacja treści;
+- **dane i transakcje:** wyjątki kontrolowane a rollback, readOnly, izolacja, @TransactionalEventListener, TransactionTemplate, IDENTITY a batch, Flyway, blokada optymistyczna, rollback-only, pula Hikari, outbox, Page a Slice;
+- **Security w praktyce:** 401 a 403, CSRF przy sesji, kolejność reguł, {bcrypt}, weryfikacja JWT i aud, kontekst w @Async, limit prób logowania, Actuator, oauth2Login, sesja przy dwóch instancjach, dwa łańcuchy;
+- **obserwowalność i produkcja:** liveness a readiness, Micrometer, traceId, zmiana poziomu logów, metryki Hikari, actuator startup, graceful shutdown, kardynalność tagów, traceId w błędzie, build-info, analiza pamięci;
+- **wydajność i współbieżność:** jeden wątek @Scheduled, fixedRate a fixedDelay, wyjątki w @Async, cache bez limitu, przypięcie wątków wirtualnych, pula połączeń a wątki wirtualne, HTTP w transakcji, ObjectMapper, timeouty, ThreadLocal, szybszy start;
+- **incydenty z logami:** zajęty port, brak DataSource, dwa beany, cykl zależności, wyczerpana pula, 403 przez CSRF, UnexpectedRollbackException, rekurencja JSON, blokada optymistyczna, 404 przez skanowanie pakietów, cache kontekstu testów, końcowy ukośnik;
+- **znajdź błąd w kodzie:** IOException bez rollbacku, @Async z tej samej klasy, @Cacheable na metodzie prywatnej, @Value na polu statycznym, encja z hasłem w JSON, prototype w singletonie, HTTP w transakcji, harmonogram na malince;
+- **projektowanie i kompromisy:** WebFlux a MVC, JPA a JdbcTemplate, modularny monolit, mikroserwisy, walidacja, zdarzenia, piramida testów, idempotencja, Config Server, encje a model domeny, zgodność API z apką offline, obraz natywny.
+
+Obrazki Springa: diagram kolejności źródeł ustawień, 10 kart z logami, 10 kart z kodem. Rozwinięcia 7 nowych skrótów.
+
 Historia:
 - 2026-12-12: utworzone na prośbę rodzica: „w każdej kategorii mamy po 12 pytań — to zaledwie wierzchołek góry, jeśli mowa o jakiejkolwiek wartości edukacyjnej na poziomie od podstaw do seniora”. Ustalenia: wszystkie tematy po równo, ok. 150 pytań na temat, na poziomie seniora scenariusze, czytanie kodu i projektowanie, temat po temacie w PR-ach. Pierwszy: Docker (1.35.0).
+- 2026-12-12: Spring i Spring Boot (1.36.0) na prośbę rodzica („Tak” — kontynuuj kolejnym tematem).
 
 ### A-01
 
