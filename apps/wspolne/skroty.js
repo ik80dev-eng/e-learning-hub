@@ -261,6 +261,27 @@ export const SKROTY = {
   SMS: "Short Message Service (wiadomość tekstowa w telefonie)",
   SP: "Special Publication (seria publikacji NIST)",
   USA: "Stany Zjednoczone",
+  // R-89: Docker na poziomie seniora
+  CDS: "Class Data Sharing (archiwum klas przyspieszające start JVM)",
+  CI: "Continuous Integration (automatyczne budowanie i testy po każdej zmianie)",
+  CVE: "Common Vulnerabilities and Exposures (publiczny numer znanej podatności)",
+  DNAT: "Destination NAT (podmiana adresu docelowego pakietu)",
+  GC: "Garbage Collector (odśmiecacz pamięci w JVM)",
+  GID: "Group ID (numer grupy w Linuksie)",
+  JAR: "Java ARchive (spakowana aplikacja lub biblioteka Javy)",
+  JNI: "Java Native Interface (wywoływanie bibliotek natywnych z Javy)",
+  LAN: "Local Area Network (sieć lokalna, np. domowa)",
+  MTU: "Maximum Transmission Unit (największy pakiet, jaki przejdzie przez łącze)",
+  NMT: "Native Memory Tracking (śledzenie pamięci JVM poza stertą)",
+  OCI: "Open Container Initiative (otwarty standard obrazów i kontenerów)",
+  QEMU: "Quick EMUlator (emulator innych procesorów, np. ARM na x86)",
+  SBOM: "Software Bill of Materials (spis składników oprogramowania)",
+  SIGINT: "sygnał przerwania procesu (jak Ctrl+C)",
+  TZ: "Time Zone (strefa czasowa, zmienna środowiskowa)",
+  UID: "User ID (numer użytkownika w Linuksie)",
+  VM: "Virtual Machine (maszyna wirtualna z własnym jądrem)",
+  VPN: "Virtual Private Network (szyfrowany tunel do innej sieci)",
+  ZGC: "Z Garbage Collector (odśmiecacz JVM z bardzo krótkimi pauzami)",
 };
 
 /** Skrót w tekście → klucz słownika: „AES-256” → AES, „PIN-u” → PIN, „JSON-em” → JSON. */

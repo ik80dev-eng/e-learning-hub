@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.35.0",
+      "date": "2026-12-12",
+      "title": "Docker na poziomie seniora",
+      "changes": [
+        "Docker: 10 nowych zestawów — 120 pytań (było 48, jest 168): obrazy OCI, BuildKit, sieć, dane, bezpieczeństwo, Java w kontenerze, compose",
+        "Nowe rodzaje zadań: incydenty z prawdziwymi logami, znajdź błąd w Dockerfile i compose, projektowanie i kompromisy",
+        "3 nowe diagramy, 16 kart z kodem i logami, rozwinięcia 20 nowych skrótów"
+      ]
+    },
+    {
       "version": "1.34.0",
       "date": "2026-12-12",
       "title": "Kryptografia dla praktyka (senior)",
