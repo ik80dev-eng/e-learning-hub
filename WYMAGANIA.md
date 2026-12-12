@@ -102,6 +102,7 @@ Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-86](#r-86) | Materiał | Moduł IT „TLS”: od podstaw po seniora (logi OpenSSL, tshark, Java, nginx, mTLS, incydenty) — uzgadnianie 1.3, ECDHE i PFS, klucze, wznowienie i 0-RTT, SNI i ECH, OCSP i CT, ataki, postkwantowe uzgadnianie, konfiguracje | MOŻE | E2 | zrobione |
 | [R-87](#r-87) | Materiał | Moduł IT „Spring: 5 najważniejszych modułów”: Core, Boot, Web MVC, Data JPA, Security — od podstaw po eksperta | MOŻE | E2 | zrobione |
 | [R-88](#r-88) | Materiał | Moduł IT „Kryptografia dla praktyka (senior)”: szyfry blokowe i strumieniowe, tryby, OTP, skróty, MAC/HMAC/Poly1305, DH, RSA, krzywe, postkwantowe, HOTP/TOTP, hasła, wydajność, kod Java i Python, logi błędów — z wektorami testowymi, historią i animacjami | MOŻE | E2 | zrobione |
+| [R-89](#r-89) | Materiał | Pogłębienie wszystkich tematów „IT dla taty” do ok. 150 pytań na temat — od podstaw po seniora, z zadaniami: scenariusze i incydenty, czytanie kodu i konfiguracji, projektowanie i kompromisy | MOŻE | E2 | w trakcie |
 
 ## Szczegóły
 
@@ -1717,6 +1718,54 @@ Obrazki: 29 diagramów (m.in. oś czasu historii, Feistel, runda AES, CBC, CTR, 
 
 Historia:
 - 2026-12-12: utworzone i zrobione na prośbę rodzica: „na poziomie senior przygotuj materiał dotyczący kryptografii z przykładami, logami, wektorami testowymi, diagramami, opisami bloków, przykładami zastosowań, przykładami w kodzie Java lub Python, wydajnością, historią … nie jestem matematykiem, a używam krypto w swoich implementacjach … przygotuj w postaci bazy do pobrania, baza musi mieć komplet łącznie z obrazkami i diagramami, mogą być też animacje”
+
+### R-89
+
+**Pogłębienie modułów „IT dla taty” (ok. 150 pytań na temat)**
+
+- Obszar: Materiał (R-74), wszystkie tematy obszaru `it`
+- Priorytet: MOŻE
+- Etap: E2
+- Status: w trakcie
+
+12 pytań na zestaw zostaje (długość rundy), ale każdy temat dostaje tyle zestawów, żeby mieć ok. 150 pytań: podstawy → średni → senior → ekspert. Poziom seniora to nie tylko „wybierz definicję”, ale trzy rodzaje zadań:
+- **scenariusze i incydenty** — objaw albo log (na obrazku) → przyczyna i pierwszy krok;
+- **czytanie kodu i konfiguracji** — znajdź błąd w Dockerfile, compose, nginx, Spring, tokenie;
+- **projektowanie i kompromisy** — wybór rozwiązania z uzasadnieniem.
+
+Tematy dostarczane po kolei, każdy w osobnym PR:
+
+| Temat | Było | Jest | Status |
+|---|---|---|---|
+| Docker (`it-docker`) | 48 | 168 | zrobione (1.35.0) |
+| Spring i Spring Boot | 48 | | do zrobienia |
+| JWT, JWS, JWE i SD-JWT | 36 | | do zrobienia |
+| OAuth 2.0 i OpenID Connect | 36 | | do zrobienia |
+| Sieci | 48 | | do zrobienia |
+| HTTP | 48 | | do zrobienia |
+| REST API | 48 | | do zrobienia |
+| Kryptografia, PKI i postkwantowa (+ dla praktyka) | 168 | | do przeglądu |
+| Technologie AI | 36 | | do zrobienia |
+| TLS | 132 | | do uzupełnienia |
+| Spring: 5 modułów | 60 | | do zrobienia |
+
+**Docker (1.35.0)** — 10 nowych zestawów (120 pytań):
+- **obrazy od środka:** OCI (manifest, konfiguracja, warstwy), indeks wieloarchitekturowy, digest, dangling, history, save a export, rm w kolejnej warstwie, podpisy;
+- **budowanie:** BuildKit, cache i secret w `RUN --mount`, ARG a hasła, buildx i ARM, QEMU, `$BUILDPLATFORM`, cache COPY i RUN, apt, `--no-cache` a `--pull`, cache w CI, SBOM;
+- **sieć od środka:** DNAT, ufw a `DOCKER-USER`, DNS 127.0.0.11, domyślny bridge, host, macvlan, `internal`, dwie sieci, `host.docker.internal`, 127.0.0.1 a 0.0.0.0, MTU, reguły NAT;
+- **dane i uprawnienia:** wolumen a bind mount, kopiowanie z obrazu do wolumenu, UID, SELinux `:Z`, tmpfs, kopia SQLite, `down -v`, prune, logi json-file, secrets, SD a SSD;
+- **bezpieczeństwo:** `docker.sock`, capabilities, `--privileged`, seccomp, `no-new-privileges`, `read_only`, userns-remap, skanery CVE, distroless, wspólne jądro, `pids_limit`, porty baz;
+- **Java w kontenerze:** sterta 25%, kod 137 i OOM, heap space a OOM kill, pamięć poza stertą i NMT, SIGTERM i forma powłoki, graceful shutdown, liczba CPU, Serial GC, warstwy Spring Boot, CDS, jlink;
+- **compose w praktyce:** kolejność zmiennych, `.env` a `env_file`, override, profiles, polityki restartu, częściowe odtwarzanie, `service_completed_successfully`, logi, `config`, `run --rm`, nazwa projektu;
+- **incydenty z logami (scenariusze):** exec format error, zajęty port, brak miejsca, UnknownHost a Connection refused, uprawnienia wolumenu, OOM, unhealthy (127), limit Docker Hub, pętla restartów, cicha emulacja, strefa czasowa;
+- **znajdź błąd w konfiguracji (czytanie kodu):** sekret w ARG i ENV, forma powłoki, JDK zamiast JRE, apt w osobnych warstwach, localhost w compose, publiczny port bazy, brak healthchecku, `latest`, curl w distroless, brak `.dockerignore`, kolejność COPY;
+- **projektowanie i kompromisy:** alpine (musl), jeden proces, compose a Kubernetes, konfiguracja poza obrazem, tagi, terminacja HTTPS, baza w kontenerze, aktualizacja bez przerwy, build w CI, sidecar, sekrety w plikach, pamięć Raspberry Pi.
+
+Obrazki: 3 diagramy (indeks OCI, droga pakietu przez DNAT, SIGTERM i SIGKILL), 6 kart z kodem do przeglądu, 10 kart z logami. Rozwinięcia 20 nowych skrótów (R-81).
+
+Historia:
+- 2026-12-12: utworzone na prośbę rodzica: „w każdej kategorii mamy po 12 pytań — to zaledwie wierzchołek góry, jeśli mowa o jakiejkolwiek wartości edukacyjnej na poziomie od podstaw do seniora”. Ustalenia: wszystkie tematy po równo, ok. 150 pytań na temat, na poziomie seniora scenariusze, czytanie kodu i projektowanie, temat po temacie w PR-ach. Pierwszy: Docker (1.35.0).
+
 ### A-01
 
 **Co jest potrzebne do spełnienia R-34 (logowanie administratora)**

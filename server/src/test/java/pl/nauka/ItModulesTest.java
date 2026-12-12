@@ -52,7 +52,7 @@ class ItModulesTest {
     }
 
     @Test
-    @DisplayName("[R-74][R-76][R-77][R-78][R-80] obszar „IT dla taty”: 9 tematów (z sieciami, HTTP, REST i kryptografią) po 3–4 zestawy, każde pytanie z 3 błędnymi odpowiedziami i wyjaśnieniem, każde z oceną trudności")
+    @DisplayName("[R-74][R-76][R-77][R-78][R-80][R-89] obszar „IT dla taty”: 9 tematów (z sieciami, HTTP, REST i kryptografią) po 3–4 zestawy, każde pytanie z 3 błędnymi odpowiedziami i wyjaśnieniem, każde z oceną trudności")
     void modulesAreComplete() throws Exception {
         JsonNode it = null;
         for (JsonNode a : read(get("/api/areas"))) if ("it".equals(a.path("id").asText())) it = a;
@@ -68,10 +68,12 @@ class ItModulesTest {
             // TLS i moduły Springa (R-86, R-87): pięć zestawów — podstawy, średni, zaawansowany, ekspert, przykłady
             // TLS ma dodatkowo sześć zestawów seniorskich z logami i diagramami komunikacji (R-86)
             // kryptografia dla praktyka (R-88): dziesięć zestawów seniorskich
-            int zestawow = "it-tls".equals(t.path("id").asText()) ? 11
+            // Docker (R-89): 4 zestawy + 10 seniorskich — incydenty z logami, czytanie konfiguracji, projektowanie
+            int zestawow = "it-docker".equals(t.path("id").asText()) ? 14
+                : "it-tls".equals(t.path("id").asText()) ? 11
                 : "it-krypto-praktyk".equals(t.path("id").asText()) ? 10
                 : Set.of("it-spring-moduly").contains(t.path("id").asText()) ? 5
-                : Set.of("it-docker", "it-spring", "it-sieci", "it-http", "it-rest", "it-krypto").contains(t.path("id").asText()) ? 4 : 3;
+                : Set.of("it-spring", "it-sieci", "it-http", "it-rest", "it-krypto").contains(t.path("id").asText()) ? 4 : 3;
             assertThat(t.path("sets").size()).as(t.path("id").asText()).isEqualTo(zestawow);
             for (JsonNode z : t.path("sets")) {
                 JsonNode d = read(get("/api/sets/" + z.path("id").asText()));
@@ -86,7 +88,7 @@ class ItModulesTest {
                 tr.forEach(x -> assertThat(x.path("rating").isNull()).as("ocena: " + x.path("key").asText()).isFalse());
             }
         }
-        assertThat(pytan).isEqualTo(708);
+        assertThat(pytan).isEqualTo(828);
     }
 
     @Test
