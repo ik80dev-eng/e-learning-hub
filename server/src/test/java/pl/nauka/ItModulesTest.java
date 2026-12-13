@@ -52,15 +52,21 @@ class ItModulesTest {
     }
 
     @Test
-    @DisplayName("[R-74][R-76][R-77][R-78][R-80][R-89] obszar „IT dla taty”: 9 tematów (z sieciami, HTTP, REST i kryptografią) po 3–4 zestawy, każde pytanie z 3 błędnymi odpowiedziami i wyjaśnieniem, każde z oceną trudności")
+    @DisplayName("[R-74][R-76][R-77][R-78][R-80][R-89][R-92] obszar „Inżynieria oprogramowania”: 9 tematów (z sieciami, HTTP, REST i kryptografią) po 3–4 zestawy, każde pytanie z 3 błędnymi odpowiedziami i wyjaśnieniem, każde z oceną trudności")
     void modulesAreComplete() throws Exception {
         JsonNode it = null;
         for (JsonNode a : read(get("/api/areas"))) if ("it".equals(a.path("id").asText())) it = a;
         assertThat(it).isNotNull();
-        assertThat(it.path("name").asText()).isEqualTo("IT dla taty");
+        assertThat(it.path("name").asText()).isEqualTo("Inżynieria oprogramowania");   // R-92
         List<String> tematy = new ArrayList<>();
         it.path("topics").forEach(t -> tematy.add(t.path("id").asText()));
-        assertThat(tematy).containsExactly("it-docker", "it-spring", "it-jose", "it-oauth", "it-sieci", "it-http", "it-rest", "it-krypto", "it-ai", "it-tls", "it-spring-moduly", "it-krypto-praktyk");
+        // R-92: tematy w grupach — Infrastruktura, Bezpieczeństwo, Java i Spring, Architektura, Algorytmy, AI
+        assertThat(tematy).containsExactly("it-docker", "it-sieci", "it-http", "it-tls",
+            "it-krypto", "it-krypto-praktyk", "it-jose", "it-oauth",
+            "it-spring", "it-spring-moduly",
+            "it-wzorce", "it-solid", "it-ddd", "it-cqrs", "it-rest",
+            "it-zlozonosc", "it-struktury", "it-algorytmy",
+            "it-ai");
         int pytan = 0;
         for (JsonNode t : it.path("topics")) {
             assertThat(t.path("app").asText()).isEqualTo("cwicz");
@@ -69,7 +75,12 @@ class ItModulesTest {
             // TLS ma dodatkowo sześć zestawów seniorskich z logami i diagramami komunikacji (R-86)
             // kryptografia dla praktyka (R-88): dziesięć zestawów seniorskich
             // Docker i Spring (R-89): 4 zestawy + 10 seniorskich — incydenty z logami, czytanie konfiguracji, projektowanie
+            // R-92: wzorce 8, złożoność 7, struktury danych 6, SOLID, DDD, CQRS i algorytmy po 5
             int zestawow = Set.of("it-docker", "it-spring").contains(t.path("id").asText()) ? 14
+                : "it-wzorce".equals(t.path("id").asText()) ? 8
+                : "it-zlozonosc".equals(t.path("id").asText()) ? 7
+                : "it-struktury".equals(t.path("id").asText()) ? 6
+                : Set.of("it-solid", "it-ddd", "it-cqrs", "it-algorytmy").contains(t.path("id").asText()) ? 5
                 : "it-tls".equals(t.path("id").asText()) ? 11
                 : "it-krypto-praktyk".equals(t.path("id").asText()) ? 10
                 : Set.of("it-spring-moduly").contains(t.path("id").asText()) ? 5
@@ -88,7 +99,7 @@ class ItModulesTest {
                 tr.forEach(x -> assertThat(x.path("rating").isNull()).as("ocena: " + x.path("key").asText()).isFalse());
             }
         }
-        assertThat(pytan).isEqualTo(948);
+        assertThat(pytan).isEqualTo(1440);
     }
 
     @Test

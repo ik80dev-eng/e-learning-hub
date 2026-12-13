@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.39.0",
+      "date": "2026-12-13",
+      "title": "Architektura i algorytmy",
+      "changes": [
+        "Obszar „IT dla taty” nazywa się teraz „Inżynieria oprogramowania”, a tematy są w grupach",
+        "Nowe: wzorce projektowe (problem → wzorzec), SOLID, DDD, CQRS i event sourcing",
+        "Nowe: złożoność i notacja O na liczbach, struktury danych, algorytmy — razem 492 pytania"
+      ]
+    },
+    {
       "version": "1.38.0",
       "date": "2026-12-13",
       "title": "PIN ucznia",
