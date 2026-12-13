@@ -104,6 +104,7 @@ Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-88](#r-88) | Materiał | Moduł IT „Kryptografia dla praktyka (senior)”: szyfry blokowe i strumieniowe, tryby, OTP, skróty, MAC/HMAC/Poly1305, DH, RSA, krzywe, postkwantowe, HOTP/TOTP, hasła, wydajność, kod Java i Python, logi błędów — z wektorami testowymi, historią i animacjami | MOŻE | E2 | zrobione |
 | [R-89](#r-89) | Materiał | Pogłębienie wszystkich tematów „IT dla taty” do ok. 150 pytań na temat — od podstaw po seniora, z zadaniami: scenariusze i incydenty, czytanie kodu i konfiguracji, projektowanie i kompromisy | MOŻE | E2 | w trakcie |
 | [R-90](#r-90) | Dane | Migracje schematu Flywayem i stały identyfikator pytania: poprawka treści w zestawie nie zeruje postępu | POWINNA | E2 | zrobione |
+| [R-91](#r-91) | Konta | PIN ucznia (web i Android) i tablet przypisany do jednego ucznia — dziecko nie wejdzie na innego ucznia | MUSI | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1808,6 +1809,34 @@ Testy: `MigracjaTest` — baza zbudowana jak na malince (schemat bez historii Fl
 
 Historia:
 - 2026-12-13: na prośbę rodzica („baza będzie przyrastała w sposób znaczny… czy powinniśmy użyć Flywaya?” — „Oba”: Flyway i stały identyfikator). Wersja 1.37.0.
+
+### R-91
+
+**PIN ucznia i urządzenie przypisane do ucznia**
+
+- Obszar: Konta (R-49, R-51), apka na Androida (R-84)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zrobione
+
+Zgłoszenie rodzica: na ekranie „Kto się uczy?” widać wszystkich uczniów, więc Sebastian może wejść na tatę albo innego ucznia i robić jego testy. Ustalenie: oba rozwiązania naraz — PIN ucznia na webie i wspólnych urządzeniach, a tablet Sebastiana przypisany do niego.
+
+**PIN ucznia (serwer i web):**
+- rodzic ustawia albo usuwa PIN ucznia (4–8 cyfr) w panelu, zakładka uczniów (`PUT /api/students/{id}/pin`, tylko rodzic); uczeń bez PIN-u działa jak dotąd;
+- skrót PIN-u w `student.pin_hash`: PBKDF2-HMAC-SHA256 z solą, format `pbkdf2$iteracje$sól$skrót` — ten sam sprawdza apka na Androidzie bez serwera;
+- wybór ucznia z PIN-em: `POST /api/students/{id}/login {"pin"}` → token ucznia (`id.ważnyDo.HMAC`, 180 dni), wysyłany w nagłówku `X-Student-Token`; sekret HMAC w tabeli `app_secret` (migracja V4), nie trafia do kopii bazy dla apki;
+- uczeń z PIN-em bez ważnego tokenu: 401 na jego cele, postęp, odpowiedzi, wznowienia i zmianę imienia; rodzic zalogowany w panelu — bez tokenu;
+- po 5 złych PIN-ach przerwa 30 s, potem dłuższa (do 15 min), osobno dla każdego ucznia (429);
+- web: na urządzeniu jest token tylko jednego ucznia; wybór ucznia z listy zawsze prosi o jego PIN, więc dziecko nie przełączy się na rodzica, który kiedyś wszedł z tego urządzenia. Odpowiedzi zapisane offline czekają w kolejce, aż uczeń znów wpisze PIN.
+
+**Android:**
+- ten sam PIN ucznia przy wyborze z listy (sprawdzany lokalnie, ze skrótu z bazy), rodzic ustawia go też w panelu w apce;
+- panel rodzica → „To urządzenie należy do: …” — apka startuje od razu u tego ucznia, innych nie widać; zmiana tylko w panelu rodzica (PIN rodzica).
+
+Testy: `PinUczniaTest` (serwer), testy apki na Androidzie.
+
+Historia:
+- 2026-12-13: zgłoszenie i ustalenia w rozmowie z rodzicem („na webie i na Androidzie”, połączenie obu rozwiązań). Wersja serwera 1.38.0.
 
 ### A-01
 

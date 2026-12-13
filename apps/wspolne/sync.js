@@ -5,7 +5,7 @@
  * gdy serwer wróci. Zdarzenie ma własne id, więc ponowne wysłanie niczego nie dubluje.
  */
 /**
- * @typedef {Error & { status?: number, unknownStudent?: boolean }} ApiError
+ * @typedef {Error & { status?: number, unknownStudent?: boolean, needPin?: boolean }} ApiError
  * @typedef {{ id: string, setId: string, itemKey: string, correct: boolean, at: string, sid: string, learned?: boolean }} QueuedAnswer
  * @typedef {{ id: string, setIds: string[], mode: "nauka"|"test", questions: number, correct: number, startedAt: string, endedAt: string, sid: string }} QueuedSession
  * @typedef {{ events: QueuedAnswer[], sessions: QueuedSession[] }} Queue
@@ -37,8 +37,21 @@
     if (st) store(WHO, { id: st.id, name: st.name, theme: st.theme || "zwykly" }); else { try { localStorage.removeItem(WHO); } catch (e) {} }
     document.documentElement.classList.toggle("klocki", !!st && st.theme === "klocki");
   };
+  // R-91: token ucznia z PIN-em (po wpisaniu PIN-u) — tylko jeden, dla ucznia wybranego na tym urządzeniu;
+  // zmiana ucznia z listy wymaga jego PIN-u od nowa, więc dziecko nie przełączy się na rodzica
+  const TOKEN = "nauka-token";
+  /** @param {string|number} id @param {string} t */
+  const setToken = (id, t) => { if (t) store(TOKEN, { id: String(id), t }); else { try { localStorage.removeItem(TOKEN); } catch (e) {} } };
+  /** @param {string} s */
+  const tokenFor = s => { const k = load(TOKEN, /** @type {{ id: string, t: string } | null} */ (null)); return k && k.id === s ? k.t : ""; };
+  const hasToken = (/** @type {string|number} */ id) => !!tokenFor(String(id));
   /** @param {Record<string, string>} extra @param {string} [id] @returns {Record<string, string>} */
-  const headers = (extra, id) => { /** @type {Record<string, string>} */ const h = Object.assign({}, extra); const s = id === undefined ? sid() : id; if (s) h["X-Student"] = s; return h; };
+  const headers = (extra, id) => {
+    /** @type {Record<string, string>} */ const h = Object.assign({}, extra);
+    const s = id === undefined ? sid() : id;
+    if (s) { h["X-Student"] = s; const t = tokenFor(s); if (t) h["X-Student-Token"] = t; }
+    return h;
+  };
   /** @param {string} path */
   const ckey = path => CACHE + (sid() || "1") + ":" + path;
   const csrf = () => decodeURIComponent((document.cookie.split("; ").find(c => c.startsWith("XSRF-TOKEN=")) || "").split("=")[1] || "");
@@ -49,6 +62,8 @@
     try {
       const r = await fetch(url(path), { credentials: "same-origin", cache: "no-store", headers: headers({}) });
       if (r.status === 404 && /^api\/(home|student)\b/.test(path)) { const e = /** @type {ApiError} */ (new Error("nieznany uczeń")); e.unknownStudent = true; throw e; }
+      // R-91: uczeń z PIN-em bez ważnego tokenu — aplikacja prosi o PIN (bez podglądu danych z pamięci)
+      if (r.status === 401) { const e = /** @type {ApiError} */ (new Error("PIN ucznia")); e.unknownStudent = true; e.needPin = true; throw e; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const ct = r.headers.get("content-type") || "";
       if (!ct.includes("json")) throw new Error("to nie jest serwer aplikacji");
@@ -161,6 +176,6 @@
   /** @param {number} ms */
   const flushSoon = ms => Promise.race([flush().catch(() => {}), new Promise(r => setTimeout(r, ms))]);
 
-  /** @type {any} */ (window).NaukaSync = { isServer, url, getJSON, post, put: (/** @type {string} */ p, /** @type {unknown} */ b) => send("PUT", p, b), student: who, studentId: sid, setStudent,
+  /** @type {any} */ (window).NaukaSync = { isServer, url, getJSON, post, put: (/** @type {string} */ p, /** @type {unknown} */ b) => send("PUT", p, b), student: who, studentId: sid, setStudent, setToken, hasToken,
     studentKey: (/** @type {string} */ k) => sid() ? k + ":" + sid() : k, answer, session, flush, flushSoon, pending, param: (/** @type {string} */ n) => new URLSearchParams(location.search).get(n) };
 })();

@@ -1,6 +1,11 @@
 package pl.nauka.app;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,20 +25,22 @@ public class StudentService {
     public static final String DEFAULT_NAME = "Uczeń";
     public static final int MAX_STUDENTS = 20;
 
-    /** theme: wygląd aplikacji ucznia (R-79) — „klocki” (motyw klocki i bloki, R-72) albo „zwykly”. */
-    public record Student(long id, String name, boolean named, String theme) {}
+    /** theme: wygląd aplikacji ucznia (R-79) — „klocki” (motyw klocki i bloki, R-72) albo „zwykly”; pin: wejście wymaga PIN-u (R-91). */
+    public record Student(long id, String name, boolean named, String theme, boolean pin) {}
 
     public static final String THEME_KLOCKI = "klocki", THEME_ZWYKLY = "zwykly";
 
     private final JdbcTemplate jdbc;
+    private final StudentPins pins;
 
-    public StudentService(JdbcTemplate jdbc) {
+    public StudentService(JdbcTemplate jdbc, StudentPins pins) {
         this.jdbc = jdbc;
+        this.pins = pins;
     }
 
     public List<Student> list() {
-        return jdbc.query("SELECT id, name, theme FROM student ORDER BY name COLLATE NOCASE, id",
-            (rs, n) -> new Student(rs.getLong(1), rs.getString(2), !DEFAULT_NAME.equals(rs.getString(2)), rs.getString(3)));
+        return jdbc.query("SELECT id, name, theme, COALESCE(pin_hash, '') <> '' FROM student ORDER BY name COLLATE NOCASE, id",
+            (rs, n) -> new Student(rs.getLong(1), rs.getString(2), !DEFAULT_NAME.equals(rs.getString(2)), rs.getString(3), rs.getBoolean(4)));
     }
 
     public boolean exists(long id) {
@@ -41,11 +48,31 @@ public class StudentService {
         return n != null && n > 0;
     }
 
-    /** Uczeń z nagłówka; nieznany → 404, żeby aplikacja pokazała wybór ucznia. */
+    /**
+     * Uczeń z nagłówka; nieznany → 404, żeby aplikacja pokazała wybór ucznia.
+     * R-91: uczeń z PIN-em wymaga ważnego tokenu ucznia (X-Student-Token) — inaczej 401 i aplikacja prosi o PIN.
+     */
     public long require(Long header) {
         long id = header == null ? FIRST : header;
         if (!exists(id)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma ucznia " + id + " — wybierz ucznia na ekranie startowym");
+        checkAccess(id);
         return id;
+    }
+
+    /** R-91: dostęp do danych ucznia z PIN-em — token tego ucznia albo zalogowany rodzic. */
+    public void checkAccess(long id) {
+        if (!pins.hasPin(id) || isAdmin()) return;
+        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attrs == null) return;   // wywołanie spoza żądania HTTP (start serwera, zadania w tle)
+        HttpServletRequest req = attrs.getRequest();
+        if (!pins.verify(id, req.getHeader(StudentPins.TOKEN_HEADER))) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Podaj PIN ucznia");
+        }
+    }
+
+    private static boolean isAdmin() {
+        Authentication a = SecurityContextHolder.getContext().getAuthentication();
+        return a != null && a.getAuthorities().stream().anyMatch(g -> "ROLE_ADMIN".equals(g.getAuthority()));
     }
 
     public Student get(long id) {
@@ -79,6 +106,7 @@ public class StudentService {
 
     public Student rename(long id, String rawName) {
         get(id);
+        checkAccess(id);   // R-91: imienia ucznia z PIN-em nie zmieni ktoś inny
         String name = cleanName(rawName);
         unique(name, id);
         jdbc.update("UPDATE student SET name = ? WHERE id = ?", name, id);

@@ -712,6 +712,8 @@ async function loadStudents() {
       <input value="${esc(x.named ? x.name : "")}" placeholder="jeszcze bez imienia" maxlength="30" data-name="${x.id}" aria-label="Imię ucznia">
       <button data-ren="${x.id}">Zapisz imię</button>
       <label class="soft" title="Tło z klockami i blokami w aplikacjach ucznia (R-79)"><input type="checkbox" data-motyw="${x.id}" ${x.theme === "klocki" ? "checked" : ""}> 🧱 motyw klocki</label>
+      <button data-pin="${x.id}" title="Bez PIN-u każdy na urządzeniu może wejść na tego ucznia (R-91)">${x.pin ? "🔒 Zmień PIN" : "🔓 Ustaw PIN"}</button>
+      ${x.pin ? `<button data-nopin="${x.id}">Usuń PIN</button>` : ""}
       <span class="soft">${String(x.id) === keep ? "← jego cele i statystyki widzisz teraz" : `<a href="#" data-show="${x.id}">pokaż cele i statystyki</a>`}</span>
       ${students.length > 1 ? `<button class="warn" data-del="${x.id}">Usuń</button>` : ""}</div>`).join("");
   document.querySelectorAll(".whoname").forEach(x => x.textContent = whoName());
@@ -732,6 +734,21 @@ $("who").onchange = () => {
 };
 $("stList").onclick = async e => {
   const show = e.target.closest("[data-show]"), ren = e.target.closest("[data-ren]"), del = e.target.closest("[data-del]");
+  // R-91: PIN ucznia — bez niego inny uczeń na tym samym urządzeniu wejdzie na jego cele i testy
+  const pin = e.target.closest("[data-pin]"), nopin = e.target.closest("[data-nopin]");
+  if (pin) {
+    const v = prompt("Nowy PIN ucznia (4–8 cyfr). Uczeń wpisze go przy wyborze siebie na liście.");
+    if (v == null) return;
+    try { const st = await api("PUT", `/api/students/${pin.dataset.pin}/pin`, { pin: v.trim() }); msg("stMsg", `${st.name}: PIN ustawiony`, true); loadStudents(); }
+    catch (x) { msg("stMsg", x.message, false); }
+    return;
+  }
+  if (nopin) {
+    if (!confirm("Usunąć PIN? Każdy na urządzeniu będzie mógł wejść na tego ucznia.")) return;
+    try { const st = await api("PUT", `/api/students/${nopin.dataset.nopin}/pin`, { pin: null }); msg("stMsg", `${st.name}: bez PIN-u`, true); loadStudents(); }
+    catch (x) { msg("stMsg", x.message, false); }
+    return;
+  }
   if (show) { e.preventDefault(); $("who").value = show.dataset.show; $("who").onchange(); }
   if (ren) {
     const v = $("stList").querySelector(`[data-name="${ren.dataset.ren}"]`).value;
