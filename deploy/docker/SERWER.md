@@ -113,6 +113,10 @@ Malinka niczego nie buduje — na Raspberry Pi 2 (1 GB RAM) Maven szedłby bardz
 
 ### 6.2. Uruchomienie i aktualizacja
 
+**Najprościej skryptem:** `~/nauka-seba/deploy/skrypty/aktualizuj.sh` — `git pull`, gotowy obraz z GitHuba, kopia bazy,
+start i sprawdzenie, że serwer odpowiada (`--buduj` = budowanie na miejscu). Pozostałe skrypty: [deploy/skrypty](../skrypty/README.md).
+Ręcznie:
+
 ```bash
 cd ~/nauka-seba/deploy/docker
 git pull                       # nowy compose.yml i instrukcje
