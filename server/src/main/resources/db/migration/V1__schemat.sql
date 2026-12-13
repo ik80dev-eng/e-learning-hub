@@ -1,4 +1,6 @@
 -- Struktura danych: WYMAGANIA.md, analiza A-02.
+-- V1 (R-90): schemat sprzed Flywaya. Istniejąca baza (malinka) dostaje baseline na wersji 1 i tego pliku nie wykonuje;
+-- nowa, pusta baza wykonuje go w całości. Zmiany schematu odtąd tylko kolejnymi migracjami V2, V3…
 
 -- 0. Ustawienia ogólne (JSON, R-34)
 CREATE TABLE IF NOT EXISTS settings (

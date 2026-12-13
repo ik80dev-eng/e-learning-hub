@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.37.0",
+      "date": "2026-12-13",
+      "title": "Poprawki pytań nie kasują postępu",
+      "changes": [
+        "Poprawka literówki albo odpowiedzi w zestawie zachowuje postęp, „poznane” i trudność pytania",
+        "Zupełnie nowe pytanie w miejscu starego zaczyna od zera — postęp z innego materiału nie przechodzi",
+        "Schemat bazy w migracjach Flyway — bezpieczne zmiany przy rosnącej bazie"
+      ]
+    },
+    {
       "version": "1.36.0",
       "date": "2026-12-12",
       "title": "Spring na poziomie seniora",

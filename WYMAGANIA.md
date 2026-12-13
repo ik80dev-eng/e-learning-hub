@@ -103,6 +103,7 @@ Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-87](#r-87) | Materiał | Moduł IT „Spring: 5 najważniejszych modułów”: Core, Boot, Web MVC, Data JPA, Security — od podstaw po eksperta | MOŻE | E2 | zrobione |
 | [R-88](#r-88) | Materiał | Moduł IT „Kryptografia dla praktyka (senior)”: szyfry blokowe i strumieniowe, tryby, OTP, skróty, MAC/HMAC/Poly1305, DH, RSA, krzywe, postkwantowe, HOTP/TOTP, hasła, wydajność, kod Java i Python, logi błędów — z wektorami testowymi, historią i animacjami | MOŻE | E2 | zrobione |
 | [R-89](#r-89) | Materiał | Pogłębienie wszystkich tematów „IT dla taty” do ok. 150 pytań na temat — od podstaw po seniora, z zadaniami: scenariusze i incydenty, czytanie kodu i konfiguracji, projektowanie i kompromisy | MOŻE | E2 | w trakcie |
+| [R-90](#r-90) | Dane | Migracje schematu Flywayem i stały identyfikator pytania: poprawka treści w zestawie nie zeruje postępu | POWINNA | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1781,6 +1782,33 @@ Historia:
 - 2026-12-12: utworzone na prośbę rodzica: „w każdej kategorii mamy po 12 pytań — to zaledwie wierzchołek góry, jeśli mowa o jakiejkolwiek wartości edukacyjnej na poziomie od podstaw do seniora”. Ustalenia: wszystkie tematy po równo, ok. 150 pytań na temat, na poziomie seniora scenariusze, czytanie kodu i projektowanie, temat po temacie w PR-ach. Pierwszy: Docker (1.35.0).
 - 2026-12-12: Spring i Spring Boot (1.36.0) na prośbę rodzica („Tak” — kontynuuj kolejnym tematem).
 
+### R-90
+
+**Flyway i stały identyfikator pytania**
+
+- Obszar: Dane (A-02), materiał (R-75), postęp (R-19, R-25, R-39), trudność (R-70)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zrobione
+
+Baza będzie rosła do dziesiątek tysięcy pytań (materiał dla Sebastiana i „IT dla taty”), a zestawy będą poprawiane. Dotąd identyfikatorem pytania był klucz z treści („pytanie→odpowiedź”), więc poprawka literówki zerowała postęp, „poznane”, historię i trudność tego pytania.
+
+**Schemat bazy — Flyway** (`server/src/main/resources/db/migration`):
+- `V1__schemat.sql` — dotychczasowy `schema.sql`. Istniejąca baza bez historii migracji (malinka, kopie lokalne) dostaje *baseline* na wersji 1 i tego pliku nie wykonuje; nowa, pusta baza wykonuje go w całości.
+- `V2__Kolumny_sprzed_Flywaya` (Java) — kolumny, które dotąd dodawał `SeedLoader` przy każdym starcie; uzupełnia tylko brakujące.
+- `V3__staly_identyfikator_pytania.sql` — kolumna `item.content_key` (klucz z bieżącej treści) i indeksy.
+- Flyway korzysta z puli aplikacji (dla SQLite pracuje na jednym połączeniu). Zmiany schematu odtąd tylko kolejnymi migracjami.
+
+**Stały identyfikator pytania:**
+- `item.item_key` raz nadany się nie zmienia — do niego przypięte są `progress`, `learned`, `answer_event`, `item_difficulty` i pula celu. Klienci (Ćwicz, apka na Androida) dostają go od serwera jak dotąd, bez zmian po ich stronie.
+- Przy zapisie zestawu (`ItemMatcher`): ta sama treść → ten sam identyfikator; pozostałe → najbardziej podobne stare pytanie, jeśli podobieństwo ≥ 0,75 (to samo pytanie ze zmienioną odpowiedzią, ta sama odpowiedź z poprawionym pytaniem, drobne literówki); zupełnie nowe pytanie (np. nowy materiał na sprawdzian w tym samym zestawie) dostaje nowy identyfikator, żeby postęp z innego materiału nie przechodził. Nowe pytanie dostaje klucz z treści, z przyrostkiem `#2`, gdyby był zajęty.
+- Oceny trudności z `seed/trudnosc.json` dopasowywane po `content_key`, zapisywane pod stałym identyfikatorem.
+
+Testy: `MigracjaTest` — baza zbudowana jak na malince (schemat bez historii Flywaya, postęp, „poznane” i trudność po starych kluczach): baseline 1 → V2 → V3, dane zostają; poprawka literówki zachowuje identyfikator, postęp, „poznane” i trudność; zupełnie nowe pytanie dostaje nowy identyfikator.
+
+Historia:
+- 2026-12-13: na prośbę rodzica („baza będzie przyrastała w sposób znaczny… czy powinniśmy użyć Flywaya?” — „Oba”: Flyway i stały identyfikator). Wersja 1.37.0.
+
 ### A-01
 
 **Co jest potrzebne do spełnienia R-34 (logowanie administratora)**
@@ -1842,7 +1870,7 @@ Zasada: materiał oddzielony od ustawień i celu, więc ten sam zestaw można w�
 Historia:
 - 2026-12-05: utworzone
 - 2026-12-05: punkt 4 — aktywny cel decyduje o tym, co widzi uczeń (R-38)
-- 2026-12-05: zrealizowane w bazie (`server/src/main/resources/schema.sql`); materiał z aplikacji przeniesiony do bazy (`seed/materials.json`): angielski be, s, es, zwierzęta, Do/Does, Zrób pytanie, don't/doesn't, he/she/it; tabliczka 1–10; cechy podzielności
+- 2026-12-05: zrealizowane w bazie (`server/src/main/resources/schema.sql`, od R-90 `db/migration/V1__schemat.sql`); materiał z aplikacji przeniesiony do bazy (`seed/materials.json`): angielski be, s, es, zwierzęta, Do/Does, Zrób pytanie, don't/doesn't, he/she/it; tabliczka 1–10; cechy podzielności
 - 2026-12-06: tabela `learned` — pytania poznane w trybie nauki (R-39)
 - 2026-12-06: materiał startowy dokładany przy każdym starcie serwera — brakujące obszary, tematy i zestawy trafiają też do istniejącej bazy, zmiany rodzica zostają (R-40, R-41, R-42)
 - 2026-12-06: kolumna `goal.say_tries` — wymóg wymowy, najwyższa liczba prób (R-27); w istniejącej bazie dodawana przy starcie serwera

@@ -13,7 +13,7 @@
 
     <groupId>pl.nauka</groupId>
     <artifactId>nauka-server</artifactId>
-    <version>1.36.0</version>
+    <version>1.37.0</version>
     <name>nauka-server</name>
     <description>Serwer aplikacji do nauki (R-24, R-25, R-34)</description>
 
@@ -34,6 +34,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <!-- migracje schematu bazy (R-90); SQLite jest w flyway-core -->
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
         </dependency>
         <!-- R-73: tokeny JWT (Nimbus JOSE+JWT) i Spring Security jako Resource Server -->
         <dependency>
