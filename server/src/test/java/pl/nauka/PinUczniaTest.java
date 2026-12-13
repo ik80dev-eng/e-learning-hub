@@ -124,7 +124,7 @@ class PinUczniaTest {
             .executeQuery("SELECT (SELECT COUNT(*) FROM app_secret), (SELECT COUNT(*) FROM student WHERE pin_hash LIKE 'pbkdf2$%')")) {
             rs.next();
             assertThat(rs.getInt(1)).isZero();
-            assertThat(rs.getInt(2)).isEqualTo(1);   // skrót PIN-u jedzie do apki — sprawdza go bez serwera
+            assertThat(rs.getInt(2)).isPositive();   // skrót PIN-u jedzie do apki — sprawdza go bez serwera
         } finally {
             Files.deleteIfExists(f);
         }

@@ -73,7 +73,7 @@ class MigracjaTest {
     void flywayNaStarejBazie() {
         List<String> wersje = jdbc.queryForList(
             "SELECT version FROM flyway_schema_history WHERE success = 1 ORDER BY installed_rank", String.class);
-        assertThat(wersje).containsExactly("1", "2", "3");
+        assertThat(wersje).startsWith("1", "2", "3");   // kolejne migracje (V4…) dochodzą z nowymi wymaganiami
         assertThat(jdbc.queryForObject("SELECT type FROM flyway_schema_history WHERE version = '1'", String.class))
             .isEqualTo("BASELINE");
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM item WHERE content_key IS NULL", Integer.class)).isZero();
