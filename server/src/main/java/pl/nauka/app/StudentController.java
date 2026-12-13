@@ -21,15 +21,34 @@ import java.util.Map;
  * DELETE /api/students/{id}     — rodzic: usunięcie ucznia z całym postępem
  * GET    /api/student           — uczeń z nagłówka X-Student (bez nagłówka: uczeń 1)
  * POST   /api/student/name      — zmiana imienia ucznia z nagłówka
+ * POST   /api/students/{id}/login — R-91: PIN ucznia → token do nagłówka X-Student-Token {"pin":"1234"}
+ * PUT    /api/students/{id}/pin   — R-91: rodzic ustawia PIN ucznia {"pin":"1234"} albo usuwa {"pin":null}
  */
 @RestController
 @RequestMapping("/api")
 public class StudentController {
 
     private final StudentService students;
+    private final StudentPins pins;
 
-    public StudentController(StudentService students) {
+    public StudentController(StudentService students, StudentPins pins) {
         this.students = students;
+        this.pins = pins;
+    }
+
+    /** R-91: wejście ucznia z PIN-em. Uczeń bez PIN-u też dostaje token (PIN może dojść później). */
+    @PostMapping("/students/{id}/login")
+    public Map<String, Object> login(@PathVariable long id, @RequestBody(required = false) Map<String, String> body) {
+        StudentService.Student s = students.get(id);
+        return Map.of("token", pins.login(id, body == null ? null : body.get("pin")), "student", s);
+    }
+
+    /** R-91: rodzic ustawia albo usuwa PIN ucznia. */
+    @PutMapping("/students/{id}/pin")
+    public StudentService.Student pin(@PathVariable long id, @RequestBody(required = false) Map<String, String> body) {
+        students.get(id);
+        pins.set(id, body == null ? null : body.get("pin"));
+        return students.get(id);
     }
 
     @GetMapping("/students")

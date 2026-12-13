@@ -64,6 +64,8 @@ public class BazaController {
     /** Tabela obraz_plik(sciezka, dane) w kopii bazy: wszystkie obrazki wgrane przez rodzica. */
     private void dolaczObrazki(Path kopia) throws IOException {
         try (Connection c = DriverManager.getConnection("jdbc:sqlite:" + kopia.toAbsolutePath())) {
+            // R-91: sekret tokenów ucznia zostaje na serwerze — z nim dało się by podrobić wejście na ucznia z PIN-em
+            c.createStatement().execute("DELETE FROM app_secret");
             c.createStatement().execute("CREATE TABLE IF NOT EXISTS obraz_plik (sciezka TEXT PRIMARY KEY, dane BLOB NOT NULL)");
             if (!Files.isDirectory(obrazy)) return;
             try (Stream<Path> pliki = Files.list(obrazy);

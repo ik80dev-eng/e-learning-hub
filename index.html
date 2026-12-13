@@ -64,6 +64,15 @@ footer .small{margin:4px 8px}
     <button>Zaczynamy →</button>
     <a class="small hide" id="nameBack" href="#" role="button">← Wróć</a>
   </form>
+  <!-- R-91: PIN ucznia — wejście na ucznia z PIN-em -->
+  <form id="pinCard" class="card hide" autocomplete="off">
+    <h2 id="pinTitle">Wpisz swój PIN 🔒</h2>
+    <span>PIN ustawia rodzic w panelu.</span>
+    <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN ucznia" autocomplete="off">
+    <div class="err" id="pinErr" aria-live="polite"></div>
+    <button>Wchodzę →</button>
+    <a class="small" id="pinBack" href="#" role="button">← To nie ja</a>
+  </form>
   <!-- R-51: kilku uczniów na jednym urządzeniu -->
   <section id="pick" class="card hide">
     <h2>Wybierz siebie 👇</h2>
@@ -149,8 +158,39 @@ const COLORS = ["#2BA84A", "#1F7AE0", "#E5383B", "#8E44AD", "#F39C12", "#16A085"
 const hide = (...ids) => ids.forEach(i => $(i).classList.add("hide"));
 const show = (...ids) => ids.forEach(i => $(i).classList.remove("hide"));
 /** mode: "first" — pierwsze uruchomienie (imię dla ucznia z instalacji), "new" — nowy uczeń, "rename" — zmiana imienia */
+/** R-91: uczeń z PIN-em — PIN, potem token na tym urządzeniu. */
+function askPin(st) {
+  hide("goals", "scratch", "news", "pick", "nameCard", "rename", "switch");
+  $("h").textContent = "Kto się dziś uczy?";
+  $("pinTitle").textContent = `Cześć, ${st.name}! Wpisz swój PIN 🔒`;
+  show("pinCard", "foot");
+  $("pinIn").value = ""; $("pinErr").textContent = "";
+  $("pinIn").focus();
+  $("pinBack").onclick = e => { e.preventDefault(); hide("pinCard"); pickStudent(); };
+  $("pinCard").onsubmit = async e => {
+    e.preventDefault();
+    const pin = $("pinIn").value.trim();
+    if (!/^[0-9]{4,8}$/.test(pin)) { $("pinErr").textContent = "PIN to od 4 do 8 cyfr"; return; }
+    try {
+      const r = await S.post("api/students/" + st.id + "/login", { pin }, "");
+      S.setToken(st.id, r.token);
+      student = r.student; S.setStudent(student);
+      hide("pinCard"); afterPick();
+    } catch (x) {
+      $("pinErr").textContent = x.message || "Nie udało się — spróbuj jeszcze raz";
+      $("pinIn").value = ""; $("pinIn").focus();
+    }
+  };
+}
+/** Wejście na ucznia: z PIN-em — zawsze przez PIN przy wyborze z listy (zmiana ucznia), bez — od razu. */
+function enter(st, fromList) {
+  if (st.pin && (fromList || !S.hasToken(st.id))) { S.setStudent(null); S.setToken(st.id, ""); askPin(st); return; }
+  student = st; S.setStudent(st);
+  if (!st.named) { askName("rename"); return; }
+  afterPick();
+}
 function askName(mode) {
-  hide("goals", "scratch", "news", "pick", "rename", "switch");
+  hide("goals", "scratch", "news", "pick", "pinCard", "rename", "switch");
   $("h").textContent = mode === "rename" ? "Zmiana imienia" : "Witaj w aplikacji do nauki";
   $("nameTitle").textContent = mode === "rename" ? "Jak masz na imię?" : mode === "new" ? "Cześć! 👋 Jak masz na imię?" : "Cześć! 👋 Jak masz na imię?";
   $("nameBack").classList.toggle("hide", mode === "first");
@@ -175,16 +215,14 @@ function askName(mode) {
 }
 function pickStudent(list) {
   const go = l => {
-    hide("goals", "scratch", "news", "nameCard", "rename", "switch");
+    hide("goals", "scratch", "news", "nameCard", "pinCard", "rename", "switch");
     $("h").textContent = "Kto się dziś uczy?";
     $("pickList").innerHTML = l.map((st, i) => `<button type="button" class="who" data-id="${st.id}">
       <i style="background:${COLORS[i % COLORS.length]}">${esc(st.name.charAt(0).toUpperCase())}</i>${esc(st.named ? st.name : "Uczeń")}</button>`).join("");
     show("pick", "foot");
     $("pickList").onclick = e => {
       const b = e.target.closest("[data-id]"); if (!b) return;
-      student = l.find(x => String(x.id) === b.dataset.id); S.setStudent(student);
-      if (!student.named) { askName("rename"); return; }
-      afterPick();
+      enter(l.find(x => String(x.id) === b.dataset.id), true);
     };
     $("pickNew").onclick = () => askName("new");
   };
@@ -200,10 +238,10 @@ async function chooseStudent() {
   try { const r = await S.getJSON("api/students"); list = r.data; offline = r.offline; } catch (e) { showApps(); return; }
   const mine = S.student();
   const found = mine && list.find(x => String(x.id) === String(mine.id));
-  if (found) { student = found; S.setStudent(found); afterPick(); return; }
+  if (found) { enter(found, false); return; }
   if (offline && mine) { student = Object.assign({ named: true }, mine); afterPick(); return; }
   if (list.length === 1 && !list[0].named) { student = list[0]; S.setStudent(student); askName("first"); return; }
-  if (list.length === 1 && !mine) { student = list[0]; S.setStudent(student); afterPick(); return; }   // jedyny uczeń — od razu
+  if (list.length === 1 && !mine) { enter(list[0], false); return; }   // jedyny uczeń — od razu (z PIN-em: PIN)
   S.setStudent(null); pickStudent(list);
 }
 $("rename").onclick = e => { e.preventDefault(); askName("rename"); };
@@ -230,7 +268,10 @@ function home() {
   hide("pick", "nameCard");
   // najpierw wyślij zaległe odpowiedzi i wyniki (np. test zakończony chwilę temu), dopiero potem pobierz postęp
   S.flushSoon(3000).then(() => S.getJSON("api/home")).then(r => render(r.data, r.offline))
-    .catch(e => { if (e.unknownStudent) { S.setStudent(null); pickStudent(); } else showApps(); });
+    .catch(e => {
+      if (e.needPin && student) { const st = student; S.setToken(st.id, ""); S.setStudent(null); askPin(st); }   // R-91: token wygasł
+      else if (e.unknownStudent) { S.setStudent(null); pickStudent(); } else showApps();
+    });
 }
 if (S && S.isServer) {
   S.getJSON("api/version").then(r => showVersion(r.data)).catch(() => {});

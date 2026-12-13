@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.38.0",
+      "date": "2026-12-13",
+      "title": "PIN ucznia",
+      "changes": [
+        "Rodzic może ustawić każdemu uczniowi PIN — bez niego nikt nie wejdzie na jego cele i testy",
+        "Wybór innego ucznia z listy zawsze prosi o jego PIN",
+        "Po 5 złych PIN-ach chwila przerwy"
+      ]
+    },
+    {
       "version": "1.37.0",
       "date": "2026-12-13",
       "title": "Poprawki pytań nie kasują postępu",

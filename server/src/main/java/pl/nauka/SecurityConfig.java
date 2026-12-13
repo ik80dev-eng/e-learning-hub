@@ -53,6 +53,7 @@ public class SecurityConfig {
             .requestMatchers("/api/samouczki", "/api/samouczki/**").hasRole("ADMIN")
             .requestMatchers(HttpMethod.DELETE, "/api/students/**").hasRole("ADMIN")
             .requestMatchers(HttpMethod.PUT, "/api/students/*/motyw").hasRole("ADMIN")   // R-79
+            .requestMatchers(HttpMethod.PUT, "/api/students/*/pin").hasRole("ADMIN")     // R-91
             .requestMatchers("/api/token", "/api/token/**").hasRole("ADMIN")   // R-73
             .anyRequest().permitAll();
     }
