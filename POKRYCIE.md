@@ -1,16 +1,16 @@
 # Pokrycie testami
 
-Stan z 2026-12-13 10:16 UTC, commit `086d5fd` na main.
+Stan z 2026-12-13 11:32 UTC, commit `b8d2293` na main.
 
-![wymagania z testami: 79/82 (96,3%)](https://img.shields.io/badge/wymagania%20z%20testami-79%2F82%20(96%2C3%25)-brightgreen) ![kod Java: 95,7%](https://img.shields.io/badge/kod%20Java-95%2C7%25-brightgreen) ![kod JavaScript: 97,5%](https://img.shields.io/badge/kod%20JavaScript-97%2C5%25-brightgreen) ![kod razem: 96,7%](https://img.shields.io/badge/kod%20razem-96%2C7%25-brightgreen)
+![wymagania z testami: 80/83 (96,4%)](https://img.shields.io/badge/wymagania%20z%20testami-80%2F83%20(96%2C4%25)-brightgreen) ![kod Java: 95,5%](https://img.shields.io/badge/kod%20Java-95%2C5%25-brightgreen) ![kod JavaScript: 96,3%](https://img.shields.io/badge/kod%20JavaScript-96%2C3%25-brightgreen) ![kod razem: 95,9%](https://img.shields.io/badge/kod%20razem-95%2C9%25-brightgreen)
 
 Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone automatycznie po każdej zmianie (GitHub Actions); wymaganie jest pokryte, gdy ma test, który przeszedł, z jego numerem w nazwie — `@DisplayName("[R-66] …")` w Javie, `test("[R-66] …")` w testach end-to-end. Liczą się wymagania wdrożone (status „zrobione” albo „w toku”, także gdy w historii jest „w toku”).
 
 | Co | Pokrycie | |
 |---|---|---|
-| Wymagania z testami | **79 z 82** (96,3%) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Kod Java (serwer, testy JUnit) — linie | 95,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Kod JavaScript (aplikacje i panel, testy end-to-end) — linie | 97,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Wymagania z testami | **80 z 83** (96,4%) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Kod Java (serwer, testy JUnit) — linie | 95,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Kod JavaScript (aplikacje i panel, testy end-to-end) — linie | 96,3% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 
 <details open><summary><b>Wymagania wg obszaru</b></summary>
 
@@ -21,6 +21,7 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | Aplikacja | 3 z 3 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Dane | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Dźwięk | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Konta | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Logika | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Matematyka | 8 z 8 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Motywacja | 4 z 4 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
@@ -132,6 +133,7 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | [R-88](WYMAGANIA.md#r-88) | Moduł IT „Kryptografia dla praktyka (senior)”: szyfry blokowe i strumieniowe, tryby, OTP, skróty, MAC/HMAC/Poly1305, DH, RSA, krzywe, postkwantowe, HOTP/TOTP, hasła, wydajność, kod Java i Python, logi błędów — z wektorami testowymi, historią i animacjami | zrobione |  |  | ⬜ brak testu |
 | [R-89](WYMAGANIA.md#r-89) | Pogłębienie wszystkich tematów „IT dla taty” do ok. 150 pytań na temat — od podstaw po seniora, z zadaniami: scenariusze i incydenty, czytanie kodu i konfiguracji, projektowanie i kompromisy | w trakcie | 1 |  | ➖ nie wdrożone |
 | [R-90](WYMAGANIA.md#r-90) | Migracje schematu Flywayem i stały identyfikator pytania: poprawka treści w zestawie nie zeruje postępu | zrobione | 3 |  | ✅ |
+| [R-91](WYMAGANIA.md#r-91) | PIN ucznia (web i Android) i tablet przypisany do jednego ucznia — dziecko nie wejdzie na innego ucznia | zrobione | 2 |  | ✅ |
 
 </details>
 
@@ -142,31 +144,31 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | Java `db.migration` | 81% (17/21) | 55,6% | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
 | Java `token` | 87,4% (174/199) | 75,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | Java `resume` | 92,6% (50/54) | 76,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `baza` | 93,8% (30/32) | 50% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `(główny)` | 94,3% (100/106) | 72,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
+| Java `app` | 93,7% (149/159) | 75,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
+| Java `(główny)` | 94,4% (101/107) | 72,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | Java `learn` | 95% (383/403) | 70,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `progress` | 95,7% (45/47) | 92,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `goal` | 96,1% (273/284) | 82,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `images` | 96,4% (80/83) | 55,4% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Java `baza` | 97% (32/33) | 66,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `material` | 98,1% (253/258) | 83,3% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `tutorials` | 99,5% (183/184) | 80,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `difficulty` | 100% (90/90) | 89,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Java `stats` | 100% (101/101) | 73,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `app` | 100% (62/62) | 77,8% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `index.html` | 81,3% (100/123) | 69,7% | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
+| JS `server/src/main/resources/static/admin/index.html` | 88,7% (258/291) | 72,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `apps/info/index.html` | 89,5% (17/19) | 75% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| JS `server/src/main/resources/static/admin/index.html` | 91,4% (255/279) | 73,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `apps/wspolne/skroty.js` | 93,8% (15/16) | 80% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `server/src/main/resources/static/admin/samouczki.js` | 94,2% (81/86) | 83,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `apps/scratch/index.html` | 94,3% (33/35) | 56,3% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `server/src/main/resources/static/admin/tokeny.html` | 94,5% (52/55) | 67,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| JS `index.html` | 97% (97/100) | 77,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| JS `apps/podzielnosc/index.html` | 97,9% (284/290) | 86,9% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| JS `apps/wspolne/sync.js` | 97,9% (95/97) | 73% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| JS `apps/cwicz/index.html` | 98,2% (615/626) | 79,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `apps/wspolne/sync.js` | 97,2% (103/106) | 67,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `apps/podzielnosc/index.html` | 97,9% (284/290) | 85,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `apps/cwicz/index.html` | 98,2% (615/626) | 79,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `server/src/main/resources/static/admin/formularz-celu.js` | 98,8% (84/85) | 88,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/tabliczka/index.html` | 99,4% (167/168) | 81,9% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/angielski/index.html` | 99,7% (317/318) | 83,9% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| JS `apps/he-she-it/index.html` | 100% (222/222) | 83% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `apps/he-she-it/index.html` | 100% (222/222) | 84% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/wspolne/api.js` | 100% (11/11) | 60% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/wspolne/motyw.js` | 100% (4/4) | 100% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/wspolne/ui.js` | 100% (22/22) | 88,9% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
@@ -184,10 +186,10 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | `apps/scratch/index.html` | 62, 68 |
 | `apps/tabliczka/index.html` | 57 |
 | `apps/wspolne/skroty.js` | 299 |
-| `apps/wspolne/sync.js` | 79–80 |
-| `index.html` | 82, 143, 148 |
+| `apps/wspolne/sync.js` | 78, 94–95 |
+| `index.html` | 63–79, 81–82, 113, 173–174, 180 |
 | `server/src/main/resources/static/admin/formularz-celu.js` | 171 |
-| `server/src/main/resources/static/admin/index.html` | 38, 78, 84, 90, 99, 211, 288–292, 298, 339–341, 426, 429–431, 437–439, 445, 458 |
+| `server/src/main/resources/static/admin/index.html` | 38, 78, 84, 90, 99, 211, 288–292, 298, 339–341, 428, 431–433, 440–444, 447–450, 454–456, 462, 475 |
 | `server/src/main/resources/static/admin/samouczki.js` | 82, 130, 138, 145, 181 |
 | `server/src/main/resources/static/admin/tokeny.html` | 56, 79, 101 |
 | `server/src/main/java/pl/nauka/learn/LearnController.java` | 62 |
@@ -204,16 +206,17 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | `server/src/main/java/pl/nauka/PageController.java` | 13, 18, 23 |
 | `server/src/main/java/pl/nauka/ApiDocs.java` | 23 |
 | `server/src/main/java/pl/nauka/NaukaApplication.java` | 10–11 |
-| `server/src/main/java/pl/nauka/SecurityConfig.java` | 140 |
+| `server/src/main/java/pl/nauka/SecurityConfig.java` | 141 |
 | `server/src/main/java/pl/nauka/stats/StatsService.java` | 101, 135, 153, 157, 167, 172, 178, 182, 187, 191 |
-| `server/src/main/java/pl/nauka/app/StudentService.java` | 57, 73 |
-| `server/src/main/java/pl/nauka/app/StudentController.java` | 53 |
+| `server/src/main/java/pl/nauka/app/StudentPins.java` | 83, 85, 103, 106–107, 112–113, 128–129, 160, 163–164, 172–173 |
+| `server/src/main/java/pl/nauka/app/StudentService.java` | 66, 84, 100 |
+| `server/src/main/java/pl/nauka/app/StudentController.java` | 43, 50, 72 |
 | `server/src/main/java/pl/nauka/goal/GoalController.java` | 103 |
 | `server/src/main/java/pl/nauka/goal/GoalService.java` | 104, 116, 130–136, 138, 145, 177, 185, 192, 194, 209, 217, 245, 248, 278, 282, 330, 332, 342, 356, 361, 369, 374–376, 383–384, 391–392, 398–400, 407–408 |
 | `server/src/main/java/pl/nauka/images/MissingImages.java` | 41, 48, 54 |
 | `server/src/main/java/pl/nauka/images/ImageResources.java` | 25, 38 |
 | `server/src/main/java/pl/nauka/images/ImageController.java` | 55, 65–67, 69, 79, 88, 90, 97, 104–105, 116, 122–123 |
-| `server/src/main/java/pl/nauka/baza/BazaController.java` | 68, 72, 78–79 |
+| `server/src/main/java/pl/nauka/baza/BazaController.java` | 74, 80–81 |
 | `server/src/main/java/pl/nauka/resume/ResumeController.java` | 49, 52, 58–59 |
 | `server/src/main/java/pl/nauka/resume/ResumeService.java` | 64–65, 76 |
 | `server/src/main/java/pl/nauka/token/JwtKeys.java` | 90–93, 105–106, 117, 122–123 |
