@@ -105,6 +105,7 @@ Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-89](#r-89) | Materiał | Pogłębienie wszystkich tematów „IT dla taty” do ok. 150 pytań na temat — od podstaw po seniora, z zadaniami: scenariusze i incydenty, czytanie kodu i konfiguracji, projektowanie i kompromisy | MOŻE | E2 | w trakcie |
 | [R-90](#r-90) | Dane | Migracje schematu Flywayem i stały identyfikator pytania: poprawka treści w zestawie nie zeruje postępu | POWINNA | E2 | zrobione |
 | [R-91](#r-91) | Konta | PIN ucznia (web i Android) i tablet przypisany do jednego ucznia — dziecko nie wejdzie na innego ucznia | MUSI | E2 | zrobione |
+| [R-92](#r-92) | Materiał | „Inżynieria oprogramowania” (dawniej „IT dla taty”), tematy w grupach; nowe tematy: wzorce projektowe, SOLID, DDD, CQRS, złożoność i notacja O, struktury danych, algorytmy | MOŻE | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1837,6 +1838,33 @@ Testy: `PinUczniaTest` (serwer), testy apki na Androidzie.
 
 Historia:
 - 2026-12-13: zgłoszenie i ustalenia w rozmowie z rodzicem („na webie i na Androidzie”, połączenie obu rozwiązań). Wersja serwera 1.38.0.
+
+### R-92
+
+**Inżynieria oprogramowania: architektura i algorytmy**
+
+- Obszar: Materiał (R-74, R-89)
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zrobione
+
+Prośba rodzica: wzorce projektowe, SOLID, CQRS, DDD oraz algorytmy i struktury danych — od podstaw do seniora, nie sucha teoria, tylko **jaką sytuację rozwiązuje** dany wzorzec, żeby utrwalić to na dobre; przy algorytmach mocny nacisk na **złożoność (notacja O)**: dlaczego taka, na przykładach i liczbach, z czasem wykonania w różnych wariantach. Obszar ma się nazywać technicznie, a tematy być podzielone.
+
+**Nazwa i podział:** obszar `it` = „Inżynieria oprogramowania”. Jeden obszar (cele są przypięte do obszaru), tematy w grupach z przedrostkiem w nazwie i w kolejności grup: *Infrastruktura* (Docker, Sieci, HTTP, TLS), *Bezpieczeństwo* (Kryptografia, Kryptografia dla praktyka, JWT, OAuth), *Java i Spring*, *Architektura* (Wzorce, SOLID, DDD, CQRS, REST), *Algorytmy* (Złożoność, Struktury danych, Algorytmy), *AI*. Istniejąca baza: migracja `V5__inzynieria_oprogramowania.sql` zmienia nazwy i kolejność.
+
+**Nowe tematy (41 zestawów, 492 pytania):**
+- **Architektura · Wzorce projektowe** (8): podstawy, kreacyjne, strukturalne, czynnościowe — każdy wzorzec od strony problemu („problem: … → który wzorzec?”); dwa zestawy sytuacji (sklep, integracje, edytor, gry; JDK i Spring); rozpoznaj wzorzec w kodzie (8 kart z kodem); pułapki i alternatywy (Service Locator, anemiczny model, sealed + switch zamiast Visitora);
+- **Architektura · SOLID i czysty kod** (5): podstawy z DRY, KISS, YAGNI, Demeter; SRP i OCP oraz LSP, ISP i DIP — na kartach z naruszeniem i pytaniem o poprawkę; rozpoznaj naruszoną zasadę po sytuacji; senior (heksagonalna, Clean Architecture, ArchUnit, connascence);
+- **Architektura · DDD** (5): język wszechobecny, poddomeny, konteksty; encje, obiekty wartości, agregaty, repozytoria, zdarzenia; mapa kontekstów (ACL, shared kernel, konformista, Conway); rozpoznaj i popraw w kodzie; senior;
+- **Architektura · CQRS i event sourcing** (5): polecenia i zapytania, modele odczytu, spójność ostateczna; event sourcing (migawki, wersjonowanie, RODO); outbox, idempotencja, kolejność, sagi; praktyka w Springu; senior (pułapki, ADR);
+- **Algorytmy · Złożoność i notacja O** (7): co mierzy O i dlaczego upraszczamy; policz z kodu (karty); pesymistyczna, średnia, zamortyzowana; **na liczbach** — ile operacji i ile czasu dla n = 10³…10⁹; kolekcje Javy; jak zejść z O(n²) do O(n); senior (cache, równoległość, B-drzewa, ReDoS);
+- **Algorytmy · Struktury danych** (6): podstawy, HashMap od środka, drzewa i kopce, grafy, wybór struktury do sytuacji, senior;
+- **Algorytmy · Sortowanie, grafy, programowanie dynamiczne** (5): wyszukiwanie, sortowanie, grafy, DP i zachłanne, senior.
+
+Każde pytanie ma 3 błędne odpowiedzi, wyjaśnienie „dlaczego” (przy złożoności z liczbami) i ocenę trudności; 23 karty z kodem; 41 nowych rozwinięć skrótów (R-81).
+
+Historia:
+- 2026-12-13: prośba rodzica w rozmowie głosowej; nazwa „Inżynieria oprogramowania” i podział na grupy — ustalone. Wersja 1.39.0.
 
 ### A-01
 
