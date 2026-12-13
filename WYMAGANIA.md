@@ -1797,7 +1797,7 @@ Baza będzie rosła do dziesiątek tysięcy pytań (materiał dla Sebastiana i �
 - `V1__schemat.sql` — dotychczasowy `schema.sql`. Istniejąca baza bez historii migracji (malinka, kopie lokalne) dostaje *baseline* na wersji 1 i tego pliku nie wykonuje; nowa, pusta baza wykonuje go w całości.
 - `V2__Kolumny_sprzed_Flywaya` (Java) — kolumny, które dotąd dodawał `SeedLoader` przy każdym starcie; uzupełnia tylko brakujące.
 - `V3__staly_identyfikator_pytania.sql` — kolumna `item.content_key` (klucz z bieżącej treści) i indeksy.
-- Flyway łączy się osobnym połączeniem z tym samym adresem bazy (pula aplikacji ma jedno połączenie). Zmiany schematu odtąd tylko kolejnymi migracjami.
+- Flyway korzysta z puli aplikacji (dla SQLite pracuje na jednym połączeniu). Zmiany schematu odtąd tylko kolejnymi migracjami.
 
 **Stały identyfikator pytania:**
 - `item.item_key` raz nadany się nie zmienia — do niego przypięte są `progress`, `learned`, `answer_event`, `item_difficulty` i pula celu. Klienci (Ćwicz, apka na Androida) dostają go od serwera jak dotąd, bez zmian po ich stronie.
