@@ -39,7 +39,6 @@ public class SeedLoader implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        migrate();
         Integer students = jdbc.queryForObject("SELECT COUNT(*) FROM student", Integer.class);
         if (students == null || students == 0) {
             jdbc.update("INSERT INTO student(id, name) VALUES (1, 'Uczeń')");
@@ -119,47 +118,6 @@ public class SeedLoader implements ApplicationRunner {
     private boolean exists(String table, String id) {
         Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM " + table + " WHERE id = ?", Integer.class, id);
         return n != null && n > 0;
-    }
-
-    /** Kolumny dodane po pierwszym wydaniu: schema.sql tworzy tylko nowe tabele, więc istniejącą bazę uzupełniamy tutaj. */
-    private void migrate() {
-        List<String> studentCols = jdbc.query("PRAGMA table_info(student)", (rs, n) -> rs.getString("name"));
-        if (!studentCols.contains("theme")) {
-            jdbc.execute("ALTER TABLE student ADD COLUMN theme TEXT NOT NULL DEFAULT 'zwykly'");
-            // R-79: motyw klocki i bloki był dla Sebastiana — zostaje tylko u niego
-            jdbc.update("UPDATE student SET theme = 'klocki' WHERE lower(name) LIKE 'seb%'");
-            log.info("Baza: dodano kolumnę student.theme");
-        }
-        List<String> setCols = jdbc.query("PRAGMA table_info(item_set)", (rs, n) -> rs.getString("name"));
-        if (!setCols.contains("seed_text")) {
-            jdbc.execute("ALTER TABLE item_set ADD COLUMN seed_text TEXT");
-            // zestaw nigdy nie zmieniany (wersja 1) = wciąż treść z materiału startowego
-            jdbc.update("UPDATE item_set SET seed_text = source_text WHERE version = 1 AND source_text IS NOT NULL");
-            log.info("Baza: dodano kolumnę item_set.seed_text");
-        }
-        List<String> cols = jdbc.query("PRAGMA table_info(goal)", (rs, n) -> rs.getString("name"));
-        if (!cols.contains("say_tries")) {
-            jdbc.execute("ALTER TABLE goal ADD COLUMN say_tries INTEGER NOT NULL DEFAULT 0");
-            log.info("Baza: dodano kolumnę goal.say_tries");
-        }
-        if (!cols.contains("mastered_level")) {
-            jdbc.execute("ALTER TABLE goal ADD COLUMN mastered_level INTEGER NOT NULL DEFAULT 3");
-            log.info("Baza: dodano kolumnę goal.mastered_level");
-        }
-        if (!cols.contains("learn_first")) {
-            jdbc.execute("ALTER TABLE goal ADD COLUMN learn_first INTEGER NOT NULL DEFAULT 1");
-            log.info("Baza: dodano kolumnę goal.learn_first");
-        }
-        if (!cols.contains("options")) {
-            jdbc.execute("ALTER TABLE goal ADD COLUMN options TEXT NOT NULL DEFAULT '{}'");
-            log.info("Baza: dodano kolumnę goal.options");
-        }
-        for (String c : new String[]{"selection", "pool_keys"}) {   // R-70: cel wg trudności
-            if (!cols.contains(c)) {
-                jdbc.execute("ALTER TABLE goal ADD COLUMN " + c + " TEXT");
-                log.info("Baza: dodano kolumnę goal.{}", c);
-            }
-        }
     }
 
     private static List<String> texts(JsonNode array) {

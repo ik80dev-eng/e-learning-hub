@@ -108,7 +108,7 @@ public class MaterialService {
             id, areaId, name, app, sort);
     }
 
-    /** Zapis zestawu z tekstu w formacie importu. Pytania o tym samym kluczu zachowują postęp ucznia. */
+    /** Zapis zestawu z tekstu w formacie importu. Pytania zachowują identyfikator i postęp ucznia także po poprawce treści (R-90). */
     @Transactional
     public SetParser.Result saveTextSet(String id, String topicId, String name, boolean reverse, String text, int sort) {
         SetParser.Result parsed = SetParser.parse(text, reverse);
@@ -132,15 +132,33 @@ public class MaterialService {
             id, topicId, name, reverse ? 1 : 0, text, sort, Instant.now().toString());
     }
 
+    /**
+     * Zapis pytań zestawu. R-90: identyfikator pytania (item_key) raz nadany się nie zmienia — edycja dopasowuje
+     * pytania po treści, a poprawione po podobieństwie ({@link ItemMatcher}), więc postęp ucznia zostaje.
+     * content_key = klucz z bieżącej treści („pytanie→odpowiedź”), do dopasowania przy następnej edycji.
+     */
     private void replaceItems(String setId, List<ItemDto> items) {
-        jdbc.update("DELETE FROM item WHERE set_id = ?", setId);
+        List<ItemMatcher.Old> old = jdbc.query(
+            "SELECT item_key, COALESCE(content_key, item_key), question, answers FROM item WHERE set_id = ? ORDER BY ord",
+            (rs, n) -> new ItemMatcher.Old(rs.getString(1), rs.getString(2), rs.getString(3), first(readList(rs.getString(4)))),
+            setId);
         Map<String, ItemDto> unique = new LinkedHashMap<>();
         items.forEach(i -> unique.putIfAbsent(i.key(), i));
-        int ord = 0;
-        for (ItemDto i : unique.values()) {
-            jdbc.update("INSERT INTO item(set_id, item_key, ord, question, answers, wrong, hint, reversed) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                setId, i.key(), ord++, i.question(), write(i.answers()), write(i.wrong()), i.hint() == null ? "" : i.hint(), i.reversed() ? 1 : 0);
+        List<ItemDto> nowe = new ArrayList<>(unique.values());
+        List<String> ids = ItemMatcher.assign(old,
+            nowe.stream().map(i -> new ItemMatcher.New(i.key(), i.question(), first(i.answers()))).toList());
+        jdbc.update("DELETE FROM item WHERE set_id = ?", setId);
+        for (int ord = 0; ord < nowe.size(); ord++) {
+            ItemDto i = nowe.get(ord);
+            jdbc.update("INSERT INTO item(set_id, item_key, content_key, ord, question, answers, wrong, hint, reversed) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                setId, ids.get(ord), i.key(), ord, i.question(), write(i.answers()), write(i.wrong()),
+                i.hint() == null ? "" : i.hint(), i.reversed() ? 1 : 0);
         }
+    }
+
+    private static String first(List<String> l) {
+        return l == null || l.isEmpty() ? "" : l.get(0);
     }
 
     List<String> readList(String json) {

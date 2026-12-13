@@ -114,7 +114,7 @@ public class DifficultyService {
 
     /**
      * Oceny z seed/trudnosc.json: po jednej liczbie na linijkę zestawu z materials.json. Zapisuje tylko brakujące
-     * (ocen z panelu nie nadpisuje), także dla zestawów, które rodzic już zmienił — liczy się klucz pytania.
+     * (ocen z panelu nie nadpisuje), także dla zestawów, które rodzic już zmienił — dopasowanie po treści (content_key), zapis pod stałym identyfikatorem (R-90).
      */
     @Transactional
     public int applySeed(JsonNode sets, JsonNode ratings) {
@@ -125,7 +125,7 @@ public class DifficultyService {
             Map<String, Integer> byKey = seedRatings(s.path("text").asText(), s.path("reverse").asBoolean(false), r);
             for (Map.Entry<String, Integer> e : byKey.entrySet()) {
                 n += jdbc.update("INSERT OR IGNORE INTO item_difficulty(set_id, item_key, difficulty) SELECT set_id, item_key, ? FROM item "
-                    + "WHERE set_id = ? AND item_key = ?", e.getValue(), s.path("id").asText(), e.getKey());
+                    + "WHERE set_id = ? AND COALESCE(content_key, item_key) = ?", e.getValue(), s.path("id").asText(), e.getKey());
             }
         }
         return n;
