@@ -254,6 +254,8 @@ details.ust summary{cursor:pointer;font-weight:600}
   <!-- R-61: samouczki do Scratcha (admin/samouczki.js, Preact) -->
   <div id="tab-samouczki" class="hide"></div>
   <div id="tab-material" class="hide">
+    <!-- R-96, R-99: import paczki materiału i raport braków (admin/paczki.js) -->
+    <div id="paczki"></div>
     <section class="card">
       <h2>Zestawy</h2>
       <div id="setTree" class="setlist"></div>
@@ -304,6 +306,7 @@ import { $, esc, stars, odmiana, ile, SLOWA, czesc } from "/apps/wspolne/ui.js";
 import { adminApi, csrf } from "/apps/wspolne/api.js";
 import { pokazFormularzCelu } from "/admin/formularz-celu.js";
 import { pokazSamouczki } from "/admin/samouczki.js";
+import { pokazPaczki } from "/admin/paczki.js";
 {
 const msg = (el, t, ok) => { $(el).textContent = t; $(el).className = "msg " + (ok ? "ok" : "err"); };
 const api = adminApi;
@@ -316,7 +319,11 @@ document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => {
   ["goals", "stats", "material", "samouczki"].forEach(t => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));
   if (b.dataset.tab === "stats") loadStats();
   if (b.dataset.tab === "samouczki") pokazSamouczki($("tab-samouczki"), api);
+  if (b.dataset.tab === "material") showPaczki();
 });
+
+/* ---------- paczki materiału i raport braków (R-96, R-99): admin/paczki.js ---------- */
+const showPaczki = () => pokazPaczki($("paczki"), { api, obszary: tree.map(a => ({ id: a.id, name: a.name })), poZmianie: () => loadTree() });
 
 /* ---------- formularz celu (R-59): Preact, admin/formularz-celu.js ---------- */
 const showGoalForm = () => pokazFormularzCelu($("goalForm"), { tree, studentId: curStudent, api, poZapisie: () => loadGoals() });
@@ -548,7 +555,7 @@ $("imgList").onclick = async e => {
 
 async function loadTree() {
   tree = await api("GET", "/api/areas");
-  showGoalForm(); renderTree();
+  showGoalForm(); renderTree(); showPaczki();
 }
 $("logout").onclick = async () => {
   await fetch("/logout", { method: "POST", credentials: "same-origin", headers: { "X-XSRF-TOKEN": csrf() } });
