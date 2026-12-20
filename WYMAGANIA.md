@@ -1,6 +1,6 @@
 # Wymagania: Aplikacje do nauki dla Sebastiana
 
-Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podzielnosc/` · Statusy: `propozycja` / `zatwierdzone` / `w toku` / `zrobione` / `wyłączone` · Priorytety: MUSI / POWINNA / MOŻE · Etapy: E1 (pierwsza wersja), E2, E3
+Wersja: **0.35** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podzielnosc/` · Statusy: `propozycja` / `zatwierdzone` / `w toku` / `zrobione` / `wyłączone` · Priorytety: MUSI / POWINNA / MOŻE · Etapy: E1 (pierwsza wersja), E2, E3
 
 ## Zasady prowadzenia rejestru
 
@@ -106,6 +106,19 @@ Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-90](#r-90) | Dane | Migracje schematu Flywayem i stały identyfikator pytania: poprawka treści w zestawie nie zeruje postępu | POWINNA | E2 | zrobione |
 | [R-91](#r-91) | Konta | PIN ucznia (web i Android) i tablet przypisany do jednego ucznia — dziecko nie wejdzie na innego ucznia | MUSI | E2 | zrobione |
 | [R-92](#r-92) | Materiał | „Inżynieria oprogramowania” (dawniej „IT dla taty”), tematy w grupach; nowe tematy: wzorce projektowe, SOLID, DDD, CQRS, złożoność i notacja O, struktury danych, algorytmy | MOŻE | E2 | zrobione |
+| [R-93](#r-93) | Materiał | Nowy temat „Bezpieczeństwo · Kryptografia postkwantowa” (ok. 150 pytań): podpis kwalifikowany i CUZ, Java, TLS, migracja | MOŻE | E2 | zatwierdzone |
+| [R-94](#r-94) | Materiał | Nowa grupa i temat „Obliczenia kwantowe · Komputery kwantowe” (ok. 150 pytań), od podstaw do eksperta | MOŻE | E2 | zatwierdzone |
+| [R-95](#r-95) | Dane | Format kanoniczny materiału: jeden plik JSON na zestaw, stałe `id` pytań w pliku, skrót treści | MUSI | E2 | zatwierdzone |
+| [R-96](#r-96) | Rodzic | Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie | MUSI | E2 | zatwierdzone |
+| [R-97](#r-97) | Dane | Magazyn obrazków po skrócie SHA-256, serwowany przez nginx | MUSI | E2 | zatwierdzone |
+| [R-98](#r-98) | Jakość | Kontrole jakości materiału w CI | MUSI | E2 | zatwierdzone |
+| [R-99](#r-99) | Rodzic | Raport braków materiału | POWINNA | E2 | zatwierdzone |
+| [R-100](#r-100) | Platforma | Synchronizacja apki na Androida przez API i dziennik zdarzeń | MUSI | E2 | zatwierdzone |
+| [R-101](#r-101) | Platforma | Web jako PWA działająca bez internetu | POWINNA | E2 | zatwierdzone |
+| [R-102](#r-102) | Platforma | Dostęp spoza domu bez wystawiania malinki do internetu | POWINNA | E2 | zatwierdzone |
+| [R-103](#r-103) | Jakość | Zgłaszanie pytania z aplikacji | POWINNA | E2 | zatwierdzone |
+| [R-104](#r-104) | Rodzic | Wyszukiwanie i filtry materiału w panelu | POWINNA | E2 | zatwierdzone |
+| [R-105](#r-105) | Platforma | Progi sprzętowe w monitoringu | MOŻE | E2 | zatwierdzone |
 
 ## Szczegóły
 
@@ -1640,6 +1653,221 @@ Historia:
 - 2026-12-11: utworzone i zrobione na prośbę rodzica: „apka działa na Androidzie nawet bez netu; import bazy, eksport bazy”
 - 2026-12-11: na prośbę rodzica „zweryfikuj, czy wszędzie, gdzie jest używany obraz, jest dostępny; jeśli nie — uzupełnij”: kopia bazy zawiera obrazki wgrane przez rodzica (tabela `obraz_plik(sciezka, dane)`, pliki do 3 MB), apka pokazuje je zamiast „brak rysunku w telefonie”
 
+### R-93
+
+**Moduł IT „Kryptografia postkwantowa”**
+
+- Obszar: Materiał (R-74, R-89), nowy temat `it-pqc` w grupie *Bezpieczeństwo*
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zatwierdzone
+- Zależy od: A-03 — materiał dostarczony jako pierwsza paczka w formacie kanonicznym, po wdrożeniu formatu i importu
+
+Ok. 150 pytań (12–13 zestawów po 12), od podstaw do eksperta, bez matematyki — na prostych liczbach i przykładach z życia. Istniejące pytania o ML-KEM i ML-DSA w tematach Kryptografia i TLS zostają; nowy temat ich nie powtarza, tylko pogłębia.
+
+Planowane zestawy:
+- **podstawy:** dlaczego komputer kwantowy zagraża RSA i krzywym eliptycznym, a w mniejszym stopniu AES i skrótom; „zbierz teraz, odszyfruj później”; standaryzacja NIST i nazwy standardów;
+- **ML-KEM:** KEM a Diffie-Hellman i szyfrowanie, warianty, intuicja kraty i „uczenia z błędami” na małych liczbach, odrzucenie niejawne;
+- **podpisy:** ML-DSA, SLH-DSA, FN-DSA, podpisy stanowe LMS i XMSS (zarządzanie stanem, HSM, podpis firmware’u);
+- **rozmiary i wydajność:** klucze, szyfrogramy i podpisy w porównaniu z RSA i ECDSA, pomiary w Javie;
+- **Java i kod:** ML-KEM i ML-DSA w JDK, Bouncy Castle, wektory testowe, czytanie kodu i błędy;
+- **TLS i protokoły:** hybrydowa wymiana kluczy (X25519MLKEM768), większy ClientHello i problemy z urządzeniami pośrednimi, wsparcie w bibliotekach i przeglądarkach;
+- **PKI i certyfikaty:** X.509 z algorytmami postkwantowymi, certyfikaty kompozytowe i hybrydowe, rozmiary łańcuchów, CRL i OCSP;
+- **podpis kwalifikowany i CUZ:** eIDAS i normy ETSI, QSCD i HSM, formaty AdES (PAdES, XAdES, JAdES), walidacja długoterminowa i znaczniki archiwalne, DSS, portfel EUDI, harmonogram migracji w UE;
+- **migracja i ryzyka:** inwentaryzacja kryptografii (CBOM), crypto-agility, harmonogramy NIST, NSA i UE, priorytety (długo żyjące sekrety, korzenie zaufania);
+- **ataki i lekcje:** kanały boczne w implementacjach, złamane kandydatury (SIKE, Rainbow) i po co hybrydy;
+- **incydenty z logami (scenariusze):** objaw → przyczyna → pierwszy krok;
+- **projektowanie i kompromisy:** wybór algorytmu i trybu hybrydowego z uzasadnieniem.
+
+Fakty, daty i stan standardów sprawdzane przy generowaniu (z datą stanu wiedzy w wyjaśnieniu); wektory, rozmiary, pomiary i logi liczone prawdziwym kodem (jak R-88). Diagramy: zagrożenie kwantowe dla algorytmów, KEM krok po kroku, hybrydowy handshake TLS, łańcuch certyfikatów hybrydowych, oś czasu migracji, podpis kwalifikowany z walidacją długoterminową.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone na prośbę rodzica: „chciałbym wprowadzić nowy materiał do nauki: kryptografia postkwantowa”. Ustalenia: ok. 150 pytań, osobny temat, nacisk na podpis kwalifikowany i CUZ, Javę i kod, TLS i protokoły, migrację i ryzyka; dostarczenie po wdrożeniu formatu z A-03.
+
+### R-94
+
+**Moduł IT „Komputery kwantowe”**
+
+- Obszar: Materiał (R-74, R-89), nowa grupa *Obliczenia kwantowe*, temat `it-kwantowe`
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zatwierdzone
+- Zależy od: A-03 — jak R-93
+
+Ok. 150 pytań (12–13 zestawów po 12), od podstaw do eksperta, bez matematyki — na monecie, prostych liczbach i obrazkach.
+
+Planowane zestawy:
+- **podstawy:** bit a kubit, superpozycja, pomiar, splątanie, dlaczego komputer kwantowy nie „liczy wszystkiego naraz”;
+- **bramki i obwody:** X, H, Z, CNOT, faza, sfera Blocha, interferencja — na amplitudach i prawdopodobieństwach;
+- **algorytmy:** Deutsch-Jozsa, Grover (ile kroków dla N), Shor (szukanie okresu), kwantowa transformata Fouriera; gdzie przyspieszenie jest, a gdzie go nie ma;
+- **sprzęt:** kubity nadprzewodzące, jony, atomy neutralne, fotony, spiny; chłodzenie, czas koherencji;
+- **błędy i korekcja:** szum, dekoherencja, kody powierzchniowe, kubity fizyczne a logiczne, próg błędu, era NISQ;
+- **programowanie:** Qiskit i Cirq, symulator, czytanie obwodu i histogramu wyników;
+- **zastosowania:** chemia i materiały, optymalizacja, kryptografia; QKD a kryptografia postkwantowa (R-93), kwantowe generatory liczb losowych;
+- **stan dziedziny:** najważniejsze firmy i ich drogi rozwoju, ile kubitów potrzeba do złamania RSA-2048 według aktualnych szacunków — z datą stanu wiedzy;
+- **mity i szum medialny:** jak czytać ogłoszenia o „przewadze kwantowej”;
+- **na liczbach:** amplitudy, prawdopodobieństwa, liczba kroków Grovera, skala kubitów;
+- **senior i ekspert:** wpływ na bezpieczeństwo i architekturę, ocena komunikatów, kompromisy.
+
+Fakty i szacunki sprawdzane przy generowaniu, z datą stanu wiedzy w wyjaśnieniu; kod obwodów uruchamiany na symulatorze, histogramy liczone. Diagramy: kubit a bit, sfera Blocha, obwody, interferencja, Grover krok po kroku, splątanie, kubity fizyczne a logiczne, typy sprzętu.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone na prośbę rodzica: „chciałbym wprowadzić nowy materiał do nauki: komputery kwantowe”. Ustalenia: ok. 150 pytań, nowa grupa *Obliczenia kwantowe*; dostarczenie po wdrożeniu formatu z A-03.
+
+### R-95
+
+**Format kanoniczny materiału: jeden plik JSON na zestaw, stałe `id` pytań w pliku, skrót treści**
+
+- Obszar: Dane (A-03)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zatwierdzone
+
+Materiał powstaje i jest przechowywany w plikach: jeden plik JSON na zestaw (`material/<obszar>/<temat>/<zestaw>.json`), z jawnym, stałym `id` każdego pytania (np. `it-pqc-podstawy-07`), skrótem treści zestawu i wersją formatu. Pole pytania: treść, odpowiedź, błędne odpowiedzi, wyjaśnienie, trudność, obrazki (po skrócie) i kod jako tekst z językiem. W plikach nigdy nie ma wyników ani postępu. Istniejący `seed/materials.json` zostaje do czasu konwersji; konwerter tworzy pliki kanoniczne z obecnego materiału z zachowaniem istniejących `item_key` jako `id`.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-96
+
+**Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie**
+
+- Obszar: Rodzic (A-03)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zatwierdzone
+
+Paczka `.zip` (pliki zestawów + obrazki) wgrywana w panelu rodzica albo przez API (`POST /api/material/paczka?proba=true`). Najpierw podgląd: nowe, zmienione, usunięte pytania, brakujące obrazki, błędy walidacji; dopiero „Zastosuj” zapisuje. Zestaw o niezmienionym skrócie jest pomijany. Pytanie dopasowywane wyłącznie po `id` — poprawka treści, kodu czy obrazka nie zeruje postępu. Te same pliki ładowane są przy starcie serwera z materiału dołączonego do aplikacji.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-97
+
+**Magazyn obrazków po skrócie SHA-256, serwowany przez nginx**
+
+- Obszar: Dane (A-03)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zatwierdzone
+
+Obrazki z paczek trafiają do jednego magazynu na serwerze (`/data/obrazy/sha256/ab/abcd….svg`), nazwa = skrót treści, więc identyczny plik jest zapisany raz. Pytanie odwołuje się do obrazka skrótem. nginx serwuje magazyn bezpośrednio z nagłówkiem `Cache-Control: immutable`. SVG z paczek przechodzi przez kontrolę (bez skryptów i odwołań zewnętrznych). Nowe rysunki materiału nie wymagają już wydania serwera ani apki.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-98
+
+**Kontrole jakości materiału w CI**
+
+- Obszar: Jakość (A-03)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zatwierdzone
+
+Każdy plik zestawu sprawdzany w GitHub Actions: zgodność ze schematem, unikalne `id` w całym materiale, istniejące obrazki, obecne wyjaśnienie, brak powtórzonych błędnych odpowiedzi, zbliżona długość odpowiedzi (poprawna nie może się wyróżniać długością), kod z pytań oznaczony do kompilacji się kompiluje. Błąd blokuje scalenie PR.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-99
+
+**Raport braków materiału**
+
+- Obszar: Rodzic (A-03)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zatwierdzone
+
+Panel i API (`GET /api/material/braki`): brakujące obrazki, tematy poniżej celu (ok. 150 pytań, R-89), pytania bez wyjaśnienia, pytania bez trudności. Rozszerza `/api/obrazy/brakujace`. Raport jest listą zadań do wygenerowania kolejnych paczek.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-100
+
+**Synchronizacja apki na Androida przez API i dziennik zdarzeń**
+
+- Obszar: Platforma (A-03)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zatwierdzone
+
+Apka przestaje przenosić całą bazę: pobiera materiał aktywnych celów przyrostowo (wersja zestawu), obrazki po skrócie tylko brakujące, a odpowiedzi wysyła jako zdarzenia z UUID (serwer przyjmuje je idempotentnie). Postęp liczony z dziennika zdarzeń, więc dwa urządzenia offline nie nadpisują sobie wyników. Kopia `.db` (R-84) zostaje jako kopia zapasowa i pierwsze uruchomienie.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-101
+
+**Web jako PWA działająca bez internetu**
+
+- Obszar: Platforma (A-03)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zatwierdzone
+
+Service Worker zapisuje stronę, materiał aktywnego celu i obrazki w urządzeniu; odpowiedzi czekają w kolejce (R-36) do powrotu sieci. Aplikacja uruchamia się z ekranu głównego także bez połączenia.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-102
+
+**Dostęp spoza domu bez wystawiania malinki do internetu**
+
+- Obszar: Platforma (A-03)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zatwierdzone
+
+Tailscale (VPN) na malince i urządzeniach rodziny; adres i certyfikat bez zmian. Alternatywa (Cloudflare Tunnel) tylko po osobnej decyzji, bo wystawia aplikację publicznie.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-103
+
+**Zgłaszanie pytania z aplikacji**
+
+- Obszar: Jakość (A-03)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zatwierdzone
+
+Przycisk „🚩 Zgłoś pytanie” (web i apka) z krótkim powodem (błąd w odpowiedzi, niejasne, zły obrazek, inne). Zgłoszenia w panelu rodzica i przez API — kolejka poprawek do kolejnych paczek.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-104
+
+**Wyszukiwanie i filtry materiału w panelu**
+
+- Obszar: Rodzic (A-03)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zatwierdzone
+
+Wyszukiwanie po `id`, temacie i treści (SQLite FTS5) oraz filtry: bez obrazka, zgłoszone, z niską skutecznością, bez wyjaśnienia.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-105
+
+**Progi sprzętowe w monitoringu**
+
+- Obszar: Platforma (A-03)
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zatwierdzone
+
+Alerty w Beszel i Uptime Kuma według progów z A-03 (punkt 8): RAM, czas pełnego importu, czas odpowiedzi API, rozmiar bazy, wolne miejsce. Przekroczenie = sygnał do wymiany malinki.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
 ## Analizy
 
 
@@ -1934,3 +2162,105 @@ Historia:
 - 2026-12-07: kolumny `goal.mastered_level` (próg opanowania 1–5) i `goal.learn_first` (wymóg nauki przed testem) (R-54)
 - 2026-12-07: kolumna `goal.options` (JSON) — kolejność, runda, długość testu, sposób odpowiadania i porównanie odpowiedzi (R-55, R-56)
 - 2026-12-10: tabela `item_difficulty` (trudność 1–100 pytania) i kolumny `goal.selection`, `goal.pool_keys` — cel wg trudności z ustaloną listą pytań (R-70)
+
+### A-03
+
+**Skala materiału, praca offline i synchronizacja (dziesiątki tysięcy pytań)**
+
+Dotyczy: R-36, R-43, R-74, R-75, R-84, R-89, R-90, A-02, apka na Androida (`android-training-app`). Status: zatwierdzona (2026-12-20), rozpisana na R-95–R-105.
+
+Zgłoszenie rodzica — problemy do analizy:
+1. korzystanie poza domem bez internetu,
+2. wersja web i APK oraz przenoszenie bazy,
+3. generowanie materiału jako plik SQL — niespójny materiał i wyniki,
+4. poprawianie jakości pytań, dodawanie diagramów, rysunków i kodu do istniejących pytań,
+5. import materiału do webu i uzupełnianie brakującego materiału.
+
+Założenie skali: docelowo dziesiątki tysięcy pytań, często z kodem, diagramami i obrazkami.
+
+**Wspólna przyczyna:** materiał nie ma jednego źródła prawdy ani jednej drogi do bazy (seed w JAR-ze, edycja w panelu, pliki SQL), a telefon przenosi całą bazę zamiast synchronizować zmiany.
+
+**1. Rachunek (30 000 pytań)**
+- tekst z kodem: ok. 1–2 KB na pytanie → 30–60 MB,
+- obrazek w co trzecim pytaniu: 10 000 × ok. 50 KB (PNG) → ok. 500 MB; te same diagramy jako SVG (ok. 10 KB) → ok. 100 MB,
+- wniosek: o rozmiarze decydują obrazki, nie tekst; dziś `seed/materials.json` ma ok. 500 KB, przy docelowej skali byłby to plik rzędu kilkudziesięciu MB.
+
+**2. Praca poza domem (problem 1)**
+- `nauka-seb.duckdns.org` wskazuje lokalny adres malinki — poza domem web nie działa nawet z internetem; kolejka odpowiedzi (R-36) nie pomoże, jeśli strona się nie załaduje,
+- bez internetu: web jako PWA (Service Worker) — strona i materiał aktywnego celu zapisane w urządzeniu, odpowiedzi w kolejce do wysłania po powrocie sieci; apka na Androida działa offline już teraz,
+- poza domem z internetem: Tailscale (VPN) na malince i urządzeniach — malinka nie jest wystawiona do internetu, certyfikat Let's Encrypt (DNS-01) działa bez zmian; alternatywa Cloudflare Tunnel wystawia aplikację publicznie i wymaga mocniejszego zabezpieczenia.
+
+**3. Web i APK, przenoszenie bazy (problem 2)**
+- dziś: plik `.db` z serwera do telefonu (R-84), eksport z telefonu jako cała kopia — nic się nie scala, postęp z jednego urządzenia nadpisuje drugi,
+- propozycja: apka jako klient REST API, tak jak web:
+  - materiał pobierany przyrostowo po wersji zestawu, tylko dla aktywnych celów („paczka offline” celu: cel z 500 pytaniami to kilka MB),
+  - obrazki pobierane po skrócie, tylko te, których w telefonie jeszcze nie ma,
+  - odpowiedzi wysyłane jako zdarzenia z UUID; serwer przyjmuje je idempotentnie (powtórne wysłanie nic nie dubluje),
+- dziennik zdarzeń odpowiedzi jest źródłem prawdy, postęp to widok z niego przeliczany — dwa urządzenia offline nie nadpisują sobie wyników,
+- plik `.db` zostaje tylko jako kopia zapasowa i pierwsze uruchomienie.
+
+**4. Materiał jako SQL (problem 3)**
+- SQL wpisany prosto do bazy omija `ItemMatcher`, stały identyfikator (R-90), walidację i obrazki: kolizje kluczy, wyniki przypięte do złych pytań, ryzyko nadpisania przez materiał startowy,
+- propozycja — format kanoniczny:
+  - jeden plik JSON na zestaw, z jawnym, stałym `id` każdego pytania nadanym w pliku (np. `it-tls-sn-07`) i skrótem treści zestawu,
+  - obrazki obok, nazwane skrótem SHA-256,
+  - nigdy żadnych wyników ani postępu w plikach materiału,
+- materiał poza JAR-em i bez ładowania przy każdym starcie: import pomija zestawy o niezmienionym skrócie (aktualizacja 3 zestawów z 2 500 przetwarza tylko te 3).
+
+**5. Jakość i poprawki pytań (problem 4)**
+- stały `id` z pliku źródłowego zamiast dopasowania po podobieństwie ≥ 0,75 — duża poprawka (np. dopisanie kodu) nie może zerować postępu,
+- kod jako tekst z podświetlaniem, nie obrazek (wyszukiwalny, łatwy do poprawki, czytelny na telefonie),
+- diagramy jako źródło tekstowe (Mermaid albo SVG), renderowane do SVG w CI, nie na malince; PNG tylko dla zrzutów ekranu, konwertowane do WebP,
+- kontrole w CI dla każdego zestawu:
+  - schemat i unikalne `id`,
+  - istniejące obrazki,
+  - kod z pytań się kompiluje, a wyniki i logi są liczone prawdziwym kodem (jak w R-88),
+  - zbliżona długość odpowiedzi (długość nie może zdradzać poprawnej),
+  - jest wyjaśnienie,
+- przy tej skali nie da się wszystkiego przejrzeć ręcznie: losowa próbka do przeglądu oraz przycisk „🚩 Zgłoś pytanie” (z krótkim powodem) w webie i apce; zgłoszenia trafiają do kolejki poprawek.
+
+**6. Import i uzupełnianie braków (problem 5)**
+- import paczki `.zip` (zestawy JSON + obrazki) w panelu rodzica, najpierw na sucho: nowe, zmienione, usunięte pytania i brakujące obrazki; dopiero potem „Zastosuj”,
+- raport braków (rozszerzenie `/api/obrazy/brakujace`): brakujące obrazki, tematy poniżej celu ok. 150 pytań (R-89), pytania bez wyjaśnienia — raport jest zarazem listą zadań do wygenerowania,
+- generowanie temat po temacie, paczkami po 100–200 pytań, w formacie kanonicznym, każda paczka w osobnym PR przez kontrole CI.
+
+**7. Serwer i panel przy tej skali**
+- stan obecny (sprawdzony w kodzie): obrazki wgrane przez rodzica leżą na serwerze jako pliki (`/data/obrazy`); BLOB-y w tabeli `obraz_plik` powstają tylko w kopii bazy dla telefonu (R-84); rysunki dołączone do aplikacji (`apps/obrazy`, ok. 480 plików) są w JAR-ze serwera i osobno w paczce APK,
+- problem przy przyroście: każdy nowy rysunek z materiału wymaga nowego wydania serwera **i** apki, a kopia bazy dla telefonu rośnie o wszystkie obrazki rodzica,
+- propozycja: jeden magazyn obrazków na serwerze, pliki nazwane skrótem SHA-256 (identyczny obrazek zapisany raz, baza trzyma tylko odnośnik); obrazki z paczek materiału trafiają tam przy imporcie, a nie do JAR-a i APK,
+- obrazki serwuje nginx bezpośrednio, z długim cache (nazwa = skrót, więc plik się nie zmienia), bez Springa — ważne na Raspberry Pi 2,
+- panel rodzica: wyszukiwanie po `id`, temacie i treści (SQLite FTS5) oraz filtry: bez obrazka, zgłoszone, z niską skutecznością.
+
+**8. Wytrzymałość przy dużym przyroście (100 000 pytań)**
+- baza SQLite: 100–200 MB tekstu, FTS5 w ułamkach sekundy — bez zastrzeżeń,
+- wyniki: ok. 1 000 odpowiedzi dziennie → ok. 365 000 zdarzeń po ok. 100 B → ok. 40 MB rocznie,
+- obrazki: nawet 1 GB to ok. 0,2% dysku 512 GB,
+- telefon: tylko aktywne cele (500 pytań → kilka MB), niezależnie od wielkości całej bazy,
+- import przyrostowy po skrócie zestawu: paczka 200 pytań wczytuje tylko te 200,
+- słaby punkt — sprzęt: Raspberry Pi 2 (1 GB RAM) z nginx, Uptime Kuma, Beszel, Portainer i File Browser; Spring Boot ok. 300–400 MB; pełny import od zera może trwać minuty,
+- obrazki binarne (PNG, WebP) w gicie rosną w historii na zawsze — przy setkach MB: Git LFS albo magazyn poza repo; tekst (JSON, SVG, Mermaid) w gicie bez problemu,
+- kontrola jakości: przy tej skali tylko automatyczna (CI) i ze zgłoszeń.
+
+**Progi do obserwacji (Beszel, Uptime Kuma) — sygnał do wymiany malinki (np. na Raspberry Pi 5, 4–8 GB RAM; ten sam compose i kopia wolumenu):**
+
+| Wskaźnik | Próg |
+|---|---|
+| zajęta pamięć RAM (średnio z doby) | > 85% albo stałe użycie swapu |
+| czas pełnego importu materiału od zera | > 5 min |
+| czas odpowiedzi API (95% żądań) | > 1 s |
+| rozmiar pliku bazy | > 1 GB |
+| wolne miejsce na SSD | < 20% |
+
+**9. Kolejność (zatwierdzona 2026-12-20)**
+1. format kanoniczny z jawnym `id`, paczka materiału, magazyn obrazków po skrócie, import na sucho, kontrole CI i raport braków (problemy 3 i 5) — R-95–R-99,
+2. synchronizacja apki przez API i dziennik zdarzeń (problem 2) — R-100,
+3. PWA i dostęp spoza domu (problem 1) — R-101, R-102,
+4. zgłaszanie pytań i wyszukiwanie w panelu (problem 4) — R-103, R-104,
+5. progi sprzętowe w monitoringu — R-105.
+
+Pierwsza paczka materiału w nowym formacie: R-93 i R-94.
+
+Historia:
+- 2026-12-20: utworzone na prośbę rodzica: analiza pięciu problemów (offline poza domem, web i APK z przenoszeniem bazy, materiał jako SQL, jakość i wzbogacanie pytań, import i braki) przy założeniu „dziesiątki tysięcy pytań, często rozbudowanych o kod, diagramy i obrazki”
+- 2026-12-20: na prośbę rodzica dopisany rachunek wytrzymałości przy 100 000 pytań i progi sprzętowe (punkt 8)
+- 2026-12-20: zatwierdzona („rozpocznij realizować”); punkt 7 poprawiony po sprawdzeniu kodu — obrazki rodzica już są plikami na serwerze, BLOB-y tylko w kopii dla telefonu, a problemem jest dołączanie rysunków materiału do JAR-a i APK; kolejność zmieniona: najpierw format, paczka i magazyn obrazków; rozpisana na R-95–R-105
