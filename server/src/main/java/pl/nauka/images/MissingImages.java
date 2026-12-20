@@ -68,6 +68,17 @@ public class MissingImages {
                 if (seen.add(f) && !exists(f)) out.add(new Missing(rs.getString(1), rs.getString(2), f, m.group()));
             }
         });
+        // R-96: zestawy z paczek nie mają tekstu źródłowego — znaczniki są w treści i wyjaśnieniu pytań
+        jdbc.query("SELECT s.id, s.name, i.question, i.hint FROM item_set s JOIN item i ON i.set_id = s.id "
+            + "WHERE s.source_text IS NULL ORDER BY s.id, i.ord", rs -> {
+            String setId = rs.getString(1), setName = rs.getString(2);
+            Matcher m = MARKER.matcher(rs.getString(3) + " " + (rs.getString(4) == null ? "" : rs.getString(4)));
+            while (m.find()) {
+                String f = file(m.group(1), m.group(2));
+                boolean juz = out.stream().anyMatch(x -> x.setId().equals(setId) && x.file().equals(f));
+                if (!juz && !exists(f)) out.add(new Missing(setId, setName, f, m.group()));
+            }
+        });
         return out;
     }
 }

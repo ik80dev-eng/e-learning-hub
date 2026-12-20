@@ -27,6 +27,10 @@ public class ImageResources implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // R-97: magazyn obrazków z paczek — nazwa to skrót treści, plik się nie zmienia, więc cache „na zawsze”
+        registry.addResourceHandler("/obrazy/sha256/**")
+            .addResourceLocations(uploadsLocation() + "sha256/")
+            .setCacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable());
         registry.addResourceHandler("/obrazy/**")
             .addResourceLocations(uploadsLocation(), staticDir + "apps/obrazy/")
             .setCacheControl(CacheControl.maxAge(Duration.ofDays(1)));
