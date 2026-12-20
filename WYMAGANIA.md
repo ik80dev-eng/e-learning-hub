@@ -106,6 +106,8 @@ Wersja: **0.35** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-90](#r-90) | Dane | Migracje schematu Flywayem i stały identyfikator pytania: poprawka treści w zestawie nie zeruje postępu | POWINNA | E2 | zrobione |
 | [R-91](#r-91) | Konta | PIN ucznia (web i Android) i tablet przypisany do jednego ucznia — dziecko nie wejdzie na innego ucznia | MUSI | E2 | zrobione |
 | [R-92](#r-92) | Materiał | „Inżynieria oprogramowania” (dawniej „IT dla taty”), tematy w grupach; nowe tematy: wzorce projektowe, SOLID, DDD, CQRS, złożoność i notacja O, struktury danych, algorytmy | MOŻE | E2 | zrobione |
+| [R-93](#r-93) | Materiał | Nowy temat „Bezpieczeństwo · Kryptografia postkwantowa” (ok. 150 pytań): podpis kwalifikowany i CUZ, Java, TLS, migracja | MOŻE | E2 | zatwierdzone |
+| [R-94](#r-94) | Materiał | Nowa grupa i temat „Obliczenia kwantowe · Komputery kwantowe” (ok. 150 pytań), od podstaw do eksperta | MOŻE | E2 | zatwierdzone |
 
 ## Szczegóły
 
@@ -1640,6 +1642,67 @@ Historia:
 - 2026-12-11: utworzone i zrobione na prośbę rodzica: „apka działa na Androidzie nawet bez netu; import bazy, eksport bazy”
 - 2026-12-11: na prośbę rodzica „zweryfikuj, czy wszędzie, gdzie jest używany obraz, jest dostępny; jeśli nie — uzupełnij”: kopia bazy zawiera obrazki wgrane przez rodzica (tabela `obraz_plik(sciezka, dane)`, pliki do 3 MB), apka pokazuje je zamiast „brak rysunku w telefonie”
 
+### R-93
+
+**Moduł IT „Kryptografia postkwantowa”**
+
+- Obszar: Materiał (R-74, R-89), nowy temat `it-pqc` w grupie *Bezpieczeństwo*
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zatwierdzone
+- Zależy od: A-03 — materiał dostarczony jako pierwsza paczka w formacie kanonicznym, po wdrożeniu formatu i importu
+
+Ok. 150 pytań (12–13 zestawów po 12), od podstaw do eksperta, bez matematyki — na prostych liczbach i przykładach z życia. Istniejące pytania o ML-KEM i ML-DSA w tematach Kryptografia i TLS zostają; nowy temat ich nie powtarza, tylko pogłębia.
+
+Planowane zestawy:
+- **podstawy:** dlaczego komputer kwantowy zagraża RSA i krzywym eliptycznym, a w mniejszym stopniu AES i skrótom; „zbierz teraz, odszyfruj później”; standaryzacja NIST i nazwy standardów;
+- **ML-KEM:** KEM a Diffie-Hellman i szyfrowanie, warianty, intuicja kraty i „uczenia z błędami” na małych liczbach, odrzucenie niejawne;
+- **podpisy:** ML-DSA, SLH-DSA, FN-DSA, podpisy stanowe LMS i XMSS (zarządzanie stanem, HSM, podpis firmware’u);
+- **rozmiary i wydajność:** klucze, szyfrogramy i podpisy w porównaniu z RSA i ECDSA, pomiary w Javie;
+- **Java i kod:** ML-KEM i ML-DSA w JDK, Bouncy Castle, wektory testowe, czytanie kodu i błędy;
+- **TLS i protokoły:** hybrydowa wymiana kluczy (X25519MLKEM768), większy ClientHello i problemy z urządzeniami pośrednimi, wsparcie w bibliotekach i przeglądarkach;
+- **PKI i certyfikaty:** X.509 z algorytmami postkwantowymi, certyfikaty kompozytowe i hybrydowe, rozmiary łańcuchów, CRL i OCSP;
+- **podpis kwalifikowany i CUZ:** eIDAS i normy ETSI, QSCD i HSM, formaty AdES (PAdES, XAdES, JAdES), walidacja długoterminowa i znaczniki archiwalne, DSS, portfel EUDI, harmonogram migracji w UE;
+- **migracja i ryzyka:** inwentaryzacja kryptografii (CBOM), crypto-agility, harmonogramy NIST, NSA i UE, priorytety (długo żyjące sekrety, korzenie zaufania);
+- **ataki i lekcje:** kanały boczne w implementacjach, złamane kandydatury (SIKE, Rainbow) i po co hybrydy;
+- **incydenty z logami (scenariusze):** objaw → przyczyna → pierwszy krok;
+- **projektowanie i kompromisy:** wybór algorytmu i trybu hybrydowego z uzasadnieniem.
+
+Fakty, daty i stan standardów sprawdzane przy generowaniu (z datą stanu wiedzy w wyjaśnieniu); wektory, rozmiary, pomiary i logi liczone prawdziwym kodem (jak R-88). Diagramy: zagrożenie kwantowe dla algorytmów, KEM krok po kroku, hybrydowy handshake TLS, łańcuch certyfikatów hybrydowych, oś czasu migracji, podpis kwalifikowany z walidacją długoterminową.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone na prośbę rodzica: „chciałbym wprowadzić nowy materiał do nauki: kryptografia postkwantowa”. Ustalenia: ok. 150 pytań, osobny temat, nacisk na podpis kwalifikowany i CUZ, Javę i kod, TLS i protokoły, migrację i ryzyka; dostarczenie po wdrożeniu formatu z A-03.
+
+### R-94
+
+**Moduł IT „Komputery kwantowe”**
+
+- Obszar: Materiał (R-74, R-89), nowa grupa *Obliczenia kwantowe*, temat `it-kwantowe`
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zatwierdzone
+- Zależy od: A-03 — jak R-93
+
+Ok. 150 pytań (12–13 zestawów po 12), od podstaw do eksperta, bez matematyki — na monecie, prostych liczbach i obrazkach.
+
+Planowane zestawy:
+- **podstawy:** bit a kubit, superpozycja, pomiar, splątanie, dlaczego komputer kwantowy nie „liczy wszystkiego naraz”;
+- **bramki i obwody:** X, H, Z, CNOT, faza, sfera Blocha, interferencja — na amplitudach i prawdopodobieństwach;
+- **algorytmy:** Deutsch-Jozsa, Grover (ile kroków dla N), Shor (szukanie okresu), kwantowa transformata Fouriera; gdzie przyspieszenie jest, a gdzie go nie ma;
+- **sprzęt:** kubity nadprzewodzące, jony, atomy neutralne, fotony, spiny; chłodzenie, czas koherencji;
+- **błędy i korekcja:** szum, dekoherencja, kody powierzchniowe, kubity fizyczne a logiczne, próg błędu, era NISQ;
+- **programowanie:** Qiskit i Cirq, symulator, czytanie obwodu i histogramu wyników;
+- **zastosowania:** chemia i materiały, optymalizacja, kryptografia; QKD a kryptografia postkwantowa (R-93), kwantowe generatory liczb losowych;
+- **stan dziedziny:** najważniejsze firmy i ich drogi rozwoju, ile kubitów potrzeba do złamania RSA-2048 według aktualnych szacunków — z datą stanu wiedzy;
+- **mity i szum medialny:** jak czytać ogłoszenia o „przewadze kwantowej”;
+- **na liczbach:** amplitudy, prawdopodobieństwa, liczba kroków Grovera, skala kubitów;
+- **senior i ekspert:** wpływ na bezpieczeństwo i architekturę, ocena komunikatów, kompromisy.
+
+Fakty i szacunki sprawdzane przy generowaniu, z datą stanu wiedzy w wyjaśnieniu; kod obwodów uruchamiany na symulatorze, histogramy liczone. Diagramy: kubit a bit, sfera Blocha, obwody, interferencja, Grover krok po kroku, splątanie, kubity fizyczne a logiczne, typy sprzętu.
+
+Historia:
+- 2026-12-20: utworzone i zatwierdzone na prośbę rodzica: „chciałbym wprowadzić nowy materiał do nauki: komputery kwantowe”. Ustalenia: ok. 150 pytań, nowa grupa *Obliczenia kwantowe*; dostarczenie po wdrożeniu formatu z A-03.
+
 ## Analizy
 
 
@@ -2008,7 +2071,7 @@ Założenie skali: docelowo dziesiątki tysięcy pytań, często z kodem, diagra
 4. PWA i Tailscale (problem 1),
 5. poprawki jakości na bieżąco ze zgłoszeń (problem 4).
 
-Po zatwierdzeniu punkty zostaną rozpisane na wymagania od R-93.
+Po zatwierdzeniu punkty zostaną rozpisane na wymagania od R-95 (R-93 i R-94 to pierwsza paczka materiału w nowym formacie).
 
 Historia:
 - 2026-12-20: utworzone na prośbę rodzica: analiza pięciu problemów (offline poza domem, web i APK z przenoszeniem bazy, materiał jako SQL, jakość i wzbogacanie pytań, import i braki) przy założeniu „dziesiątki tysięcy pytań, często rozbudowanych o kod, diagramy i obrazki”
