@@ -33,7 +33,7 @@ services:
     build:
       context: ../..
       dockerfile: server/Dockerfile
-    image: ghcr.io/ik80dev-eng/nauka-server:latest
+    image: ghcr.io/trustcode-dev/nauka-server:latest
     restart: unless-stopped
     environment:
       - ADMIN_USERNAME=${ADMIN_USERNAME:-rodzic}

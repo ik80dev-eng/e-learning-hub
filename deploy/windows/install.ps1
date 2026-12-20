@@ -1,4 +1,4 @@
-﻿# Instalator: Aplikacje Sebastiana (repozytorium nauka-seba)
+﻿# Instalator: aplikacje do nauki (repozytorium e-learning-hub)
 # Uruchamiaj przez INSTALUJ.bat. Kopiuje aplikacje z folderu apps/ i tworzy skróty (Microsoft Edge w trybie aplikacji).
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path

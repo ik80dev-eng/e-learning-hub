@@ -1,7 +1,7 @@
 # Skrypty serwera (malinka)
 
-Wszystkie uruchamiasz z dowolnego katalogu, np. `~/nauka-seba/deploy/skrypty/aktualizuj.sh`.
-Raz po sklonowaniu: `chmod +x ~/nauka-seba/deploy/skrypty/*.sh` (w repo mają już prawo wykonania).
+Wszystkie uruchamiasz z dowolnego katalogu, np. `~/e-learning-hub/deploy/skrypty/aktualizuj.sh`.
+Raz po sklonowaniu: `chmod +x ~/e-learning-hub/deploy/skrypty/*.sh` (w repo mają już prawo wykonania).
 
 | Skrypt | Co robi |
 |---|---|
@@ -16,6 +16,6 @@ Raz po sklonowaniu: `chmod +x ~/nauka-seba/deploy/skrypty/*.sh` (w repo mają ju
 Kopie bazy trafiają do `~/nauka-kopie` (zmienna `KOPIE`), zostaje 10 najnowszych (`ILE_KOPII`).
 Port aplikacji na hoście: `PORT` (domyślnie 8090, jak w nginx na malince).
 
-**Gotowy obraz to nie plik.** `docker compose pull` pobiera go z rejestru GitHuba (`ghcr.io/ik80dev-eng/nauka-server`)
+**Gotowy obraz to nie plik.** `docker compose pull` pobiera go z rejestru GitHuba (`ghcr.io/trustcode-dev/nauka-server`)
 warstwami, wprost do Dockera. Plikiem staje się dopiero po `docker save` — archiwum `.tar`
 (u nas spakowane: `.tar.gz`, skrypt `obraz-do-pliku.sh`).
