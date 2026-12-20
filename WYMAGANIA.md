@@ -109,10 +109,10 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-93](#r-93) | Materiał | Nowy temat „Bezpieczeństwo · Kryptografia postkwantowa” (ok. 150 pytań): podpis kwalifikowany i CUZ, Java, TLS, migracja | MOŻE | E2 | zatwierdzone |
 | [R-94](#r-94) | Materiał | Nowa grupa i temat „Obliczenia kwantowe · Komputery kwantowe” (ok. 150 pytań), od podstaw do eksperta | MOŻE | E2 | zatwierdzone |
 | [R-95](#r-95) | Dane | Format kanoniczny materiału: jeden plik JSON na zestaw, stałe `id` pytań w pliku, skrót treści | MUSI | E2 | zrobione |
-| [R-96](#r-96) | Rodzic | Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie | MUSI | E2 | w toku |
+| [R-96](#r-96) | Rodzic | Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie | MUSI | E2 | zrobione |
 | [R-97](#r-97) | Dane | Magazyn obrazków po skrócie SHA-256, serwowany przez nginx | MUSI | E2 | w toku |
 | [R-98](#r-98) | Jakość | Kontrole jakości materiału w CI | MUSI | E2 | zrobione |
-| [R-99](#r-99) | Rodzic | Raport braków materiału | POWINNA | E2 | w toku |
+| [R-99](#r-99) | Rodzic | Raport braków materiału | POWINNA | E2 | zrobione |
 | [R-100](#r-100) | Platforma | Synchronizacja apki na Androida przez API i dziennik zdarzeń | MUSI | E2 | zatwierdzone |
 | [R-101](#r-101) | Platforma | Web jako PWA działająca bez internetu | POWINNA | E2 | zatwierdzone |
 | [R-102](#r-102) | Platforma | Dostęp spoza domu bez wystawiania malinki do internetu | POWINNA | E2 | zatwierdzone |
@@ -1736,13 +1736,14 @@ Historia:
 - Obszar: Rodzic (A-03)
 - Priorytet: MUSI
 - Etap: E2
-- Status: w toku
+- Status: zrobione
 
 Paczka `.zip` (pliki zestawów + obrazki) wgrywana w panelu rodzica albo przez API (`POST /api/material/paczka?proba=true`). Najpierw podgląd: nowe, zmienione, usunięte pytania, brakujące obrazki, błędy walidacji; dopiero „Zastosuj” zapisuje. Zestaw o niezmienionym skrócie jest pomijany. Pytanie dopasowywane wyłącznie po `id` — poprawka treści, kodu czy obrazka nie zeruje postępu. Te same pliki ładowane są przy starcie serwera z materiału dołączonego do aplikacji.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
 - 2026-12-20: w toku (serwer 1.40.0): API `POST /api/material/paczka?proba=true|false` — podgląd zmian, zapis w transakcji, pomijanie zestawów o niezmienionym skrócie (kolumna `item_set.content_hash`, V6), dopasowanie tylko po `id`, usunięte pytania znikają razem z trudnością (postęp zostaje), limity paczki (50 000 plików, 300 MB, obrazek 3 MB, JSON 10 MB, bez ścieżek z „..”). Zestaw z paczki nie ma tekstu źródłowego, więc materiał startowy go nie nadpisze. Do zrobienia: karta importu w panelu rodzica.
+- 2026-12-20: zrobione (serwer 1.41.0): karta „📦 Import paczki materiału” w zakładce „Materiał” panelu rodzica (`admin/paczki.js`): wybór `.zip` z paskiem wysyłania, podgląd (nowe/zmienione/pominięte zestawy, nowe/zmienione/usunięte pytania, obrazki, błędy i ostrzeżenia, tabela zestawów z identyfikatorami pytań), „Zastosuj” zablokowane przy błędach albo gdy paczka nic nie zmienia, potwierdzenie przy usuwaniu pytań, po zapisie odświeżona lista zestawów; link „Pobierz cały materiał jako paczkę”. Test e2e `paczki.spec.js`.
 
 ### R-97
 
@@ -1781,13 +1782,14 @@ Historia:
 - Obszar: Rodzic (A-03)
 - Priorytet: POWINNA
 - Etap: E2
-- Status: w toku
+- Status: zrobione
 
 Panel i API (`GET /api/material/braki`): brakujące obrazki, tematy poniżej celu (ok. 150 pytań, R-89), pytania bez wyjaśnienia, pytania bez trudności. Rozszerza `/api/obrazy/brakujace`. Raport jest listą zadań do wygenerowania kolejnych paczek.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
 - 2026-12-20: w toku (serwer 1.40.0): API `GET /api/material/braki?cel=150&obszar=it` — tematy poniżej celu (ile brakuje), pytania bez wyjaśnienia i bez trudności (liczba i pierwsze 200), brakujące obrazki (także w zestawach z paczek). Do zrobienia: widok w panelu rodzica.
+- 2026-12-20: zrobione (serwer 1.41.0): karta „🔎 Braki materiału” w zakładce „Materiał”: wybór obszaru i celu na temat, kafelki z liczbami, tabela tematów poniżej celu z paskiem postępu, listy pytań bez wyjaśnienia i bez trudności, brakujące obrazki. Test e2e `paczki.spec.js`.
 
 ### R-100
 

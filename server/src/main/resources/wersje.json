@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.41.0",
+      "date": "2026-12-20",
+      "title": "Import paczki w panelu",
+      "changes": [
+        "W zakładce „Materiał” rodzic wgrywa paczkę .zip i widzi, co się zmieni, zanim kliknie „Zastosuj”",
+        "Raport braków materiału w panelu: tematy poniżej celu, pytania bez wyjaśnienia i trudności, brakujące obrazki",
+        "Cały materiał z bazy można pobrać jako paczkę jednym kliknięciem"
+      ]
+    },
+    {
       "version": "1.40.0",
       "date": "2026-12-20",
       "title": "Paczki materiału",
