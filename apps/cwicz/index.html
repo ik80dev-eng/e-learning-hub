@@ -177,11 +177,11 @@ button.zglos{background:none;box-shadow:none;color:var(--soft);font-size:15px;fo
 
   <!-- R-103: zgłoszenie pytania z krótkim powodem; trafia do kolejki poprawek w panelu rodzica -->
   <dialog id="zgl" aria-labelledby="zglTytul">
-    <form method="dialog" id="zglForm">
+    <form method="dialog" id="zglForm" novalidate>
       <h2 id="zglTytul">🚩 Coś nie tak z pytaniem?</h2>
       <div class="muted" id="zglPytanie"></div>
       <div class="powody" role="radiogroup">
-        <label><input type="radio" name="powod" value="odpowiedz" required> Zła odpowiedź</label>
+        <label><input type="radio" name="powod" value="odpowiedz"> Zła odpowiedź</label>
         <label><input type="radio" name="powod" value="niejasne"> Niejasne pytanie</label>
         <label><input type="radio" name="powod" value="obrazek"> Zły obrazek</label>
         <label><input type="radio" name="powod" value="inne"> Coś innego</label>
