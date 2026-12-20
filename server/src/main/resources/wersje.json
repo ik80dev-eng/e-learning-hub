@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.42.0",
+      "date": "2026-12-20",
+      "title": "Zgłoś pytanie",
+      "changes": [
+        "W „Ćwicz” pod pytaniem jest „🚩 Zgłoś pytanie” — uczeń wybiera, co jest nie tak, i może dopisać komentarz",
+        "Rodzic widzi zgłoszenia w zakładce „Materiał” (znaczek z liczbą nowych) i oznacza je jako poprawione albo odrzucone",
+        "Zgłoszenia dostępne też przez API — gotowa lista do kolejnej paczki z poprawkami"
+      ]
+    },
+    {
       "version": "1.41.0",
       "date": "2026-12-20",
       "title": "Import paczki w panelu",

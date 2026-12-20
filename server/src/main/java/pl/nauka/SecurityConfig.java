@@ -56,6 +56,9 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.PUT, "/api/students/*/motyw").hasRole("ADMIN")   // R-79
             .requestMatchers(HttpMethod.PUT, "/api/students/*/pin").hasRole("ADMIN")     // R-91
             .requestMatchers("/api/token", "/api/token/**").hasRole("ADMIN")   // R-73
+            // R-103: uczeń zgłasza pytanie, kolejkę widzi i zamyka rodzic
+            .requestMatchers(HttpMethod.POST, "/api/zgloszenia").permitAll()
+            .requestMatchers("/api/zgloszenia", "/api/zgloszenia/**").hasRole("ADMIN")
             .anyRequest().permitAll();
     }
 

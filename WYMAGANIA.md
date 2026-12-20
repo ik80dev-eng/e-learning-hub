@@ -116,7 +116,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-100](#r-100) | Platforma | Synchronizacja apki na Androida przez API i dziennik zdarzeń | MUSI | E2 | zatwierdzone |
 | [R-101](#r-101) | Platforma | Web jako PWA działająca bez internetu | POWINNA | E2 | zatwierdzone |
 | [R-102](#r-102) | Platforma | Dostęp spoza domu bez wystawiania malinki do internetu | POWINNA | E2 | zatwierdzone |
-| [R-103](#r-103) | Jakość | Zgłaszanie pytania z aplikacji | POWINNA | E2 | zatwierdzone |
+| [R-103](#r-103) | Jakość | Zgłaszanie pytania z aplikacji | POWINNA | E2 | w toku |
 | [R-104](#r-104) | Rodzic | Wyszukiwanie i filtry materiału w panelu | POWINNA | E2 | zatwierdzone |
 | [R-105](#r-105) | Platforma | Progi sprzętowe w monitoringu | MOŻE | E2 | zatwierdzone |
 
@@ -1840,12 +1840,13 @@ Historia:
 - Obszar: Jakość (A-03)
 - Priorytet: POWINNA
 - Etap: E2
-- Status: zatwierdzone
+- Status: w toku
 
 Przycisk „🚩 Zgłoś pytanie” (web i apka) z krótkim powodem (błąd w odpowiedzi, niejasne, zły obrazek, inne). Zgłoszenia w panelu rodzica i przez API — kolejka poprawek do kolejnych paczek.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-20: w toku (serwer 1.42.0): web i panel gotowe. „Ćwicz”: przycisk „🚩 Zgłoś pytanie” w „Poznaj” i pod pytaniem (nauka i test), okienko z powodem (zła odpowiedź, niejasne pytanie, zły obrazek, coś innego — wtedy opis obowiązkowy) i komentarzem do 500 znaków. Serwer: tabela `question_report` (V7) z treścią pytania z chwili zgłoszenia, API `POST /api/zgloszenia` (uczeń, z PIN-em potrzebny token), `GET /api/zgloszenia?stan=nowe|poprawione|odrzucone|wszystkie`, `GET /api/zgloszenia/licznik`, `PUT /api/zgloszenia/{id}` (rodzic); to samo otwarte zgłoszenie nie jest dublowane. Panel: karta „🚩 Zgłoszenia pytań” w zakładce „Materiał” (`admin/zgloszenia.js`) i znaczek z liczbą nowych przy zakładce. Do zrobienia: przycisk w apce na Androida (repo android-training-app).
 
 ### R-104
 
