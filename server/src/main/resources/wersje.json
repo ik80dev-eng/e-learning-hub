@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.40.0",
+      "date": "2026-12-20",
+      "title": "Paczki materiału",
+      "changes": [
+        "Materiał w nowym formacie: jeden plik na zestaw, stałe identyfikatory pytań, kod jako tekst",
+        "Rodzic wgrywa paczkę materiału: najpierw podgląd zmian, potem zapis — poprawki pytań nie zerują postępu",
+        "Obrazki z paczek zapisywane raz, po skrócie treści; raport braków materiału"
+      ]
+    },
+    {
       "version": "1.39.0",
       "date": "2026-12-13",
       "title": "Architektura i algorytmy",

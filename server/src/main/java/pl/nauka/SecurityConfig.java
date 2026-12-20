@@ -46,6 +46,7 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.GET, "/api/goals/*/items").permitAll()
             .requestMatchers("/api/goals", "/api/goals/**").hasRole("ADMIN")
             .requestMatchers("/api/obrazy", "/api/obrazy/**").hasRole("ADMIN")
+            .requestMatchers("/api/material", "/api/material/**").hasRole("ADMIN")   // R-96, R-99: paczki i raport braków
             .requestMatchers("/api/stats", "/api/stats/**").hasRole("ADMIN")
             .requestMatchers("/api/trudnosc", "/api/trudnosc/**").hasRole("ADMIN")   // R-70
             // samouczki Scratch (R-61, R-62): uczeń czyta i pobiera, rodzic zarządza

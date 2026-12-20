@@ -1,6 +1,6 @@
 # Wymagania: Aplikacje do nauki dla Sebastiana
 
-Wersja: **0.35** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podzielnosc/` · Statusy: `propozycja` / `zatwierdzone` / `w toku` / `zrobione` / `wyłączone` · Priorytety: MUSI / POWINNA / MOŻE · Etapy: E1 (pierwsza wersja), E2, E3
+Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podzielnosc/` · Statusy: `propozycja` / `zatwierdzone` / `w toku` / `zrobione` / `wyłączone` · Priorytety: MUSI / POWINNA / MOŻE · Etapy: E1 (pierwsza wersja), E2, E3
 
 ## Zasady prowadzenia rejestru
 
@@ -108,11 +108,11 @@ Wersja: **0.35** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-92](#r-92) | Materiał | „Inżynieria oprogramowania” (dawniej „IT dla taty”), tematy w grupach; nowe tematy: wzorce projektowe, SOLID, DDD, CQRS, złożoność i notacja O, struktury danych, algorytmy | MOŻE | E2 | zrobione |
 | [R-93](#r-93) | Materiał | Nowy temat „Bezpieczeństwo · Kryptografia postkwantowa” (ok. 150 pytań): podpis kwalifikowany i CUZ, Java, TLS, migracja | MOŻE | E2 | zatwierdzone |
 | [R-94](#r-94) | Materiał | Nowa grupa i temat „Obliczenia kwantowe · Komputery kwantowe” (ok. 150 pytań), od podstaw do eksperta | MOŻE | E2 | zatwierdzone |
-| [R-95](#r-95) | Dane | Format kanoniczny materiału: jeden plik JSON na zestaw, stałe `id` pytań w pliku, skrót treści | MUSI | E2 | zatwierdzone |
-| [R-96](#r-96) | Rodzic | Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie | MUSI | E2 | zatwierdzone |
-| [R-97](#r-97) | Dane | Magazyn obrazków po skrócie SHA-256, serwowany przez nginx | MUSI | E2 | zatwierdzone |
-| [R-98](#r-98) | Jakość | Kontrole jakości materiału w CI | MUSI | E2 | zatwierdzone |
-| [R-99](#r-99) | Rodzic | Raport braków materiału | POWINNA | E2 | zatwierdzone |
+| [R-95](#r-95) | Dane | Format kanoniczny materiału: jeden plik JSON na zestaw, stałe `id` pytań w pliku, skrót treści | MUSI | E2 | zrobione |
+| [R-96](#r-96) | Rodzic | Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie | MUSI | E2 | w toku |
+| [R-97](#r-97) | Dane | Magazyn obrazków po skrócie SHA-256, serwowany przez nginx | MUSI | E2 | w toku |
+| [R-98](#r-98) | Jakość | Kontrole jakości materiału w CI | MUSI | E2 | zrobione |
+| [R-99](#r-99) | Rodzic | Raport braków materiału | POWINNA | E2 | w toku |
 | [R-100](#r-100) | Platforma | Synchronizacja apki na Androida przez API i dziennik zdarzeń | MUSI | E2 | zatwierdzone |
 | [R-101](#r-101) | Platforma | Web jako PWA działająca bez internetu | POWINNA | E2 | zatwierdzone |
 | [R-102](#r-102) | Platforma | Dostęp spoza domu bez wystawiania malinki do internetu | POWINNA | E2 | zatwierdzone |
@@ -1721,12 +1721,13 @@ Historia:
 - Obszar: Dane (A-03)
 - Priorytet: MUSI
 - Etap: E2
-- Status: zatwierdzone
+- Status: zrobione
 
 Materiał powstaje i jest przechowywany w plikach: jeden plik JSON na zestaw (`material/<obszar>/<temat>/<zestaw>.json`), z jawnym, stałym `id` każdego pytania (np. `it-pqc-podstawy-07`), skrótem treści zestawu i wersją formatu. Pole pytania: treść, odpowiedź, błędne odpowiedzi, wyjaśnienie, trudność, obrazki (po skrócie) i kod jako tekst z językiem. W plikach nigdy nie ma wyników ani postępu. Istniejący `seed/materials.json` zostaje do czasu konwersji; konwerter tworzy pliki kanoniczne z obecnego materiału z zachowaniem istniejących `item_key` jako `id`.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-20: zrobione (serwer 1.40.0): format w `pl.nauka.paczka.Format`, opis z przykładem w `material/README.md`; konwerter = eksport `GET /api/material/paczka` (cały materiał z bazy, identyfikatory pytań = obecne `item_key`, więc postęp zostaje). Pole `kod` zapisywane w nowej kolumnie `item.kod` (migracja V6) i w eksporcie — pokazywanie kodu w „Ćwicz” i w apce to kolejny krok. Materiał startowy nadal wczytywany z `seed/materials.json`.
 
 ### R-96
 
@@ -1735,12 +1736,13 @@ Historia:
 - Obszar: Rodzic (A-03)
 - Priorytet: MUSI
 - Etap: E2
-- Status: zatwierdzone
+- Status: w toku
 
 Paczka `.zip` (pliki zestawów + obrazki) wgrywana w panelu rodzica albo przez API (`POST /api/material/paczka?proba=true`). Najpierw podgląd: nowe, zmienione, usunięte pytania, brakujące obrazki, błędy walidacji; dopiero „Zastosuj” zapisuje. Zestaw o niezmienionym skrócie jest pomijany. Pytanie dopasowywane wyłącznie po `id` — poprawka treści, kodu czy obrazka nie zeruje postępu. Te same pliki ładowane są przy starcie serwera z materiału dołączonego do aplikacji.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-20: w toku (serwer 1.40.0): API `POST /api/material/paczka?proba=true|false` — podgląd zmian, zapis w transakcji, pomijanie zestawów o niezmienionym skrócie (kolumna `item_set.content_hash`, V6), dopasowanie tylko po `id`, usunięte pytania znikają razem z trudnością (postęp zostaje), limity paczki (50 000 plików, 300 MB, obrazek 3 MB, JSON 10 MB, bez ścieżek z „..”). Zestaw z paczki nie ma tekstu źródłowego, więc materiał startowy go nie nadpisze. Do zrobienia: karta importu w panelu rodzica.
 
 ### R-97
 
@@ -1749,12 +1751,13 @@ Historia:
 - Obszar: Dane (A-03)
 - Priorytet: MUSI
 - Etap: E2
-- Status: zatwierdzone
+- Status: w toku
 
 Obrazki z paczek trafiają do jednego magazynu na serwerze (`/data/obrazy/sha256/ab/abcd….svg`), nazwa = skrót treści, więc identyczny plik jest zapisany raz. Pytanie odwołuje się do obrazka skrótem. nginx serwuje magazyn bezpośrednio z nagłówkiem `Cache-Control: immutable`. SVG z paczek przechodzi przez kontrolę (bez skryptów i odwołań zewnętrznych). Nowe rysunki materiału nie wymagają już wydania serwera ani apki.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-20: w toku (serwer 1.40.0): magazyn `IMAGES_DIR/sha256/ab/<skrót>.<ext>`, zapis bez nadpisywania, kontrola sygnatury plików i SVG (bez skryptów, zdarzeń, foreignObject i odwołań na zewnątrz; wszystkie 480 rysunków z `apps/obrazy` przechodzi); serwowanie `/obrazy/sha256/**` z `Cache-Control: public, max-age=31536000, immutable`; kopia bazy dla telefonu (R-84) zawiera też podkatalogi, więc obrazki z paczek trafiają do apki. Do zrobienia: serwowanie magazynu bezpośrednio przez nginx.
 
 ### R-98
 
@@ -1763,12 +1766,13 @@ Historia:
 - Obszar: Jakość (A-03)
 - Priorytet: MUSI
 - Etap: E2
-- Status: zatwierdzone
+- Status: zrobione
 
 Każdy plik zestawu sprawdzany w GitHub Actions: zgodność ze schematem, unikalne `id` w całym materiale, istniejące obrazki, obecne wyjaśnienie, brak powtórzonych błędnych odpowiedzi, zbliżona długość odpowiedzi (poprawna nie może się wyróżniać długością), kod z pytań oznaczony do kompilacji się kompiluje. Błąd blokuje scalenie PR.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-20: zrobione (serwer 1.40.0): `Walidator` (te same reguły przy imporcie i w CI) i test `MaterialKanonTest` sprawdzający katalog `material/` w repozytorium; kod Javy z `kompiluj: true` kompilowany kompilatorem z JDK. Czerwony test blokuje PR.
 
 ### R-99
 
@@ -1777,12 +1781,13 @@ Historia:
 - Obszar: Rodzic (A-03)
 - Priorytet: POWINNA
 - Etap: E2
-- Status: zatwierdzone
+- Status: w toku
 
 Panel i API (`GET /api/material/braki`): brakujące obrazki, tematy poniżej celu (ok. 150 pytań, R-89), pytania bez wyjaśnienia, pytania bez trudności. Rozszerza `/api/obrazy/brakujace`. Raport jest listą zadań do wygenerowania kolejnych paczek.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-20: w toku (serwer 1.40.0): API `GET /api/material/braki?cel=150&obszar=it` — tematy poniżej celu (ile brakuje), pytania bez wyjaśnienia i bez trudności (liczba i pierwsze 200), brakujące obrazki (także w zestawach z paczek). Do zrobienia: widok w panelu rodzica.
 
 ### R-100
 

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "solid-lsp-przyklad",
+  "temat": "it-solid",
+  "nazwa": "Przykład formatu: LSP",
+  "pytania": [
+    {
+      "id": "it-solid-lsp-przyklad-01",
+      "tresc": "Kwadrat dziedziczy po Prostokącie. Dlaczego to narusza LSP?",
+      "odpowiedzi": ["Kwadrat łamie kontrakt prostokąta: ustawienie jednego boku zmienia drugi"],
+      "bledne": [
+        "Kwadrat ma mniej pól niż prostokąt, więc dziedziczenie jest niemożliwe",
+        "Prostokąt nie może mieć podklas, bo jest klasą konkretną w Javie",
+        "Pole kwadratu liczy się innym wzorem, więc metody się nie zgadzają"
+      ],
+      "wyjasnienie": "Klient po setSzerokosc(5) i setWysokosc(4) oczekuje pola 20, a „kwadrat” daje 16 — podklasa nie może zaskakiwać kodu, który zna tylko klasę bazową.",
+      "kod": {
+        "jezyk": "java",
+        "kompiluj": true,
+        "tekst": "class Prostokat {\n    protected int szer, wys;\n    void setSzerokosc(int s) { szer = s; }\n    void setWysokosc(int w) { wys = w; }\n    int pole() { return szer * wys; }\n}\nclass Kwadrat extends Prostokat {\n    @Override void setSzerokosc(int s) { szer = s; wys = s; }\n    @Override void setWysokosc(int w) { szer = w; wys = w; }\n}"
+      },
+      "trudnosc": 55
+    }
+  ]
+}

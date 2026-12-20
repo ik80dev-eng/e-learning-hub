@@ -68,11 +68,14 @@ public class BazaController {
             c.createStatement().execute("DELETE FROM app_secret");
             c.createStatement().execute("CREATE TABLE IF NOT EXISTS obraz_plik (sciezka TEXT PRIMARY KEY, dane BLOB NOT NULL)");
             if (!Files.isDirectory(obrazy)) return;
-            try (Stream<Path> pliki = Files.list(obrazy);
+            // także podkatalogi: magazyn obrazków z paczek materiału (R-97) leży w sha256/ab/…, apka rozumie ścieżki z „/”
+            try (Stream<Path> pliki = Files.walk(obrazy);
                  PreparedStatement ins = c.prepareStatement("INSERT OR REPLACE INTO obraz_plik(sciezka, dane) VALUES (?, ?)")) {
                 for (Path p : (Iterable<Path>) pliki::iterator) {
-                    if (!Files.isRegularFile(p) || p.getFileName().toString().startsWith(".") || Files.size(p) > MAX_PLIK) continue;
-                    ins.setString(1, p.getFileName().toString());
+                    if (!Files.isRegularFile(p) || Files.size(p) > MAX_PLIK) continue;
+                    String sciezka = obrazy.relativize(p).toString().replace('\\', '/');
+                    if (sciezka.startsWith(".") || sciezka.contains("/.")) continue;
+                    ins.setString(1, sciezka);
                     ins.setBytes(2, Files.readAllBytes(p));
                     ins.executeUpdate();
                 }
