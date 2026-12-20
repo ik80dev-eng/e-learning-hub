@@ -66,3 +66,54 @@ test("[R-99] raport braków w panelu: temat poniżej celu, pytanie bez wyjaśnie
   await karta.getByText(/Pytania bez wyjaśnienia/).click();
   await expect(karta.locator(".ids code", { hasText: `${ZESTAW}-03` })).toBeVisible();
 });
+
+/** Paczka z katalogu material/ w repozytorium (materiał w formacie kanonicznym, R-95). */
+function paczkaZRepo() {
+  const fs = require("fs"), path = require("path");
+  const dir = path.resolve(__dirname, "../../material"), pliki = {};
+  const dodaj = (wzgl) => {
+    const p = path.join(dir, wzgl);
+    if (fs.statSync(p).isDirectory()) fs.readdirSync(p).sort().forEach(f => dodaj(path.join(wzgl, f)));
+    else pliki[wzgl.split(path.sep).join("/")] = fs.readFileSync(p);
+  };
+  ["obszary.json", "zestawy", "obrazy"].forEach(dodaj);
+  return h.zip(pliki);
+}
+
+test("[R-98] materiał z repozytorium (sieci neuronowe) przechodzi podgląd importu bez błędów i ostrzeżeń", async ({ page }) => {
+  await h.zalogujRodzica(page);
+  await page.click("nav [data-tab=material]");
+  const karta = page.locator("#paczkaImport");
+  await karta.locator("#paczkaPlik").setInputFiles(plik(paczkaZRepo(), "material.zip"));
+  await expect(karta.locator('tr[data-zestaw="nn-podstawy"]')).toBeVisible();
+  await expect(karta.locator(".uwagi.err")).toHaveCount(0);
+  await expect(karta.locator(".uwagi.warnbox")).toHaveCount(0);
+  await expect(karta.locator(".tile", { hasText: "nowe obrazki" }).locator(".v")).toHaveText("12");
+  await expect(karta.locator("#paczkaZastosuj")).toBeEnabled();
+});
+
+test("[R-95] kod przy pytaniu z paczki widać w „Ćwicz” jako blok kodu", async ({ browser }) => {
+  const rodzic = await (await browser.newContext()).newPage();
+  await h.zalogujRodzica(rodzic);
+  const tz = `it-e2e-kod-${znacznik}`, zid = `e2e-kod-${znacznik}`;
+  const zestawKod = JSON.stringify({ format: 1, id: zid, temat: tz, nazwa: "E2E kod " + znacznik, pytania: [{
+    id: `${zid}-01`, tresc: "Co wypisze ten kod?", odpowiedzi: ["3.5"], bledne: ["4.0", "0.0", "5.5"], trudnosc: 10,
+    wyjasnienie: "0,5 + 1 − 1 + 3 = 3,5", kod: { jezyk: "java", tekst: "double z = 0.5;\nz += 2 * 0.5;\nSystem.out.println(z + 2);" } }] });
+  const csrf = decodeURIComponent((await rodzic.context().cookies()).find(c => c.name === "XSRF-TOKEN").value);
+  const zapis = await rodzic.request.post("/api/material/paczka?proba=false", { headers: { "X-XSRF-TOKEN": csrf },
+    multipart: { plik: plik(h.zip({ "obszary.json": JSON.stringify({ format: 1, tematy: [{ id: tz, obszar: "it", nazwa: "E2E · Kod " + znacznik, app: "cwicz" }] }),
+      [`zestawy/${zid}.json`]: zestawKod })) } });
+  expect(zapis.ok(), await zapis.text()).toBeTruthy();
+  await h.nowyFormularz(rodzic);
+  await h.ustawCel(rodzic, { nazwa: "E2E kod " + znacznik, obszar: "it", zestawy: [zid], pytan: 1, powtorek: 1 });
+
+  const u = await (await browser.newContext()).newPage();
+  const karta = await h.startUcznia(u, "Sebastian", "E2E kod " + znacznik);
+  await karta.locator("a.go").click();
+  const kod = u.locator("#introQ pre.kod");
+  await expect(kod).toBeVisible();
+  await expect(kod).toHaveAttribute("data-jezyk", "java");
+  await expect(kod.locator("code")).toHaveText("double z = 0.5;\nz += 2 * 0.5;\nSystem.out.println(z + 2);");
+  await u.locator("#introNext").click();
+  await expect(u.locator("#q pre.kod")).toBeVisible();   // to samo pytanie w nauce
+});

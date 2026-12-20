@@ -1,0 +1,280 @@
+{
+  "format": 1,
+  "id": "nn-ekspert",
+  "temat": "it-nn",
+  "nazwa": "8 · Ekspert: diagnoza, pamięć, skalowanie",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-nn-ekspert-01",
+      "tresc": "Trening w float16: po 2 000 krokach strata nagle = NaN. Najrozsądniejszy pierwszy ruch?",
+      "odpowiedzi": [
+        "bf16 albo skalowanie straty i przycięcie gradientu"
+      ],
+      "bledne": [
+        "dwukrotnie zwiększyć learning rate",
+        "dodać kolejne warstwy do modelu",
+        "usunąć zbiór walidacyjny"
+      ],
+      "wyjasnienie": "float16 przepełnia się już przy ~65 000. bf16 ma zakres float32; do tego clipping na skoki gradientu. Sprawdź też dane (NaN, dzielenie przez 0, log(0)).",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-nn-ekspert-02",
+      "tresc": "Model zdjęć: 98% na teście, 70% u klientów. Test powstał z losowego podziału zdjęć z serii po 10 ujęć. Co najpewniej zaszło?",
+      "odpowiedzi": [
+        "wyciek: prawie te same ujęcia w treningu i teście"
+      ],
+      "bledne": [
+        "model ma za mało warstw do tego zadania",
+        "klienci robią zdjęcia gorszymi aparatami",
+        "trening miał zdecydowanie za mało epok"
+      ],
+      "wyjasnienie": "Dziel dane po seriach/osobach/dniach, nie po pojedynczych zdjęciach. Inaczej test sprawdza pamięć, nie uogólnianie.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-nn-ekspert-03",
+      "tresc": "Ile pamięci zajmują same wagi modelu 7 mld parametrów w bf16?",
+      "odpowiedzi": [
+        "ok. 14 GB"
+      ],
+      "bledne": [
+        "ok. 7 GB",
+        "ok. 28 GB",
+        "ok. 3,5 GB"
+      ],
+      "wyjasnienie": "bf16 = 2 bajty na parametr: 7 · 10⁹ · 2 B = 14 GB. W float32 byłoby 28 GB, w int4 około 3,5 GB.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-nn-ekspert-04",
+      "tresc": "Ile pamięci zajmą wagi tego modelu (7 mld) po kwantyzacji do 4 bitów?",
+      "odpowiedzi": [
+        "ok. 3,5 GB"
+      ],
+      "bledne": [
+        "ok. 14 GB",
+        "ok. 7 GB",
+        "ok. 1 GB"
+      ],
+      "wyjasnienie": "4 bity = 0,5 bajta: 7 · 10⁹ · 0,5 B = 3,5 GB (plus trochę na skale kwantyzacji). Mieści się w laptopowym GPU.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-nn-ekspert-05",
+      "tresc": "Pełny trening z Adamem w float32: wagi, gradienty i dwa momenty Adama. Ile bajtów na parametr (bez aktywacji)?",
+      "odpowiedzi": [
+        "16"
+      ],
+      "bledne": [
+        "4",
+        "8",
+        "2"
+      ],
+      "wyjasnienie": "4 B wagi + 4 B gradientu + 4 B + 4 B momentów = 16 B. Dla 7 mld parametrów to ~112 GB — stąd LoRA, kwantyzacja i dzielenie na wiele GPU.",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-nn-ekspert-06",
+      "tresc": "Ile procent wag W uczy LoRA z rysunku? [obraz sha256:1eda0ad355edd16fd19893df1f115d7b8770cb7e0df22cc42c8c359b6f105e91.svg]",
+      "odpowiedzi": [
+        "ok. 0,4%"
+      ],
+      "bledne": [
+        "ok. 4%",
+        "ok. 40%",
+        "ok. 0,04%"
+      ],
+      "wyjasnienie": "A i B mają 2 · 4096 · 8 = 65 536 wag; W ma 4096² = 16 777 216. 65 536 / 16 777 216 ≈ 0,39%.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-nn-ekspert-07",
+      "tresc": "Dlaczego LoRA nadaje się do dostrajania dużych modeli na jednym GPU?",
+      "odpowiedzi": [
+        "uczy małe macierze, a duże wagi są zamrożone"
+      ],
+      "bledne": [
+        "usuwa połowę warstw modelu",
+        "trenuje bez liczenia gradientów",
+        "zamienia model na sieć RNN"
+      ],
+      "wyjasnienie": "Gradienty i stan optymalizatora są potrzebne tylko dla małych A i B. Adapter waży megabajty, a jeden model bazowy obsłuży wiele adapterów. [obraz sha256:1eda0ad355edd16fd19893df1f115d7b8770cb7e0df22cc42c8c359b6f105e91.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-nn-ekspert-08",
+      "tresc": "Po dostrojeniu na danych medycznych model gorzej rozmawia o zwykłych sprawach. Jak to się nazywa?",
+      "odpowiedzi": [
+        "katastrofalne zapominanie"
+      ],
+      "bledne": [
+        "przeuczenie walidacji",
+        "zanikający gradient",
+        "wyciek danych"
+      ],
+      "wyjasnienie": "Nowe dane „nadpisują” stare umiejętności. Pomaga: mniejszy learning rate, domieszka danych ogólnych, LoRA zamiast pełnego dostrajania.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-nn-ekspert-09",
+      "tresc": "Na czym polega destylacja wiedzy?",
+      "odpowiedzi": [
+        "mały model uczy się z rozkładów dużego modelu"
+      ],
+      "bledne": [
+        "duży model usuwa zbędne wagi",
+        "model uczy się na danych bez etykiet",
+        "kilka modeli głosuje nad wynikiem"
+      ],
+      "wyjasnienie": "Uczeń naśladuje „miękkie” prawdopodobieństwa nauczyciela (np. 70% kot, 25% ryś) — dostaje więcej informacji niż z samej etykiety.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-nn-ekspert-10",
+      "tresc": "Wg reguły Chinchilli (ok. 20 tokenów na parametr) ile tokenów potrzebuje optymalnie model 70 mld parametrów?",
+      "odpowiedzi": [
+        "ok. 1,4 bln"
+      ],
+      "bledne": [
+        "ok. 70 mld",
+        "ok. 140 mld",
+        "ok. 14 bln"
+      ],
+      "wyjasnienie": "70 · 10⁹ · 20 = 1,4 · 10¹² tokenów. Przy stałym budżecie lepiej mniejszy model na większej liczbie danych niż odwrotnie.",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-nn-ekspert-11",
+      "tresc": "Model nie mieści się w pamięci jednego GPU nawet do predykcji. Co zastosować?",
+      "odpowiedzi": [
+        "podział modelu między GPU (tensor/pipeline parallel)"
+      ],
+      "bledne": [
+        "data parallel z kopią modelu na każdym GPU",
+        "większy batch size na jednym GPU",
+        "dłuższy trening na CPU"
+      ],
+      "wyjasnienie": "Data parallel kopiuje cały model na każde GPU — nie pomoże. Trzeba rozciąć warstwy (pipeline) albo same macierze (tensor parallel).",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-nn-ekspert-12",
+      "tresc": "Po co rozgrzewka learning rate (warmup) przy trenowaniu transformerów?",
+      "odpowiedzi": [
+        "stabilizuje start, gdy statystyki Adama są niepewne"
+      ],
+      "bledne": [
+        "żeby szybciej wczytać dane z dysku",
+        "żeby GPU osiągnęło temperaturę",
+        "żeby zmniejszyć rozmiar modelu"
+      ],
+      "wyjasnienie": "Na początku gradienty są chaotyczne, a Adam ma mało historii. Kilkaset kroków rosnącego η chroni przed rozbiegnięciem się treningu.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-nn-ekspert-13",
+      "tresc": "Model daje 95% pewności, a trafia w 70% takich przypadków. Jak to poprawić bez ponownego treningu?",
+      "odpowiedzi": [
+        "skalowanie temperaturą dobrane na walidacji"
+      ],
+      "bledne": [
+        "zwiększyć dropout przy predykcji",
+        "usunąć warstwę softmax",
+        "dodać więcej epok treningu"
+      ],
+      "wyjasnienie": "Kalibracja: logity dzieli się przez T > 1 wyznaczone na walidacji. Trafność się nie zmienia, ale pewność zaczyna znaczyć to, co mówi.",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-nn-ekspert-14",
+      "tresc": "Klasyfikator „wilk czy husky” myli się na zdjęciach husky na śniegu. Co się najpewniej stało?",
+      "odpowiedzi": [
+        "model nauczył się tła (śnieg) zamiast zwierzęcia"
+      ],
+      "bledne": [
+        "model ma za mało warstw splotowych",
+        "zdjęcia mają za niską rozdzielczość",
+        "learning rate był za mały"
+      ],
+      "wyjasnienie": "„Uczenie na skróty”: w danych wilki były zwykle na śniegu. Sprawdzaj mapy istotności i różnicuj dane (husky na śniegu, wilki w lesie).",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-nn-ekspert-15",
+      "tresc": "10 klas, strata treningowa spada, a trafność walidacyjna stoi równo na 10%. Gdzie najpewniej jest błąd?",
+      "odpowiedzi": [
+        "w ewaluacji, np. argmax po złym wymiarze"
+      ],
+      "bledne": [
+        "w zbyt małej liczbie epok",
+        "w zbyt dużym learning rate",
+        "w braku augmentacji danych"
+      ],
+      "wyjasnienie": "10% przy 10 klasach to dokładnie zgadywanie. Skoro trening idzie, sprawdź kod oceny: argmax(dim=0) zamiast dim=1, pomieszane etykiety, zły plik wag.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-nn-ekspert-16",
+      "tresc": "Trening z batch size 4 i BatchNorm jest bardzo niestabilny. Co pomoże?",
+      "odpowiedzi": [
+        "LayerNorm albo GroupNorm zamiast BatchNorm"
+      ],
+      "bledne": [
+        "zwiększenie dropout do 0,9",
+        "usunięcie funkcji aktywacji",
+        "wyłączenie walidacji"
+      ],
+      "wyjasnienie": "Średnia i wariancja z 4 przykładów są bardzo zaszumione. LayerNorm/GroupNorm liczą statystyki wewnątrz jednego przykładu.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-nn-ekspert-17",
+      "tresc": "Kontekst rośnie z 4k do 32k tokenów. Ile razy rośnie macierz uwagi w zwykłej implementacji?",
+      "odpowiedzi": [
+        "64 razy"
+      ],
+      "bledne": [
+        "8 razy",
+        "16 razy",
+        "32 razy"
+      ],
+      "wyjasnienie": "(32 / 4)² = 8² = 64. Dlatego długie konteksty wymagają FlashAttention, okien przesuwnych albo innej architektury.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-nn-ekspert-18",
+      "tresc": "Firmowa wiedza zmienia się co tydzień. Co zwykle lepiej: dostrajanie modelu czy RAG?",
+      "odpowiedzi": [
+        "RAG — aktualne dokumenty podawane w prompcie"
+      ],
+      "bledne": [
+        "dostrajanie modelu co tydzień od nowa",
+        "większy model bez żadnych zmian",
+        "wyższa temperatura generowania"
+      ],
+      "wyjasnienie": "RAG aktualizujesz, podmieniając dokumenty w indeksie; widać też źródła odpowiedzi. Dostrajanie lepiej uczy stylu i formatu niż świeżych faktów.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-nn-ekspert-19",
+      "tresc": "Co jest nie tak w tej ocenie modelu?",
+      "odpowiedzi": [
+        "model.eval() jest po pętli, a powinno być przed"
+      ],
+      "bledne": [
+        "torch.no_grad() jest zbędne",
+        "argmax powinien być po dim=0",
+        "brakuje optimizer.step()"
+      ],
+      "wyjasnienie": "Ewaluacja idzie z aktywnym dropoutem — wyniki są losowe i zaniżone. model.eval() trzeba wywołać przed pętlą (i model.train() po niej).",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "correct = 0\nwith torch.no_grad():\n    for x, y in val_loader:\n        pred = model(x).argmax(dim=1)\n        correct += (pred == y).sum().item()\nmodel.eval()\nprint(correct / len(val_loader.dataset))",
+        "kompiluj": false
+      }
+    }
+  ]
+}

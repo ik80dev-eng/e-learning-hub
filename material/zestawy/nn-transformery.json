@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "id": "nn-transformery",
+  "temat": "it-nn",
+  "nazwa": "7 · Transformery i mechanizm uwagi",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-nn-transformery-01",
+      "tresc": "Na czym polega self-attention?",
+      "odpowiedzi": [
+        "każdy token liczy ważoną mieszankę pozostałych"
+      ],
+      "bledne": [
+        "każdy token jest przetwarzany osobno",
+        "sieć czyta zdanie od końca",
+        "tokeny są losowo przestawiane"
+      ],
+      "wyjasnienie": "Dla słowa „był” model sprawdza, które słowa są dla niego ważne, i miesza ich informację wg wag uwagi. [obraz sha256:11a424fca5699086e9ffaf2c05f81596b956d8fbc54b1f4abfad8d3bd3367478.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-transformery-02",
+      "tresc": "Na rysunku: na które słowo najmocniej patrzy token „był”? [obraz sha256:11a424fca5699086e9ffaf2c05f81596b956d8fbc54b1f4abfad8d3bd3367478.svg]",
+      "odpowiedzi": [
+        "Kot"
+      ],
+      "bledne": [
+        "rybę",
+        "zjadł",
+        "bo"
+      ],
+      "wyjasnienie": "Waga 0,58 przy „Kot”: model łączy orzeczenie z podmiotem, mimo że dzielą je 3 słowa.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-transformery-03",
+      "tresc": "Dlaczego górna prawa część mapy uwagi na rysunku jest szara? [obraz sha256:11a424fca5699086e9ffaf2c05f81596b956d8fbc54b1f4abfad8d3bd3367478.svg]",
+      "odpowiedzi": [
+        "maska przyczynowa zakrywa przyszłe tokeny"
+      ],
+      "bledne": [
+        "te słowa są nieistotne dla modelu",
+        "brakuje tam danych treningowych",
+        "to błąd w wizualizacji"
+      ],
+      "wyjasnienie": "Model generujący tekst przewiduje następny token, więc w treningu nie może podglądać przyszłych słów.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-nn-transformery-04",
+      "tresc": "Co oznaczają Q, K i V w uwadze?",
+      "odpowiedzi": [
+        "zapytanie, klucz i wartość"
+      ],
+      "bledne": [
+        "kolejka, klasa i wektor",
+        "jakość, koszt i wariancja",
+        "pytanie, kontekst i wynik"
+      ],
+      "wyjasnienie": "Jak wyszukiwarka: zapytanie (czego szukam) porównuje się z kluczami (co oferuję); wynik to mieszanka wartości (treści).",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-nn-transformery-05",
+      "tresc": "Wynik uwagi to softmax(QKᵀ / √d) · V. Przez ile dzieli się iloczyny przy d = 64?",
+      "odpowiedzi": [
+        "8"
+      ],
+      "bledne": [
+        "64",
+        "4",
+        "32"
+      ],
+      "wyjasnienie": "√64 = 8. Bez dzielenia iloczyny rosną z wymiarem, softmax staje się „ostry” (prawie 0 i 1) i gradienty zanikają.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-nn-transformery-06",
+      "tresc": "Dlaczego transformer potrzebuje kodowania pozycji?",
+      "odpowiedzi": [
+        "bez niego uwaga nie widzi kolejności słów"
+      ],
+      "bledne": [
+        "żeby zmniejszyć liczbę tokenów",
+        "żeby szybciej działać na GPU",
+        "bo słowa mają różną długość"
+      ],
+      "wyjasnienie": "Uwaga traktuje wejście jak zbiór: „pies gryzie kota” = „kot gryzie psa”. Pozycja (np. RoPE) wnosi kolejność.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-nn-transformery-07",
+      "tresc": "d_model = 512, 8 głów uwagi. Ile wymiarów ma każda głowa?",
+      "odpowiedzi": [
+        "64"
+      ],
+      "bledne": [
+        "512",
+        "8",
+        "4096"
+      ],
+      "wyjasnienie": "512 / 8 = 64. Każda głowa może śledzić inny rodzaj zależności (składnia, odniesienia, pozycja).",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-transformery-08",
+      "tresc": "Kontekst rośnie z 1 000 do 4 000 tokenów. Ile razy rośnie macierz uwagi?",
+      "odpowiedzi": [
+        "16 razy"
+      ],
+      "bledne": [
+        "4 razy",
+        "2 razy",
+        "8 razy"
+      ],
+      "wyjasnienie": "Macierz uwagi ma n × n pól: (4 000 / 1 000)² = 16. Stąd koszt długiego kontekstu.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-nn-transformery-09",
+      "tresc": "Co przechowuje KV cache przy generowaniu tekstu?",
+      "odpowiedzi": [
+        "klucze i wartości poprzednich tokenów"
+      ],
+      "bledne": [
+        "gotowe odpowiedzi na częste pytania",
+        "kopię wag modelu na dysku",
+        "historię rozmów użytkownika"
+      ],
+      "wyjasnienie": "Każdy nowy token liczy tylko swoje Q, K, V, a K i V poprzednich bierze z pamięci. Bez cache każde słowo przeliczałoby cały tekst.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-nn-transformery-10",
+      "tresc": "Co robi warstwa feed-forward w bloku transformera (rysunek)? [obraz sha256:293c177cada0814c1abef7ea10b797abeba1523b9a3fb2f0de67ee0bddeb6144.svg]",
+      "odpowiedzi": [
+        "przetwarza każdy token osobno małą siecią MLP"
+      ],
+      "bledne": [
+        "łączy informację między tokenami",
+        "zamienia tokeny na litery",
+        "losuje kolejność tokenów"
+      ],
+      "wyjasnienie": "Uwaga miesza informację między tokenami, FFN „przemyśla” każdy token z osobna. Zwykle rozszerza 512 → 2048 → 512.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-transformery-11",
+      "tresc": "Po co w bloku transformera połączenia rezydualne (skróty na rysunku)? [obraz sha256:293c177cada0814c1abef7ea10b797abeba1523b9a3fb2f0de67ee0bddeb6144.svg]",
+      "odpowiedzi": [
+        "żeby gradient płynął przez dziesiątki bloków"
+      ],
+      "bledne": [
+        "żeby pominąć tokeny bez znaczenia",
+        "żeby zmniejszyć słownik modelu",
+        "żeby wyłączyć uwagę na starcie"
+      ],
+      "wyjasnienie": "Jak w ResNecie: x + podwarstwa(x). Bez skrótów głębokie transformery praktycznie się nie trenują.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-nn-transformery-12",
+      "tresc": "GPT jest modelem typu…",
+      "odpowiedzi": [
+        "decoder-only"
+      ],
+      "bledne": [
+        "encoder-only",
+        "tylko RNN",
+        "konwolucyjnego"
+      ],
+      "wyjasnienie": "GPT przewiduje następny token z maską przyczynową. BERT to encoder-only (widzi zdanie w obie strony, dobry do klasyfikacji).",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-nn-transformery-13",
+      "tresc": "Na jakim zadaniu uczy się wstępnie model typu GPT?",
+      "odpowiedzi": [
+        "przewidywania następnego tokena"
+      ],
+      "bledne": [
+        "tłumaczenia z angielskiego",
+        "klasyfikacji zdjęć kotów",
+        "odpowiadania tak lub nie"
+      ],
+      "wyjasnienie": "Z ogromnego tekstu: „Ala ma” → „kota”. Z tej prostej gry wyłaniają się gramatyka, wiedza i rozumowanie.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-transformery-14",
+      "tresc": "Jak temperatura T zmienia rozkład przy generowaniu?",
+      "odpowiedzi": [
+        "dzieli logity przez T: mała T wyostrza rozkład"
+      ],
+      "bledne": [
+        "mnoży liczbę warstw przez T",
+        "zmienia T tokenów na początku",
+        "dodaje T do każdej wagi"
+      ],
+      "wyjasnienie": "softmax(logity / T). T → 0: prawie zawsze najbardziej prawdopodobny token. T > 1: bardziej losowo i „twórczo”.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-transformery-15",
+      "tresc": "Na czym polega próbkowanie top-p (nucleus) z p = 0,9?",
+      "odpowiedzi": [
+        "losuje z najmniejszego zbioru tokenów o łącznym p ≥ 0,9"
+      ],
+      "bledne": [
+        "zawsze wybiera 90 najlepszych tokenów",
+        "odrzuca 90% najmniej znanych słów",
+        "losuje token z prawdopodobieństwem 0,9"
+      ],
+      "wyjasnienie": "Gdy model jest pewny, zbiór ma 1–2 tokeny; gdy niepewny — wiele. Odcina się „ogon” absurdalnych tokenów.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-nn-transformery-16",
+      "tresc": "Jaki kształt ma wynik attention w tym kodzie?",
+      "odpowiedzi": [
+        "(1, 4, 8)"
+      ],
+      "bledne": [
+        "(1, 4, 4)",
+        "(4, 8, 8)",
+        "(1, 8, 8)"
+      ],
+      "wyjasnienie": "Wagi uwagi mają (1, 4, 4) — każdy z 4 tokenów patrzy na 4. Mnożymy przez V (1, 4, 8) → (1, 4, 8): każdy token dostaje nowy wektor 8 liczb.",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import torch, torch.nn.functional as F\nQ = K = V = torch.randn(1, 4, 8)      # paczka, tokeny, wymiar\nwagi = F.softmax(Q @ K.transpose(-2, -1) / 8 ** 0.5, dim=-1)\nwynik = wagi @ V\nprint(wynik.shape)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-transformery-17",
+      "tresc": "Co daje FlashAttention?",
+      "odpowiedzi": [
+        "ten sam wynik uwagi przy dużo mniejszym zużyciu pamięci"
+      ],
+      "bledne": [
+        "przybliżoną uwagę o niższej jakości",
+        "uwagę liczoną tylko dla co drugiego tokena",
+        "uwagę bez macierzy Q, K i V"
+      ],
+      "wyjasnienie": "Liczy uwagę kafelkami w szybkiej pamięci GPU, nie zapisując całej macierzy n × n. Wynik dokładny, tylko szybciej i taniej.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-nn-transformery-18",
+      "tresc": "Jak tokenizer BPE dzieli rzadkie słowo „nieprzemakalny”?",
+      "odpowiedzi": [
+        "na częste kawałki, np. „nie”, „prze”, „makal”, „ny”"
+      ],
+      "bledne": [
+        "zawsze na pojedyncze litery: „n”, „i”, „e”…",
+        "zastępuje całe słowo jednym tokenem „nieznane”",
+        "odrzuca je z tekstu, bo nie ma go w słowniku"
+      ],
+      "wyjasnienie": "BPE łączy najczęstsze pary znaków w tokeny. Nowe słowa składa z kawałków, więc nie ma „słów nieznanych”.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-nn-transformery-19",
+      "tresc": "Model ma okno 8 000 tokenów, a dokument 50 000. Co zwykle się robi przy pytaniach o dokument?",
+      "odpowiedzi": [
+        "dzieli się go na fragmenty i podaje najtrafniejsze (RAG)"
+      ],
+      "bledne": [
+        "obcina się dokument do pierwszej strony",
+        "zwiększa się temperaturę modelu",
+        "trenuje się model od zera"
+      ],
+      "wyjasnienie": "Fragmenty indeksuje się wektorami (embeddingi); przy pytaniu wyszukuje kilka najbliższych i wkleja do promptu.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-nn-transformery-20",
+      "tresc": "Model z uwagą przyczynową ma przewidzieć token nr 5. Które tokeny może „widzieć”?",
+      "odpowiedzi": [
+        "tokeny 1–4"
+      ],
+      "bledne": [
+        "tokeny 1–10",
+        "tylko token 4",
+        "tokeny 5–10"
+      ],
+      "wyjasnienie": "Tylko przeszłość. Dzięki masce jeden przebieg treningowy uczy jednocześnie przewidywania każdej pozycji w zdaniu.",
+      "trudnosc": 60
+    }
+  ]
+}

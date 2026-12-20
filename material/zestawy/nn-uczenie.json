@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "id": "nn-uczenie",
+  "temat": "it-nn",
+  "nazwa": "2 · Jak sieć się uczy",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-nn-uczenie-01",
+      "tresc": "Co mierzy funkcja straty (loss)?",
+      "odpowiedzi": [
+        "jak bardzo odpowiedzi sieci różnią się od poprawnych"
+      ],
+      "bledne": [
+        "ile pamięci karty graficznej zajmuje model",
+        "jak długo trwa jedna epoka uczenia sieci",
+        "ile warstw i neuronów ma cała sieć"
+      ],
+      "wyjasnienie": "Strata to „ocena za błąd”: 0 = idealnie. Uczenie polega na jej zmniejszaniu.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-nn-uczenie-02",
+      "tresc": "Sieć przewidziała 3, poprawna odpowiedź to 5. Ile wynosi błąd kwadratowy?",
+      "odpowiedzi": [
+        "4"
+      ],
+      "bledne": [
+        "2",
+        "−2",
+        "8"
+      ],
+      "wyjasnienie": "(3 − 5)² = (−2)² = 4. Kwadrat usuwa znak i mocniej karze duże błędy.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-nn-uczenie-03",
+      "tresc": "Błędy dwóch przykładów to 1 i −3. Ile wynosi MSE?",
+      "odpowiedzi": [
+        "5"
+      ],
+      "bledne": [
+        "2",
+        "4",
+        "−1"
+      ],
+      "wyjasnienie": "MSE = średnia kwadratów: (1² + (−3)²) / 2 = (1 + 9) / 2 = 5.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-nn-uczenie-04",
+      "tresc": "Którą stratę stosuje się zwykle przy klasyfikacji?",
+      "odpowiedzi": [
+        "entropię krzyżową"
+      ],
+      "bledne": [
+        "błąd średniokwadratowy",
+        "odległość Hamminga",
+        "wartość bezwzględną wag"
+      ],
+      "wyjasnienie": "Entropia krzyżowa = −ln(prawdopodobieństwo poprawnej klasy). Mocno karze pewne, złe odpowiedzi.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-nn-uczenie-05",
+      "tresc": "Sieć daje poprawnej klasie prawdopodobieństwo 1. Ile wynosi entropia krzyżowa?",
+      "odpowiedzi": [
+        "0"
+      ],
+      "bledne": [
+        "1",
+        "nieskończoność",
+        "0,5"
+      ],
+      "wyjasnienie": "−ln(1) = 0: pełna pewność i trafienie — brak kary. Przy 0,5: −ln(0,5) ≈ 0,69; przy 0,01: ≈ 4,6.",
+      "trudnosc": 28
+    },
+    {
+      "id": "it-nn-uczenie-06",
+      "tresc": "Co pokazuje gradient straty względem wagi?",
+      "odpowiedzi": [
+        "w którą stronę i jak mocno strata rośnie"
+      ],
+      "bledne": [
+        "ile razy waga była zmieniana",
+        "jaką wartość ma waga po uczeniu",
+        "czy dane są poprawne"
+      ],
+      "wyjasnienie": "Gradient to nachylenie. Idziemy w przeciwną stronę, żeby strata malała. [obraz sha256:ef0998985965e7c77965b53856dcb7350b17b8d2d27a01f9d9297c104d9ff9f6.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-nn-uczenie-07",
+      "tresc": "W = 3, gradient = 4, współczynnik uczenia η = 0,1. Ile wynosi waga po kroku spadku gradientu? [obraz sha256:ef0998985965e7c77965b53856dcb7350b17b8d2d27a01f9d9297c104d9ff9f6.svg]",
+      "odpowiedzi": [
+        "2,6"
+      ],
+      "bledne": [
+        "3,4",
+        "2,9",
+        "−1"
+      ],
+      "wyjasnienie": "w_nowe = w − η · gradient = 3 − 0,1 · 4 = 3 − 0,4 = 2,6.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-nn-uczenie-08",
+      "tresc": "Gradient wagi jest ujemny. Co zrobi spadek gradientu z tą wagą?",
+      "odpowiedzi": [
+        "zwiększy ją"
+      ],
+      "bledne": [
+        "zmniejszy ją",
+        "wyzeruje ją",
+        "zostawi bez zmian"
+      ],
+      "wyjasnienie": "w − η·(ujemna liczba) = w + coś. Ujemny gradient znaczy: zwiększenie wagi zmniejszy stratę.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-nn-uczenie-09",
+      "tresc": "Co się dzieje przy za dużym współczynniku uczenia? [obraz sha256:2b45fd7d83d58570affaabac0a0535201fe2d276d770d1612bb04fcd26127ecd.svg]",
+      "odpowiedzi": [
+        "kroki przeskakują minimum i strata rośnie"
+      ],
+      "bledne": [
+        "sieć uczy się poprawnie, ale wolno",
+        "zmniejsza się liczba wag",
+        "model przestaje używać danych"
+      ],
+      "wyjasnienie": "Kulka „przeskakuje” dolinę i ląduje coraz wyżej. Objaw: strata skacze albo rośnie do NaN.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-nn-uczenie-10",
+      "tresc": "Co się dzieje przy bardzo małym współczynniku uczenia? [obraz sha256:2b45fd7d83d58570affaabac0a0535201fe2d276d770d1612bb04fcd26127ecd.svg]",
+      "odpowiedzi": [
+        "uczenie trwa bardzo długo"
+      ],
+      "bledne": [
+        "strata natychmiast rośnie",
+        "wagi zamieniają się na zera",
+        "model zapamiętuje dane testowe"
+      ],
+      "wyjasnienie": "Kroki są tak drobne, że dojście do minimum zabiera tysiące epok — albo utyka na płaskim fragmencie.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-nn-uczenie-11",
+      "tresc": "Czym jest epoka?",
+      "odpowiedzi": [
+        "jednym przejściem przez cały zbiór treningowy"
+      ],
+      "bledne": [
+        "jednym krokiem zmiany wszystkich wag",
+        "jedną warstwą sieci od wejścia do wyjścia",
+        "jednym przykładem danych z etykietą"
+      ],
+      "wyjasnienie": "Przy 10 000 przykładów jedna epoka = model „zobaczył” każdy z nich raz.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-nn-uczenie-12",
+      "tresc": "10 000 przykładów, batch = 100. Ile kroków aktualizacji wag w jednej epoce?",
+      "odpowiedzi": [
+        "100"
+      ],
+      "bledne": [
+        "10 000",
+        "1 000 000",
+        "1"
+      ],
+      "wyjasnienie": "10 000 / 100 = 100 paczek, po każdej jeden krok optymalizatora.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-nn-uczenie-13",
+      "tresc": "Czym jest mini-batch?",
+      "odpowiedzi": [
+        "małą paczką przykładów na jeden krok"
+      ],
+      "bledne": [
+        "całym zbiorem danych naraz",
+        "pojedynczą warstwą sieci",
+        "zbiorem testowym"
+      ],
+      "wyjasnienie": "Kompromis: gradient z np. 32 przykładów jest dość dokładny, a liczy się szybko na GPU.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-nn-uczenie-14",
+      "tresc": "Skąd „stochastyczny” w nazwie SGD?",
+      "odpowiedzi": [
+        "gradient liczy się z losowej paczki danych"
+      ],
+      "bledne": [
+        "wagi startowe są zerami",
+        "sieć ma losową liczbę warstw",
+        "wynik zawsze jest losowy"
+      ],
+      "wyjasnienie": "Paczki są losowane, więc gradient jest „zaszumiony” — ale tańszy i często pomaga wyjść z płytkich dołków.",
+      "trudnosc": 28
+    },
+    {
+      "id": "it-nn-uczenie-15",
+      "tresc": "Do czego służy zbiór walidacyjny?",
+      "odpowiedzi": [
+        "do strojenia ustawień i wyboru najlepszego modelu"
+      ],
+      "bledne": [
+        "do liczenia gradientów",
+        "do końcowej, jednorazowej oceny",
+        "do zwiększenia danych treningowych"
+      ],
+      "wyjasnienie": "Na walidacji porównujemy warianty (η, liczba warstw, epoka). Test zostawiamy na sam koniec.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-nn-uczenie-16",
+      "tresc": "Dlaczego zbioru testowego używamy tylko raz, na końcu?",
+      "odpowiedzi": [
+        "inaczej dopasujemy model do testu i ocena skłamie"
+      ],
+      "bledne": [
+        "bo test jest za duży do wielokrotnego liczenia",
+        "bo test nie ma poprawnych odpowiedzi",
+        "bo test psuje wagi modelu"
+      ],
+      "wyjasnienie": "Każda decyzja podjęta „pod test” przecieka do modelu. Wynik przestaje mówić, jak model zadziała na nowych danych.",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-nn-uczenie-17",
+      "tresc": "Co oznacza „uczenie nadzorowane”?",
+      "odpowiedzi": [
+        "uczenie na przykładach z poprawnymi odpowiedziami"
+      ],
+      "bledne": [
+        "uczenie pod okiem administratora",
+        "uczenie bez żadnych danych",
+        "uczenie tylko na obrazkach"
+      ],
+      "wyjasnienie": "Para (wejście, etykieta): zdjęcie → „kot”. Sieć porównuje swoją odpowiedź z etykietą.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-nn-uczenie-18",
+      "tresc": "Jak wygląda jeden krok uczenia sieci?",
+      "odpowiedzi": [
+        "przód → strata → gradienty → zmiana wag"
+      ],
+      "bledne": [
+        "zmiana wag → przód → test → strata",
+        "strata → test → przód → zapis",
+        "losowanie wag → przód → koniec"
+      ],
+      "wyjasnienie": "Forward liczy odpowiedź, strata mówi, jak źle, backpropagation liczy gradienty, optymalizator przesuwa wagi.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-nn-uczenie-19",
+      "tresc": "Strata treningowa przez 20 epok stoi w miejscu na wysokim poziomie. Co sprawdzić najpierw?",
+      "odpowiedzi": [
+        "czy model nauczy się na pamięć jednej paczki"
+      ],
+      "bledne": [
+        "czy zbiór testowy jest duży",
+        "czy sieć ma za mało epok",
+        "czy wykres ma dobrą skalę"
+      ],
+      "wyjasnienie": "Test „przeucz jedną paczkę”: jeśli nawet 32 przykładów nie zapamięta, to błąd w kodzie (zła strata, brak kroku optymalizatora, złe etykiety).",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-nn-uczenie-20",
+      "tresc": "Co robi ten kod?",
+      "odpowiedzi": [
+        "jeden krok spadku gradientu"
+      ],
+      "bledne": [
+        "liczy stratę walidacyjną",
+        "losuje nowe wagi",
+        "zapisuje model na dysk"
+      ],
+      "wyjasnienie": "Pochodna (w·x − y)² po w to 2(w·x − y)·x = 2 · (6 − 4) · 2 = 8. Krok: w = 3 − 0,1 · 8 = 2,2.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "x, y = 2.0, 4.0\nw, lr = 3.0, 0.1\npred = w * x                # 6.0\ngrad = 2 * (pred - y) * x   # pochodna (w*x - y)**2 po w\nw = w - lr * grad",
+        "kompiluj": false
+      }
+    }
+  ]
+}

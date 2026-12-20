@@ -1,0 +1,280 @@
+{
+  "format": 1,
+  "id": "nn-trening",
+  "temat": "it-nn",
+  "nazwa": "4 · Trening w praktyce",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-nn-trening-01",
+      "tresc": "Co to jest przeuczenie (overfitting)?",
+      "odpowiedzi": [
+        "model zapamiętuje trening i słabo działa na nowych danych"
+      ],
+      "bledne": [
+        "model uczy się za wolno i nie zdąży w czasie",
+        "model ma za mało wag, żeby opisać dane",
+        "model działa poprawnie tylko na karcie GPU"
+      ],
+      "wyjasnienie": "Jak uczeń, który wykuł odpowiedzi do testu z zeszłego roku — nowe pytania go zaskakują. [obraz sha256:4eb74d559652b2414c4b9878ca76fdd49a1fe297cd468788ed385b71ddb2ec7d.svg]",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-nn-trening-02",
+      "tresc": "Trafność: trening 99%, walidacja 61%. Co to najpewniej jest?",
+      "odpowiedzi": [
+        "przeuczenie"
+      ],
+      "bledne": [
+        "niedouczenie",
+        "za mały learning rate",
+        "dobry, gotowy model"
+      ],
+      "wyjasnienie": "Duża przepaść między treningiem a walidacją = model nauczył się szczegółów treningu, a nie ogólnych reguł.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-nn-trening-03",
+      "tresc": "Trafność: trening 55%, walidacja 54%. Co to najpewniej jest?",
+      "odpowiedzi": [
+        "niedouczenie"
+      ],
+      "bledne": [
+        "przeuczenie",
+        "wyciek danych",
+        "idealny model"
+      ],
+      "wyjasnienie": "Obie słabe i podobne: model jest za prosty, uczony za krótko albo z za mocną regularyzacją.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-nn-trening-04",
+      "tresc": "Co robi early stopping? [obraz sha256:4eb74d559652b2414c4b9878ca76fdd49a1fe297cd468788ed385b71ddb2ec7d.svg]",
+      "odpowiedzi": [
+        "kończy trening, gdy strata walidacyjna przestaje spadać"
+      ],
+      "bledne": [
+        "zatrzymuje trening po pierwszej epoce",
+        "wyłącza połowę warstw",
+        "zmniejsza zbiór treningowy"
+      ],
+      "wyjasnienie": "Zapisujemy model z najlepszą walidacją; gdy przez np. 5 epok nie ma poprawy — koniec.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-nn-trening-05",
+      "tresc": "Jak działa dropout w czasie treningu? [obraz sha256:120539e598d2a6171d99ae8d2dae7ea538c16086d37f382f47b362b114deac28.svg]",
+      "odpowiedzi": [
+        "losowo wyłącza część neuronów w każdym kroku"
+      ],
+      "bledne": [
+        "usuwa najsłabsze neurony na stałe",
+        "zeruje gradienty co drugi krok",
+        "zmniejsza liczbę danych o połowę"
+      ],
+      "wyjasnienie": "Sieć nie może polegać na jednym neuronie — uczy się kilku dróg do odpowiedzi. Działa jak zespół wielu mniejszych sieci.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-nn-trening-06",
+      "tresc": "Czy dropout działa podczas predykcji (w PyTorch po model.eval())?",
+      "odpowiedzi": [
+        "nie — działają wszystkie neurony"
+      ],
+      "bledne": [
+        "tak — tak samo jak w treningu",
+        "tak — wyłącza wtedy 90% neuronów",
+        "nie — wyłącza całą warstwę"
+      ],
+      "wyjasnienie": "W trybie eval dropout jest wyłączony. Zapomniane model.eval() daje losowe, gorsze wyniki przy każdym uruchomieniu.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-nn-trening-07",
+      "tresc": "Dropout p = 0,5 (inverted dropout). Przez ile mnoży się aktywne wartości w treningu?",
+      "odpowiedzi": [
+        "2"
+      ],
+      "bledne": [
+        "0,5",
+        "1",
+        "4"
+      ],
+      "wyjasnienie": "1 / (1 − p) = 1 / 0,5 = 2 — dzięki temu średnia wartość jest taka sama jak bez dropoutu i przy predykcji nic nie trzeba skalować.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-trening-08",
+      "tresc": "Co robi regularyzacja L2 (weight decay)?",
+      "odpowiedzi": [
+        "karze duże wagi, dodając ich kwadraty do straty"
+      ],
+      "bledne": [
+        "usuwa wagi mniejsze niż 0,01",
+        "podwaja wagi co epokę",
+        "zamienia wagi na liczby całkowite"
+      ],
+      "wyjasnienie": "Strata + λ·Σw². Małe wagi = gładsza funkcja = mniejsze przeuczenie.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-trening-09",
+      "tresc": "Czym jest augmentacja danych dla zdjęć?",
+      "odpowiedzi": [
+        "tworzeniem wariantów zdjęć: obroty, przycięcia, jasność"
+      ],
+      "bledne": [
+        "usuwaniem rozmazanych i ciemnych zdjęć ze zbioru",
+        "zwiększaniem rozdzielczości wszystkich zdjęć do 4K",
+        "kompresją zdjęć do JPEG, żeby zajmowały mniej"
+      ],
+      "wyjasnienie": "Kot obrócony o 10° to dalej kot. Model widzi więcej różnorodnych przykładów za darmo.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-nn-trening-10",
+      "tresc": "Na czym polega batch normalization?",
+      "odpowiedzi": [
+        "normalizuje wartości w warstwie po statystykach paczki"
+      ],
+      "bledne": [
+        "sortuje przykłady w paczce od najłatwiejszych",
+        "ustala jedną, stałą wielkość paczki danych",
+        "usuwa z treningu paczki z błędnymi etykietami"
+      ],
+      "wyjasnienie": "Każda cecha w paczce dostaje średnią 0 i wariancję 1 (plus uczone skalowanie). Trening jest stabilniejszy i szybszy.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-trening-11",
+      "tresc": "Co dodaje optymalizator z momentum względem zwykłego SGD?",
+      "odpowiedzi": [
+        "pamięć poprzednich kroków, jak rozpęd kulki"
+      ],
+      "bledne": [
+        "losowe skoki wag",
+        "osobną sieć do liczenia gradientu",
+        "zatrzymanie po każdej epoce"
+      ],
+      "wyjasnienie": "Krok = część poprzedniego kroku + nowy gradient. W wąskich dolinach mniej „zygzakuje”, a na płaskim przyspiesza.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-trening-12",
+      "tresc": "Czym wyróżnia się optymalizator Adam?",
+      "odpowiedzi": [
+        "każda waga ma własny, dopasowany krok"
+      ],
+      "bledne": [
+        "działa bez liczenia gradientów",
+        "używa tylko jednego przykładu",
+        "nie ma współczynnika uczenia"
+      ],
+      "wyjasnienie": "Adam łączy momentum z pamięcią wielkości gradientów każdej wagi. Dobry domyślny wybór, np. η = 0,001.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-nn-trening-13",
+      "tresc": "Po co harmonogram learning rate (np. cosinusowy spadek)?",
+      "odpowiedzi": [
+        "duże kroki na początku, drobne przy końcu"
+      ],
+      "bledne": [
+        "żeby wagi rosły z każdą epoką",
+        "żeby co epokę zmieniać dane",
+        "żeby wyłączyć walidację"
+      ],
+      "wyjasnienie": "Na starcie szybko schodzimy w dół, potem drobne kroki pozwalają „osiąść” w dobrym minimum.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-trening-14",
+      "tresc": "Klasyfikator wykrywa rzadką chorobę: 99% przypadków to „zdrowy”. Trafność 99%. Co jest podejrzane?",
+      "odpowiedzi": [
+        "model może zawsze mówić „zdrowy”"
+      ],
+      "bledne": [
+        "trafność 99% to dowód jakości",
+        "model jest za duży do tych danych",
+        "zbiór testowy jest za mały"
+      ],
+      "wyjasnienie": "Przy niezbalansowanych klasach patrz na precyzję, czułość (recall) i F1 dla klasy rzadkiej, nie samą trafność.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-nn-trening-15",
+      "tresc": "Z 100 chorych model wykrył 80. Ile wynosi czułość (recall)?",
+      "odpowiedzi": [
+        "80%"
+      ],
+      "bledne": [
+        "20%",
+        "100%",
+        "8%"
+      ],
+      "wyjasnienie": "Recall = trafione pozytywne / wszystkie pozytywne = 80 / 100. Mówi, ilu chorych nie przegapiamy.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-trening-16",
+      "tresc": "Model oznaczył 50 osób jako chore, chorych było wśród nich 40. Ile wynosi precyzja?",
+      "odpowiedzi": [
+        "80%"
+      ],
+      "bledne": [
+        "40%",
+        "50%",
+        "90%"
+      ],
+      "wyjasnienie": "Precyzja = trafne alarmy / wszystkie alarmy = 40 / 50 = 0,8. Mówi, ile alarmów jest prawdziwych.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-trening-17",
+      "tresc": "Strata walidacyjna jest niższa od treningowej. Jaki jest częsty, niewinny powód?",
+      "odpowiedzi": [
+        "dropout i augmentacja działają tylko w treningu"
+      ],
+      "bledne": [
+        "model na pewno ma błąd w kodzie",
+        "walidacja jest częścią treningu",
+        "learning rate jest ujemny"
+      ],
+      "wyjasnienie": "W treningu sieć ma „utrudnienia”, a na walidacji działa pełna. Podejrzane dopiero, gdy różnica jest duża — wtedy szukaj wycieku danych.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-nn-trening-18",
+      "tresc": "Normalizacja danych: średnią i odchylenie liczysz…",
+      "odpowiedzi": [
+        "tylko na zbiorze treningowym"
+      ],
+      "bledne": [
+        "na wszystkich danych naraz",
+        "osobno na zbiorze testowym",
+        "tylko na zbiorze walidacyjnym"
+      ],
+      "wyjasnienie": "Statystyki z całości przemycają do treningu informację o teście (wyciek). Te same liczby z treningu stosujesz potem do walidacji i testu.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-trening-19",
+      "tresc": "Co jest błędem w tej pętli treningowej?",
+      "odpowiedzi": [
+        "brak optimizer.zero_grad()"
+      ],
+      "bledne": [
+        "brak loss.backward()",
+        "zła kolejność warstw",
+        "brak model.eval()"
+      ],
+      "wyjasnienie": "PyTorch domyślnie sumuje gradienty. Bez zerowania każdy krok używa sumy gradientów z wszystkich poprzednich — trening się rozjeżdża.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "for x, y in loader:\n    pred = model(x)\n    loss = loss_fn(pred, y)\n    loss.backward()\n    optimizer.step()",
+        "kompiluj": false
+      }
+    }
+  ]
+}

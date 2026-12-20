@@ -1,0 +1,299 @@
+{
+  "format": 1,
+  "id": "nn-podstawy",
+  "temat": "it-nn",
+  "nazwa": "1 · Neuron i warstwy",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-nn-podstawy-01",
+      "tresc": "Z czego liczy wynik pojedynczy sztuczny neuron?",
+      "odpowiedzi": [
+        "z ważonej sumy wejść, biasu i funkcji aktywacji"
+      ],
+      "bledne": [
+        "z losowo wybranej jednej wagi i biasu",
+        "z największego wejścia pomnożonego przez 2",
+        "z liczby warstw i neuronów w całej sieci"
+      ],
+      "wyjasnienie": "Każde wejście mnoży przez swoją wagę, dodaje bias i przepuszcza wynik przez funkcję aktywacji. [obraz sha256:3dd7b2af9bef3221fab88a1498ca21f5d63c019bf441729a90501d7bfd5a00f0.svg]",
+      "trudnosc": 5
+    },
+    {
+      "id": "it-nn-podstawy-02",
+      "tresc": "Policz z = w·x + b dla neuronu z rysunku (przed aktywacją). [obraz sha256:3dd7b2af9bef3221fab88a1498ca21f5d63c019bf441729a90501d7bfd5a00f0.svg]",
+      "odpowiedzi": [
+        "3,5"
+      ],
+      "bledne": [
+        "4",
+        "3",
+        "5,5"
+      ],
+      "wyjasnienie": "2·0,5 = 1; 1·(−1) = −1; 3·1 = 3. Suma 1 − 1 + 3 = 3, plus bias 0,5 → 3,5.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-nn-podstawy-03",
+      "tresc": "Do czego służy bias (wyraz wolny) w neuronie?",
+      "odpowiedzi": [
+        "przesuwa próg, od którego neuron się aktywuje"
+      ],
+      "bledne": [
+        "mnoży wszystkie wejścia przez dwa",
+        "zapamiętuje poprzednią odpowiedź",
+        "wybiera najlepszą funkcję aktywacji"
+      ],
+      "wyjasnienie": "Jak b w prostej y = a·x + b: bez biasu prosta musi przechodzić przez zero. Bias pozwala neuronowi „włączyć się” przy innym progu.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-nn-podstawy-04",
+      "tresc": "Ile wynosi ReLU(−2)?",
+      "odpowiedzi": [
+        "0"
+      ],
+      "bledne": [
+        "−2",
+        "2",
+        "1"
+      ],
+      "wyjasnienie": "ReLU(x) = max(0, x): ujemne zamienia na 0, dodatnie przepuszcza bez zmian. [obraz sha256:afd8c0a45c4a707b3a84803ae19411e7e5e691660288f2aefb0b8c8bc1d555fa.svg]",
+      "trudnosc": 6
+    },
+    {
+      "id": "it-nn-podstawy-05",
+      "tresc": "Ile wynosi sigmoid(0)?",
+      "odpowiedzi": [
+        "0,5"
+      ],
+      "bledne": [
+        "0",
+        "1",
+        "−1"
+      ],
+      "wyjasnienie": "sigmoid(x) = 1 / (1 + e^(−x)); dla x = 0: 1 / (1 + 1) = 0,5. Środek przedziału 0…1. [obraz sha256:afd8c0a45c4a707b3a84803ae19411e7e5e691660288f2aefb0b8c8bc1d555fa.svg]",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-nn-podstawy-06",
+      "tresc": "Jaki zakres wartości daje funkcja tanh? [obraz sha256:afd8c0a45c4a707b3a84803ae19411e7e5e691660288f2aefb0b8c8bc1d555fa.svg]",
+      "odpowiedzi": [
+        "od −1 do 1"
+      ],
+      "bledne": [
+        "od 0 do 1",
+        "od 0 do nieskończoności",
+        "tylko 0 albo 1"
+      ],
+      "wyjasnienie": "tanh to „rozciągnięty” sigmoid: tanh(0) = 0, duże dodatnie → blisko 1, duże ujemne → blisko −1.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-nn-podstawy-07",
+      "tresc": "Po co w sieci funkcje aktywacji (nieliniowe)?",
+      "odpowiedzi": [
+        "bez nich wiele warstw działa jak jedna liniowa"
+      ],
+      "bledne": [
+        "żeby sieć działała szybciej na CPU",
+        "żeby wagi zawsze były dodatnie",
+        "żeby zmniejszyć liczbę wejść"
+      ],
+      "wyjasnienie": "Złożenie funkcji liniowych jest liniowe: W₂(W₁x) = (W₂W₁)x. Dopiero nieliniowość pozwala uczyć się krzywych granic i złożonych wzorców.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-nn-podstawy-08",
+      "tresc": "Która warstwa sieci przyjmuje surowe dane (np. piksele)? [obraz sha256:81cc69dbbd5e382769d1803decd51b60cb6287f3c5c929780da10a370bb5fd6a.svg]",
+      "odpowiedzi": [
+        "wejściowa"
+      ],
+      "bledne": [
+        "ukryta",
+        "wyjściowa",
+        "rezydualna"
+      ],
+      "wyjasnienie": "Wejściowa niczego nie liczy — podaje dane dalej. Ukryte uczą się cech, wyjściowa daje wynik.",
+      "trudnosc": 5
+    },
+    {
+      "id": "it-nn-podstawy-09",
+      "tresc": "Co znaczy, że warstwa jest „w pełni połączona” (dense)?",
+      "odpowiedzi": [
+        "każdy neuron łączy się z każdym z poprzedniej"
+      ],
+      "bledne": [
+        "neurony łączą się tylko z sąsiadami",
+        "warstwa ma dokładnie 100 neuronów",
+        "wagi są wspólne dla całej warstwy"
+      ],
+      "wyjasnienie": "Stąd dużo wag: 3 wejścia × 4 neurony = 12 połączeń, każde z własną wagą. [obraz sha256:81cc69dbbd5e382769d1803decd51b60cb6287f3c5c929780da10a370bb5fd6a.svg]",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-nn-podstawy-10",
+      "tresc": "Ile parametrów (wag i biasów) ma warstwa dense z 3 wejściami i 4 neuronami?",
+      "odpowiedzi": [
+        "16"
+      ],
+      "bledne": [
+        "12",
+        "7",
+        "4"
+      ],
+      "wyjasnienie": "Wagi: 3 × 4 = 12; biasy: po jednym na neuron = 4. Razem 16.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-nn-podstawy-11",
+      "tresc": "Ile parametrów ma cała sieć 3 → 4 → 4 → 2 z rysunku? [obraz sha256:81cc69dbbd5e382769d1803decd51b60cb6287f3c5c929780da10a370bb5fd6a.svg]",
+      "odpowiedzi": [
+        "46"
+      ],
+      "bledne": [
+        "26",
+        "40",
+        "32"
+      ],
+      "wyjasnienie": "3·4 + 4 = 16; 4·4 + 4 = 20; 4·2 + 2 = 10. Razem 16 + 20 + 10 = 46.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-nn-podstawy-12",
+      "tresc": "Czym są wagi sieci neuronowej?",
+      "odpowiedzi": [
+        "liczbami, które sieć dobiera w czasie uczenia"
+      ],
+      "bledne": [
+        "stałymi wpisanymi przez programistę",
+        "rozmiarem plików z danymi",
+        "liczbą neuronów w warstwie"
+      ],
+      "wyjasnienie": "Uczenie = szukanie takich wag, żeby odpowiedzi sieci były jak najbliższe poprawnym.",
+      "trudnosc": 6
+    },
+    {
+      "id": "it-nn-podstawy-13",
+      "tresc": "Co oznacza „głęboka” w nazwie „głębokie uczenie”?",
+      "odpowiedzi": [
+        "sieć ma wiele warstw ukrytych"
+      ],
+      "bledne": [
+        "sieć działa bardzo powoli",
+        "dane mają wiele kolumn",
+        "model jest tajny i zamknięty"
+      ],
+      "wyjasnienie": "Głębokość = liczba warstw. Kolejne warstwy budują coraz bardziej złożone cechy: krawędzie → kształty → obiekty.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-nn-podstawy-14",
+      "tresc": "Jaką funkcję aktywacji zwykle ma wyjście klasyfikatora wielu klas?",
+      "odpowiedzi": [
+        "softmax"
+      ],
+      "bledne": [
+        "ReLU",
+        "funkcję liniową",
+        "tanh"
+      ],
+      "wyjasnienie": "Softmax zamienia liczby na prawdopodobieństwa, które sumują się do 1 — np. kot 0,7, pies 0,2, ptak 0,1.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-nn-podstawy-15",
+      "tresc": "Ile wynosi suma wyjść warstwy softmax?",
+      "odpowiedzi": [
+        "zawsze 1"
+      ],
+      "bledne": [
+        "zawsze 0",
+        "liczba klas",
+        "zależy od danych"
+      ],
+      "wyjasnienie": "Softmax dzieli eˣ każdej klasy przez sumę eˣ wszystkich klas, więc wyniki to rozkład prawdopodobieństwa.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-nn-podstawy-16",
+      "tresc": "Softmax z wejść [1, 1, 1, 1] — ile dostanie każda klasa?",
+      "odpowiedzi": [
+        "0,25"
+      ],
+      "bledne": [
+        "1",
+        "0,5",
+        "0,1"
+      ],
+      "wyjasnienie": "Równe wejścia → równe szanse: 1 / 4 = 0,25 dla każdej z 4 klas.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-nn-podstawy-17",
+      "tresc": "Dlaczego pojedynczy perceptron nie nauczy się funkcji XOR?",
+      "odpowiedzi": [
+        "XOR nie da się rozdzielić jedną prostą"
+      ],
+      "bledne": [
+        "XOR wymaga liczb ujemnych",
+        "perceptron nie ma wag",
+        "XOR ma za dużo wejść"
+      ],
+      "wyjasnienie": "Punkty (0,1) i (1,0) dają 1, a (0,0) i (1,1) dają 0 — żadna prosta ich nie rozdzieli. Wystarcza jedna warstwa ukryta.",
+      "trudnosc": 24
+    },
+    {
+      "id": "it-nn-podstawy-18",
+      "tresc": "Jaką aktywację ma zwykle wyjście sieci przewidującej cenę mieszkania?",
+      "odpowiedzi": [
+        "liniową (bez aktywacji)"
+      ],
+      "bledne": [
+        "softmax",
+        "sigmoid",
+        "ReLU z progiem 0,5"
+      ],
+      "wyjasnienie": "To regresja: wynik to dowolna liczba, np. 650 000 zł. Sigmoid ściąłby go do zakresu 0…1.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-nn-podstawy-19",
+      "tresc": "Co policzy ten kod w Javie?",
+      "odpowiedzi": [
+        "3.5"
+      ],
+      "bledne": [
+        "4.0",
+        "0.0",
+        "5.5"
+      ],
+      "wyjasnienie": "Pętla liczy 0,5 + 2·0,5 + 1·(−1) + 3·1 = 3,5; ReLU przepuszcza dodatnie bez zmian.",
+      "trudnosc": 15,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "double[] x = {2, 1, 3};\ndouble[] w = {0.5, -1, 1};\ndouble z = 0.5;               // bias\nfor (int i = 0; i < x.length; i++) {\n    z += w[i] * x[i];\n}\ndouble y = Math.max(0, z);   // ReLU\nSystem.out.println(y);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-podstawy-20",
+      "tresc": "Co się stanie z wynikiem tego neuronu, gdy bias zmienisz na −4?",
+      "odpowiedzi": [
+        "0.0"
+      ],
+      "bledne": [
+        "-0.5",
+        "3.5",
+        "-4.0"
+      ],
+      "wyjasnienie": "z = −4 + 1 − 1 + 3 = −1. ReLU(−1) = 0 — neuron „milczy”.",
+      "trudnosc": 20,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "double[] x = {2, 1, 3};\ndouble[] w = {0.5, -1, 1};\ndouble z = -4;\nfor (int i = 0; i < x.length; i++) z += w[i] * x[i];\nSystem.out.println(Math.max(0, z));",
+        "kompiluj": false
+      }
+    }
+  ]
+}

@@ -23,7 +23,14 @@ public class MaterialService {
 
     public record AreaInfo(String id, String name, List<TopicInfo> topics) {}
 
-    public record ItemDto(String key, String question, List<String> answers, List<String> wrong, String hint, boolean reversed) {}
+    /** Kod przy pytaniu (R-95): pokazywany jako blok kodu pod treścią. */
+    public record Kod(String jezyk, String tekst) {}
+
+    public record ItemDto(String key, String question, List<String> answers, List<String> wrong, String hint, boolean reversed, Kod kod) {
+        public ItemDto(String key, String question, List<String> answers, List<String> wrong, String hint, boolean reversed) {
+            this(key, question, answers, wrong, hint, reversed, null);
+        }
+    }
 
     public record SetDetail(SetInfo set, String text, List<ItemDto> items) {}
 
@@ -70,9 +77,9 @@ public class MaterialService {
         List<ItemDto> out = new ArrayList<>();
         for (String setId : setIds) {
             out.addAll(jdbc.query(
-                "SELECT item_key, question, answers, wrong, hint, reversed FROM item WHERE set_id = ? ORDER BY ord",
+                "SELECT item_key, question, answers, wrong, hint, reversed, kod FROM item WHERE set_id = ? ORDER BY ord",
                 (rs, n) -> new ItemDto(rs.getString(1), rs.getString(2), readList(rs.getString(3)),
-                    readList(rs.getString(4)), rs.getString(5), rs.getInt(6) == 1),
+                    readList(rs.getString(4)), rs.getString(5), rs.getInt(6) == 1, readKod(rs.getString(7))),
                 setId));
         }
         return out;
@@ -174,6 +181,18 @@ public class MaterialService {
             return mapper.writeValueAsString(value);
         } catch (JsonProcessingException e) {
             throw new IllegalStateException(e);
+        }
+    }
+
+    /** Kolumna item.kod (JSON z paczki: jezyk, tekst, kompiluj) → kod do pokazania; brak albo zepsuty — null. */
+    private Kod readKod(String json) {
+        if (json == null || json.isBlank()) return null;
+        try {
+            com.fasterxml.jackson.databind.JsonNode n = mapper.readTree(json);
+            String tekst = n.path("tekst").asText("");
+            return tekst.isEmpty() ? null : new Kod(n.path("jezyk").asText(""), tekst);
+        } catch (JsonProcessingException e) {
+            return null;
         }
     }
 }
