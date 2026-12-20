@@ -1,6 +1,6 @@
 # Wymagania: Aplikacje do nauki dla Sebastiana
 
-Wersja: **0.34** (2026-12-11) · implementacja E1: `apps/angielski/`, `apps/podzielnosc/` · Statusy: `propozycja` / `zatwierdzone` / `w toku` / `zrobione` / `wyłączone` · Priorytety: MUSI / POWINNA / MOŻE · Etapy: E1 (pierwsza wersja), E2, E3
+Wersja: **0.35** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podzielnosc/` · Statusy: `propozycja` / `zatwierdzone` / `w toku` / `zrobione` / `wyłączone` · Priorytety: MUSI / POWINNA / MOŻE · Etapy: E1 (pierwsza wersja), E2, E3
 
 ## Zasady prowadzenia rejestru
 
@@ -1934,3 +1934,81 @@ Historia:
 - 2026-12-07: kolumny `goal.mastered_level` (próg opanowania 1–5) i `goal.learn_first` (wymóg nauki przed testem) (R-54)
 - 2026-12-07: kolumna `goal.options` (JSON) — kolejność, runda, długość testu, sposób odpowiadania i porównanie odpowiedzi (R-55, R-56)
 - 2026-12-10: tabela `item_difficulty` (trudność 1–100 pytania) i kolumny `goal.selection`, `goal.pool_keys` — cel wg trudności z ustaloną listą pytań (R-70)
+
+### A-03
+
+**Skala materiału, praca offline i synchronizacja (dziesiątki tysięcy pytań)**
+
+Dotyczy: R-36, R-43, R-74, R-75, R-84, R-89, R-90, A-02, apka na Androida (`android-training-app`). Status: propozycja.
+
+Zgłoszenie rodzica — problemy do analizy:
+1. korzystanie poza domem bez internetu,
+2. wersja web i APK oraz przenoszenie bazy,
+3. generowanie materiału jako plik SQL — niespójny materiał i wyniki,
+4. poprawianie jakości pytań, dodawanie diagramów, rysunków i kodu do istniejących pytań,
+5. import materiału do webu i uzupełnianie brakującego materiału.
+
+Założenie skali: docelowo dziesiątki tysięcy pytań, często z kodem, diagramami i obrazkami.
+
+**Wspólna przyczyna:** materiał nie ma jednego źródła prawdy ani jednej drogi do bazy (seed w JAR-ze, edycja w panelu, pliki SQL), a telefon przenosi całą bazę zamiast synchronizować zmiany.
+
+**1. Rachunek (30 000 pytań)**
+- tekst z kodem: ok. 1–2 KB na pytanie → 30–60 MB,
+- obrazek w co trzecim pytaniu: 10 000 × ok. 50 KB (PNG) → ok. 500 MB; te same diagramy jako SVG (ok. 10 KB) → ok. 100 MB,
+- wniosek: o rozmiarze decydują obrazki, nie tekst; dziś `seed/materials.json` ma ok. 500 KB, przy docelowej skali byłby to plik rzędu kilkudziesięciu MB.
+
+**2. Praca poza domem (problem 1)**
+- `nauka-seb.duckdns.org` wskazuje lokalny adres malinki — poza domem web nie działa nawet z internetem; kolejka odpowiedzi (R-36) nie pomoże, jeśli strona się nie załaduje,
+- bez internetu: web jako PWA (Service Worker) — strona i materiał aktywnego celu zapisane w urządzeniu, odpowiedzi w kolejce do wysłania po powrocie sieci; apka na Androida działa offline już teraz,
+- poza domem z internetem: Tailscale (VPN) na malince i urządzeniach — malinka nie jest wystawiona do internetu, certyfikat Let's Encrypt (DNS-01) działa bez zmian; alternatywa Cloudflare Tunnel wystawia aplikację publicznie i wymaga mocniejszego zabezpieczenia.
+
+**3. Web i APK, przenoszenie bazy (problem 2)**
+- dziś: plik `.db` z serwera do telefonu (R-84), eksport z telefonu jako cała kopia — nic się nie scala, postęp z jednego urządzenia nadpisuje drugi,
+- propozycja: apka jako klient REST API, tak jak web:
+  - materiał pobierany przyrostowo po wersji zestawu, tylko dla aktywnych celów („paczka offline” celu: cel z 500 pytaniami to kilka MB),
+  - obrazki pobierane po skrócie, tylko te, których w telefonie jeszcze nie ma,
+  - odpowiedzi wysyłane jako zdarzenia z UUID; serwer przyjmuje je idempotentnie (powtórne wysłanie nic nie dubluje),
+- dziennik zdarzeń odpowiedzi jest źródłem prawdy, postęp to widok z niego przeliczany — dwa urządzenia offline nie nadpisują sobie wyników,
+- plik `.db` zostaje tylko jako kopia zapasowa i pierwsze uruchomienie.
+
+**4. Materiał jako SQL (problem 3)**
+- SQL wpisany prosto do bazy omija `ItemMatcher`, stały identyfikator (R-90), walidację i obrazki: kolizje kluczy, wyniki przypięte do złych pytań, ryzyko nadpisania przez materiał startowy,
+- propozycja — format kanoniczny:
+  - jeden plik JSON na zestaw, z jawnym, stałym `id` każdego pytania nadanym w pliku (np. `it-tls-sn-07`) i skrótem treści zestawu,
+  - obrazki obok, nazwane skrótem SHA-256,
+  - nigdy żadnych wyników ani postępu w plikach materiału,
+- materiał poza JAR-em i bez ładowania przy każdym starcie: import pomija zestawy o niezmienionym skrócie (aktualizacja 3 zestawów z 2 500 przetwarza tylko te 3).
+
+**5. Jakość i poprawki pytań (problem 4)**
+- stały `id` z pliku źródłowego zamiast dopasowania po podobieństwie ≥ 0,75 — duża poprawka (np. dopisanie kodu) nie może zerować postępu,
+- kod jako tekst z podświetlaniem, nie obrazek (wyszukiwalny, łatwy do poprawki, czytelny na telefonie),
+- diagramy jako źródło tekstowe (Mermaid albo SVG), renderowane do SVG w CI, nie na malince; PNG tylko dla zrzutów ekranu, konwertowane do WebP,
+- kontrole w CI dla każdego zestawu:
+  - schemat i unikalne `id`,
+  - istniejące obrazki,
+  - kod z pytań się kompiluje, a wyniki i logi są liczone prawdziwym kodem (jak w R-88),
+  - zbliżona długość odpowiedzi (długość nie może zdradzać poprawnej),
+  - jest wyjaśnienie,
+- przy tej skali nie da się wszystkiego przejrzeć ręcznie: losowa próbka do przeglądu oraz przycisk „🚩 Zgłoś pytanie” (z krótkim powodem) w webie i apce; zgłoszenia trafiają do kolejki poprawek.
+
+**6. Import i uzupełnianie braków (problem 5)**
+- import paczki `.zip` (zestawy JSON + obrazki) w panelu rodzica, najpierw na sucho: nowe, zmienione, usunięte pytania i brakujące obrazki; dopiero potem „Zastosuj”,
+- raport braków (rozszerzenie `/api/obrazy/brakujace`): brakujące obrazki, tematy poniżej celu ok. 150 pytań (R-89), pytania bez wyjaśnienia — raport jest zarazem listą zadań do wygenerowania,
+- generowanie temat po temacie, paczkami po 100–200 pytań, w formacie kanonicznym, każda paczka w osobnym PR przez kontrole CI.
+
+**7. Serwer i panel przy tej skali**
+- obrazki jako pliki po skrócie zamiast BLOB-ów w tabeli `obraz_plik` (dziś do 3 MB w bazie): identyczny obrazek zapisany raz, baza trzyma tylko odnośnik, a kopia bazy nie puchnie,
+- obrazki serwuje nginx bezpośrednio, z długim cache (nazwa = skrót, więc plik się nie zmienia), bez Springa — ważne na Raspberry Pi 2,
+- panel rodzica: wyszukiwanie po `id`, temacie i treści (SQLite FTS5) oraz filtry: bez obrazka, zgłoszone, z niską skutecznością.
+
+**8. Kolejność (propozycja)**
+1. obrazki z bazy do plików po skrócie (odblokowuje synchronizację i przyrost materiału),
+2. format kanoniczny z jawnym `id`, kontrole CI, import paczki na sucho i raport braków (problemy 3 i 5),
+3. synchronizacja apki przez API i dziennik zdarzeń (problem 2),
+4. PWA i Tailscale (problem 1),
+5. poprawki jakości na bieżąco ze zgłoszeń (problem 4).
+
+Po zatwierdzeniu punkty zostaną rozpisane na wymagania od R-93.
+
+Historia:
+- 2026-12-20: utworzone na prośbę rodzica: analiza pięciu problemów (offline poza domem, web i APK z przenoszeniem bazy, materiał jako SQL, jakość i wzbogacanie pytań, import i braki) przy założeniu „dziesiątki tysięcy pytań, często rozbudowanych o kod, diagramy i obrazki”
