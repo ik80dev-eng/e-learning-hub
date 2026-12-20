@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "tematy": [
+    {
+      "id": "it-nn",
+      "obszar": "it",
+      "nazwa": "AI · Sieci neuronowe",
+      "app": "cwicz"
+    }
+  ]
+}

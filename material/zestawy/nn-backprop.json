@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "id": "nn-backprop",
+  "temat": "it-nn",
+  "nazwa": "3 · Propagacja wsteczna na liczbach",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-nn-backprop-01",
+      "tresc": "Na czym polega propagacja wsteczna (backpropagation)?",
+      "odpowiedzi": [
+        "liczy gradienty od wyjścia do wejścia regułą łańcuchową"
+      ],
+      "bledne": [
+        "przesyła dane od wyjścia do wejścia",
+        "usuwa niepotrzebne warstwy od końca",
+        "losuje wagi od ostatniej warstwy"
+      ],
+      "wyjasnienie": "Najpierw przejście w przód zapisuje wyniki pośrednie, potem od końca mnożymy pochodne lokalne. [obraz sha256:73b5b35e421345e2c2afb7f788fa5349579be355b756e8f64924c99594ed3a45.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-nn-backprop-02",
+      "tresc": "Z rysunku: ile wynosi z w przejściu w przód? [obraz sha256:73b5b35e421345e2c2afb7f788fa5349579be355b756e8f64924c99594ed3a45.svg]",
+      "odpowiedzi": [
+        "7"
+      ],
+      "bledne": [
+        "6",
+        "5",
+        "4"
+      ],
+      "wyjasnienie": "w · x = 3 · 2 = 6, plus b = 1 → z = 7.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-nn-backprop-03",
+      "tresc": "Z rysunku: ile wynosi strata L? [obraz sha256:73b5b35e421345e2c2afb7f788fa5349579be355b756e8f64924c99594ed3a45.svg]",
+      "odpowiedzi": [
+        "4"
+      ],
+      "bledne": [
+        "2",
+        "49",
+        "12"
+      ],
+      "wyjasnienie": "L = (z − y)² = (7 − 5)² = 2² = 4.",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-nn-backprop-04",
+      "tresc": "Z rysunku: ile wynosi ∂L/∂z? [obraz sha256:73b5b35e421345e2c2afb7f788fa5349579be355b756e8f64924c99594ed3a45.svg]",
+      "odpowiedzi": [
+        "4"
+      ],
+      "bledne": [
+        "2",
+        "7",
+        "8"
+      ],
+      "wyjasnienie": "Pochodna (z − y)² po z to 2(z − y) = 2 · 2 = 4.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-nn-backprop-05",
+      "tresc": "Z rysunku: ile wynosi ∂L/∂w? [obraz sha256:73b5b35e421345e2c2afb7f788fa5349579be355b756e8f64924c99594ed3a45.svg]",
+      "odpowiedzi": [
+        "8"
+      ],
+      "bledne": [
+        "4",
+        "12",
+        "6"
+      ],
+      "wyjasnienie": "Reguła łańcuchowa: ∂L/∂w = ∂L/∂z · ∂z/∂w = 4 · x = 4 · 2 = 8.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-nn-backprop-06",
+      "tresc": "Z rysunku: ile wynosi ∂L/∂b? [obraz sha256:73b5b35e421345e2c2afb7f788fa5349579be355b756e8f64924c99594ed3a45.svg]",
+      "odpowiedzi": [
+        "4"
+      ],
+      "bledne": [
+        "1",
+        "8",
+        "0"
+      ],
+      "wyjasnienie": "∂z/∂b = 1 (b jest dodawane wprost), więc ∂L/∂b = 4 · 1 = 4.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-nn-backprop-07",
+      "tresc": "Po kroku z η = 0,1 waga w = 3 (∂L/∂w = 8) zmieni się na:",
+      "odpowiedzi": [
+        "2,2"
+      ],
+      "bledne": [
+        "3,8",
+        "2,6",
+        "2,92"
+      ],
+      "wyjasnienie": "3 − 0,1 · 8 = 3 − 0,8 = 2,2. Sprawdź: nowe z = 2,2·2 + 1 = 5,4 → L = 0,16 zamiast 4.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-nn-backprop-08",
+      "tresc": "Co mówi reguła łańcuchowa?",
+      "odpowiedzi": [
+        "pochodna złożenia to iloczyn pochodnych lokalnych"
+      ],
+      "bledne": [
+        "pochodna sumy to suma kwadratów",
+        "pochodne liczy się tylko w przód",
+        "każda warstwa ma tę samą pochodną"
+      ],
+      "wyjasnienie": "Jeśli L zależy od z, a z od w, to ∂L/∂w = ∂L/∂z · ∂z/∂w. Backprop to ta reguła stosowana po kolei przez wszystkie warstwy.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-nn-backprop-09",
+      "tresc": "Ile wynosi pochodna ReLU dla x = 3, a ile dla x = −3?",
+      "odpowiedzi": [
+        "1 i 0"
+      ],
+      "bledne": [
+        "3 i −3",
+        "0 i 1",
+        "1 i −1"
+      ],
+      "wyjasnienie": "ReLU jest „ukośna” dla dodatnich (nachylenie 1) i płaska dla ujemnych (nachylenie 0).",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-nn-backprop-10",
+      "tresc": "Jaka jest największa wartość pochodnej sigmoidu?",
+      "odpowiedzi": [
+        "0,25"
+      ],
+      "bledne": [
+        "1",
+        "0,5",
+        "2"
+      ],
+      "wyjasnienie": "σ′(x) = σ(x)(1 − σ(x)); maksimum w x = 0: 0,5 · 0,5 = 0,25.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-backprop-11",
+      "tresc": "10 warstw z sigmoidem, w każdej gradient mnoży się przez co najwyżej 0,25. Co się dzieje?",
+      "odpowiedzi": [
+        "gradient zanika (0,25¹⁰ ≈ 0,000001)"
+      ],
+      "bledne": [
+        "gradient rośnie do nieskończoności",
+        "gradient zostaje równy 1",
+        "sieć uczy się szybciej"
+      ],
+      "wyjasnienie": "To problem zanikającego gradientu: pierwsze warstwy prawie się nie uczą. Rozwiązania: ReLU, normalizacja, połączenia rezydualne.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-backprop-12",
+      "tresc": "Co to jest „martwy ReLU”?",
+      "odpowiedzi": [
+        "neuron, który zawsze daje 0 i przestał się uczyć"
+      ],
+      "bledne": [
+        "neuron z wagą równą dokładnie 1",
+        "ReLU użyte w warstwie wyjściowej",
+        "funkcja usunięta z biblioteki"
+      ],
+      "wyjasnienie": "Jeśli z jest zawsze ujemne, ReLU daje 0 i gradient 0 — wagi już się nie zmienią. Pomaga Leaky ReLU lub mniejsze η.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-nn-backprop-13",
+      "tresc": "Dlaczego backprop zapamiętuje wyniki z przejścia w przód?",
+      "odpowiedzi": [
+        "pochodne lokalne potrzebują tych wartości"
+      ],
+      "bledne": [
+        "żeby pokazać je użytkownikowi",
+        "bo GPU nie umie liczyć dwa razy",
+        "żeby zmniejszyć zużycie pamięci"
+      ],
+      "wyjasnienie": "Np. ∂z/∂w = x — trzeba pamiętać x. Dlatego trening zużywa dużo więcej pamięci niż sama predykcja.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-backprop-14",
+      "tresc": "Dlaczego nie inicjalizuje się wszystkich wag zerami?",
+      "odpowiedzi": [
+        "neurony liczyłyby to samo i nie różnicowały się"
+      ],
+      "bledne": [
+        "zera spowalniają GPU",
+        "biblioteki nie pozwalają na zera",
+        "strata zawsze byłaby ujemna"
+      ],
+      "wyjasnienie": "Symetria: identyczne wagi → identyczne gradienty → neurony pozostają kopiami. Losowa inicjalizacja łamie symetrię.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-backprop-15",
+      "tresc": "Która inicjalizacja jest przeznaczona dla warstw z ReLU?",
+      "odpowiedzi": [
+        "He (Kaiming)"
+      ],
+      "bledne": [
+        "same jedynki",
+        "Xavier dla sigmoidu",
+        "wszystkie wagi 0,5"
+      ],
+      "wyjasnienie": "He: wariancja wag 2 / liczba wejść — kompensuje to, że ReLU „wycina” połowę wartości.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-nn-backprop-16",
+      "tresc": "Co to jest „wybuchający gradient”?",
+      "odpowiedzi": [
+        "gradient rośnie wykładniczo i psuje wagi"
+      ],
+      "bledne": [
+        "gradient równy zero w każdej warstwie",
+        "gradient liczony tylko raz",
+        "błąd zapisu modelu na dysk"
+      ],
+      "wyjasnienie": "Mnożenie wielu liczb > 1 przez warstwy (zwłaszcza w RNN). Objaw: strata skacze do NaN. Lekarstwo: przycinanie gradientu.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-backprop-17",
+      "tresc": "Co robi przycinanie gradientu (gradient clipping) z normą 1?",
+      "odpowiedzi": [
+        "skaluje za długi gradient do długości 1"
+      ],
+      "bledne": [
+        "zeruje ujemne gradienty",
+        "zaokrągla wagi do 1",
+        "usuwa co drugi krok uczenia"
+      ],
+      "wyjasnienie": "Gradient o długości 50 zostaje podzielony przez 50 — kierunek ten sam, krok bezpieczny.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-backprop-18",
+      "tresc": "Co wypisze ten kod (PyTorch liczy gradient automatycznie)?",
+      "odpowiedzi": [
+        "tensor(8.)"
+      ],
+      "bledne": [
+        "tensor(4.)",
+        "tensor(12.)",
+        "tensor(6.)"
+      ],
+      "wyjasnienie": "To przykład z rysunku: L = (w·2 + 1 − 5)², ∂L/∂w = 2(z − y)·x = 2·2·2 = 8.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import torch\nx = torch.tensor(2.0)\nw = torch.tensor(3.0, requires_grad=True)\nb = torch.tensor(1.0, requires_grad=True)\nL = (w * x + b - 5) ** 2\nL.backward()\nprint(w.grad)",
+        "kompiluj": false
+      }
+    }
+  ]
+}

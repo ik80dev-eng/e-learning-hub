@@ -105,6 +105,9 @@ input{font:inherit;font-weight:700;width:100%;border-radius:14px;border:3px soli
 .fb .clock.sm{width:90px}
 .big{font-size:56px;font-weight:900;margin:4px 0}
 .hide{display:none!important}
+/* R-95: kod przy pytaniu */
+pre.kod{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;text-align:left;background:light-dark(#F3F6FB,#0B1427);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 14px;overflow-x:auto;white-space:pre;tab-size:4;max-height:55vh}
+pre.kod[data-jezyk]::before{content:attr(data-jezyk);display:block;font:700 11px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:6px}
 /* R-103: zgłoszenie pytania */
 button.zglos{background:none;box-shadow:none;color:var(--soft);font-size:15px;font-weight:600;padding:6px 4px;margin-top:10px;min-height:0;width:auto;text-decoration:underline}
 #zgl{border:none;border-radius:18px;padding:18px;max-width:420px;width:calc(100% - 24px);background:var(--card,#fff);color:var(--ink)}
@@ -445,6 +448,10 @@ function optHtml(o) {
   return `<img class="optpic" src="../../obrazy/${m[1] === "ang" ? "ang" : "flagi"}/${m[2]}.svg" alt="obrazek">`;
 }
 /** Tekst pytania jako HTML: znaki ucieczki + rysunki (zegar, mapa, obrazki). small = miniatura (lista do powtórki). */
+/** R-95: kod przy pytaniu jako blok kodu (tekst, nie obrazek; bez kolorowania składni). */
+const kodHtml = it => it && it.kod && it.kod.tekst
+  ? `<pre class="kod"${it.kod.jezyk ? ` data-jezyk="${esc(it.kod.jezyk)}"` : ""}><code>${esc(it.kod.tekst)}</code></pre>` : "";
+
 function qHtml(text, small) {
   return esc(text)
     .replace(/\[słuchaj ([^\]]+)\]\s*/g, (_, t) => listenHtml(t.trim(), small))
@@ -800,6 +807,7 @@ function showIntro() {
   showTranscript = true;
   const q = qHtml(it.question), a = `<span class="gap ok">${optHtml(it.answers[0])}</span>`;
   $("introQ").innerHTML = (q.includes("___") ? q.replace(/___/g, a) : q + " → " + a) + (isSetQ(it) ? ansClock(it, false) : "");
+  $("introQ").insertAdjacentHTML("beforeend", kodHtml(it));
   $("introHint").innerHTML = hintHtml(it.hint);
   pokazSkroty($("introSkroty"), it, [], true);
   clearSay($("introSay"));
@@ -862,6 +870,7 @@ function showQ(it, filled) {
   $("q").innerHTML = q.includes("___")
     ? q.replace(/___/g, filled ? `<span class="gap ok">${optHtml(filled)}</span>` : `<span class="gap">?</span>`)
     : q + (filled ? ` <span class="gap ok">${optHtml(filled)}</span>` : "");
+  $("q").insertAdjacentHTML("beforeend", kodHtml(it));
 }
 
 function next() {

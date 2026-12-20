@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "1.43.0",
+      "date": "2026-12-20",
+      "title": "Kod przy pytaniach",
+      "changes": [
+        "W „Ćwicz” pytania z paczek pokazują kod jako czytelny blok (Python, Java…) — także na telefonie",
+        "Nowy materiał do wgrania paczką: „AI · Sieci neuronowe”, 152 pytania od podstaw do eksperta z rysunkami i kodem"
+      ]
+    },
+    {
       "version": "1.42.0",
       "date": "2026-12-20",
       "title": "Zgłoś pytanie",

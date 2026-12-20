@@ -1728,6 +1728,7 @@ Materiał powstaje i jest przechowywany w plikach: jeden plik JSON na zestaw (`m
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
 - 2026-12-20: zrobione (serwer 1.40.0): format w `pl.nauka.paczka.Format`, opis z przykładem w `material/README.md`; konwerter = eksport `GET /api/material/paczka` (cały materiał z bazy, identyfikatory pytań = obecne `item_key`, więc postęp zostaje). Pole `kod` zapisywane w nowej kolumnie `item.kod` (migracja V6) i w eksporcie — pokazywanie kodu w „Ćwicz” i w apce to kolejny krok. Materiał startowy nadal wczytywany z `seed/materials.json`.
+- 2026-12-20: (serwer 1.43.0) kod przy pytaniu widać w „Ćwicz”: blok kodu pod treścią w „Poznaj”, w nauce i w teście (z nazwą języka, przewijany w poziomie na telefonie); `GET /api/goals/{id}/items` i zestawy zwracają pole `kod`. Pierwszy materiał w `material/`: temat „AI · Sieci neuronowe” (`it-nn`) — 8 zestawów, 152 pytania od podstaw do eksperta, 12 rysunków SVG, kod Python/PyTorch/NumPy/Java. Test e2e: ten materiał przechodzi podgląd importu bez błędów i ostrzeżeń. Do zrobienia: kod w apce na Androida.
 
 ### R-96
 

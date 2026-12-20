@@ -1,0 +1,261 @@
+{
+  "format": 1,
+  "id": "nn-cnn-rnn",
+  "temat": "it-nn",
+  "nazwa": "6 · Sieci splotowe i rekurencyjne",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-nn-cnn-rnn-01",
+      "tresc": "Ile wynosi zielona wartość na rysunku? [obraz sha256:841e0afe96d2e616bd5573366a593737e397382089bbfa0fcb3f78ce22b6eb69.svg]",
+      "odpowiedzi": [
+        "4"
+      ],
+      "bledne": [
+        "2",
+        "6",
+        "−2"
+      ],
+      "wyjasnienie": "Okno [3 0 1 / 2 1 0 / 1 0 1] razy filtr: kolumna lewa 3+2+1 = 6, prawa −(1+0+1) = −2. 6 − 2 = 4.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-cnn-rnn-02",
+      "tresc": "Co wykrywa filtr z rysunku (1, 0, −1 w każdym wierszu)? [obraz sha256:841e0afe96d2e616bd5573366a593737e397382089bbfa0fcb3f78ce22b6eb69.svg]",
+      "odpowiedzi": [
+        "pionowe krawędzie"
+      ],
+      "bledne": [
+        "poziome krawędzie",
+        "kolor czerwony",
+        "środek obrazu"
+      ],
+      "wyjasnienie": "Odejmuje prawą kolumnę od lewej: duży wynik, gdy jasność zmienia się w poziomie — czyli na pionowej granicy.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-cnn-rnn-03",
+      "tresc": "Dlaczego do zdjęć używa się konwolucji zamiast warstw dense?",
+      "odpowiedzi": [
+        "ten sam mały filtr działa w każdym miejscu obrazu"
+      ],
+      "bledne": [
+        "konwolucja nie wymaga żadnych wag",
+        "warstwy dense nie działają na GPU",
+        "konwolucja zawsze ma jedną warstwę"
+      ],
+      "wyjasnienie": "Współdzielenie wag: filtr 3×3 to 9 wag zamiast milionów. Kot w rogu i na środku wykrywany jest tym samym filtrem.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-cnn-rnn-04",
+      "tresc": "Warstwa dense: zdjęcie 224×224×3 → 1000 neuronów. Ile mniej więcej wag?",
+      "odpowiedzi": [
+        "ok. 150 milionów"
+      ],
+      "bledne": [
+        "ok. 1,5 miliona",
+        "ok. 15 tysięcy",
+        "ok. 15 miliardów"
+      ],
+      "wyjasnienie": "224·224·3 = 150 528 wejść · 1000 = 150 528 000 wag w jednej warstwie. Dlatego obrazy obrabia się konwolucjami.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-nn-cnn-rnn-05",
+      "tresc": "Wejście 28×28, filtr 5×5, bez paddingu, krok 1. Jaki rozmiar wyjścia?",
+      "odpowiedzi": [
+        "24×24"
+      ],
+      "bledne": [
+        "28×28",
+        "23×23",
+        "14×14"
+      ],
+      "wyjasnienie": "(W − K + 2P) / S + 1 = (28 − 5 + 0) / 1 + 1 = 24.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-cnn-rnn-06",
+      "tresc": "Wejście 32×32, filtr 3×3, padding 1, krok 1. Jaki rozmiar wyjścia?",
+      "odpowiedzi": [
+        "32×32"
+      ],
+      "bledne": [
+        "30×30",
+        "34×34",
+        "16×16"
+      ],
+      "wyjasnienie": "(32 − 3 + 2) / 1 + 1 = 32. Padding 1 przy filtrze 3×3 zachowuje rozmiar („same”).",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-nn-cnn-rnn-07",
+      "tresc": "Wejście 224×224, filtr 7×7, krok 2, padding 3. Jaki rozmiar wyjścia?",
+      "odpowiedzi": [
+        "112×112"
+      ],
+      "bledne": [
+        "224×224",
+        "109×109",
+        "56×56"
+      ],
+      "wyjasnienie": "(224 − 7 + 6) / 2 + 1 = 223 / 2 + 1 → 111 (w dół) + 1 = 112. Tak zaczyna się ResNet.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-cnn-rnn-08",
+      "tresc": "Ile parametrów ma Conv2d(3, 64, kernel_size=3)?",
+      "odpowiedzi": [
+        "1 792"
+      ],
+      "bledne": [
+        "576",
+        "1 728",
+        "192"
+      ],
+      "wyjasnienie": "Każdy z 64 filtrów ma 3 × 3 × 3 = 27 wag + 1 bias = 28. 28 · 64 = 1 792.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-cnn-rnn-09",
+      "tresc": "Max pooling 2×2 na polu [1, 5 / 3, 2]. Wynik?",
+      "odpowiedzi": [
+        "5"
+      ],
+      "bledne": [
+        "2,75",
+        "11",
+        "1"
+      ],
+      "wyjasnienie": "Max pooling bierze największą wartość z okna. Średnia (average pooling) dałaby 2,75.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-cnn-rnn-10",
+      "tresc": "Dwie warstwy konwolucji 3×3 jedna po drugiej. Jak duży fragment wejścia „widzi” jeden piksel wyjścia?",
+      "odpowiedzi": [
+        "5×5"
+      ],
+      "bledne": [
+        "3×3",
+        "6×6",
+        "9×9"
+      ],
+      "wyjasnienie": "Pole recepcyjne rośnie o 2 z każdą warstwą 3×3: 3 → 5 → 7. Dwie małe warstwy = jedna 5×5, ale mniej wag i więcej nieliniowości.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-nn-cnn-rnn-11",
+      "tresc": "Do czego służy konwolucja 1×1?",
+      "odpowiedzi": [
+        "do zmiany liczby kanałów"
+      ],
+      "bledne": [
+        "do rozmycia obrazu",
+        "do wykrywania krawędzi",
+        "do zmniejszania obrazu dwa razy"
+      ],
+      "wyjasnienie": "Np. 256 kanałów → 64 w każdym pikselu osobno. Tanio zmniejsza obliczenia (tak robią bloki „bottleneck” ResNetu).",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-cnn-rnn-12",
+      "tresc": "Co daje połączenie rezydualne y = x + F(x) w ResNecie?",
+      "odpowiedzi": [
+        "gradient płynie skrótem przez głęboką sieć"
+      ],
+      "bledne": [
+        "sieć ma mniej warstw do liczenia",
+        "dane wejściowe są dwa razy większe",
+        "wagi stają się liczbami całkowitymi"
+      ],
+      "wyjasnienie": "Warstwa uczy się tylko poprawki F(x). Przez dodawanie gradient przechodzi bez osłabienia — da się trenować 100+ warstw.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-nn-cnn-rnn-13",
+      "tresc": "Masz 300 zdjęć 3 rodzajów grzybów. Jak najrozsądniej zbudować klasyfikator?",
+      "odpowiedzi": [
+        "dostroić sieć wytrenowaną wcześniej na ImageNet"
+      ],
+      "bledne": [
+        "wytrenować dużą sieć od zera",
+        "użyć jednej warstwy dense",
+        "zebrać dane i trenować tydzień"
+      ],
+      "wyjasnienie": "Transfer learning: wcześniejsze warstwy znają krawędzie i tekstury. Wymieniasz ostatnią warstwę na 3 klasy i douczasz.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-cnn-rnn-14",
+      "tresc": "Co przenosi sieć rekurencyjna (RNN) z kroku na krok?",
+      "odpowiedzi": [
+        "stan ukryty (pamięć)"
+      ],
+      "bledne": [
+        "wszystkie wcześniejsze wejścia",
+        "nową losową wagę",
+        "wynik funkcji straty"
+      ],
+      "wyjasnienie": "h_t = f(W·x_t + U·h_(t−1)). Stan ukryty streszcza to, co było wcześniej w zdaniu lub sygnale.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-nn-cnn-rnn-15",
+      "tresc": "Jaki problem zwykłego RNN rozwiązują bramki LSTM?",
+      "odpowiedzi": [
+        "zanikanie gradientu na długich sekwencjach"
+      ],
+      "bledne": [
+        "zbyt małą liczbę parametrów",
+        "brak funkcji aktywacji",
+        "konieczność używania GPU"
+      ],
+      "wyjasnienie": "Komórka LSTM ma „taśmę” pamięci i bramki (zapomnij, wpisz, wypisz). Gradient płynie po taśmie bez wielokrotnego mnożenia.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-nn-cnn-rnn-16",
+      "tresc": "Co robi bramka zapominania w LSTM?",
+      "odpowiedzi": [
+        "decyduje, jaką część starej pamięci wyczyścić"
+      ],
+      "bledne": [
+        "usuwa najstarsze dane treningowe",
+        "zeruje wszystkie wagi po epoce",
+        "wybiera słowo do wypisania"
+      ],
+      "wyjasnienie": "Mnoży stan komórki przez liczby 0…1 (sigmoid): 1 = zachowaj, 0 = zapomnij. Np. po kropce zapomina podmiot zdania.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-nn-cnn-rnn-17",
+      "tresc": "Dlaczego transformery wyparły RNN w modelach językowych?",
+      "odpowiedzi": [
+        "przetwarzają całą sekwencję równolegle"
+      ],
+      "bledne": [
+        "mają zawsze mniej parametrów",
+        "nie potrzebują danych treningowych",
+        "działają tylko na krótkich zdaniach"
+      ],
+      "wyjasnienie": "RNN musi liczyć słowo po słowie. Uwaga patrzy na wszystkie tokeny naraz — GPU jest w pełni wykorzystane, a długie zależności są „o jeden krok”.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-nn-cnn-rnn-18",
+      "tresc": "Słownik 50 000 tokenów, wektor 768 liczb. Ile parametrów ma warstwa embedding?",
+      "odpowiedzi": [
+        "38,4 mln"
+      ],
+      "bledne": [
+        "50 768",
+        "768 tys.",
+        "3,84 mld"
+      ],
+      "wyjasnienie": "To tablica 50 000 × 768: każdy token ma swój wektor. 50 000 · 768 = 38 400 000.",
+      "trudnosc": 58
+    }
+  ]
+}

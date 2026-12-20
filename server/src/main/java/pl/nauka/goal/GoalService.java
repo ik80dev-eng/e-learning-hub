@@ -150,7 +150,12 @@ public class GoalService {
     }
 
     /** Pytanie z puli celu (treść ze znacznikami rysunków, odpowiedzi; pierwsza = wzorcowa). */
-    public record PoolItem(String setId, String key, String question, List<String> answers, List<String> wrong, String hint, boolean reversed) {}
+    public record PoolItem(String setId, String key, String question, List<String> answers, List<String> wrong, String hint, boolean reversed,
+                           MaterialService.Kod kod) {
+        public PoolItem(String setId, String key, String question, List<String> answers, List<String> wrong, String hint, boolean reversed) {
+            this(setId, key, question, answers, wrong, hint, reversed, null);
+        }
+    }
 
     /** Pytania puli celu: w kolejności zestawów, a w celu wg trudności (R-70) — w kolejności puli (od najłatwiejszych). */
     public List<PoolItem> items(Goal g) {
@@ -158,7 +163,7 @@ public class GoalService {
         java.util.Map<String, PoolItem> byKey = new java.util.HashMap<>();
         for (String setId : g.setIds())
             for (MaterialService.ItemDto i : material.items(List.of(setId)))
-                byKey.put(setId + "\u0000" + i.key(), new PoolItem(setId, i.key(), i.question(), i.answers(), i.wrong(), i.hint(), i.reversed()));
+                byKey.put(setId + "\u0000" + i.key(), new PoolItem(setId, i.key(), i.question(), i.answers(), i.wrong(), i.hint(), i.reversed(), i.kod()));
         if (g.poolKeys() != null) return order.stream().map(byKey::get).filter(java.util.Objects::nonNull).toList();
         java.util.Set<String> pool = new java.util.HashSet<>(order);
         List<PoolItem> out = new ArrayList<>();

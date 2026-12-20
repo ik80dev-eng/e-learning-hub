@@ -1,0 +1,301 @@
+{
+  "format": 1,
+  "id": "nn-kod",
+  "temat": "it-nn",
+  "nazwa": "5 · Kod: PyTorch, NumPy, Java",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-nn-kod-01",
+      "tresc": "Ile parametrów ma warstwa nn.Linear(784, 128)?",
+      "odpowiedzi": [
+        "100 480"
+      ],
+      "bledne": [
+        "100 352",
+        "912",
+        "784"
+      ],
+      "wyjasnienie": "Wagi 784 · 128 = 100 352, biasy 128. Razem 100 480. (784 = obrazek 28 × 28 pikseli.)",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-nn-kod-02",
+      "tresc": "Ile parametrów ma ta sieć?",
+      "odpowiedzi": [
+        "67"
+      ],
+      "bledne": [
+        "59",
+        "32",
+        "48"
+      ],
+      "wyjasnienie": "Linear(4, 8): 4·8 + 8 = 40. ReLU nie ma parametrów. Linear(8, 3): 8·3 + 3 = 27. Razem 67.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "model = nn.Sequential(\n    nn.Linear(4, 8),\n    nn.ReLU(),\n    nn.Linear(8, 3),\n)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-03",
+      "tresc": "Jaki kształt ma wynik?",
+      "odpowiedzi": [
+        "(32, 10)"
+      ],
+      "bledne": [
+        "(10, 32)",
+        "(32, 784)",
+        "(784, 10)"
+      ],
+      "wyjasnienie": "Linear zmienia tylko ostatni wymiar: 784 → 10. Pierwszy wymiar (32 przykłady w paczce) zostaje.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "x = torch.randn(32, 784)\nlayer = nn.Linear(784, 10)\nprint(layer(x).shape)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-04",
+      "tresc": "Jaki kształt ma X @ W w NumPy, gdy X ma (5, 3), a W ma (3, 4)?",
+      "odpowiedzi": [
+        "(5, 4)"
+      ],
+      "bledne": [
+        "(3, 3)",
+        "(5, 3)",
+        "(4, 5)"
+      ],
+      "wyjasnienie": "Mnożenie macierzy: (5 × 3) · (3 × 4) → (5 × 4). Wewnętrzne wymiary (3) muszą być równe i znikają.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import numpy as np\nX = np.ones((5, 3))   # 5 przykładów, 3 cechy\nW = np.ones((3, 4))   # 3 wejścia, 4 neurony\nprint((X @ W).shape)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-05",
+      "tresc": "Co jest błędem w tym kodzie?",
+      "odpowiedzi": [
+        "softmax przed CrossEntropyLoss"
+      ],
+      "bledne": [
+        "brak warstwy ReLU na końcu",
+        "za mało neuronów wyjściowych",
+        "zła wielkość paczki danych"
+      ],
+      "wyjasnienie": "nn.CrossEntropyLoss sam liczy log-softmax z surowych wyników (logitów). Podwójny softmax spłaszcza wartości i psuje gradienty — trening idzie dużo gorzej.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "logits = model(x)\nprobs = torch.softmax(logits, dim=1)\nloss = nn.CrossEntropyLoss()(probs, y)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-06",
+      "tresc": "Co dają model.eval() i torch.no_grad() przy ocenie modelu?",
+      "odpowiedzi": [
+        "wyłączają dropout i budowanie grafu gradientów"
+      ],
+      "bledne": [
+        "przyspieszają uczenie wag modelu",
+        "włączają losowanie danych",
+        "zapisują model do pliku"
+      ],
+      "wyjasnienie": "eval() przełącza dropout i batch norm w tryb predykcji; no_grad() nie zapamiętuje obliczeń do backprop — mniej pamięci i szybciej.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-nn-kod-07",
+      "tresc": "Dlaczego ten kod zużywa coraz więcej pamięci GPU?",
+      "odpowiedzi": [
+        "suma trzyma graf obliczeń każdej straty"
+      ],
+      "bledne": [
+        "DataLoader nie zwalnia zdjęć",
+        "model rośnie z każdym krokiem",
+        "optimizer kopiuje wagi co krok"
+      ],
+      "wyjasnienie": "total += loss dodaje tensory z historią obliczeń — wszystkie grafy żyją do końca. Poprawka: total += loss.item().",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "total = 0\nfor x, y in loader:\n    loss = loss_fn(model(x), y)\n    loss.backward(); optimizer.step(); optimizer.zero_grad()\n    total += loss",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-08",
+      "tresc": "Błąd: „mat1 and mat2 shapes cannot be multiplied (32x3136 and 1568x10)”. Co poprawić?",
+      "odpowiedzi": [
+        "nn.Linear(3136, 10) zamiast nn.Linear(1568, 10)"
+      ],
+      "bledne": [
+        "batch_size zmienić z 32 na 10",
+        "dodać ReLU przed Linear",
+        "zmienić Flatten na Unflatten"
+      ],
+      "wyjasnienie": "Po spłaszczeniu każdy przykład ma 3136 liczb (np. 64 kanały × 7 × 7), a warstwa czeka na 1568. in_features musi się zgadzać.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-kod-09",
+      "tresc": "Błąd: „Expected all tensors to be on the same device”. Co najpewniej zapomniano?",
+      "odpowiedzi": [
+        "przenieść paczkę danych na GPU (x.to(device))"
+      ],
+      "bledne": [
+        "zainstalować sterowniki karty graficznej",
+        "zmniejszyć liczbę epok treningu",
+        "wywołać model.eval() przed treningiem"
+      ],
+      "wyjasnienie": "Model jest na cuda, a x i y na cpu. Wszystkie tensory w jednym działaniu muszą być na tym samym urządzeniu.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-nn-kod-10",
+      "tresc": "Co robi ten kod przy dostrajaniu gotowego modelu?",
+      "odpowiedzi": [
+        "zamraża wszystkie warstwy poza nową głowicą"
+      ],
+      "bledne": [
+        "usuwa wszystkie warstwy modelu",
+        "zeruje wagi starej sieci",
+        "włącza dropout we wszystkich warstwach"
+      ],
+      "wyjasnienie": "requires_grad=False → brak gradientów, wagi się nie zmieniają. Uczy się tylko nowa ostatnia warstwa — szybko i na małych danych.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "for p in model.parameters():\n    p.requires_grad = False\nmodel.fc = nn.Linear(512, 3)   # nowa głowica: 3 klasy",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-11",
+      "tresc": "Paczka 8, gradient akumulowany przez 4 kroki. Jaka jest efektywna wielkość paczki?",
+      "odpowiedzi": [
+        "32"
+      ],
+      "bledne": [
+        "8",
+        "12",
+        "2"
+      ],
+      "wyjasnienie": "Gradienty z 4 paczek po 8 się sumują i dopiero wtedy jest optimizer.step(): 8 · 4 = 32 — jak jedna duża paczka, przy mniejszej pamięci.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-nn-kod-12",
+      "tresc": "Po walidacji w środku epoki zapomniano wrócić do model.train(). Co się dzieje dalej?",
+      "odpowiedzi": [
+        "trening idzie z wyłączonym dropoutem"
+      ],
+      "bledne": [
+        "trening natychmiast się zatrzymuje",
+        "gradienty stają się ujemne",
+        "dane przestają się mieszać"
+      ],
+      "wyjasnienie": "Tryb eval zostaje: dropout wyłączony, batch norm używa stałych statystyk. Model trenuje się inaczej niż zaplanowano — cichy błąd.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-nn-kod-13",
+      "tresc": "Co zapisuje torch.save(model.state_dict(), 'm.pt')?",
+      "odpowiedzi": [
+        "same wagi; klasę modelu trzeba mieć w kodzie"
+      ],
+      "bledne": [
+        "cały program razem z danymi",
+        "tylko architekturę bez wag",
+        "wyniki walidacji z każdej epoki"
+      ],
+      "wyjasnienie": "Przy wczytaniu tworzysz model z tej samej klasy i wołasz load_state_dict(). Dla innego języka (np. Java) eksportuj do ONNX.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-nn-kod-14",
+      "tresc": "Jak najprościej uruchomić w usłudze Java model wytrenowany w PyTorch?",
+      "odpowiedzi": [
+        "eksport do ONNX i ONNX Runtime dla Javy"
+      ],
+      "bledne": [
+        "przepisać wagi ręcznie do kodu Javy",
+        "uruchomić plik .pt przez JNI w JVM",
+        "skompilować PyTorch do bajtkodu JVM"
+      ],
+      "wyjasnienie": "torch.onnx.export zapisuje graf i wagi w standardowym formacie; w Javie: OrtSession z biblioteki onnxruntime albo DJL.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-nn-kod-15",
+      "tresc": "Co wypisze ten kod (z dokładnością do 2 miejsc)?",
+      "odpowiedzi": [
+        "0.5"
+      ],
+      "bledne": [
+        "0.0",
+        "1.0",
+        "0.25"
+      ],
+      "wyjasnienie": "sigmoid(0) = 1 / (1 + e⁰) = 1 / 2 = 0,5.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import math\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\nprint(round(sigmoid(0), 2))",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-nn-kod-16",
+      "tresc": "Po co w treningu z float16 jest GradScaler?",
+      "odpowiedzi": [
+        "chroni małe gradienty przed zaokrągleniem do zera"
+      ],
+      "bledne": [
+        "przyspiesza wczytywanie danych z dysku",
+        "zmniejsza liczbę warstw sieci",
+        "zamienia model na liczby całkowite"
+      ],
+      "wyjasnienie": "float16 ma mały zakres: gradient 0,00000001 staje się 0. Scaler mnoży stratę np. przez 65 536, a przed krokiem dzieli gradienty z powrotem.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-nn-kod-17",
+      "tresc": "Po co DataLoader(train, shuffle=True)?",
+      "odpowiedzi": [
+        "żeby kolejność przykładów była inna w każdej epoce"
+      ],
+      "bledne": [
+        "żeby losowo usuwać część danych",
+        "żeby mieszać dane treningowe z testem",
+        "żeby losować wagi przed treningiem"
+      ],
+      "wyjasnienie": "Bez mieszania paczki są zawsze takie same (np. najpierw same koty) — gradient jest stronniczy, trening gorszy.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-nn-kod-18",
+      "tresc": "Co sprawdza ten test przed długim treningiem?",
+      "odpowiedzi": [
+        "czy model umie przeuczyć jedną paczkę"
+      ],
+      "bledne": [
+        "czy GPU ma wystarczająco pamięci",
+        "czy dane testowe są poprawne",
+        "czy learning rate jest optymalny"
+      ],
+      "wyjasnienie": "Strata na jednej paczce powinna spaść prawie do zera. Jeśli nie spada — błąd w modelu, stracie albo pętli, a nie „za mało danych”.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "x, y = next(iter(loader))\nfor step in range(300):\n    loss = loss_fn(model(x), y)\n    optimizer.zero_grad(); loss.backward(); optimizer.step()\nprint(loss.item())   # oczekiwane: bliskie 0",
+        "kompiluj": false
+      }
+    }
+  ]
+}
