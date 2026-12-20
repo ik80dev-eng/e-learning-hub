@@ -105,6 +105,17 @@ input{font:inherit;font-weight:700;width:100%;border-radius:14px;border:3px soli
 .fb .clock.sm{width:90px}
 .big{font-size:56px;font-weight:900;margin:4px 0}
 .hide{display:none!important}
+/* R-103: zgłoszenie pytania */
+button.zglos{background:none;box-shadow:none;color:var(--soft);font-size:15px;font-weight:600;padding:6px 4px;margin-top:10px;min-height:0;width:auto;text-decoration:underline}
+#zgl{border:none;border-radius:18px;padding:18px;max-width:420px;width:calc(100% - 24px);background:var(--card,#fff);color:var(--ink)}
+#zgl::backdrop{background:rgba(0,0,0,.45)}
+#zgl h2{margin:0 0 6px;font-size:22px}
+#zgl .powody{display:grid;gap:8px;margin:12px 0}
+#zgl .powody label{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:700;border:3px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+#zgl .powody label:has(input:checked){border-color:var(--blu);background:color-mix(in srgb,var(--blu) 12%,transparent)}
+#zgl .powody input{width:22px;min-height:0;height:22px;margin:0;flex:0 0 auto}
+#zgl textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;border-radius:14px;border:3px solid var(--line);background:transparent;color:inherit;padding:10px 12px;min-height:70px}
+#zgl .row{margin-top:12px}
 </style>
 <script src="../wspolne/motyw.js"></script><link rel="stylesheet" href="../wspolne/motyw.css"><!-- R-72: motyw klocki i bloki -->
 </head>
@@ -132,6 +143,7 @@ input{font:inherit;font-weight:700;width:100%;border-radius:14px;border:3px soli
       <div class="say" id="introSay"></div>
       <div id="introFb" class="fb hide" aria-live="polite"></div>
       <button id="introNext" class="go" style="margin-top:14px">Rozumiem, dalej →</button>
+      <button type="button" class="zglos" data-zglos>🚩 Zgłoś pytanie</button>
     </div>
 
     <div class="card hide" id="quiz">
@@ -158,9 +170,30 @@ input{font:inherit;font-weight:700;width:100%;border-radius:14px;border:3px soli
       <div class="say hide" id="quizSay"></div>
       <div id="sayFb" class="fb hide" aria-live="polite"></div>
       <button id="nextBtn" class="go hide" style="margin-top:14px">Dalej →</button>
+      <button type="button" class="zglos" data-zglos>🚩 Zgłoś pytanie</button>
     </div>
   </div>
 
+
+  <!-- R-103: zgłoszenie pytania z krótkim powodem; trafia do kolejki poprawek w panelu rodzica -->
+  <dialog id="zgl" aria-labelledby="zglTytul">
+    <form method="dialog" id="zglForm">
+      <h2 id="zglTytul">🚩 Coś nie tak z pytaniem?</h2>
+      <div class="muted" id="zglPytanie"></div>
+      <div class="powody" role="radiogroup">
+        <label><input type="radio" name="powod" value="odpowiedz" required> Zła odpowiedź</label>
+        <label><input type="radio" name="powod" value="niejasne"> Niejasne pytanie</label>
+        <label><input type="radio" name="powod" value="obrazek"> Zły obrazek</label>
+        <label><input type="radio" name="powod" value="inne"> Coś innego</label>
+      </div>
+      <textarea id="zglKom" maxlength="500" placeholder="Napisz, co jest nie tak (nie musisz)" aria-label="Komentarz"></textarea>
+      <div id="zglFb" class="fb hide" aria-live="polite"></div>
+      <div class="row">
+        <button type="button" id="zglAnuluj">Anuluj</button>
+        <button type="submit" id="zglWyslij" class="go" value="wyslij">Wyślij</button>
+      </div>
+    </form>
+  </dialog>
   <div id="scrEnd" class="card hide">
     <h2 id="endTitle" style="margin:0"></h2>
     <div class="big" id="endScore"></div>
@@ -1064,8 +1097,44 @@ function finish() {
   zapamietajKoniec();
 }
 
+/* ---------- R-103: zgłoszenie pytania ---------- */
+/** Pytanie na ekranie: „Poznaj” albo zwykłe pytanie (nauka i test). */
+const pytanieNaEkranie = () => !$("intro").classList.contains("hide") && G ? G.intro[G.introAt] : cur;
+let zglaszane = null;
+document.querySelectorAll("[data-zglos]").forEach(b => b.addEventListener("click", () => {
+  zglaszane = pytanieNaEkranie();
+  if (!zglaszane) return;
+  const d = /** @type {HTMLDialogElement} */ ($("zgl"));
+  /** @type {HTMLFormElement} */ ($("zglForm")).reset();
+  $("zglPytanie").textContent = String(zglaszane.question).replace(/<[^>]*>/g, "").replace(/___/g, "…");
+  $("zglFb").classList.add("hide");
+  /** @type {HTMLButtonElement} */ ($("zglWyslij")).disabled = false;
+  d.showModal();
+}));
+$("zglAnuluj").addEventListener("click", () => /** @type {HTMLDialogElement} */ ($("zgl")).close());
+$("zglForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = /** @type {HTMLFormElement} */ ($("zglForm"));
+  const powod = /** @type {HTMLInputElement|null} */ (f.querySelector("input[name=powod]:checked"));
+  const kom = /** @type {HTMLTextAreaElement} */ ($("zglKom")).value.trim();
+  const fb = $("zglFb"), btn = /** @type {HTMLButtonElement} */ ($("zglWyslij"));
+  const pokaz = (/** @type {string} */ cls, /** @type {string} */ t) => { fb.className = "fb " + cls; fb.textContent = t; };
+  if (!powod) { pokaz("no", "Wybierz, co jest nie tak."); return; }
+  if (powod.value === "inne" && !kom) { pokaz("no", "Napisz w okienku, co jest nie tak."); return; }
+  btn.disabled = true;
+  try {
+    await S.post("api/zgloszenia", { setId: zglaszane.setId, itemKey: zglaszane.key, powod: powod.value, komentarz: kom });
+    pokaz("ok", "Dzięki! Rodzic to sprawdzi. 👍");
+    setTimeout(() => /** @type {HTMLDialogElement} */ ($("zgl")).close(), 1400);
+  } catch (err) {
+    btn.disabled = false;
+    pokaz("no", navigator.onLine ? "Nie udało się wysłać: " + /** @type {Error} */ (err).message : "Brak internetu — spróbuj później.");
+  }
+});
+
 init();
 }
+
 </script>
 </body>
 </html>

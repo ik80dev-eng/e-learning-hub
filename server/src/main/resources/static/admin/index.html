@@ -88,6 +88,7 @@ button.warn{background:transparent;border:1px solid var(--line)}
 .goal{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
 .goal.aktywny{border-color:var(--grn);border-width:2px}
 .badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--line)}
+#zglLicznik{background:var(--s-bad);color:#fff;margin-left:4px}
 .badge.aktywny{background:var(--grn);color:#fff}
 .bar{height:12px;border-radius:7px;background:var(--line);overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--grn)}
@@ -166,7 +167,7 @@ details.ust summary{cursor:pointer;font-weight:600}
     <nav>
       <button data-tab="goals" aria-pressed="true">Cele</button>
       <button data-tab="stats" aria-pressed="false">Statystyki</button>
-      <button data-tab="material" aria-pressed="false">Materiał</button>
+      <button data-tab="material" aria-pressed="false">Materiał <span class="badge hide" id="zglLicznik" title="Nowe zgłoszenia pytań"></span></button>
       <button data-tab="samouczki" aria-pressed="false">Samouczki</button>
       <a href="/admin/tokeny.html" class="navlink" title="Laboratorium tokenów JWT (R-73)">🔐 Tokeny</a>
       <button id="logout" class="warn">Wyloguj</button>
@@ -254,6 +255,8 @@ details.ust summary{cursor:pointer;font-weight:600}
   <!-- R-61: samouczki do Scratcha (admin/samouczki.js, Preact) -->
   <div id="tab-samouczki" class="hide"></div>
   <div id="tab-material" class="hide">
+    <!-- R-103: zgłoszenia pytań od uczniów (admin/zgloszenia.js) -->
+    <div id="zgloszenia"></div>
     <!-- R-96, R-99: import paczki materiału i raport braków (admin/paczki.js) -->
     <div id="paczki"></div>
     <section class="card">
@@ -307,6 +310,7 @@ import { adminApi, csrf } from "/apps/wspolne/api.js";
 import { pokazFormularzCelu } from "/admin/formularz-celu.js";
 import { pokazSamouczki } from "/admin/samouczki.js";
 import { pokazPaczki } from "/admin/paczki.js";
+import { pokazZgloszenia } from "/admin/zgloszenia.js";
 {
 const msg = (el, t, ok) => { $(el).textContent = t; $(el).className = "msg " + (ok ? "ok" : "err"); };
 const api = adminApi;
@@ -319,10 +323,14 @@ document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => {
   ["goals", "stats", "material", "samouczki"].forEach(t => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));
   if (b.dataset.tab === "stats") loadStats();
   if (b.dataset.tab === "samouczki") pokazSamouczki($("tab-samouczki"), api);
-  if (b.dataset.tab === "material") showPaczki();
+  if (b.dataset.tab === "material") { showZgloszenia(); showPaczki(); }
 });
 
 /* ---------- paczki materiału i raport braków (R-96, R-99): admin/paczki.js ---------- */
+/* ---------- zgłoszenia pytań (R-103): admin/zgloszenia.js; znaczek przy zakładce „Materiał” ---------- */
+const zglLicznik = n => { const e = $("zglLicznik"); e.textContent = String(n); e.classList.toggle("hide", !n); };
+const showZgloszenia = () => pokazZgloszenia($("zgloszenia"), { api, onLicznik: zglLicznik });
+api("GET", "/api/zgloszenia/licznik").then(r => zglLicznik(r.nowe)).catch(() => {});
 const showPaczki = () => pokazPaczki($("paczki"), { api, obszary: tree.map(a => ({ id: a.id, name: a.name })), poZmianie: () => loadTree() });
 
 /* ---------- formularz celu (R-59): Preact, admin/formularz-celu.js ---------- */
