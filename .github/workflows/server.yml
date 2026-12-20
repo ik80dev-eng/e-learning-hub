@@ -139,7 +139,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Pokrycie testami: ${GITHUB_SHA::7}"
           git push origin pokrycie
 
-  # Obraz dla laptopa (amd64) i malinki (32-bitowy ARM). Na main trafia do ghcr.io/ik80dev-eng/nauka-server,
+  # Obraz dla laptopa (amd64) i malinki (32-bitowy ARM). Na main trafia do ghcr.io/<właściciel repo>/nauka-server
+  # (dziś trustcode-dev; nazwa konta brana z GitHuba, więc kolejna zmiana nazwy nie wymaga poprawek),
   # na innych gałęziach tylko sprawdzamy, że się buduje.
   image:
     needs: build
@@ -166,7 +167,7 @@ jobs:
           platforms: linux/amd64,linux/arm/v7
           push: ${{ github.ref == 'refs/heads/main' }}
           tags: |
-            ghcr.io/ik80dev-eng/nauka-server:latest
-            ghcr.io/ik80dev-eng/nauka-server:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/nauka-server:latest
+            ghcr.io/${{ github.repository_owner }}/nauka-server:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

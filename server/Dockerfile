@@ -14,7 +14,7 @@ COPY server/src src
 RUN mvn -q -B package -DskipTests
 
 FROM eclipse-temurin:17-jre
-LABEL org.opencontainers.image.source="https://github.com/ik80dev-eng/nauka-seba"
+LABEL org.opencontainers.image.source="https://github.com/trustcode-dev/e-learning-hub"
 WORKDIR /app
 RUN useradd --system --uid 10001 nauka && mkdir -p /data /srv/static && chown nauka /data
 COPY --from=build /build/target/nauka-server.jar app.jar

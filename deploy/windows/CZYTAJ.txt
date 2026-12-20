@@ -1,7 +1,7 @@
 ﻿APLIKACJE SEBASTIANA — instalacja na Windows
 ==============================================
 
-1. Na GitHubie w repozytorium nauka-seba: zielony przycisk „Code” -> „Download ZIP”.
+1. Na GitHubie w repozytorium e-learning-hub: zielony przycisk „Code” -> „Download ZIP”.
 2. Rozpakuj ZIP (prawy przycisk -> Wyodrębnij wszystkie).
 3. Wejdź do folderu deploy\windows i kliknij dwukrotnie INSTALUJ.bat.
    Jeśli Windows pokaże „System Windows ochronił ten komputer”: „Więcej informacji” -> „Uruchom mimo to”.

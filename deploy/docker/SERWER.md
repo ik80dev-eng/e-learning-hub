@@ -10,8 +10,8 @@ Potrzebne tylko **Docker Desktop** i **Git** (albo pobrany ZIP z GitHuba: *Code 
 Javy ani Mavena nie trzeba instalować — budowanie odbywa się w kontenerze.
 
 ```powershell
-git clone https://github.com/ik80dev-eng/nauka-seba.git
-cd nauka-seba
+git clone https://github.com/trustcode-dev/e-learning-hub.git
+cd e-learning-hub
 docker build -f server/Dockerfile -t nauka-server .
 docker run --rm -p 8080:8080 -e ADMIN_PASSWORD=dlugie-haslo-123 -e COOKIE_SECURE=false -v nauka-data:/data nauka-server
 ```
@@ -25,7 +25,7 @@ To tylko próba: bez HTTPS, z innych urządzeń w domu nie zadziała mikrofon, a
 
 1. **Stały adres laptopa w sieci domowej.** W panelu routera zrób rezerwację DHCP dla laptopa
    (np. `192.168.1.50`). Adres sprawdzisz w PowerShell: `ipconfig` → „Adres IPv4”.
-2. **DuckDNS.** Zaloguj się na https://www.duckdns.org, utwórz subdomenę (np. `nauka-seba`)
+2. **DuckDNS.** Zaloguj się na https://www.duckdns.org, utwórz subdomenę (np. `e-learning-hub`)
    i w polu *current ip* wpisz **lokalny** adres laptopa z punktu 1 → *update ip*.
    Skopiuj **token** (u góry strony). Nikomu go nie wysyłaj.
 3. **Sieć prywatna w Windows.** Ustawienia → Sieć i Internet → Wi-Fi/Ethernet → właściwości sieci
@@ -39,8 +39,8 @@ To tylko próba: bez HTTPS, z innych urządzeń w domu nie zadziała mikrofon, a
 ## 2. Uruchomienie
 
 ```powershell
-git clone https://github.com/ik80dev-eng/nauka-seba.git
-cd nauka-seba\deploy\docker
+git clone https://github.com/trustcode-dev/e-learning-hub.git
+cd e-learning-hub\deploy\docker
 copy .env.example .env
 notepad .env        # uzupełnij DOMAIN, DUCKDNS_TOKEN, ACME_EMAIL, ADMIN_PASSWORD
 docker compose up -d --build
@@ -58,7 +58,7 @@ Postęp: `docker compose logs -f traefik` — szukaj braku błędów `acme`.
 ## 4. Aktualizacja
 
 ```powershell
-cd nauka-seba
+cd e-learning-hub
 git pull
 cd deploy\docker
 docker compose up -d --build
@@ -80,7 +80,7 @@ Baza (wolumen `data`) i certyfikat (wolumen `letsencrypt`) zostają.
 
 Malinka niczego nie buduje — na Raspberry Pi 2 (1 GB RAM) Maven szedłby bardzo długo. Gotowy obraz dla
 32-bitowego ARM buduje GitHub Actions po każdej zmianie w `main` i wystawia go jako
-`ghcr.io/ik80dev-eng/nauka-server:latest`. Malinka go tylko pobiera.
+`ghcr.io/trustcode-dev/nauka-server:latest`. Malinka go tylko pobiera.
 
 ### 6.1. Jednorazowo
 
@@ -93,8 +93,8 @@ Malinka niczego nie buduje — na Raspberry Pi 2 (1 GB RAM) Maven szedłby bardz
    ```
 2. **Repozytorium i ustawienia:**
    ```bash
-   git clone https://github.com/ik80dev-eng/nauka-seba.git
-   cd nauka-seba/deploy/docker
+   git clone https://github.com/trustcode-dev/e-learning-hub.git
+   cd e-learning-hub/deploy/docker
    cp .env.example .env
    nano .env    # DOMAIN, DUCKDNS_TOKEN, ACME_EMAIL, ADMIN_PASSWORD; odkomentuj JAVA_TOOL_OPTIONS
    ```
@@ -113,12 +113,24 @@ Malinka niczego nie buduje — na Raspberry Pi 2 (1 GB RAM) Maven szedłby bardz
 
 ### 6.2. Uruchomienie i aktualizacja
 
-**Najprościej skryptem:** `~/nauka-seba/deploy/skrypty/aktualizuj.sh` — `git pull`, gotowy obraz z GitHuba, kopia bazy,
+> **Repozytorium i konto zmieniły nazwy (2026-12-20):** `ik80dev-eng/nauka-seba` → `trustcode-dev/e-learning-hub`,
+> obraz: `ghcr.io/ik80dev-eng/nauka-server` → `ghcr.io/trustcode-dev/nauka-server`. Istniejąca instalacja na malince —
+> katalog `~/nauka-seba` może zostać (skrypty same znajdują repo). Raz na malince:
+>
+> ```
+> git -C ~/nauka-seba remote set-url origin https://github.com/trustcode-dev/e-learning-hub.git
+> ~/nauka-seba/deploy/skrypty/aktualizuj.sh
+> ```
+>
+> `git pull` przyniesie `compose.yml` z nowym adresem obrazu, a skrypt pobierze z niego nową wersję. Jeśli obraz
+> w ghcr.io jest prywatny: wcześniej `docker login ghcr.io` (token z uprawnieniem `read:packages`).
+
+**Najprościej skryptem:** `~/e-learning-hub/deploy/skrypty/aktualizuj.sh` — `git pull`, gotowy obraz z GitHuba, kopia bazy,
 start i sprawdzenie, że serwer odpowiada (`--buduj` = budowanie na miejscu). Pozostałe skrypty: [deploy/skrypty](../skrypty/README.md).
 Ręcznie:
 
 ```bash
-cd ~/nauka-seba/deploy/docker
+cd ~/e-learning-hub/deploy/docker
 git pull                       # nowy compose.yml i instrukcje
 docker compose pull            # nowy obraz z GitHuba
 docker compose up -d --no-build
