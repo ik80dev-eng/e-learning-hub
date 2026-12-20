@@ -1,4 +1,4 @@
-# nauka-seba
+# e-learning
 
 Aplikacje do nauki dla Sebastiana (angielski, matematyka), docelowo hostowane na Raspberry Pi w sieci domowej.
 
