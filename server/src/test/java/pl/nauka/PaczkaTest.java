@@ -115,14 +115,16 @@ class PaczkaTest {
     @DisplayName("[R-96] podgląd nie zapisuje; zastosowanie zapisuje zestaw z identyfikatorami z pliku, kodem, trudnością i obrazkiem po skrócie [R-97]")
     void probaPotemZastosowanie() throws Exception {
         byte[] p = zip(paczka("pk-a", "Pierwsze pytanie", true));
+        boolean obrazekByl = Files.exists(Path.of(obrazyDir, MagazynObrazow.sciezka(HEX, "svg")));   // inne testy tej klasy mogły go już zapisać
         JsonNode proba = importuj(p, true);
         assertThat(proba.path("zastosowano").asBoolean()).isFalse();
         assertThat(proba.path("bledy").size()).isZero();
         assertThat(proba.path("zestawy").get(0).path("stan").asText()).isEqualTo("nowy");
         assertThat(proba.path("zestawy").get(0).path("nowe").size()).isEqualTo(2);
-        assertThat(proba.path("obrazkiNowe").asInt()).isEqualTo(1);
+        assertThat(proba.path("obrazkiNowe").asInt()).isEqualTo(obrazekByl ? 0 : 1);
+        assertThat(proba.path("obrazkiNowe").asInt() + proba.path("obrazkiIstniejace").asInt()).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM item_set WHERE id = 'pk-a'", Integer.class)).isZero();
-        assertThat(Files.exists(Path.of(obrazyDir, MagazynObrazow.sciezka(HEX, "svg")))).isFalse();
+        assertThat(Files.exists(Path.of(obrazyDir, MagazynObrazow.sciezka(HEX, "svg")))).isEqualTo(obrazekByl);
 
         JsonNode zapis = importuj(p, false);
         assertThat(zapis.path("zastosowano").asBoolean()).isTrue();
