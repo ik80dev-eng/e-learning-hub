@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-senior",
+  "temat": "it-kwantowe",
+  "nazwa": "11 · Senior: architektura i decyzje",
+  "kolejnosc": 110,
+  "pytania": [
+    {
+      "id": "it-kw-senior-01",
+      "tresc": "Architekt pyta: „czy czekać z PQC, aż komputery kwantowe będą realne?”. Co odpowiadasz?",
+      "odpowiedzi": [
+        "nie — dane nagrane dziś mogą być czytane jutro"
+      ],
+      "bledne": [
+        "tak, nie ma sensu się spieszyć",
+        "tak, PQC jest jeszcze niestandardowe",
+        "nie, bo CRQC już istnieje"
+      ],
+      "wyjasnienie": "„Zbierz teraz, odszyfruj później” plus wieloletnie migracje (nierówność Moski). Standardy FIPS 203–205 są gotowe od 2024 r.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-senior-02",
+      "tresc": "Jaka różnica między maszynami „szybkiego zegara” a „wolnego zegara” jest ważna dla ataków na kryptowaluty?",
+      "odpowiedzi": [
+        "szybkie mogą złamać klucz w trakcie transakcji"
+      ],
+      "bledne": [
+        "wolne są tańsze w zakupie",
+        "szybkie nie potrzebują chłodzenia",
+        "nie ma żadnej różnicy"
+      ],
+      "wyjasnienie": "Google (2026) wskazał, że nadprzewodnikowa CRQC mogłaby policzyć klucz w minuty — w czasie, gdy transakcja czeka na blok. Maszyny jonowe czy atomowe byłyby na to za wolne, ale wciąż zagrożą kluczom już ujawnionym.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-kw-senior-03",
+      "tresc": "Twój system podpisuje faktury ECDSA i archiwizuje je 10 lat. Co jest zagrożeniem kwantowym?",
+      "odpowiedzi": [
+        "podrobienie podpisu po powstaniu CRQC"
+      ],
+      "bledne": [
+        "odczyt treści faktur z archiwum",
+        "szybsza weryfikacja podpisów",
+        "brak zagrożenia, bo to podpisy"
+      ],
+      "wyjasnienie": "Podpis nie szyfruje, więc poufność nie jest problemem. Ale za 10 lat ktoś może podrobić „stary” podpis. Rozwiązanie: znaczniki czasu archiwalne z algorytmem postkwantowym.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-senior-04",
+      "tresc": "Czy wymiana AES-128 na AES-256 jest potrzebna z powodu komputerów kwantowych?",
+      "odpowiedzi": [
+        "zalecana dla danych długowiecznych, nie paniczna"
+      ],
+      "bledne": [
+        "konieczna natychmiast wszędzie",
+        "zbędna, AES-128 jest kwantowo nieczuły",
+        "nie, trzeba przejść na RSA"
+      ],
+      "wyjasnienie": "Grover daje dla AES-128 ok. 2⁶⁴ słabo równoległych kroków — wciąż bardzo dużo. AES-256 to tani zapas, np. CNSA 2.0 go wymaga.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-senior-05",
+      "tresc": "Gdzie komputer kwantowy pomoże atakującemu najmniej?",
+      "odpowiedzi": [
+        "w zgadywaniu haseł chronionych Argon2"
+      ],
+      "bledne": [
+        "w łamaniu kluczy RSA",
+        "w łamaniu podpisów ECDSA",
+        "w łamaniu wymiany Diffie-Hellmana"
+      ],
+      "wyjasnienie": "Przeszukanie haseł to Grover: najwyżej kwadratowo, a funkcje typu Argon2 są pamięciożerne i kosztowne także kwantowo. Shor nie ma tu zastosowania.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-senior-06",
+      "tresc": "Jaki jest największy problem inżynierski na drodze do CRQC?",
+      "odpowiedzi": [
+        "skalowanie przy utrzymaniu małych błędów"
+      ],
+      "bledne": [
+        "brak algorytmu Shora",
+        "brak lodówek na rynku",
+        "zbyt mała liczba fizyków"
+      ],
+      "wyjasnienie": "Trzeba setek tysięcy–miliona kubitów z błędem ok. 0,1%, szybkiej elektroniki, dekoderów działających w mikrosekundach i stabilnej pracy przez dni.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-senior-07",
+      "tresc": "Zarząd pyta, ile kosztowałby dostęp do komputera kwantowego zdolnego złamać RSA. Co odpowiadasz uczciwie?",
+      "odpowiedzi": [
+        "takiej maszyny nie ma, koszt nieznany"
+      ],
+      "bledne": [
+        "ok. 100 zł za godzinę w chmurze",
+        "ok. miliona złotych jednorazowo",
+        "jest darmowy dla firm z UE"
+      ],
+      "wyjasnienie": "Brak sprzętu, a pierwsze maszyny będą zapewne w rękach państw i największych firm. Dlatego ocenia się ryzyko wartości danych, a nie cenę ataku.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-senior-08",
+      "tresc": "Która decyzja architektoniczna najbardziej ułatwi przygotowanie na erę kwantową?",
+      "odpowiedzi": [
+        "crypto-agility: łatwa wymiana algorytmów"
+      ],
+      "bledne": [
+        "zakup własnego komputera kwantowego",
+        "przejście na protokoły bez szyfrowania",
+        "zamrożenie wersji bibliotek"
+      ],
+      "wyjasnienie": "Nie wiadomo dokładnie, kiedy i co trzeba będzie zmienić. System, w którym algorytm jest konfiguracją, przejdzie migrację (i kolejne) tanio.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-senior-09",
+      "tresc": "Jaka jest rozsądna rola QKD w architekturze firmy w 2026?",
+      "odpowiedzi": [
+        "niszowa — PQC jako podstawa, QKD najwyżej dodatek"
+      ],
+      "bledne": [
+        "zastąpić nią TLS w całej firmie",
+        "zastąpić nią podpisy elektroniczne",
+        "używać zamiast haseł"
+      ],
+      "wyjasnienie": "Agencje (NSA, ANSSI, BSI, NCSC) zalecają PQC. QKD ma ograniczenia zasięgu, kosztu i uwierzytelnienia; bywa stosowana w wybranych łączach rządowych i bankowych.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-senior-10",
+      "tresc": "Co oznacza dla planowania, że szacunki zasobów do łamania kryptografii ciągle spadają?",
+      "odpowiedzi": [
+        "zakładać wcześniejsze terminy"
+      ],
+      "bledne": [
+        "można je spokojnie ignorować",
+        "terminy przesuną się później",
+        "spadki dotyczą tylko AES"
+      ],
+      "wyjasnienie": "Wcześniejsze niż w starych analizach. Od 2012 do 2025 wymagania dla RSA-2048 spadły ok. 1000 razy. Lepsze algorytmy i kody mogą dalej obniżać próg — margines bezpieczeństwa jest potrzebny.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-senior-11",
+      "tresc": "Jaki kompromis czasu i kubitów zrobił Gidney (2025) względem pracy z 2019 r.?",
+      "odpowiedzi": [
+        "20× mniej kubitów, ale dłużej"
+      ],
+      "bledne": [
+        "więcej kubitów i krócej",
+        "tyle samo kubitów, krócej",
+        "mniej kubitów i krócej"
+      ],
+      "wyjasnienie": "Ok. tydzień zamiast 8 godzin. 2019: 20 mln kubitów, 8 godzin. 2025: poniżej miliona, niecały tydzień. Mniej kubitów to łatwiejszy sprzęt — dla atakującego to zwykle lepsza transakcja.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-kw-senior-12",
+      "tresc": "Dlaczego bezpieczeństwo blockchainów jest szczególnie wrażliwe na komputery kwantowe?",
+      "odpowiedzi": [
+        "klucze publiczne leżą jawnie na łańcuchu latami"
+      ],
+      "bledne": [
+        "bo bloki są bardzo duże",
+        "bo górnicy używają GPU",
+        "bo blockchain nie ma podpisów"
+      ],
+      "wyjasnienie": "Po pierwszej transakcji klucz publiczny jest publiczny na zawsze. CRQC mogłaby policzyć z niego klucz prywatny. Migracja całego łańcucha wymaga zgody społeczności i czasu.",
+      "trudnosc": 55
+    }
+  ]
+}

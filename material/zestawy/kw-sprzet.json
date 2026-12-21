@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-sprzet",
+  "temat": "it-kwantowe",
+  "nazwa": "5 · Sprzęt: z czego zrobione są kubity",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-kw-sprzet-01",
+      "tresc": "W jakiej temperaturze pracują kubity nadprzewodzące?",
+      "odpowiedzi": [
+        "ok. 10–20 milikelwinów"
+      ],
+      "bledne": [
+        "ok. 20 °C",
+        "ok. −20 °C",
+        "ok. 100 kelwinów"
+      ],
+      "wyjasnienie": "Lodówka rozcieńczalnikowa schładza chip blisko zera absolutnego (−273,15 °C) — zimniej niż w kosmosie. Inaczej ciepło niszczy stan kwantowy. [obraz sha256:8c0d6fcba69402ff8f934567a5908b72d4b32053959646ce28b15456b6caac3b.svg]",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-sprzet-02",
+      "tresc": "Które firmy rozwijają głównie kubity nadprzewodzące?",
+      "odpowiedzi": [
+        "IBM i Google"
+      ],
+      "bledne": [
+        "Quantinuum i IonQ",
+        "PsiQuantum i Xanadu",
+        "QuEra i Pasqal"
+      ],
+      "wyjasnienie": "IBM (Heron, Nighthawk) i Google (Willow) używają obwodów nadprzewodzących. Quantinuum i IonQ — uwięzionych jonów, QuEra i Pasqal — atomów neutralnych, PsiQuantum i Xanadu — fotonów. [obraz sha256:8c0d6fcba69402ff8f934567a5908b72d4b32053959646ce28b15456b6caac3b.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-sprzet-03",
+      "tresc": "Jaka jest główna zaleta kubitów z uwięzionych jonów?",
+      "odpowiedzi": [
+        "bardzo wierne bramki i połączenia każdy z każdym"
+      ],
+      "bledne": [
+        "najszybsze bramki ze wszystkich",
+        "praca w temperaturze pokojowej",
+        "najtańsza produkcja w fabryce chipów"
+      ],
+      "wyjasnienie": "Jony są identyczne z natury, a laser łączy dowolną parę. Minus: bramki trwają mikrosekundy, a nie nanosekundy jak w nadprzewodnikach. [obraz sha256:8c0d6fcba69402ff8f934567a5908b72d4b32053959646ce28b15456b6caac3b.svg]",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-sprzet-04",
+      "tresc": "Na czym polegają komputery na atomach neutralnych?",
+      "odpowiedzi": [
+        "atomy trzymane w pułapkach z laserowych pęset"
+      ],
+      "bledne": [
+        "atomy zamknięte w krzemowym chipie",
+        "atomy krążące w akceleratorze",
+        "atomy rozpuszczone w cieczy"
+      ],
+      "wyjasnienie": "Pęsety optyczne ustawiają setki–tysiące atomów w siatce i mogą je przesuwać. W 2025 zespół z Caltech utrzymał ok. 6100 atomów w jednej tablicy. [obraz sha256:8c0d6fcba69402ff8f934567a5908b72d4b32053959646ce28b15456b6caac3b.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-sprzet-05",
+      "tresc": "Co oznacza czas koherencji kubitu?",
+      "odpowiedzi": [
+        "jak długo kubit utrzymuje stan kwantowy"
+      ],
+      "bledne": [
+        "jak szybko kubit się chłodzi",
+        "ile kubit kosztuje w produkcji",
+        "jak długo trwa pomiar"
+      ],
+      "wyjasnienie": "Po tym czasie szum niszczy superpozycję. Liczy się też stosunek koherencji do czasu bramki: ile operacji zdążysz wykonać.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-sprzet-06",
+      "tresc": "Kubity nadprzewodzące mają bramki ok. 50 ns i koherencję ok. 100 µs. Ile bramek mieszczą w czasie koherencji?",
+      "odpowiedzi": [
+        "ok. 2000"
+      ],
+      "bledne": [
+        "ok. 2",
+        "ok. 50",
+        "ok. 2 000 000"
+      ],
+      "wyjasnienie": "100 µs / 50 ns = 100 000 ns / 50 ns = 2000. W praktyce mniej, bo błędy narastają wcześniej — dlatego potrzebna jest korekcja.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-sprzet-07",
+      "tresc": "Co jest podstawą komputera fotonicznego?",
+      "odpowiedzi": [
+        "pojedyncze fotony w obwodach optycznych"
+      ],
+      "bledne": [
+        "elektrony w zwykłym tranzystorze",
+        "magnesy w dysku twardym",
+        "fale radiowe Wi-Fi"
+      ],
+      "wyjasnienie": "Fotony słabo oddziałują z otoczeniem i działają w wyższych temperaturach, ale trudno je ze sobą „splątać” i nie gubić. Tę drogę wybrali m.in. PsiQuantum i Xanadu. [obraz sha256:8c0d6fcba69402ff8f934567a5908b72d4b32053959646ce28b15456b6caac3b.svg]",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-sprzet-08",
+      "tresc": "Co ogłosił Microsoft w lutym 2025 r. (chip Majorana 1)?",
+      "odpowiedzi": [
+        "pierwsze kubity topologiczne — wciąż dyskusyjne"
+      ],
+      "bledne": [
+        "komputer z milionem kubitów logicznych",
+        "złamanie RSA-2048",
+        "kubity w temperaturze pokojowej"
+      ],
+      "wyjasnienie": "Kubity topologiczne mają być z natury odporne na błędy. Część fizyków uznała dowody za niewystarczające — to dobry przykład, by czytać ogłoszenia z dystansem.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-sprzet-09",
+      "tresc": "Dlaczego nie wystarczy po prostu dołożyć więcej kubitów do chipu?",
+      "odpowiedzi": [
+        "więcej kubitów to więcej szumu i okablowania"
+      ],
+      "bledne": [
+        "bo kubity się wzajemnie kasują",
+        "bo prawo zabrania ponad 1000 kubitów",
+        "bo lodówka ma za mało prądu"
+      ],
+      "wyjasnienie": "Każdy kubit potrzebuje sterowania, przewodów i kalibracji, a przesłuch rośnie. Dlatego firmy łączą moduły (np. sprzęgi między chipami IBM) zamiast robić jeden gigantyczny chip.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-sprzet-10",
+      "tresc": "Co jest większym problemem dla atomów neutralnych i jonów niż dla nadprzewodników?",
+      "odpowiedzi": [
+        "wolniejsze bramki i pomiar"
+      ],
+      "bledne": [
+        "konieczność chłodzenia do mK",
+        "brak połączeń między kubitami",
+        "niestabilność samych atomów"
+      ],
+      "wyjasnienie": "Bramki i odczyt trwają mikrosekundy–milisekundy. Przy algorytmie z miliardami operacji przekłada się to na dni zamiast godzin — ważne w szacunkach ataków na kryptografię.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-kw-sprzet-11",
+      "tresc": "Do czego w komputerze kwantowym służy zwykły komputer obok?",
+      "odpowiedzi": [
+        "steruje impulsami i dekoduje błędy na żywo"
+      ],
+      "bledne": [
+        "tylko wyświetla wyniki",
+        "chłodzi kubity",
+        "nie jest do niczego potrzebny"
+      ],
+      "wyjasnienie": "Elektronika generuje impulsy mikrofalowe albo laserowe, odczytuje kubity, a dekoder korekcji błędów musi nadążać w mikrosekundach. Coraz częściej robią to GPU i FPGA.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-sprzet-12",
+      "tresc": "Który parametr najlepiej opisuje jakość sprzętu kwantowego?",
+      "odpowiedzi": [
+        "wierność bramek dwukubitowych"
+      ],
+      "bledne": [
+        "liczba kubitów w ogłoszeniu",
+        "kolor obudowy lodówki",
+        "liczba patentów firmy"
+      ],
+      "wyjasnienie": "Sama liczba kubitów nic nie mówi bez wierności. Najlepsze systemy mają w 2026 r. ok. 99,9% i więcej dla bramek dwukubitowych — a to i tak za mało bez korekcji błędów.",
+      "trudnosc": 40
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-zastosowania",
+  "temat": "it-kwantowe",
+  "nazwa": "8 · Zastosowania: chemia, optymalizacja, kryptografia",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-kw-zastosowania-01",
+      "tresc": "Dlaczego chemia jest uważana za najbardziej obiecujące zastosowanie?",
+      "odpowiedzi": [
+        "cząsteczki same są układami kwantowymi"
+      ],
+      "bledne": [
+        "bo chemicy mają najwięcej pieniędzy",
+        "bo wzory chemiczne są krótkie",
+        "bo cząsteczki są bardzo duże"
+      ],
+      "wyjasnienie": "Opis elektronów w cząsteczce rośnie wykładniczo z jej rozmiarem. Komputer kwantowy może naturalnie reprezentować taki stan — np. katalizatory albo materiały do baterii.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-zastosowania-02",
+      "tresc": "Który przykład jest często wymieniany jako cel symulacji kwantowej?",
+      "odpowiedzi": [
+        "kompleks FeMoco z enzymu wiążącego azot"
+      ],
+      "bledne": [
+        "przepis na sernik",
+        "trasa autobusu miejskiego",
+        "kurs akcji na giełdzie"
+      ],
+      "wyjasnienie": "Zrozumienie FeMoco mogłoby pomóc tańszej produkcji nawozów. Szacunki wymagają tysięcy kubitów logicznych — to cel dla maszyn odpornych na błędy.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-zastosowania-03",
+      "tresc": "Czy optymalizacja (np. trasy, harmonogramy) to pewne zastosowanie komputerów kwantowych?",
+      "odpowiedzi": [
+        "nie, przewaga nad dobrymi heurystykami jest niepewna"
+      ],
+      "bledne": [
+        "tak, zawsze 1000 razy szybciej",
+        "tak, ale tylko dla tras kurierów",
+        "nie, bo optymalizacja nie istnieje"
+      ],
+      "wyjasnienie": "Algorytmy jak QAOA czy wyżarzanie kwantowe są ciekawe, ale klasyczne heurystyki są bardzo dobre. Na razie nie ma przekonującej, praktycznej przewagi.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-zastosowania-04",
+      "tresc": "Czym różni się QKD od kryptografii postkwantowej?",
+      "odpowiedzi": [
+        "QKD to fizyka i sprzęt, PQC — algorytmy"
+      ],
+      "bledne": [
+        "to dwie nazwy tego samego",
+        "PQC wymaga komputera kwantowego",
+        "QKD działa na zwykłym Wi-Fi"
+      ],
+      "wyjasnienie": "QKD wykrywa podsłuch dzięki prawom fizyki, ale wymaga specjalnych łączy i nie uwierzytelnia sama. PQC to nowe algorytmy na zwykłych komputerach. Agencje bezpieczeństwa stawiają na PQC.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-zastosowania-05",
+      "tresc": "Do czego służy kwantowy generator liczb losowych (QRNG)?",
+      "odpowiedzi": [
+        "daje prawdziwą losowość z procesów kwantowych"
+      ],
+      "bledne": [
+        "łamie szyfry przez zgadywanie",
+        "zastępuje komputer kwantowy",
+        "przyspiesza Grovera"
+      ],
+      "wyjasnienie": "Np. foton przechodzący albo odbity od półprzepuszczalnego lustra. QRNG jest już produktem (także w telefonach). Dobrze zrobiony klasyczny generator też jest bezpieczny.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-zastosowania-06",
+      "tresc": "Jakie zastosowanie komputerów kwantowych najbardziej zmienia bezpieczeństwo IT?",
+      "odpowiedzi": [
+        "łamanie kryptografii klucza publicznego"
+      ],
+      "bledne": [
+        "szybsze wyszukiwanie w Google",
+        "lepsza grafika w grach",
+        "szybsze ładowanie stron"
+      ],
+      "wyjasnienie": "Shor łamie RSA i krzywe eliptyczne. Dlatego migracja do PQC (ML-KEM, ML-DSA) dzieje się już teraz, przed powstaniem maszyny.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-zastosowania-07",
+      "tresc": "Co oznacza „przewaga kwantowa” (quantum advantage)?",
+      "odpowiedzi": [
+        "lepszy wynik niż znane metody klasyczne"
+      ],
+      "bledne": [
+        "komputer kwantowy jest tańszy",
+        "kubity są mniejsze od tranzystorów",
+        "każdy problem rozwiązany szybciej"
+      ],
+      "wyjasnienie": "Pierwsze pokazy (Google 2019, Sycamore) dotyczyły sztucznych zadań. Później klasyczne algorytmy często nadrabiały. Cel to przewaga w zadaniu, które komuś jest naprawdę potrzebne, i do tego sprawdzalna.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-zastosowania-08",
+      "tresc": "Co ogłosił Google w październiku 2025 r. jako „Quantum Echoes”?",
+      "odpowiedzi": [
+        "sprawdzalną przewagę w pomiarze fizyki"
+      ],
+      "bledne": [
+        "złamanie szyfru AES-256 w godzinę",
+        "pierwszy kwantowy komputer domowy",
+        "kwantowy internet w całych USA"
+      ],
+      "wyjasnienie": "Algorytm „echa” mierzył zachowanie układu kwantowego ok. 13 000 razy szybciej niż szacowany czas najlepszej symulacji klasycznej — i z wynikiem możliwym do sprawdzenia na innym urządzeniu.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-zastosowania-09",
+      "tresc": "Czy komputer kwantowy przyspieszy trening dużych modeli AI?",
+      "odpowiedzi": [
+        "nie wiadomo — brak pewnych dowodów"
+      ],
+      "bledne": [
+        "tak, 1000 razy od 2026",
+        "tak, ChatGPT już tak działa",
+        "nie, bo AI nie używa liczb"
+      ],
+      "wyjasnienie": "Wczytywanie dużych danych do kubitów jest wąskim gardłem, a obiecane przyspieszenia często znikają po dokładnej analizie. To obszar badań, nie produktu.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-zastosowania-10",
+      "tresc": "W jakiej branży komputery kwantowe mogą wcześnie pomóc w finansach?",
+      "odpowiedzi": [
+        "w symulacjach Monte Carlo ryzyka"
+      ],
+      "bledne": [
+        "w księgowaniu faktur",
+        "w obsłudze bankomatów",
+        "w drukowaniu wyciągów"
+      ],
+      "wyjasnienie": "Kwantowe szacowanie amplitudy daje kwadratowe przyspieszenie Monte Carlo. Wymaga jednak głębokich obwodów, czyli korekcji błędów — to plan na następne lata.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-zastosowania-11",
+      "tresc": "Dlaczego firmy kupują dostęp do komputerów kwantowych już dziś, choć przewagi brak?",
+      "odpowiedzi": [
+        "żeby uczyć zespoły i przygotować algorytmy"
+      ],
+      "bledne": [
+        "bo liczą szybciej od laptopów",
+        "bo to obowiązek prawny",
+        "bo zastępują serwery"
+      ],
+      "wyjasnienie": "Budowanie kompetencji, wybór problemów i współpraca z dostawcami trwa latami. Dostęp w chmurze (IBM, AWS Braket, Azure Quantum) jest stosunkowo tani.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-zastosowania-12",
+      "tresc": "Która para to dobre i złe zastosowanie komputera kwantowego?",
+      "odpowiedzi": [
+        "symulacja katalizatora / serwer WWW"
+      ],
+      "bledne": [
+        "serwer WWW / edytor tekstu",
+        "baza danych / arkusz kalkulacyjny",
+        "edytor zdjęć / poczta e-mail"
+      ],
+      "wyjasnienie": "Kwantowy komputer ma sens tam, gdzie natura problemu jest kwantowa albo istnieje znany algorytm z przewagą. Strony WWW, bazy i edytory zostaną na zwykłych komputerach.",
+      "trudnosc": 25
+    }
+  ]
+}

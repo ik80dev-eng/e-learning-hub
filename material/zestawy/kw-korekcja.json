@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-korekcja",
+  "temat": "it-kwantowe",
+  "nazwa": "6 · Błędy i korekcja: kubity fizyczne a logiczne",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-kw-korekcja-01",
+      "tresc": "Czym różni się kubit logiczny od fizycznego?",
+      "odpowiedzi": [
+        "logiczny powstaje z wielu fizycznych"
+      ],
+      "bledne": [
+        "logiczny jest tylko w symulatorze",
+        "fizyczny jest zawsze lepszy",
+        "to dwie nazwy tego samego"
+      ],
+      "wyjasnienie": "Wiele zaszumionych kubitów fizycznych wspólnie przechowuje jeden kubit logiczny, a pomiary pomocnicze wykrywają i poprawiają błędy bez psucia samej informacji. [obraz sha256:5dbe8ddccdc005c9c3daf273715b729fb60739a17d3fc4a2c9e501a57cc96a7e.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-korekcja-02",
+      "tresc": "Co oznacza próg błędu (threshold) w korekcji błędów?",
+      "odpowiedzi": [
+        "poniżej niego większy kod daje mniej błędów"
+      ],
+      "bledne": [
+        "maksymalną liczbę kubitów",
+        "temperaturę, w której kubity działają",
+        "liczbę bramek na sekundę"
+      ],
+      "wyjasnienie": "Jeśli błędy fizyczne są poniżej progu (dla kodu powierzchniowego ok. 1%), powiększanie kodu wykładniczo zmniejsza błąd logiczny. Powyżej progu — tylko pogarsza. [obraz sha256:5dbe8ddccdc005c9c3daf273715b729fb60739a17d3fc4a2c9e501a57cc96a7e.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-korekcja-03",
+      "tresc": "Co pokazał Google na chipie Willow w grudniu 2024 r.?",
+      "odpowiedzi": [
+        "błąd logiczny malał przy większym kodzie"
+      ],
+      "bledne": [
+        "złamanie szyfru RSA-2048",
+        "komputer z milionem kubitów",
+        "kubity w temperaturze pokojowej"
+      ],
+      "wyjasnienie": "Przejście z kodu o odległości 3 na 5 i na 7 za każdym razem mniej więcej o połowę zmniejszało błąd logiczny — pierwsza przekonująca praca „poniżej progu”.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-korekcja-04",
+      "tresc": "Dlaczego nie można po prostu skopiować kubitu 3 razy jak bitu w kodzie powtórzeniowym?",
+      "odpowiedzi": [
+        "stanu kwantowego nie da się skopiować"
+      ],
+      "bledne": [
+        "bo kubity są za drogie",
+        "bo kopie by się splątały z siecią",
+        "bo 3 to za mało kopii"
+      ],
+      "wyjasnienie": "Zasada no-cloning. Kody kwantowe rozpraszają informację po splątanych kubitach i mierzą tylko parzystości (syndromy), a nie same wartości.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-korekcja-05",
+      "tresc": "Co mierzą kubity pomocnicze w kodzie powierzchniowym?",
+      "odpowiedzi": [
+        "syndromy: czy sąsiednie kubity się zgadzają"
+      ],
+      "bledne": [
+        "dokładną wartość każdego kubitu",
+        "temperaturę chipu",
+        "czas trwania obliczeń"
+      ],
+      "wyjasnienie": "Pomiar parzystości mówi „tu coś się nie zgadza”, nie zdradzając zakodowanej informacji. Dekoder z mapy syndromów zgaduje najbardziej prawdopodobny błąd. [obraz sha256:5dbe8ddccdc005c9c3daf273715b729fb60739a17d3fc4a2c9e501a57cc96a7e.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-korekcja-06",
+      "tresc": "Co oznacza skrót NISQ?",
+      "odpowiedzi": [
+        "zaszumione kwantowe urządzenia średniej skali"
+      ],
+      "bledne": [
+        "nowy standard szyfrowania",
+        "komputer z korekcją błędów",
+        "kwantowy internet"
+      ],
+      "wyjasnienie": "Noisy Intermediate-Scale Quantum (John Preskill, 2018): dziesiątki–setki kubitów bez pełnej korekcji. Era przejściowa przed maszynami odpornymi na błędy.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-korekcja-07",
+      "tresc": "Co to jest dekoder w korekcji błędów i dlaczego musi być szybki?",
+      "odpowiedzi": [
+        "algorytm poprawek nadążający za kodem"
+      ],
+      "bledne": [
+        "urządzenie odszyfrowujące wyniki",
+        "program kompilujący obwody",
+        "czujnik temperatury lodówki"
+      ],
+      "wyjasnienie": "Cykl kodu powierzchniowego to ok. 1 µs. Jeśli dekoder nie nadąży, zaległości rosną i obliczenie się sypie. Stąd dekodery na FPGA, ASIC i GPU.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-kw-korekcja-08",
+      "tresc": "Błąd logiczny spada 2 razy przy każdym zwiększeniu odległości kodu o 2. Ile razy spadnie z d = 3 do d = 11?",
+      "odpowiedzi": [
+        "16 razy"
+      ],
+      "bledne": [
+        "4 razy",
+        "8 razy",
+        "2 razy"
+      ],
+      "wyjasnienie": "3 → 5 → 7 → 9 → 11 to cztery kroki: 2⁴ = 16. Taki wykładniczy spadek to cała obietnica korekcji błędów.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-korekcja-09",
+      "tresc": "Dlaczego bramki T są „drogie” w komputerze odpornym na błędy?",
+      "odpowiedzi": [
+        "wymagają destylacji stanów magicznych"
+      ],
+      "bledne": [
+        "działają tylko w temperaturze pokojowej",
+        "są zakazane w kodzie powierzchniowym",
+        "trwają zawsze sekundę"
+      ],
+      "wyjasnienie": "Kod powierzchniowy łatwo robi bramki Clifforda, ale T (i Toffoli) potrzebują specjalnie przygotowanych stanów. Szacunki dla Shora liczy się właśnie w liczbie bramek Toffoli/T.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-kw-korekcja-10",
+      "tresc": "Ile mniej więcej kubitów fizycznych zakłada szacunek Gidneya (2025) do złamania RSA-2048?",
+      "odpowiedzi": [
+        "poniżej miliona"
+      ],
+      "bledne": [
+        "ok. 2048",
+        "ok. 20 000",
+        "ok. miliarda"
+      ],
+      "wyjasnienie": "Przy błędzie bramek 0,1%, cyklu kodu 1 µs i siatce z sąsiednimi połączeniami: mniej niż milion kubitów i niecały tydzień obliczeń. W 2019 r. szacowano 20 milionów.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-korekcja-11",
+      "tresc": "Co to są kody qLDPC i dlaczego budzą nadzieję?",
+      "odpowiedzi": [
+        "więcej kubitów logicznych z mniejszej liczby fizycznych"
+      ],
+      "bledne": [
+        "kody, które w ogóle nie potrzebują pomiarów",
+        "kody działające całkowicie bez dekodera",
+        "kody do szyfrowania stanu kubitów w sieci"
+      ],
+      "wyjasnienie": "Kody o niskiej gęstości sprawdzeń (np. „gross code” IBM) mogą zakodować wiele kubitów logicznych w kilkuset fizycznych — ale wymagają połączeń na dalszą odległość niż sąsiedzi na płaskim chipie.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-kw-korekcja-12",
+      "tresc": "Firma ogłasza „100 kubitów logicznych”. Co trzeba sprawdzić najpierw?",
+      "odpowiedzi": [
+        "błąd logiczny i czy błędy są poprawiane"
+      ],
+      "bledne": [
+        "ile kubitów ma najbliższy konkurent",
+        "czy chip jest ładnie zaprojektowany",
+        "w jakim mieście stoi laboratorium"
+      ],
+      "wyjasnienie": "Korekcja, a nie tylko wykrywanie. „Logiczny” bywa mylony z „wykrywającym błędy” (wynik się odrzuca, a nie poprawia). Liczy się błąd na operację, liczba rund korekcji i to, czy da się wykonać dowolne bramki.",
+      "trudnosc": 65
+    }
+  ]
+}

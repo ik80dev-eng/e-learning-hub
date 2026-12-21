@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-mity",
+  "temat": "it-kwantowe",
+  "nazwa": "10 · Mity i szum medialny",
+  "kolejnosc": 100,
+  "pytania": [
+    {
+      "id": "it-kw-mity-01",
+      "tresc": "Nagłówek: „Komputer kwantowy rozwiązał w 5 minut zadanie, które superkomputerowi zajęłoby 10²⁵ lat”. O co pytasz najpierw?",
+      "odpowiedzi": [
+        "czy to zadanie ma praktyczny sens"
+      ],
+      "bledne": [
+        "jaką ma szybkość internetu",
+        "ile kosztował budynek",
+        "jakiego koloru są kubity"
+      ],
+      "wyjasnienie": "Takie porównania dotyczą zwykle sztucznych zadań (próbkowanie losowych obwodów). Ważne też, czy wynik da się sprawdzić i czy klasyczne algorytmy nie nadrobią.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-mity-02",
+      "tresc": "„Komputer kwantowy z 5000 kubitów złamie każdy szyfr” — co jest nie tak?",
+      "odpowiedzi": [
+        "bez jakości i korekcji liczba nic nie mówi"
+      ],
+      "bledne": [
+        "5000 to za dużo kubitów",
+        "kubity nie łamią szyfrów",
+        "szyfry nie używają liczb"
+      ],
+      "wyjasnienie": "Wyżarzacze kwantowe mają tysiące kubitów, ale nie uruchomią Shora. Liczy się błąd bramek, korekcja i liczba kubitów logicznych.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-mity-03",
+      "tresc": "Czym są wyżarzacze kwantowe (np. D-Wave)?",
+      "odpowiedzi": [
+        "specjalizowane maszyny do optymalizacji, nie do Shora"
+      ],
+      "bledne": [
+        "uniwersalne komputery do łamania RSA",
+        "zwykłe superkomputery z GPU",
+        "urządzenia do QKD"
+      ],
+      "wyjasnienie": "Wyżarzacz szuka niskiej energii w modelu Isinga. Ma tysiące kubitów, ale nie wykonuje dowolnych obwodów, więc nie łamie RSA.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-mity-04",
+      "tresc": "„Chińscy naukowcy złamali RSA komputerem kwantowym” — jak takie doniesienia zwykle wyglądały?",
+      "odpowiedzi": [
+        "małe liczby albo metody hybrydowe bez przewagi"
+      ],
+      "bledne": [
+        "złamanie RSA-2048 w sekundę",
+        "odczyt cudzych haseł na żywo",
+        "wyłączenie internetu"
+      ],
+      "wyjasnienie": "Rozkładano np. liczby kilkudziesięciobitowe metodami opartymi na wyżarzaniu albo optymalizacji — bez wykładniczej przewagi Shora. Do RSA-2048 daleko.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-mity-05",
+      "tresc": "„Kubit może przechowywać nieskończenie wiele informacji” — prawda?",
+      "odpowiedzi": [
+        "nie — odczytasz najwyżej jeden bit"
+      ],
+      "bledne": [
+        "tak, w amplitudach",
+        "tak, ale tylko w nocy",
+        "nie, kubit nie przechowuje nic"
+      ],
+      "wyjasnienie": "Twierdzenie Holevo: z n kubitów odczytasz najwyżej n bitów klasycznych. Amplitudy są „ukryte” — widać je tylko statystycznie i przez interferencję.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-mity-06",
+      "tresc": "„Komputer kwantowy przyspieszy każdy program” — co poprawiasz?",
+      "odpowiedzi": [
+        "przyspiesza tylko wybrane zadania"
+      ],
+      "bledne": [
+        "przyspiesza tylko gry",
+        "spowalnia każdy program",
+        "przyspiesza tylko Javę"
+      ],
+      "wyjasnienie": "Tylko te ze znanym algorytmem kwantowym. Bez algorytmu wykorzystującego interferencję nie ma przewagi, a kubity są wolne i drogie. Większość obliczeń zostanie klasyczna.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-mity-07",
+      "tresc": "Ogłoszenie: „100 kubitów logicznych!”. Co sprawdzasz?",
+      "odpowiedzi": [
+        "czy błędy są poprawiane, a nie tylko wykrywane"
+      ],
+      "bledne": [
+        "czy kubity mają ładne nazwy",
+        "czy firma ma biuro w USA",
+        "czy było o tym w telewizji"
+      ],
+      "wyjasnienie": "Kody wykrywające odrzucają złe przebiegi — to nie to samo co pełna korekcja. Ważne też: ile rund, jaki błąd logiczny i czy działa zestaw uniwersalnych bramek.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-mity-08",
+      "tresc": "„Szyfrowanie kwantowe jest niełamliwe” — co jest nie tak?",
+      "odpowiedzi": [
+        "QKD bywał łamany przez błędy sprzętu"
+      ],
+      "bledne": [
+        "jest łamane przez Grovera",
+        "nie istnieje coś takiego",
+        "używa RSA w środku"
+      ],
+      "wyjasnienie": "Fizyka może być pewna, ale detektory i źródła fotonów miały luki (np. oślepianie detektorów laserem). Do tego QKD potrzebuje uwierzytelnienia klasycznego.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-mity-09",
+      "tresc": "„Kwantowa przewaga” ogłoszona w 2019 r. — co się potem stało?",
+      "odpowiedzi": [
+        "klasyczne metody znacznie skróciły czas symulacji"
+      ],
+      "bledne": [
+        "złamano wszystkie szyfry",
+        "Google zamknął projekt",
+        "nic, wynik stał się prawem fizyki"
+      ],
+      "wyjasnienie": "Szacunek 10 000 lat dla superkomputera spadł po pracach nad sieciami tensorowymi do dni i godzin. Wyścig klasyki z kwantami to normalna część nauki.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-mity-10",
+      "tresc": "Firma sprzedaje „szyfrowanie odporne na kwanty” oparte na własnym, tajnym algorytmie. Co myślisz?",
+      "odpowiedzi": [
+        "czerwona flaga — brak publicznej analizy"
+      ],
+      "bledne": [
+        "świetnie, tajny jest bezpieczniejszy",
+        "lepszy niż standard NIST",
+        "to oznacza QKD"
+      ],
+      "wyjasnienie": "Bezpieczeństwo bierze się z lat publicznej analizy (SIKE i Rainbow padły w finale!). Wybieraj standardy NIST i sprawdzone biblioteki.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-mity-11",
+      "tresc": "„Komputery kwantowe są już w telefonach” — skąd to nieporozumienie?",
+      "odpowiedzi": [
+        "w telefonach bywa QRNG, a nie komputer kwantowy"
+      ],
+      "bledne": [
+        "telefony mają kubity w procesorze",
+        "5G używa splątania",
+        "ekrany OLED to kubity"
+      ],
+      "wyjasnienie": "Niektóre telefony mają kwantowy generator liczb losowych. To ciekawy, ale prosty komponent — nie liczy żadnych algorytmów kwantowych.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-mity-12",
+      "tresc": "Jak najlepiej czytać przewidywania typu „CRQC w 2030”?",
+      "odpowiedzi": [
+        "jako jeden scenariusz z dużą niepewnością"
+      ],
+      "bledne": [
+        "jako pewną datę",
+        "jako bajkę bez znaczenia",
+        "jako termin z ustawy"
+      ],
+      "wyjasnienie": "Eksperci podają szerokie przedziały. Dla bezpieczeństwa liczy się ryzyko: dane tajne przez dekady i długie migracje sprawiają, że przygotowania zaczyna się dziś.",
+      "trudnosc": 40
+    }
+  ]
+}

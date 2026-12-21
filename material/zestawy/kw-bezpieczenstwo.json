@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-bezpieczenstwo",
+  "temat": "it-kwantowe",
+  "nazwa": "12 · Ekspert: kwanty a kryptografia",
+  "kolejnosc": 120,
+  "pytania": [
+    {
+      "id": "it-kw-bezpieczenstwo-01",
+      "tresc": "Ile kubitów logicznych zakłada algorytm Chevignarda i innych (2024) dla RSA o n bitach?",
+      "odpowiedzi": [
+        "ok. 0,5·n, czyli ok. 1024 dla RSA-2048"
+      ],
+      "bledne": [
+        "ok. 2·n, czyli 4096",
+        "ok. n², czyli 4 miliony",
+        "dokładnie 2048"
+      ],
+      "wyjasnienie": "Arytmetyka przybliżona (residue arithmetic) zmniejszyła pamięć kwantową o połowę. Gidney przerobił to na obwód z ponad 100× mniejszą liczbą bramek Toffoliego.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-02",
+      "tresc": "Co oznacza „surface code cycle time 1 µs” w szacunkach ataku?",
+      "odpowiedzi": [
+        "jeden cykl korekcji błędów trwa mikrosekundę"
+      ],
+      "bledne": [
+        "kubit żyje tylko mikrosekundę",
+        "pomiar trwa sekundę",
+        "zegar procesora ma 1 MHz"
+      ],
+      "wyjasnienie": "Czas całego algorytmu to mniej więcej liczba cykli korekcji razy 1 µs. Wolniejsze platformy (jony, atomy) mają cykle dłuższe nawet tysiąc razy — atak trwa wtedy dłużej.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-03",
+      "tresc": "Czy Shor łamie ML-KEM?",
+      "odpowiedzi": [
+        "nie, kraty nie mają struktury okresu"
+      ],
+      "bledne": [
+        "tak, tak samo jak RSA",
+        "tak, ale tylko ML-KEM-512",
+        "tylko z pomocą Grovera"
+      ],
+      "wyjasnienie": "Nie jest znany żaden algorytm kwantowy, który rozwiązuje problem LWE na kratach istotnie szybciej niż klasycznie. Właśnie dlatego ML-KEM wybrano do standardu.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-04",
+      "tresc": "Gdzie Grover realnie zmienia parametry kryptografii?",
+      "odpowiedzi": [
+        "w długości kluczy symetrycznych i skrótów"
+      ],
+      "bledne": [
+        "w długości kluczy RSA",
+        "w liczbie rund TLS",
+        "w rozmiarze certyfikatów"
+      ],
+      "wyjasnienie": "Dla symetrycznych i skrótów wystarczy podwoić bity (AES-256, SHA-384/512 dla przeciwobrazów). RSA i krzywe padają przez Shora niezależnie od długości.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-05",
+      "tresc": "Czy dłuższy klucz RSA (np. 16 384 bity) ochroni przed komputerem kwantowym?",
+      "odpowiedzi": [
+        "nie, Shor skaluje się wielomianowo"
+      ],
+      "bledne": [
+        "tak, całkowicie",
+        "tak, do 2050 roku",
+        "tylko z paddingiem OAEP"
+      ],
+      "wyjasnienie": "Koszt Shora rośnie mniej więcej sześciennie z długością klucza. Większy RSA opóźni atak o lata, a nie dekady, a koszt dla zwykłych użytkowników ogromnie wzrośnie.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-06",
+      "tresc": "Atakujący nagrał handshake TLS 1.3 z X25519MLKEM768. Co zrobi z nim CRQC?",
+      "odpowiedzi": [
+        "nic — musiałby złamać też ML-KEM"
+      ],
+      "bledne": [
+        "odczyta wszystko jak przy X25519",
+        "odczyta tylko nagłówki",
+        "odczyta połowę danych"
+      ],
+      "wyjasnienie": "Sekret sesji zależy od obu składników. CRQC złamie X25519, ale bez ML-KEM nie odtworzy kluczy. To sens hybrydy przeciw „zbierz teraz”.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-07",
+      "tresc": "Czy komputer kwantowy pomoże złamać podpis ML-DSA?",
+      "odpowiedzi": [
+        "nie jest znany taki atak"
+      ],
+      "bledne": [
+        "tak, Shorem w minutę",
+        "tak, Groverem w godzinę",
+        "tylko dla ML-DSA-44"
+      ],
+      "wyjasnienie": "ML-DSA opiera się na kratach (MLWE i MSIS). Znane ataki kwantowe dają co najwyżej niewielkie przyspieszenia, uwzględnione w doborze parametrów.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-08",
+      "tresc": "Jaki typ ataku umożliwia kwantowy algorytm Simona na niektóre konstrukcje symetryczne?",
+      "odpowiedzi": [
+        "atak, gdy wyrocznię da się pytać w superpozycji"
+      ],
+      "bledne": [
+        "łamanie AES w zwykłym TLS",
+        "odczyt kluczy z pamięci RAM",
+        "atak na hasła przez phishing"
+      ],
+      "wyjasnienie": "Model Q2: atakujący wysyła zapytania w superpozycji do szyfru z kluczem. Łamie to np. niektóre MAC-i i tryby. W praktyce urządzenia nie przyjmują zapytań kwantowych, więc to głównie wskazówka teoretyczna.",
+      "trudnosc": 90
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-09",
+      "tresc": "Dlaczego szacunki CRQC podaje się w bramkach Toffoliego, a nie w sekundach?",
+      "odpowiedzi": [
+        "czas zależy od sprzętu, a Toffoli od algorytmu"
+      ],
+      "bledne": [
+        "bo Toffoli jest jednostką SI",
+        "bo sekundy są tajne",
+        "bo Toffoli to liczba kubitów"
+      ],
+      "wyjasnienie": "Bramki Toffoliego (i T) są najdroższe w kodach korekcyjnych — wymagają destylacji stanów magicznych. Liczba Toffoli × czas jednej na danym sprzęcie daje czas ataku.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-10",
+      "tresc": "RSA-2048: ok. 1 mln kubitów i tydzień. ECDLP-256: poniżej 500 tys. kubitów i minuty. Co wynika dla migracji?",
+      "odpowiedzi": [
+        "krzywe są zagrożone jak RSA"
+      ],
+      "bledne": [
+        "krzywe są odporne na Shora",
+        "RSA trzeba migrować pierwsze",
+        "nic, to tylko teoria"
+      ],
+      "wyjasnienie": "Małe klucze krzywych dają mniejsze obwody. Ed25519 i P-256 trzeba migrować tak samo pilnie jak RSA — dlatego NIST IR 8547 wycofuje wszystkie po 2030.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-11",
+      "tresc": "Jak QRNG ma się do bezpieczeństwa kluczy PQC?",
+      "odpowiedzi": [
+        "to tylko jedno ze źródeł losowości"
+      ],
+      "bledne": [
+        "bez QRNG PQC nie działa",
+        "QRNG zastępuje ML-KEM",
+        "QRNG jest wymagany przez FIPS 203"
+      ],
+      "wyjasnienie": "ML-KEM i ML-DSA potrzebują dobrej losowości, ale certyfikowany klasyczny DRBG zasilany entropią sprzętową jest wystarczający. QRNG to opcja, nie wymóg.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-bezpieczenstwo-12",
+      "tresc": "Jaki jest najważniejszy wniosek z tematu dla inżyniera bezpieczeństwa?",
+      "odpowiedzi": [
+        "PQC wdraża się teraz, nie czekając na CRQC"
+      ],
+      "bledne": [
+        "trzeba kupić komputer kwantowy",
+        "AES trzeba wycofać",
+        "podpisy są bez znaczenia"
+      ],
+      "wyjasnienie": "Standardy są gotowe, biblioteki i przeglądarki je mają, a CRQC to kwestia „kiedy”, nie „czy”. Najpierw wymiana kluczy (hybryda), potem podpisy i korzenie zaufania.",
+      "trudnosc": 30
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-stan",
+  "temat": "it-kwantowe",
+  "nazwa": "9 · Stan dziedziny (grudzień 2026)",
+  "kolejnosc": 90,
+  "pytania": [
+    {
+      "id": "it-kw-stan-01",
+      "tresc": "Ile kubitów fizycznych ma chip Google Willow (grudzień 2024)?",
+      "odpowiedzi": [
+        "105"
+      ],
+      "bledne": [
+        "53",
+        "1121",
+        "1 000 000"
+      ],
+      "wyjasnienie": "Willow ma 105 kubitów nadprzewodzących. Jego znaczenie to nie liczba kubitów, tylko pokazanie, że większy kod korekcyjny daje mniejszy błąd.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-stan-02",
+      "tresc": "Jaki cel IBM wyznaczył na 2029 r. (system Starling)?",
+      "odpowiedzi": [
+        "ok. 200 kubitów logicznych i 100 mln bramek"
+      ],
+      "bledne": [
+        "milion kubitów logicznych",
+        "złamanie RSA-4096",
+        "kubity w temperaturze pokojowej"
+      ],
+      "wyjasnienie": "Mapa drogowa IBM z czerwca 2025: Starling w Poughkeepsie, odporny na błędy, oparty na kodach qLDPC. Dalej (ok. 2033) Blue Jay z ok. 2000 kubitów logicznych.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-stan-03",
+      "tresc": "Na jakiej technologii zbudowany jest Quantinuum Helios (listopad 2025)?",
+      "odpowiedzi": [
+        "na uwięzionych jonach baru"
+      ],
+      "bledne": [
+        "na fotonach w światłowodzie",
+        "na nadprzewodnikach w lodówce",
+        "na atomach rubidu w pęsetach"
+      ],
+      "wyjasnienie": "Helios ma 98 kubitów z jonów baru. W 2026 r. firma raportowała na nim do 48 kubitów logicznych z korekcją i 94 z wykrywaniem błędów (dane firmy).",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-stan-04",
+      "tresc": "Ile kubitów miała największa tablica atomów neutralnych z Caltech (2025)?",
+      "odpowiedzi": [
+        "ok. 6100"
+      ],
+      "bledne": [
+        "ok. 61",
+        "ok. 610 000",
+        "ok. 6 mln"
+      ],
+      "wyjasnienie": "Atomy cezu w pułapkach optycznych, z długą koherencją. To rekord liczby kontrolowanych kubitów, ale jeszcze bez pełnych obliczeń na wszystkich.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-stan-05",
+      "tresc": "Czy w grudniu 2026 istnieje komputer kwantowy zdolny złamać RSA-2048?",
+      "odpowiedzi": [
+        "nie, brakuje o rzędy wielkości"
+      ],
+      "bledne": [
+        "tak, od 2024 r. w Chinach",
+        "tak, w Google od 2025 r.",
+        "tak, ale tajny w każdym kraju"
+      ],
+      "wyjasnienie": "Najlepsze maszyny mają ok. 100–1000 kubitów fizycznych i dziesiątki logicznych. Szacunki dla RSA-2048 to ok. miliona kubitów fizycznych z błędem ok. 0,1% i długie, stabilne działanie.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-stan-06",
+      "tresc": "Jak zmieniały się szacunki kubitów fizycznych potrzebnych do złamania RSA-2048?",
+      "odpowiedzi": [
+        "spadły ok. 1000 razy od 2012"
+      ],
+      "bledne": [
+        "rosły z roku na rok",
+        "są stałe od 1994 r.",
+        "spadły do ok. 2048 kubitów"
+      ],
+      "wyjasnienie": "Z ok. miliarda (2012) do poniżej miliona (2025). 2012: ok. miliard, 2019: 20 milionów (8 godzin), 2025: poniżej miliona (niecały tydzień). Sprzęt rośnie, a wymagania maleją — dlatego terminy migracji są ostrożne.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-stan-07",
+      "tresc": "Co oznaczają szacunki Google z marca 2026 r. dla krzywych 256-bitowych?",
+      "odpowiedzi": [
+        "potrzeba mniej zasobów niż dla RSA-2048"
+      ],
+      "bledne": [
+        "krzywe są odporne na Shora",
+        "potrzeba miliarda kubitów",
+        "krzywe już złamano w praktyce"
+      ],
+      "wyjasnienie": "Praca podała ok. 1200–1450 kubitów logicznych i 70–90 mln bramek Toffoliego, czyli poniżej 500 tys. kubitów fizycznych w nadprzewodnikach. Zagrożone są m.in. kryptowaluty i ECDSA.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-kw-stan-08",
+      "tresc": "Dlaczego Google opublikował szacunki dla krzywych z dowodem z wiedzą zerową, bez obwodów?",
+      "odpowiedzi": [
+        "żeby pokazać wynik bez dawania gotowego ataku"
+      ],
+      "bledne": [
+        "bo obwody były tajemnicą handlową",
+        "bo dowody są krótsze od kodu",
+        "bo tak wymagają czasopisma"
+      ],
+      "wyjasnienie": "Odpowiedzialne ujawnienie: każdy może sprawdzić, że obwody istnieją i mają podane parametry, ale nie dostaje gotowej „instrukcji” na przyszłość.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-kw-stan-09",
+      "tresc": "Jaka liczba najlepiej opisuje postęp w stronę komputera odpornego na błędy?",
+      "odpowiedzi": [
+        "liczba kubitów logicznych i ich błąd"
+      ],
+      "bledne": [
+        "liczba kubitów fizycznych",
+        "wartość giełdowa firmy",
+        "liczba artykułów w prasie"
+      ],
+      "wyjasnienie": "Tysiąc zaszumionych kubitów fizycznych bez korekcji nie wykona długiego algorytmu. Liczy się, ile kubitów logicznych utrzymasz z małym błędem przez miliony operacji.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-stan-10",
+      "tresc": "Kto rozwija kubity na atomach neutralnych?",
+      "odpowiedzi": [
+        "QuEra, Pasqal, Atom Computing"
+      ],
+      "bledne": [
+        "IBM, Google, Rigetti",
+        "Quantinuum, IonQ, AQT",
+        "PsiQuantum, Xanadu, Quandela"
+      ],
+      "wyjasnienie": "Atomy neutralne łatwo skalują się do tysięcy kubitów i można je przesuwać. Wyzwaniem są szybkość bramek i straty atomów w trakcie obliczeń.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-stan-11",
+      "tresc": "Co oznacza „roadmapa” firmy z datą komputera odpornego na błędy?",
+      "odpowiedzi": [
+        "plan inżynierski, a nie gwarancję"
+      ],
+      "bledne": [
+        "obietnicę zapisaną w prawie",
+        "datę, która zawsze się spełnia",
+        "listę klientów firmy"
+      ],
+      "wyjasnienie": "Mapy drogowe bywały dotrzymywane, ale też przesuwane. Do decyzji o bezpieczeństwie bierze się różne scenariusze i margines — stąd hasło „migruj, zanim będzie pewność”.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-stan-12",
+      "tresc": "Dlaczego komputery kwantowe stoją głównie w chmurze, a nie w biurach?",
+      "odpowiedzi": [
+        "wymagają lodówek, laserów i kalibracji"
+      ],
+      "bledne": [
+        "są zakazane w biurach",
+        "nie mają klawiatury",
+        "działają tylko w nocy"
+      ],
+      "wyjasnienie": "Sprzęt zajmuje pokój, potrzebuje specjalistów i ciągłej kalibracji. Klient wysyła obwody przez API (IBM Quantum, AWS Braket, Azure Quantum) i dostaje histogramy.",
+      "trudnosc": 15
+    }
+  ]
+}
