@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-podstawy",
+  "temat": "it-kwantowe",
+  "nazwa": "1 · Bit, kubit, pomiar, splątanie",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-kw-podstawy-01",
+      "tresc": "Czym różni się kubit od zwykłego bitu?",
+      "odpowiedzi": [
+        "przed pomiarem może być w superpozycji 0 i 1"
+      ],
+      "bledne": [
+        "przechowuje dziesięć cyfr naraz",
+        "jest po prostu szybszym bitem",
+        "ma zawsze wartość 0,5"
+      ],
+      "wyjasnienie": "Bit to 0 albo 1. Kubit to połączenie stanów |0⟩ i |1⟩ z amplitudami. Pomiar daje zawsze 0 albo 1 — z prawdopodobieństwami wynikającymi z amplitud. [obraz sha256:35e269414feaff749ef94a8919654969d7740a2eca49c99386a2e67273a491b3.svg]",
+      "trudnosc": 5
+    },
+    {
+      "id": "it-kw-podstawy-02",
+      "tresc": "Co daje pomiar kubitu w superpozycji?",
+      "odpowiedzi": [
+        "zawsze 0 albo 1, losowo"
+      ],
+      "bledne": [
+        "wartość pomiędzy, np. 0,5",
+        "oba wyniki naraz",
+        "błąd odczytu"
+      ],
+      "wyjasnienie": "Pomiar „wybiera” jeden wynik i kubit zostaje w tym stanie. Superpozycji nie da się odczytać bezpośrednio — widać ją dopiero w statystyce wielu powtórzeń.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-kw-podstawy-03",
+      "tresc": "Kubit po bramce H zmierzono 1000 razy na symulatorze. Jaki wynik jest najbardziej prawdopodobny?",
+      "odpowiedzi": [
+        "ok. 500 zer i 500 jedynek"
+      ],
+      "bledne": [
+        "1000 zer",
+        "1000 jedynek",
+        "ok. 900 zer i 100 jedynek"
+      ],
+      "wyjasnienie": "H daje równą superpozycję: 50% na 0 i 50% na 1. W moim przebiegu symulatora wyszło 502 zera i 498 jedynek. [obraz sha256:35e269414feaff749ef94a8919654969d7740a2eca49c99386a2e67273a491b3.svg]",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-kw-podstawy-04",
+      "tresc": "Co to jest splątanie dwóch kubitów?",
+      "odpowiedzi": [
+        "wyniki pomiarów są ze sobą skorelowane"
+      ],
+      "bledne": [
+        "kubity są połączone kablem",
+        "kubity mają tę samą wartość od początku",
+        "jeden kubit kopiuje drugi"
+      ],
+      "wyjasnienie": "W stanie Bella (|00⟩ + |11⟩)/√2 każdy kubit osobno daje losowy wynik, ale oba zawsze tyle samo. Takiej korelacji nie da się opisać osobnymi stanami kubitów. [obraz sha256:33e696ba3e2bba481ec53c1c2331d54b9a82a00b4887de44305d15f1f2433318.svg]",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-podstawy-05",
+      "tresc": "Czy splątanie pozwala przesłać wiadomość szybciej niż światło?",
+      "odpowiedzi": [
+        "nie — wyniki są losowe, bez informacji"
+      ],
+      "bledne": [
+        "tak, natychmiast na każdą odległość",
+        "tak, ale tylko do 100 km",
+        "tak, jeśli kubitów jest dużo"
+      ],
+      "wyjasnienie": "Każda strona widzi tylko losowe zera i jedynki. Korelację widać dopiero po porównaniu wyników zwykłym kanałem. Dlatego splątanie nie łamie teorii względności.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-podstawy-06",
+      "tresc": "Ile liczb (amplitud) opisuje stan 3 kubitów?",
+      "odpowiedzi": [
+        "8"
+      ],
+      "bledne": [
+        "3",
+        "6",
+        "9"
+      ],
+      "wyjasnienie": "n kubitów to 2ⁿ amplitud: 2³ = 8 (dla stanów 000, 001, …, 111). 50 kubitów to już ok. 10¹⁵ amplitud — za dużo dla zwykłego komputera do pełnej symulacji.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-podstawy-07",
+      "tresc": "Dlaczego komputer kwantowy NIE „liczy wszystkich odpowiedzi naraz”?",
+      "odpowiedzi": [
+        "pomiar daje tylko jeden losowy wynik"
+      ],
+      "bledne": [
+        "bo kubity są za wolne",
+        "bo ma za mało pamięci",
+        "bo liczy tylko liczby parzyste"
+      ],
+      "wyjasnienie": "Superpozycja niesie wiele amplitud, ale odczytasz jeden wynik. Algorytm musi tak ustawić interferencję, żeby zła odpowiedź się wygasiła, a dobra wzmocniła. [obraz sha256:315b12ed01d96e99cfdc5ac38a9b0edeab3f51d3099d471d6796c84f5a80917d.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-podstawy-08",
+      "tresc": "Co to jest amplituda w stanie kubitu?",
+      "odpowiedzi": [
+        "liczba, której kwadrat to prawdopodobieństwo"
+      ],
+      "bledne": [
+        "napięcie w obwodzie kubitu",
+        "liczba pomiarów w sekundzie",
+        "temperatura kubitu w kelwinach"
+      ],
+      "wyjasnienie": "Stan a|0⟩ + b|1⟩: P(0) = |a|², P(1) = |b|². Amplitudy mogą być ujemne (i zespolone), dlatego mogą się znosić — prawdopodobieństwa nie mogą.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-kw-podstawy-09",
+      "tresc": "Czy da się skopiować nieznany stan kubitu na drugi kubit?",
+      "odpowiedzi": [
+        "nie — zabrania tego zasada no-cloning"
+      ],
+      "bledne": [
+        "tak, bramką CNOT",
+        "tak, zwykłym przypisaniem",
+        "tylko przy niskiej temperaturze"
+      ],
+      "wyjasnienie": "CNOT kopiuje tylko stany 0 i 1. Superpozycji nie skopiujesz, co jest podstawą bezpieczeństwa QKD i powodem, dla którego korekcja błędów jest trudniejsza niż w zwykłych bitach.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-podstawy-10",
+      "tresc": "Kubit A ze stanu Bella zmierzono i wyszło 1. Co da pomiar kubitu B?",
+      "odpowiedzi": [
+        "na pewno 1"
+      ],
+      "bledne": [
+        "na pewno 0",
+        "losowo 0 albo 1",
+        "błąd, bo B się zniszczył"
+      ],
+      "wyjasnienie": "W (|00⟩ + |11⟩)/√2 są tylko dwa wyniki: 00 i 11. Jeśli A = 1, to B = 1. Na symulatorze: 502 razy „00”, 498 razy „11”, ani razu „01” czy „10”. [obraz sha256:33e696ba3e2bba481ec53c1c2331d54b9a82a00b4887de44305d15f1f2433318.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-kw-podstawy-11",
+      "tresc": "Co to jest dekoherencja?",
+      "odpowiedzi": [
+        "utrata stanu kwantowego przez otoczenie"
+      ],
+      "bledne": [
+        "szybsze liczenie przez chłodzenie",
+        "zwiększanie liczby kubitów",
+        "szyfrowanie wyniku pomiaru"
+      ],
+      "wyjasnienie": "Ciepło, drgania i pola elektromagnetyczne „podglądają” kubit i niszczą superpozycję. Dlatego kubity się chłodzi, izoluje i liczy jak najszybciej.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-podstawy-12",
+      "tresc": "W którym zdaniu nie ma mitu o komputerach kwantowych?",
+      "odpowiedzi": [
+        "przyspieszają tylko wybrane typy zadań"
+      ],
+      "bledne": [
+        "zastąpią wszystkie zwykłe komputery",
+        "rozwiążą każdy problem natychmiast",
+        "działają jak bardzo szybki procesor"
+      ],
+      "wyjasnienie": "Duże przyspieszenie jest dla symulacji kwantowej, faktoryzacji (Shor) i części problemów algebraicznych. Do poczty, gier czy baz danych zwykły komputer zostanie lepszy.",
+      "trudnosc": 10
+    }
+  ]
+}

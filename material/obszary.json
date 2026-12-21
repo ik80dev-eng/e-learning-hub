@@ -102,6 +102,12 @@
       "obszar": "it",
       "nazwa": "AI · Technologie AI",
       "app": "cwicz"
+    },
+    {
+      "id": "it-kwantowe",
+      "obszar": "it",
+      "nazwa": "Obliczenia kwantowe · Komputery kwantowe",
+      "app": "cwicz"
     }
   ]
 }

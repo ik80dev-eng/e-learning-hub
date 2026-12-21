@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-algorytmy",
+  "temat": "it-kwantowe",
+  "nazwa": "4 · Algorytmy: Deutsch, Grover, Shor, QFT",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-kw-algorytmy-01",
+      "tresc": "Jakie przyspieszenie daje algorytm Grovera?",
+      "odpowiedzi": [
+        "kwadratowe: √N zamiast N"
+      ],
+      "bledne": [
+        "wykładnicze: log N zamiast N",
+        "żadne",
+        "stałe: 2 razy"
+      ],
+      "wyjasnienie": "Przeszukanie N elementów zajmuje ok. √N kroków. Przy N = 10¹² to milion zamiast biliona — dużo, ale nie „magicznie”. [obraz sha256:9eb6a43ac62207c3f76b5c91deca43ca4fbab3881093d373cbb259e0904dc615.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-algorytmy-02",
+      "tresc": "Jakie zadanie kwantowo rozwiązuje algorytm Shora?",
+      "odpowiedzi": [
+        "szukanie okresu funkcji"
+      ],
+      "bledne": [
+        "sortowanie dużych liczb",
+        "wyszukiwanie w bazie",
+        "szyfrowanie danych AES"
+      ],
+      "wyjasnienie": "Z okresu klasycznie wylicza się czynniki. Faktoryzację sprowadza się do znalezienia okresu r funkcji aˣ mod N. Kwantowa transformata Fouriera znajduje r szybko, a reszta jest klasyczna. [obraz sha256:cb04bb2efdee665ab23a7efbc6cebbe458728dac4272497afbfaa205ab76d5e3.svg]",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-algorytmy-03",
+      "tresc": "Do czego w algorytmie Shora służy kwantowa transformata Fouriera (QFT)?",
+      "odpowiedzi": [
+        "do odczytania okresu z interferencji"
+      ],
+      "bledne": [
+        "do mnożenia dużych liczb",
+        "do korekcji błędów pomiaru",
+        "do szyfrowania wyniku"
+      ],
+      "wyjasnienie": "QFT zamienia okresowy wzór amplitud na ostre piki w wynikach zależnych od 1/r. Kilka pomiarów i ułamki łańcuchowe dają r.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-algorytmy-04",
+      "tresc": "Co sprawdza algorytm Deutscha-Jozsy?",
+      "odpowiedzi": [
+        "czy funkcja jest stała, czy zrównoważona"
+      ],
+      "bledne": [
+        "czy liczba jest pierwsza",
+        "najkrótszą ścieżkę w grafie",
+        "czy hasło jest poprawne"
+      ],
+      "wyjasnienie": "Obietnica: f daje albo zawsze to samo, albo pół na pół 0 i 1. Kwantowo wystarczy jedno wywołanie f, klasycznie w najgorszym razie połowa wszystkich wejść plus jedno.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-algorytmy-05",
+      "tresc": "W obwodzie Deutscha-Jozsy dla funkcji zrównoważonej pomiar wejść dał „01” we wszystkich 1000 próbach. Co to znaczy?",
+      "odpowiedzi": [
+        "funkcja jest zrównoważona — wynik ≠ 00"
+      ],
+      "bledne": [
+        "funkcja jest stała",
+        "symulator się pomylił",
+        "trzeba powtórzyć 2000 razy"
+      ],
+      "wyjasnienie": "Dla stałej funkcji zawsze wychodzi 00…0, dla zrównoważonej — nigdy. Symulator: {01: 1000} dla f(x) = x₀.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-algorytmy-06",
+      "tresc": "Czy Grover łamie funkcje skrótu takie jak SHA-256?",
+      "odpowiedzi": [
+        "nie, tylko przyspiesza zgadywanie"
+      ],
+      "bledne": [
+        "tak, w kilka sekund",
+        "tak, ale tylko SHA-1",
+        "Grover nie działa na skrótach"
+      ],
+      "wyjasnienie": "Znalezienie przeciwobrazu SHA-256 to ok. 2¹²⁸ kroków Grovera zamiast 2²⁵⁶ — dalej niewykonalne. Kolizje przyspiesza jeszcze mniej.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-algorytmy-07",
+      "tresc": "Dlaczego Grover nie zrównolegla się tak dobrze jak zwykłe przeszukiwanie?",
+      "odpowiedzi": [
+        "podział na k maszyn daje tylko √k zysku"
+      ],
+      "bledne": [
+        "bo kubity nie mogą się komunikować",
+        "bo zawsze potrzebuje jednego kubitu",
+        "bo dzieli się dokładnie przez k"
+      ],
+      "wyjasnienie": "Każda z k maszyn przeszukuje N/k elementów w √(N/k) krokach — łączny czas spada tylko o √k. Dlatego Grover jest mniejszym zagrożeniem dla AES, niż sugeruje samo √N.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-kw-algorytmy-08",
+      "tresc": "Jaki był największy liczbowy „sukces” uczciwego algorytmu Shora na prawdziwym komputerze kwantowym (stan 2026)?",
+      "odpowiedzi": [
+        "małe liczby, np. 21"
+      ],
+      "bledne": [
+        "RSA-2048",
+        "liczba 100-cyfrowa",
+        "klucz Bitcoina"
+      ],
+      "wyjasnienie": "Shora uruchomiono tylko dla bardzo małych liczb (15, 21), i to zwykle w wersji uproszczonej z góry znaną odpowiedzią. Doniesienia o „rozłożeniu” dużych liczb używały innych metod albo klasycznych sztuczek.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-algorytmy-09",
+      "tresc": "Co to są algorytmy wariacyjne (VQE, QAOA)?",
+      "odpowiedzi": [
+        "pętla: obwód kwantowy + klasyczny optymalizator"
+      ],
+      "bledne": [
+        "algorytmy bez pomiaru",
+        "szyfrowanie z wieloma kluczami",
+        "metody chłodzenia kubitów"
+      ],
+      "wyjasnienie": "Krótki obwód z parametrami liczy energię albo koszt, a zwykły komputer poprawia parametry. Pomysł na erę NISQ — praktyczna przewaga wciąż nie jest jasna.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-kw-algorytmy-10",
+      "tresc": "Gdzie komputer kwantowy najpewniej da duże przyspieszenie?",
+      "odpowiedzi": [
+        "w symulacji cząsteczek i materiałów"
+      ],
+      "bledne": [
+        "w edycji tekstu",
+        "w strumieniowaniu wideo",
+        "w sortowaniu listy zakupów"
+      ],
+      "wyjasnienie": "Natura jest kwantowa, więc kwantowy komputer symuluje ją naturalnie. Klasyczna symulacja dużych cząsteczek rośnie wykładniczo.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-algorytmy-11",
+      "tresc": "Czy Shor łamie także krzywe eliptyczne?",
+      "odpowiedzi": [
+        "tak, przez logarytm dyskretny"
+      ],
+      "bledne": [
+        "nie, tylko RSA",
+        "tylko krzywe ponad 1000 bitów",
+        "tylko z pomocą Grovera"
+      ],
+      "wyjasnienie": "Ta sama idea szukania okresu rozwiązuje logarytm dyskretny — w grupach liczb i na krzywych. Krzywe 256-bitowe wymagają nawet mniej kubitów logicznych niż RSA-2048.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-algorytmy-12",
+      "tresc": "Ile mniej więcej iteracji Grovera trzeba dla N = 1024?",
+      "odpowiedzi": [
+        "25"
+      ],
+      "bledne": [
+        "1024",
+        "512",
+        "10"
+      ],
+      "wyjasnienie": "(π/4)·√1024 = (π/4)·32 ≈ 25,1 → 25 iteracji, szansa trafienia ok. 99,95% (policzone wzorem sin²((2k+1)θ)). [obraz sha256:9eb6a43ac62207c3f76b5c91deca43ca4fbab3881093d373cbb259e0904dc615.svg]",
+      "trudnosc": 50
+    }
+  ]
+}

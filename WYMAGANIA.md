@@ -107,7 +107,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-91](#r-91) | Konta | PIN ucznia (web i Android) i tablet przypisany do jednego ucznia — dziecko nie wejdzie na innego ucznia | MUSI | E2 | zrobione |
 | [R-92](#r-92) | Materiał | „Inżynieria oprogramowania” (dawniej „IT dla taty”), tematy w grupach; nowe tematy: wzorce projektowe, SOLID, DDD, CQRS, złożoność i notacja O, struktury danych, algorytmy | MOŻE | E2 | zrobione |
 | [R-93](#r-93) | Materiał | Nowy temat „Bezpieczeństwo · Kryptografia postkwantowa” (ok. 150 pytań): podpis kwalifikowany i CUZ, Java, TLS, migracja | MOŻE | E2 | zrobione |
-| [R-94](#r-94) | Materiał | Nowa grupa i temat „Obliczenia kwantowe · Komputery kwantowe” (ok. 150 pytań), od podstaw do eksperta | MOŻE | E2 | zatwierdzone |
+| [R-94](#r-94) | Materiał | Nowa grupa i temat „Obliczenia kwantowe · Komputery kwantowe” (ok. 150 pytań), od podstaw do eksperta | MOŻE | E2 | zrobione |
 | [R-95](#r-95) | Dane | Format kanoniczny materiału: jeden plik JSON na zestaw, stałe `id` pytań w pliku, skrót treści | MUSI | E2 | zrobione |
 | [R-96](#r-96) | Rodzic | Import paczki materiału z podglądem zmian (na sucho) i przyrostowo po skrócie | MUSI | E2 | zrobione |
 | [R-97](#r-97) | Dane | Magazyn obrazków po skrócie SHA-256, serwowany przez nginx | MUSI | E2 | w toku |
@@ -1692,7 +1692,7 @@ Historia:
 - Obszar: Materiał (R-74, R-89), nowa grupa *Obliczenia kwantowe*, temat `it-kwantowe`
 - Priorytet: MOŻE
 - Etap: E2
-- Status: zatwierdzone
+- Status: zrobione
 - Zależy od: A-03 — jak R-93
 
 Ok. 150 pytań (12–13 zestawów po 12), od podstaw do eksperta, bez matematyki — na monecie, prostych liczbach i obrazkach.
@@ -1714,6 +1714,7 @@ Fakty i szacunki sprawdzane przy generowaniu, z datą stanu wiedzy w wyjaśnieni
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone na prośbę rodzica: „chciałbym wprowadzić nowy materiał do nauki: komputery kwantowe”. Ustalenia: ok. 150 pytań, nowa grupa *Obliczenia kwantowe*; dostarczenie po wdrożeniu formatu z A-03.
+- 2026-12-21: zrobione — temat `it-kwantowe` w `material/`: 12 zestawów, 144 pytania (trudność 5–90), 6 z kodem Qiskit, 9 diagramów. Wszystkie obwody i histogramy policzone na symulatorze Qiskit 2.6 (StatevectorSampler, seed 7); liczby iteracji Grovera ze wzoru; stan dziedziny i szacunki (Gidney 2025, Google 2026) z datą.
 
 ### R-95
 

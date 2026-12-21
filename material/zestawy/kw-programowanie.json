@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "kw-programowanie",
+  "temat": "it-kwantowe",
+  "nazwa": "7 · Programowanie: Qiskit i symulator",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-kw-programowanie-01",
+      "tresc": "Co wypisze ten program (symulator, 1000 pomiarów)?",
+      "odpowiedzi": [
+        "same 00 i 11, po ok. 500"
+      ],
+      "bledne": [
+        "same 00",
+        "00, 01, 10, 11 po ok. 250",
+        "same 11"
+      ],
+      "wyjasnienie": "H + CNOT tworzą stan Bella. Uruchomiłem: {'00': 502, '11': 498}. Wyników 01 i 10 nie ma ani razu. [obraz sha256:b58671640f983a86c6974e0a027d69f694cf5434fec400e8424abdac072a5567.svg]",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "from qiskit import QuantumCircuit\nfrom qiskit.primitives import StatevectorSampler\n\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\n\nwynik = StatevectorSampler(seed=7).run([qc], shots=1000).result()\nprint(wynik[0].data.meas.get_counts())",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-kw-programowanie-02",
+      "tresc": "Do czego służy qc.measure_all()?",
+      "odpowiedzi": [
+        "dodaje pomiar wszystkich kubitów na koniec"
+      ],
+      "bledne": [
+        "usuwa wszystkie bramki z obwodu",
+        "mierzy czas działania obwodu",
+        "zeruje wszystkie kubity"
+      ],
+      "wyjasnienie": "Tworzy rejestr klasyczny „meas” i mierzy do niego każdy kubit. Stąd w wyniku wynik[0].data.meas.get_counts().",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "from qiskit import QuantumCircuit\nfrom qiskit.primitives import StatevectorSampler\n\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\n\nwynik = StatevectorSampler(seed=7).run([qc], shots=1000).result()\nprint(wynik[0].data.meas.get_counts())",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-kw-programowanie-03",
+      "tresc": "Bramka X działa na kubicie 0, a wynik to '01'. Dlaczego nie '10'?",
+      "odpowiedzi": [
+        "Qiskit pisze kubit 0 po prawej stronie"
+      ],
+      "bledne": [
+        "X działa na kubicie 1",
+        "to błąd symulatora",
+        "pomiar zamienia kubity"
+      ],
+      "wyjasnienie": "Qiskit stosuje kolejność little-endian: najmłodszy kubit (0) jest ostatnim znakiem napisu. Łatwo się tu pomylić przy czytaniu histogramów.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "qc = QuantumCircuit(2)\nqc.x(0)\nqc.measure_all()\n# wynik: {'01': 1000}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-kw-programowanie-04",
+      "tresc": "Co pokaże histogram tego obwodu (1000 pomiarów)?",
+      "odpowiedzi": [
+        "{'0': 1000}"
+      ],
+      "bledne": [
+        "{'0': 500, '1': 500}",
+        "{'1': 1000}",
+        "{'0': 750, '1': 250}"
+      ],
+      "wyjasnienie": "H·H = I — interferencja przywraca |0⟩. Symulator zwrócił dokładnie {'0': 1000}. [obraz sha256:315b12ed01d96e99cfdc5ac38a9b0edeab3f51d3099d471d6796c84f5a80917d.svg]",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "qc = QuantumCircuit(1)\nqc.h(0)\nqc.h(0)\nqc.measure_all()",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-kw-programowanie-05",
+      "tresc": "Jaki wynik da ten obwód Grovera (1000 pomiarów)?",
+      "odpowiedzi": [
+        "{'11': 1000}"
+      ],
+      "bledne": [
+        "{'00': 1000}",
+        "po ok. 250 każdego",
+        "{'11': 500, '00': 500}"
+      ],
+      "wyjasnienie": "Wyrocznia CZ zaznacza |11⟩, dyfuzja wzmacnia jego amplitudę do 1. Dla N = 4 jedna iteracja wystarcza — symulator: {'11': 1000}. [obraz sha256:9eb6a43ac62207c3f76b5c91deca43ca4fbab3881093d373cbb259e0904dc615.svg]",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "qc = QuantumCircuit(2)\nqc.h([0, 1])\nqc.cz(0, 1)              # wyrocznia: zaznacza |11>\nqc.h([0, 1]); qc.x([0, 1])\nqc.cz(0, 1)              # dyfuzja (odbicie wokół średniej)\nqc.x([0, 1]); qc.h([0, 1])\nqc.measure_all()",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-kw-programowanie-06",
+      "tresc": "Ktoś chce „cofnąć” superpozycję po pomiarze drugą bramką H. Co pokaże drugi pomiar?",
+      "odpowiedzi": [
+        "losowo 0 albo 1, ok. pół na pół"
+      ],
+      "bledne": [
+        "zawsze 0, jak w obwodzie H·H",
+        "zawsze 1, bo H odwraca wynik",
+        "dokładnie to samo co pierwszy"
+      ],
+      "wyjasnienie": "Pierwszy pomiar zniszczył superpozycję: kubit jest w |0⟩ albo |1⟩. Druga H robi z tego nową równą superpozycję. Uwaga praktyczna: StatevectorSampler w Qiskit 2.x odmawia pomiarów w środku obwodu — taki obwód uruchomisz np. w Qiskit Aer albo na sprzęcie.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "qc = QuantumCircuit(1)\nqc.h(0)\nqc.measure_all()\nqc.h(0)          # „odwracam” superpozycję po pomiarze\nqc.measure_all()",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-kw-programowanie-07",
+      "tresc": "Dlaczego wyniki z prawdziwego komputera kwantowego różnią się od idealnego symulatora?",
+      "odpowiedzi": [
+        "szum bramek, dekoherencja i błędy odczytu"
+      ],
+      "bledne": [
+        "bo symulator kłamie",
+        "bo prawdziwy sprzęt liczy szybciej",
+        "bo w chmurze jest inna wersja Pythona"
+      ],
+      "wyjasnienie": "Na sprzęcie w stanie Bella pojawi się kilka procent „01” i „10”. Symulatory z modelem szumu (np. Qiskit Aer) pozwalają to przewidzieć przed uruchomieniem.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-programowanie-08",
+      "tresc": "Co robi transpilacja obwodu w Qiskit?",
+      "odpowiedzi": [
+        "dopasowuje obwód do bramek i połączeń sprzętu"
+      ],
+      "bledne": [
+        "tłumaczy kod z Pythona na Javę",
+        "szyfruje obwód przed wysłaniem",
+        "usuwa wszystkie pomiary"
+      ],
+      "wyjasnienie": "Prawdziwy chip ma ograniczony zestaw bramek i połączeń. Transpiler rozkłada bramki, dodaje zamiany SWAP i optymalizuje głębokość obwodu.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-programowanie-09",
+      "tresc": "Do ilu kubitów da się zwykle symulować obwód na laptopie metodą wektora stanu?",
+      "odpowiedzi": [
+        "ok. 30"
+      ],
+      "bledne": [
+        "ok. 3",
+        "ok. 300",
+        "ok. 3000"
+      ],
+      "wyjasnienie": "30 kubitów to ok. 16 GB pamięci na amplitudy. Każdy kolejny kubit podwaja zapotrzebowanie. Większe, ale „mało splątane” obwody symuluje się innymi metodami (tensor networks).",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-programowanie-10",
+      "tresc": "Co to jest Cirq?",
+      "odpowiedzi": [
+        "biblioteka Google do obwodów kwantowych"
+      ],
+      "bledne": [
+        "procesor kwantowy IBM",
+        "język zapytań do baz danych",
+        "rodzaj kubitu fotonicznego"
+      ],
+      "wyjasnienie": "Cirq (Google) i Qiskit (IBM) to najpopularniejsze biblioteki w Pythonie. Są też PennyLane (Xanadu), CUDA-Q (NVIDIA) i Q# (Microsoft).",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-programowanie-11",
+      "tresc": "Dlaczego wynik kwantowy podaje się jako histogram, a nie jedną liczbę?",
+      "odpowiedzi": [
+        "każde uruchomienie daje losowy pomiar"
+      ],
+      "bledne": [
+        "bo komputer kwantowy nie umie dodawać",
+        "bo tak jest ładniej w raporcie",
+        "bo liczby się nie mieszczą"
+      ],
+      "wyjasnienie": "Obwód uruchamia się setki–tysiące razy (shots). Z częstości wyników odczytuje się rozkład prawdopodobieństwa — w nim jest odpowiedź.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-programowanie-12",
+      "tresc": "Ile pomiarów (shots) trzeba, żeby oszacować prawdopodobieństwo ok. 0,5 z dokładnością ±1,5%?",
+      "odpowiedzi": [
+        "ok. 1000"
+      ],
+      "bledne": [
+        "ok. 10",
+        "ok. 1 000 000",
+        "dokładnie 2"
+      ],
+      "wyjasnienie": "Odchylenie standardowe to √(p(1−p)/n) = √(0,25/1000) ≈ 0,016. Czterokrotnie lepsza dokładność wymaga 16 razy więcej pomiarów.",
+      "trudnosc": 60
+    }
+  ]
+}

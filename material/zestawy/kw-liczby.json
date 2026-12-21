@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-liczby",
+  "temat": "it-kwantowe",
+  "nazwa": "3 · Na liczbach: amplitudy i skala",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-kw-liczby-01",
+      "tresc": "Kubit ma amplitudy 0,6 dla |0⟩ i 0,8 dla |1⟩. Jakie jest P(1)?",
+      "odpowiedzi": [
+        "0,64"
+      ],
+      "bledne": [
+        "0,8",
+        "0,36",
+        "0,2"
+      ],
+      "wyjasnienie": "P(1) = 0,8² = 0,64, P(0) = 0,6² = 0,36. Suma 0,36 + 0,64 = 1 — tak zawsze musi być.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-kw-liczby-02",
+      "tresc": "Czy amplitudy 0,5 i 0,5 opisują poprawny stan kubitu?",
+      "odpowiedzi": [
+        "nie, bo 0,25 + 0,25 ≠ 1"
+      ],
+      "bledne": [
+        "tak, bo 0,5 + 0,5 = 1",
+        "tak, każde liczby są dobre",
+        "nie, bo są równe"
+      ],
+      "wyjasnienie": "Warunek dotyczy kwadratów: |a|² + |b|² = 1. Dla równej superpozycji amplitudy muszą być 1/√2 ≈ 0,707.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-liczby-03",
+      "tresc": "Bramka RY(π/3) daje P(1) = sin²(π/6). Ile jedynek wyjdzie mniej więcej w 1000 pomiarów?",
+      "odpowiedzi": [
+        "ok. 250"
+      ],
+      "bledne": [
+        "ok. 500",
+        "ok. 750",
+        "ok. 330"
+      ],
+      "wyjasnienie": "sin(π/6) = 0,5, więc P(1) = 0,25. Symulator: 747 zer i 253 jedynki.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-liczby-04",
+      "tresc": "Ile amplitud trzeba zapamiętać, symulując 30 kubitów?",
+      "odpowiedzi": [
+        "ok. miliard (2³⁰)"
+      ],
+      "bledne": [
+        "30",
+        "900",
+        "ok. milion"
+      ],
+      "wyjasnienie": "2³⁰ = 1 073 741 824. Po 16 bajtów na amplitudę to ok. 16 GB — zwykły laptop jeszcze da radę. 40 kubitów to już ok. 16 TB.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-liczby-05",
+      "tresc": "Ile kroków potrzebuje klasyczne przeszukanie średnio wśród N = 1 000 000 elementów?",
+      "odpowiedzi": [
+        "ok. 500 000"
+      ],
+      "bledne": [
+        "ok. 1000",
+        "ok. 785",
+        "ok. 20"
+      ],
+      "wyjasnienie": "Średnio sprawdzisz połowę: N/2. Grover potrzebuje ok. (π/4)·√N ≈ 785 kroków — przyspieszenie kwadratowe, nie wykładnicze. [obraz sha256:9eb6a43ac62207c3f76b5c91deca43ca4fbab3881093d373cbb259e0904dc615.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-liczby-06",
+      "tresc": "Ile iteracji Grovera najlepiej wykonać dla N = 16?",
+      "odpowiedzi": [
+        "3"
+      ],
+      "bledne": [
+        "16",
+        "4",
+        "1"
+      ],
+      "wyjasnienie": "(π/4)·√16 = π ≈ 3,14 → 3 iteracje. Szansa trafienia wtedy ok. 96%. Za dużo iteracji obniża szansę — amplituda „przechodzi” dalej. [obraz sha256:9eb6a43ac62207c3f76b5c91deca43ca4fbab3881093d373cbb259e0904dc615.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-liczby-07",
+      "tresc": "Grover dla N = 4 (2 kubity). Ile razy symulator trafił szukany stan 11 na 1000 pomiarów po jednej iteracji? [obraz sha256:9eb6a43ac62207c3f76b5c91deca43ca4fbab3881093d373cbb259e0904dc615.svg]",
+      "odpowiedzi": [
+        "1000"
+      ],
+      "bledne": [
+        "250",
+        "500",
+        "750"
+      ],
+      "wyjasnienie": "Dla N = 4 jedna iteracja daje dokładnie 100%. To szczególny przypadek: sin²(3·30°) = 1.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-liczby-08",
+      "tresc": "Ile wynosi prawdopodobieństwo każdego z 8 wyników, gdy 3 kubity przejdą przez H?",
+      "odpowiedzi": [
+        "1/8"
+      ],
+      "bledne": [
+        "1/3",
+        "1/2",
+        "1/16"
+      ],
+      "wyjasnienie": "Każda amplituda to (1/√2)³ = 1/√8, kwadrat to 1/8 = 12,5%.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-liczby-09",
+      "tresc": "Przy błędzie 0,1% na bramkę, jaka jest szansa przejścia obwodu z 1000 bramek bez błędu?",
+      "odpowiedzi": [
+        "ok. 37%"
+      ],
+      "bledne": [
+        "ok. 99,9%",
+        "ok. 90%",
+        "ok. 0%"
+      ],
+      "wyjasnienie": "0,999¹⁰⁰⁰ ≈ e⁻¹ ≈ 0,37. Dlatego bez korekcji błędów długie algorytmy (jak Shor) nie mają szans. [obraz sha256:5dbe8ddccdc005c9c3daf273715b729fb60739a17d3fc4a2c9e501a57cc96a7e.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-kw-liczby-10",
+      "tresc": "Ile bitów klucza efektywnie zostaje z AES-256 wobec Grovera?",
+      "odpowiedzi": [
+        "ok. 128"
+      ],
+      "bledne": [
+        "ok. 16",
+        "ok. 256",
+        "0"
+      ],
+      "wyjasnienie": "Grover robi ok. √(2²⁵⁶) = 2¹²⁸ kroków. To nadal astronomicznie dużo — AES-256 jest uznawany za bezpieczny w erze kwantowej.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-kw-liczby-11",
+      "tresc": "Co w rozkładzie liczby 15 liczy kwantowa część algorytmu Shora (dla a = 7)?",
+      "odpowiedzi": [
+        "okres funkcji 7ˣ mod 15, równy 4"
+      ],
+      "bledne": [
+        "wszystkie liczby od 1 do 15",
+        "tylko liczbę 15",
+        "15 razy 15"
+      ],
+      "wyjasnienie": "7¹ = 7, 7² = 49 → 4, 7³ → 13, 7⁴ → 1 (mod 15). Okres r = 4. Wtedy NWD(7² − 1, 15) = NWD(48, 15) = 3 i NWD(7² + 1, 15) = 5. Szukanie okresu to część kwantowa. [obraz sha256:cb04bb2efdee665ab23a7efbc6cebbe458728dac4272497afbfaa205ab76d5e3.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-kw-liczby-12",
+      "tresc": "Ile kubitów fizycznych może potrzebować jeden kubit logiczny w kodzie powierzchniowym o odległości 7?",
+      "odpowiedzi": [
+        "ok. 100"
+      ],
+      "bledne": [
+        "1",
+        "ok. 7",
+        "ok. 1 000 000"
+      ],
+      "wyjasnienie": "Kod powierzchniowy o odległości d używa 2d² − 1 kubitów: 2·7² − 1 = 97. Taki kod (plus kilka kubitów pomocniczych) uruchomił Google na chipie Willow w 2024. [obraz sha256:5dbe8ddccdc005c9c3daf273715b729fb60739a17d3fc4a2c9e501a57cc96a7e.svg]",
+      "trudnosc": 55
+    }
+  ]
+}

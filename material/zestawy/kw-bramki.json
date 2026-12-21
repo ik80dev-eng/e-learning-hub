@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kw-bramki",
+  "temat": "it-kwantowe",
+  "nazwa": "2 · Bramki, obwody, interferencja",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-kw-bramki-01",
+      "tresc": "Co robi bramka X z kubitem w stanie |0⟩?",
+      "odpowiedzi": [
+        "zmienia go na |1⟩"
+      ],
+      "bledne": [
+        "zostawia |0⟩",
+        "robi równą superpozycję",
+        "mierzy kubit"
+      ],
+      "wyjasnienie": "X to kwantowa negacja (NOT): |0⟩ ↔ |1⟩. Na sferze Blocha to obrót o 180° wokół osi X. [obraz sha256:4268975a54b5eb525cb112efe59f1924d1537cbeae167c7d7f246c3af34d30a3.svg]",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-kw-bramki-02",
+      "tresc": "Co robi bramka H (Hadamarda) z |0⟩?",
+      "odpowiedzi": [
+        "równą superpozycję 0 i 1"
+      ],
+      "bledne": [
+        "zamienia |0⟩ na |1⟩",
+        "niszczy stan kubitu",
+        "zwraca zawsze wynik 0"
+      ],
+      "wyjasnienie": "Stan (|0⟩ + |1⟩)/√2. H daje amplitudy 1/√2 ≈ 0,707, czyli po 50% na każdy wynik. Na sferze Blocha przenosi biegun północny na równik. [obraz sha256:4268975a54b5eb525cb112efe59f1924d1537cbeae167c7d7f246c3af34d30a3.svg]",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-kw-bramki-03",
+      "tresc": "Kubit przeszedł przez H, a potem jeszcze raz przez H. Co pokaże pomiar 1000 razy?",
+      "odpowiedzi": [
+        "1000 razy 0"
+      ],
+      "bledne": [
+        "ok. 500 i 500",
+        "1000 razy 1",
+        "ok. 750 zer i 250 jedynek"
+      ],
+      "wyjasnienie": "H jest swoją odwrotnością: H·H = I. Amplitudy ścieżek do |1⟩ się znoszą (interferencja). Na symulatorze: {0: 1000}. [obraz sha256:315b12ed01d96e99cfdc5ac38a9b0edeab3f51d3099d471d6796c84f5a80917d.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-bramki-04",
+      "tresc": "Obwód: H, potem Z, potem H. Co pokaże pomiar 1000 razy?",
+      "odpowiedzi": [
+        "1000 razy 1"
+      ],
+      "bledne": [
+        "1000 razy 0",
+        "ok. 500 i 500",
+        "ok. 250 zer i 750 jedynek"
+      ],
+      "wyjasnienie": "Z zmienia znak amplitudy |1⟩ (faza). Druga H zamienia tę różnicę fazy na różnicę wyniku: teraz znoszą się ścieżki do 0. Symulator: {1: 1000}. [obraz sha256:315b12ed01d96e99cfdc5ac38a9b0edeab3f51d3099d471d6796c84f5a80917d.svg]",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-kw-bramki-05",
+      "tresc": "Co robi bramka Z z kubitem w stanie |0⟩?",
+      "odpowiedzi": [
+        "nic widocznego — |0⟩ zostaje |0⟩"
+      ],
+      "bledne": [
+        "zamienia go na |1⟩",
+        "tworzy superpozycję",
+        "kasuje kubit"
+      ],
+      "wyjasnienie": "Z mnoży amplitudę |1⟩ przez −1, a |0⟩ zostawia. Faza ma znaczenie dopiero w superpozycji i przy interferencji.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-kw-bramki-06",
+      "tresc": "Co robi CNOT?",
+      "odpowiedzi": [
+        "odwraca cel, gdy kontrolny jest 1"
+      ],
+      "bledne": [
+        "odwraca oba kubity zawsze",
+        "mierzy kubit kontrolny",
+        "zamienia kubity miejscami"
+      ],
+      "wyjasnienie": "|10⟩ → |11⟩, |11⟩ → |10⟩, a |00⟩ i |01⟩ bez zmian (pierwszy = kontrolny). Z kontrolnym w superpozycji CNOT tworzy splątanie. [obraz sha256:b58671640f983a86c6974e0a027d69f694cf5434fec400e8424abdac072a5567.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-kw-bramki-07",
+      "tresc": "Jakie dwie bramki tworzą stan Bella z |00⟩? [obraz sha256:b58671640f983a86c6974e0a027d69f694cf5434fec400e8424abdac072a5567.svg]",
+      "odpowiedzi": [
+        "H na pierwszym, potem CNOT"
+      ],
+      "bledne": [
+        "X na obu kubitach",
+        "Z i potem pomiar",
+        "dwie bramki H na drugim"
+      ],
+      "wyjasnienie": "H daje (|0⟩ + |1⟩)/√2 na pierwszym, CNOT kopiuje „wartość” do drugiego dla każdej gałęzi → (|00⟩ + |11⟩)/√2.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-kw-bramki-08",
+      "tresc": "Na sferze Blocha biegun północny to |0⟩. Gdzie leży |1⟩? [obraz sha256:4268975a54b5eb525cb112efe59f1924d1537cbeae167c7d7f246c3af34d30a3.svg]",
+      "odpowiedzi": [
+        "na biegunie południowym"
+      ],
+      "bledne": [
+        "na równiku",
+        "w środku sfery",
+        "na biegunie północnym"
+      ],
+      "wyjasnienie": "Bieguny to stany bazowe. Równik to równe superpozycje z różnymi fazami, np. |+⟩ i |−⟩. Punkty w środku sfery opisują stany zaszumione (mieszane).",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-bramki-09",
+      "tresc": "Czym różnią się |+⟩ = (|0⟩ + |1⟩)/√2 i |−⟩ = (|0⟩ − |1⟩)/√2 przy pomiarze w bazie 0/1?",
+      "odpowiedzi": [
+        "niczym — oba dają 50% na 0 i na 1"
+      ],
+      "bledne": [
+        "|+⟩ daje zawsze 0",
+        "|−⟩ daje zawsze 1",
+        "|−⟩ nie da się zmierzyć"
+      ],
+      "wyjasnienie": "Różnią się tylko fazą amplitudy |1⟩. Widać ją dopiero po bramce H: |+⟩ → |0⟩, |−⟩ → |1⟩. Symulator dla |−⟩ podaje amplitudy (0,707, −0,707). [obraz sha256:4268975a54b5eb525cb112efe59f1924d1537cbeae167c7d7f246c3af34d30a3.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-kw-bramki-10",
+      "tresc": "Co to jest interferencja w algorytmie kwantowym? [obraz sha256:315b12ed01d96e99cfdc5ac38a9b0edeab3f51d3099d471d6796c84f5a80917d.svg]",
+      "odpowiedzi": [
+        "amplitudy różnych ścieżek się dodają albo znoszą"
+      ],
+      "bledne": [
+        "zakłócenia radiowe w laboratorium",
+        "kolizja dwóch kubitów",
+        "błąd pomiaru przy dużej liczbie strzałów"
+      ],
+      "wyjasnienie": "Jak fale na wodzie: grzbiet + grzbiet = większa fala, grzbiet + dolina = cisza. Dobry algorytm tak układa bramki, żeby złe odpowiedzi się wygaszały.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-kw-bramki-11",
+      "tresc": "Dlaczego bramki kwantowe (poza pomiarem) muszą być odwracalne?",
+      "odpowiedzi": [
+        "ewolucja kwantowa nie gubi informacji"
+      ],
+      "bledne": [
+        "żeby obwód był krótszy",
+        "bo kubity są drogie",
+        "żeby można było je kopiować"
+      ],
+      "wyjasnienie": "Bramki to macierze unitarne — zawsze mają odwrotność. Dlatego klasyczne AND (gubi informację) liczy się kwantowo z dodatkowym kubitem, np. bramką Toffoliego.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-kw-bramki-12",
+      "tresc": "Obwód ma 3 kubity: H na pierwszym, potem CNOT 1→2 i CNOT 2→3. Jakie wyniki dał symulator (1000 pomiarów)?",
+      "odpowiedzi": [
+        "tylko 000 i 111, po ok. 500"
+      ],
+      "bledne": [
+        "wszystkie 8 wyników po ok. 125",
+        "tylko 000",
+        "tylko 111"
+      ],
+      "wyjasnienie": "To stan GHZ: (|000⟩ + |111⟩)/√2. Symulator: {000: 502, 111: 498}. Wszystkie trzy kubity są splątane.",
+      "trudnosc": 35
+    }
+  ]
+}
