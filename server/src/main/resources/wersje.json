@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "1.45.1",
+      "date": "2026-12-21",
+      "title": "Pasek „Ustaw cel” bez dublowania",
+      "changes": [
+        "Przyklejony pasek znika, gdy widać przycisk „Ustaw cel” pod formularzem",
+        "Po zapisie pasek pokazuje „✓ Cel ustawiony” zamiast drugiego przycisku"
+      ]
+    },
+    {
       "version": "1.45.0",
       "date": "2026-12-21",
       "title": "Cel wg trudności z nowego materiału",

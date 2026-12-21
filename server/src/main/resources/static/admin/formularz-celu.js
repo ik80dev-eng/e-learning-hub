@@ -208,9 +208,18 @@ function ListaZestawow({ area, sets, ustaw }) {
 }
 
 /** Przyklejony pasek: ile zaznaczono, lista do odznaczenia i przycisk zapisu (R-106). */
-function PasekZaznaczenia({ area, sets, ustaw, onZapisz, n }) {
+function PasekZaznaczenia({ area, sets, ustaw, onZapisz, n, zapisano }) {
   const [rozwin, setRozwin] = useState(false);
-  if (!sets.length || !area) return null;
+  // R-106: gdy widać główny przycisk „Ustaw cel” pod formularzem, pasek znika — bez dwóch przycisków obok siebie
+  const [dolWidac, setDolWidac] = useState(false);
+  useEffect(() => {
+    const dol = document.getElementById("gSaveRow");
+    if (!dol || typeof IntersectionObserver === "undefined") return;
+    const o = new IntersectionObserver(w => setDolWidac(w[0].isIntersecting));
+    o.observe(dol);
+    return () => o.disconnect();
+  }, []);
+  if (!sets.length || !area || dolWidac) return null;
   const wybrane = area.topics.flatMap(t => t.sets.map(z => ({ ...z, temat: t.name }))).filter(z => sets.includes(z.id));
   return html`<div id="gBar" class="zbar">
     ${rozwin && html`<ul id="gBarList">${wybrane.map(z => html`<li><span>${z.name} <span class="soft">· ${z.temat}</span></span>
@@ -218,7 +227,8 @@ function PasekZaznaczenia({ area, sets, ustaw, onZapisz, n }) {
     <div class="zbr">
       <button type="button" id="gBarInfo" class="info" aria-expanded=${rozwin} onClick=${() => setRozwin(!rozwin)}>
         ${rozwin ? "▾" : "▴"} Zaznaczono: ${ile(sets.length, ZESTAW)}, ${ile(n, SLOWA.pytanie)}</button>
-      <button type="button" id="gBarSave" class="go" onClick=${onZapisz}>Ustaw cel</button>
+      ${zapisano ? html`<span id="gBarOk" class="msg ok">✓ Cel ustawiony</span>`
+        : html`<button type="button" id="gBarSave" class="go" onClick=${onZapisz}>Ustaw cel</button>`}
     </div>
   </div>`;
 }
@@ -232,6 +242,8 @@ function FormularzCelu({ tree, studentId, api, poZapisie }) {
   const [s, setS] = useState(() => nowyStan(tree[0] ? tree[0].id : ""));
   const [msg, setMsg] = useState(/** @type {{ t: string, ok: boolean } | null} */ (null));
   const zmien = patch => setS(x => Object.assign({}, x, patch));
+  // po zmianie zaznaczenia komunikat „Cel ustawiony” jest już nieaktualny
+  useEffect(() => { setMsg(m => (m && m.ok ? null : m)); }, [s.sets]);
 
   const area = tree.find(a => a.id === s.area) || tree[0];
   if (area && area.id !== s.area) setTimeout(() => zmien({ area: area.id }), 0);
@@ -417,9 +429,10 @@ function FormularzCelu({ tree, studentId, api, poZapisie }) {
         <//>`;
       })}
     </div>
-    <div class="row"><button class="go" id="gSave" onClick=${zapisz}>Ustaw cel</button>
+    <div class="row" id="gSaveRow"><button class="go" id="gSave" onClick=${zapisz}>Ustaw cel</button>
       <span id="gMsg" aria-live="polite" class=${"msg" + (msg ? (msg.ok ? " ok" : " err") : "")}>${msg ? msg.t : ""}</span></div>
-    ${!wgTrudnosci && html`<${PasekZaznaczenia} area=${area} sets=${s.sets} n=${n} ustaw=${v => zmien({ sets: v, pool: null })} onZapisz=${zapisz} />`}`;
+    ${!wgTrudnosci && html`<${PasekZaznaczenia} area=${area} sets=${s.sets} n=${n} zapisano=${!!(msg && msg.ok)}
+      ustaw=${v => zmien({ sets: v, pool: null })} onZapisz=${zapisz} />`}`;
 }
 
 /**
