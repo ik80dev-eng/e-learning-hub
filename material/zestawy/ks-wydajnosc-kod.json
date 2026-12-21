@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "ks-wydajnosc-kod",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — wydajność i kod (Java, Python)",
+  "kolejnosc": 98,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-wyd-asym.svg] Ile razy szybsza jest weryfikacja niż podpis RSA-2048 na tym serwerze?→ok. 18 razy — ok. 66 000 wobec ok. 3 600 operacji na sekundę",
+      "tresc": "[obraz it/kr-wyd-asym.svg] Ile razy szybsza jest weryfikacja niż podpis RSA-2048 na tym serwerze?",
+      "odpowiedzi": [
+        "ok. 18 razy"
+      ],
+      "bledne": [
+        "tak samo szybka",
+        "2 razy wolniejsza",
+        "1000 razy szybsza"
+      ],
+      "wyjasnienie": "Ok. 66 000 wobec ok. 3 600 operacji na sekundę. mały publiczny wykładnik 65537 — RSA pasuje tam, gdzie jest wiele weryfikacji",
+      "trudnosc": 56
+    },
+    {
+      "id": "[obraz it/kr-wyd-asym.svg] Co szybciej podpisuje: ECDSA P-256 czy RSA-3072?→ECDSA P-256 — ok. 54 000 wobec ok. 1 200 podpisów na sekundę",
+      "tresc": "[obraz it/kr-wyd-asym.svg] Co szybciej podpisuje: ECDSA P-256 czy RSA-3072?",
+      "odpowiedzi": [
+        "ECDSA P-256"
+      ],
+      "bledne": [
+        "RSA-3072",
+        "oba tak samo",
+        "zależy od długości dokumentu"
+      ],
+      "wyjasnienie": "Ok. 54 000 wobec ok. 1 200 podpisów na sekundę. przy tym samym poziomie (128 bitów) krzywe są dużo szybsze w podpisie [obraz it/kr-log-speed-sym.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-wyd-sym.svg] Dlaczego AES-CBC szyfruje dużo wolniej niż AES-GCM na tym samym procesorze?→szyfrowanie CBC jest sekwencyjne — każdy blok czeka na poprzedni, a GCM liczy bloki równolegle",
+      "tresc": "[obraz it/kr-wyd-sym.svg] Dlaczego AES-CBC szyfruje dużo wolniej niż AES-GCM na tym samym procesorze?",
+      "odpowiedzi": [
+        "szyfrowanie CBC jest sekwencyjne"
+      ],
+      "bledne": [
+        "bo CBC ma dłuższy klucz",
+        "bo GCM nie szyfruje",
+        "bo CBC używa SHA-256"
+      ],
+      "wyjasnienie": "Każdy blok czeka na poprzedni, a GCM liczy bloki równolegle. tu ok. 1 860 wobec ok. 19 000 MB/s",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/kr-kod-gcm.svg] Jakie są trzy kluczowe parametry poprawnego AES-GCM w Javie?→klucz 128 lub 256 bitów z KeyGenerator, losowy 12-bajtowy IV i tag 128 bitów",
+      "tresc": "Jakie są trzy kluczowe parametry poprawnego AES-GCM w Javie?",
+      "odpowiedzi": [
+        "klucz z KeyGenerator, losowy 12-bajtowy IV, tag 128 bitów"
+      ],
+      "bledne": [
+        "klucz z hasła przez getBytes, IV z samych zer",
+        "klucz 64-bitowy, IV z licznika, tag 32 bity",
+        "klucz z SHA-1 hasła, stały IV, tag 64 bity"
+      ],
+      "wyjasnienie": "IV zapisuje się obok szyfrogramu — nie jest tajny",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyGenerator kg = KeyGenerator.getInstance(\"AES\");\nkg.init(256);\nSecretKey key = kg.generateKey();\nbyte[] iv = new byte[12];             // 96 bitów\nnew SecureRandom().nextBytes(iv);  // zawsze nowy\nCipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\nc.init(Cipher.ENCRYPT_MODE, key,\n       new GCMParameterSpec(128, iv)); // tag 128 b\nc.updateAAD(\"faktura-17\".getBytes(UTF_8));\nbyte[] ct = c.doFinal(\n    \"przelew 100 zl\".getBytes(UTF_8));\n// ct.length == 30: 14 B danych + 16 B tagu\n// zapisz iv + ct (IV nie jest tajny)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-gcm.svg] Ile bajtów ma wynik GCM dla 14-bajtowego tekstu „przelew 100 zl”?→30 — 14 bajtów szyfrogramu i 16 bajtów tagu",
+      "tresc": "Ile bajtów ma wynik GCM dla 14-bajtowego tekstu „przelew 100 zl”?",
+      "odpowiedzi": [
+        "30"
+      ],
+      "bledne": [
+        "16",
+        "32 przez padding",
+        "14"
+      ],
+      "wyjasnienie": "14 bajtów szyfrogramu i 16 bajtów tagu. GCM nie dodaje paddingu, a 12-bajtowy IV przechowuje się osobno",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyGenerator kg = KeyGenerator.getInstance(\"AES\");\nkg.init(256);\nSecretKey key = kg.generateKey();\nbyte[] iv = new byte[12];             // 96 bitów\nnew SecureRandom().nextBytes(iv);  // zawsze nowy\nCipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\nc.init(Cipher.ENCRYPT_MODE, key,\n       new GCMParameterSpec(128, iv)); // tag 128 b\nc.updateAAD(\"faktura-17\".getBytes(UTF_8));\nbyte[] ct = c.doFinal(\n    \"przelew 100 zl\".getBytes(UTF_8));\n// ct.length == 30: 14 B danych + 16 B tagu\n// zapisz iv + ct (IV nie jest tajny)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-py-aesgcm.svg] Co zwraca encrypt(nonce, dane, aad) w bibliotece cryptography?→szyfrogram z doklejonym 16-bajtowym tagiem — decrypt rzuci InvalidTag przy zmianie",
+      "tresc": "Co zwraca encrypt(nonce, dane, aad) w bibliotece cryptography?",
+      "odpowiedzi": [
+        "szyfrogram z doklejonym 16-bajtowym tagiem"
+      ],
+      "bledne": [
+        "sam tag uwierzytelniający",
+        "tekst zakodowany w Base64",
+        "szyfrogram w trybie AES-ECB"
+      ],
+      "wyjasnienie": "decrypt rzuci InvalidTag przy każdej zmianie. ta sama konwencja co w Javie: tag na końcu",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import os\nfrom cryptography.hazmat.primitives \\\n    .ciphers.aead import AESGCM\nklucz = AESGCM.generate_key(bit_length=256)\naes = AESGCM(klucz)\nnonce = os.urandom(12)\nct = aes.encrypt(nonce, b\"przelew 100 zl\",\n                 b\"faktura-17\")\nlen(ct)     # 30 = 14 B danych + 16 B tagu\naes.decrypt(nonce, ct, b\"faktura-17\")\n# zmieniony bajt → exceptions.InvalidTag",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-hmac.svg] Dlaczego w tym kodzie użyto MessageDigest.isEqual?→porównuje w stałym czasie — nie zdradza, ile bajtów znacznika się zgadza",
+      "tresc": "Dlaczego w tym kodzie użyto MessageDigest.isEqual?",
+      "odpowiedzi": [
+        "porównuje w stałym czasie"
+      ],
+      "bledne": [
+        "jest szybsze od equals",
+        "liczy skrót SHA-256",
+        "wymaga go klasa Mac"
+      ],
+      "wyjasnienie": "Nie zdradza, ile bajtów znacznika się zgadza. w Pythonie odpowiednikiem jest hmac.compare_digest",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Mac mac = Mac.getInstance(\"HmacSHA256\");\nmac.init(new SecretKeySpec(\n    \"Jefe\".getBytes(), \"HmacSHA256\"));\nbyte[] t = mac.doFinal(\n    \"what do ya want for nothing?\".getBytes());\nHexFormat.of().formatHex(t);\n// 5bdcc146bf60754e6a042426089575c7…\nboolean ok = MessageDigest.isEqual(t, odebrany);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-hotp.svg] Co robi fragment z & 0x7fffffff?→zeruje najwyższy bit — wynik jest dodatnią liczbą 31-bitową, zgodnie z RFC 4226",
+      "tresc": "Co robi fragment z & 0x7fffffff?",
+      "odpowiedzi": [
+        "zeruje najwyższy bit"
+      ],
+      "bledne": [
+        "szyfruje wynik",
+        "zamienia go na hex",
+        "sprawdza czas"
+      ],
+      "wyjasnienie": "Wynik jest dodatnią liczbą 31-bitową, zgodnie z RFC 4226. bez tego int w Javie mógłby być ujemny i kod byłby niezgodny z innymi aplikacjami",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "static String hotp(byte[] key, long licznik)\n        throws GeneralSecurityException {\n  Mac mac = Mac.getInstance(\"HmacSHA1\");\n  mac.init(new SecretKeySpec(key, \"HmacSHA1\"));\n  byte[] h = mac.doFinal(ByteBuffer\n      .allocate(8).putLong(licznik).array());\n  int o = h[h.length - 1] & 0x0f;\n  int v = ByteBuffer.wrap(h, o, 4).getInt()\n          & 0x7fffffff;\n  return String.format(\"%06d\", v % 1_000_000);\n}\n// hotp(sekret, 1) → \"287082\" · TOTP: czas / 30",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-x25519.svg] Co zwraca KeyAgreement dla X25519 i czy to już klucz AES?→32-bajtowy wspólny sekret — przed użyciem przepuszcza się go przez KDF, np. HKDF",
+      "tresc": "Co zwraca KeyAgreement dla X25519 i czy to już klucz AES?",
+      "odpowiedzi": [
+        "32-bajtowy wspólny sekret"
+      ],
+      "bledne": [
+        "gotowy klucz AES-256",
+        "podpis",
+        "klucz publiczny drugiej strony"
+      ],
+      "wyjasnienie": "Przed użyciem przepuszcza się go przez KDF, np. HKDF. tak robi TLS 1.3: wymiana ECDHE, potem HKDF, potem klucze",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var kpg = KeyPairGenerator.getInstance(\"X25519\");\nKeyPair ala = kpg.generateKeyPair();\nKeyPair bob = kpg.generateKeyPair();\nvar ka = KeyAgreement.getInstance(\"X25519\");\nka.init(ala.getPrivate());\nka.doPhase(bob.getPublic(), true);\nbyte[] wspolny = ka.generateSecret(); // 32 B\n// u Boba: prywatny Boba + publiczny Ali\n// → te same 32 bajty; dalej HKDF → klucz AES",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-py-argon.svg] Jak w Pythonie sprawdzić hasło zapisane przez Argon2id?→PasswordHasher().verify(zapis, hasło) — parametry i sól są zapisane w napisie",
+      "tresc": "Jak w Pythonie sprawdzić hasło zapisane przez Argon2id?",
+      "odpowiedzi": [
+        "PasswordHasher().verify(zapis, hasło)"
+      ],
+      "bledne": [
+        "porównać napisy operatorem równości",
+        "odszyfrować zapis",
+        "policzyć SHA-256 i porównać"
+      ],
+      "wyjasnienie": "Parametry i sól są zapisane w napisie. check_needs_rehash podpowie, że parametry są już za słabe",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "from argon2 import PasswordHasher\nph = PasswordHasher()   # Argon2id, 64 MiB, t=3\nzapis = ph.hash(\"haslo123\")      # ok. 94 ms tu\nph.verify(zapis, \"haslo123\")     # True lub wyjątek\nif ph.check_needs_rehash(zapis):\n    zapis = ph.hash(\"haslo123\")  # nowe parametry",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-speed-sym.svg] Co mierzy openssl speed -evp aes-128-gcm?→przepustowość szyfrowania na jednym rdzeniu dla bloków danej wielkości",
+      "tresc": "Co mierzy openssl speed -evp aes-128-gcm?",
+      "odpowiedzi": [
+        "przepustowość szyfrowania na jednym rdzeniu"
+      ],
+      "bledne": [
+        "czas potrzebny do złamania klucza",
+        "liczbę rund szyfru AES",
+        "opóźnienie sieci do serwera"
+      ],
+      "wyjasnienie": "Dla bloków danych różnej wielkości. wynik z literą k to tysiące bajtów na sekundę",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl speed -seconds 1 -bytes 16384 \\\n    -evp aes-128-gcm      # itd. dla każdego\ntype              16384 bytes\nAES-128-GCM        18987632.74k   ≈ 19 000 MB/s\nChaCha20-Poly1305   4077273.09k   ≈  4 100 MB/s\nAES-128-CBC         1857585.15k   ≈  1 860 MB/s\nsha256              1868431.36k\nsha512               843776.00k\nsha3-256             567476.22k\nmd5                  793346.05k\n# bez AES-NI (OPENSSL_ia32cap maskuje bity):\nAES-128-GCM          304841.70k   ≈    300 MB/s",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Dlaczego na Raspberry Pi 4 lepiej użyć ChaCha20-Poly1305?→jego procesor nie ma rozszerzeń kryptograficznych ARM — AES programowo jest wolny i podatny na ataki czasowe",
+      "tresc": "Dlaczego na Raspberry Pi 4 lepiej użyć ChaCha20-Poly1305?",
+      "odpowiedzi": [
+        "jego procesor nie ma instrukcji AES"
+      ],
+      "bledne": [
+        "procesory ARM w ogóle nie obsługują AES",
+        "ChaCha20 ma dłuższy klucz niż AES",
+        "Raspberry Pi ma za mało pamięci na AES"
+      ],
+      "wyjasnienie": "AES liczony programowo jest wolny i podatny na ataki czasowe. Raspberry Pi 5 już ma te rozszerzenia [obraz it/kr-wyd-sym.svg]",
+      "trudnosc": 60
+    }
+  ]
+}

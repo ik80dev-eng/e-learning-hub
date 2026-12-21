@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "ks-blokowe",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — szyfry blokowe: DES, 3DES, AES",
+  "kolejnosc": 91,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kiedy DES został standardem i kto go zaprojektował?→1977 — IBM (szyfr Lucifer, Horst Feistel) z poprawkami NSA",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kiedy DES został standardem i kto go zaprojektował?",
+      "odpowiedzi": [
+        "w 1977 — IBM z poprawkami NSA"
+      ],
+      "bledne": [
+        "w 2001 — Daemen i Rijmen",
+        "w 1991 — Ron Rivest z MIT",
+        "w 1949 — Claude Shannon"
+      ],
+      "wyjasnienie": "Szyfr Lucifer, Horst Feistel. klucz 56 bitów, blok 64 bity, 16 rund sieci Feistela [obraz it/kr-feistel.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "Jak w praktyce złamano DES?→przeszukaniem wszystkich kluczy — maszyna EFF Deep Crack znalazła klucz w 56 godzin (1998)",
+      "tresc": "Jak w praktyce złamano DES?",
+      "odpowiedzi": [
+        "przeszukaniem wszystkich kluczy"
+      ],
+      "bledne": [
+        "komputerem kwantowym w 2019",
+        "kradzieżą klucza z IBM",
+        "błędem w implementacji Javy"
+      ],
+      "wyjasnienie": "Maszyna EFF Deep Crack znalazła klucz w 56 godzin (1998). 56 bitów to za mało — w 1999 z distributed.net zajęło to ok. 22 godziny",
+      "trudnosc": 54
+    },
+    {
+      "id": "[obraz it/kr-feistel.svg] Na czym polega sieć Feistela?→blok dzieli się na połowy — jedna przechodzi przez funkcję z kluczem i XOR z drugą, potem zamiana",
+      "tresc": "[obraz it/kr-feistel.svg] Na czym polega sieć Feistela?",
+      "odpowiedzi": [
+        "blok dzieli się na połowy"
+      ],
+      "bledne": [
+        "cały blok mnoży się przez macierz",
+        "blok przechodzi przez jeden duży S-box",
+        "połowy dodaje się bez klucza"
+      ],
+      "wyjasnienie": "Jedna przechodzi przez funkcję z kluczem i XOR z drugą, potem zamiana. deszyfrowanie to te same rundy z kluczami w odwrotnej kolejności",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego wycofano 3DES, choć ma dłuższy klucz niż DES?→ma 64-bitowy blok (atak Sweet32, 2016) i jest wolny — NIST zakazał go do szyfrowania po 2023",
+      "tresc": "Dlaczego wycofano 3DES, choć ma dłuższy klucz niż DES?",
+      "odpowiedzi": [
+        "przez 64-bitowy blok (Sweet32) i niską szybkość"
+      ],
+      "bledne": [
+        "bo złamano go komputerem kwantowym",
+        "bo jego klucz jest za długi dla kart",
+        "bo działał tylko w systemie Windows"
+      ],
+      "wyjasnienie": "NIST zakazał go do szyfrowania po 2023. przy 64-bitowym bloku powtórzenia bloków pojawiają się po kilkudziesięciu GB z jednym kluczem",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kto zaprojektował Rijndael, który został AES?→Joan Daemen i Vincent Rijmen z Belgii",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kto zaprojektował Rijndael, który został AES?",
+      "odpowiedzi": [
+        "Joan Daemen i Vincent Rijmen z Belgii"
+      ],
+      "bledne": [
+        "Bruce Schneier z USA",
+        "IBM wspólnie z NSA",
+        "Ron Rivest z MIT"
+      ],
+      "wyjasnienie": "konkurs NIST 1997–2000, finaliści: MARS, RC6, Serpent, Twofish i Rijndael — FIPS 197 w 2001",
+      "trudnosc": 50
+    },
+    {
+      "id": "Czym różni się Rijndael od AES?→AES to Rijndael z blokiem tylko 128 bitów i kluczem 128, 192 lub 256 bitów",
+      "tresc": "Czym różni się Rijndael od AES?",
+      "odpowiedzi": [
+        "AES to Rijndael z blokiem tylko 128 bitów"
+      ],
+      "bledne": [
+        "AES to ulepszona odmiana szyfru 3DES",
+        "Rijndael to postkwantowa wersja AES",
+        "to tylko inna nazwa, bez żadnych różnic"
+      ],
+      "wyjasnienie": "Klucz 128, 192 lub 256 bitów. sam Rijndael dopuszcza też bloki 192 i 256 bitów",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-aes-runda.svg] Z jakich czterech kroków składa się runda AES?→SubBytes, ShiftRows, MixColumns, AddRoundKey",
+      "tresc": "[obraz it/kr-aes-runda.svg] Z jakich czterech kroków składa się runda AES?",
+      "odpowiedzi": [
+        "SubBytes, ShiftRows, MixColumns, AddRoundKey"
+      ],
+      "bledne": [
+        "Init Update Final i Reset",
+        "Expand Permute Compress i Xor",
+        "Feistel Swap Rotate i Add"
+      ],
+      "wyjasnienie": "ostatnia runda nie ma MixColumns [obraz it/kr-anim-aes.gif]",
+      "trudnosc": 56
+    },
+    {
+      "id": "[obraz it/kr-anim-aes.gif] Za co odpowiada krok SubBytes?→za nieliniowość — każdy bajt zamieniany jest przez S-box (tablicę 256 wartości)",
+      "tresc": "[obraz it/kr-anim-aes.gif] Za co odpowiada krok SubBytes?",
+      "odpowiedzi": [
+        "za nieliniowość"
+      ],
+      "bledne": [
+        "za przesunięcie wierszy",
+        "za mieszanie kolumn",
+        "za dodanie klucza rundy"
+      ],
+      "wyjasnienie": "Każdy bajt zamieniany jest przez S-box (tablicę 256 wartości). bez nieliniowego kroku szyfr byłby układem równań liniowych łatwym do rozwiązania [obraz it/kr-aes-runda.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "Ile rund mają AES-128, AES-192 i AES-256?→10, 12 i 14",
+      "tresc": "Ile rund mają AES-128, AES-192 i AES-256?",
+      "odpowiedzi": [
+        "10, 12 i 14"
+      ],
+      "bledne": [
+        "16 dla każdej wersji",
+        "8 10 i 12",
+        "jedną rundę na 16 bitów klucza"
+      ],
+      "wyjasnienie": "klucze rund wylicza key schedule z klucza głównego [obraz it/kr-aes-klucze.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "[obraz it/kr-log-aes-wektor.svg] Po co sprawdza się implementację wektorem z FIPS-197?→żeby potwierdzić zgodność z normą — dla klucza 000102…0f wynik musi być 69c4e0d8…c55a",
+      "tresc": "Po co sprawdza się implementację wektorem z FIPS-197?",
+      "odpowiedzi": [
+        "żeby potwierdzić zgodność z normą"
+      ],
+      "bledne": [
+        "żeby zmierzyć szybkość",
+        "żeby wygenerować klucz",
+        "żeby sprawdzić certyfikat"
+      ],
+      "wyjasnienie": "Dla klucza 000102…0f wynik musi być 69c4e0d8…c55a. wektory znanych odpowiedzi (KAT) to pierwszy test własnej integracji i kodowania bajtów",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl enc -aes-128-ecb -nopad \\\n    -K 000102030405060708090a0b0c0d0e0f \\\n    -in fips197.bin | od -An -tx1\n 69 c4 e0 d8 6a 7b 04 30 d8 cd b7 80 70 b4 c5 5a\n# tekst: 00112233445566778899aabbccddeeff\n# oczekiwane (FIPS-197 C.1):\n#   69c4e0d86a7b0430d8cdb78070b4c55a  zgodne\n# AES-256, klucz 00 01 … 1f:\n#   8ea2b7ca516745bfeafc49904b496089",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Czy AES jest złamany?→nie — najlepszy znany atak (biclique, 2011) jest tylko minimalnie szybszy niż sprawdzenie wszystkich kluczy",
+      "tresc": "Czy AES jest złamany?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — od 2017 roku",
+        "tak — przez komputery kwantowe",
+        "tak — AES-128 w 56 godzin"
+      ],
+      "wyjasnienie": "Najlepszy znany atak (biclique, 2011) jest tylko minimalnie szybszy niż sprawdzenie wszystkich kluczy. realne ataki celują w implementację: kanały boczne, zły tryb, powtórzony nonce",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co dają instrukcje AES-NI w procesorze?→sprzętowe AES — dużo szybciej i bez wycieku informacji przez czas dostępu do tablic",
+      "tresc": "Co dają instrukcje AES-NI w procesorze?",
+      "odpowiedzi": [
+        "sprzętowe AES"
+      ],
+      "bledne": [
+        "dłuższy klucz",
+        "odporność kwantową",
+        "nic dla Javy"
+      ],
+      "wyjasnienie": "Dużo szybciej i bez wycieku informacji przez czas dostępu do tablic. zmierzone tu: AES-GCM ok. 19 000 MB/s z AES-NI i ok. 300 MB/s bez [obraz it/kr-wyd-sym.svg]",
+      "trudnosc": 62
+    }
+  ]
+}

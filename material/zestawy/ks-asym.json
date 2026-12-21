@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "ks-asym",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — Diffie-Hellman, RSA, krzywe, postkwantowe",
+  "kolejnosc": 96,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-anim-dh.gif] Co strony wysyłają sobie w Diffie-Hellmanie?→tylko wartości publiczne — wspólny sekret każda strona liczy sama",
+      "tresc": "[obraz it/kr-anim-dh.gif] Co strony wysyłają sobie w Diffie-Hellmanie?",
+      "odpowiedzi": [
+        "tylko wartości publiczne"
+      ],
+      "bledne": [
+        "swoje tajne liczby",
+        "gotowy wspólny sekret",
+        "klucz AES"
+      ],
+      "wyjasnienie": "Wspólny sekret każda strona liczy sama. w przykładzie podsłuchujący widzi 8 i 19, ale bez a lub b nie policzy sekretu 2 [obraz it/kr-dh-seq.svg]",
+      "trudnosc": 54
+    },
+    {
+      "id": "[obraz it/kr-dh-mitm.svg] Czego brakuje Diffie-Hellmanowi bez dodatków?→uwierzytelnienia — pośrednik uzgodni osobny klucz z każdą ze stron",
+      "tresc": "[obraz it/kr-dh-mitm.svg] Czego brakuje Diffie-Hellmanowi bez dodatków?",
+      "odpowiedzi": [
+        "uwierzytelnienia"
+      ],
+      "bledne": [
+        "szyfrowania",
+        "długiego klucza",
+        "losowości"
+      ],
+      "wyjasnienie": "Pośrednik uzgodni osobny klucz z każdą ze stron. dlatego w TLS serwer podpisuje swój udział kluczem z certyfikatu",
+      "trudnosc": 60
+    },
+    {
+      "id": "Co pokazał atak Logjam (2015)?→serwery godziły się na 512-bitowy DH eksportowy, a popularne liczby pierwsze dało się przeliczyć z góry",
+      "tresc": "Co pokazał atak Logjam (2015)?",
+      "odpowiedzi": [
+        "serwery przyjmowały słaby DH eksportowy (512 bitów)"
+      ],
+      "bledne": [
+        "praktyczne złamanie szyfru AES-128",
+        "pierwszą kolizję funkcji skrótu SHA-1",
+        "błąd Heartbleed w bibliotece OpenSSL"
+      ],
+      "wyjasnienie": "Do tego popularne liczby pierwsze dało się przeliczyć z góry. dziś grupy co najmniej 2048-bitowe albo X25519",
+      "trudnosc": 66
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kto i kiedy wynalazł RSA?→Rivest, Shamir i Adleman (MIT) w 1977 — w GCHQ Clifford Cocks wymyślił to samo w 1973, ale tajnie",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kto i kiedy wynalazł RSA?",
+      "odpowiedzi": [
+        "Rivest, Shamir i Adleman (MIT) w 1977"
+      ],
+      "bledne": [
+        "Diffie i Hellman w 1976",
+        "NSA w 1995",
+        "Bernstein w 2006"
+      ],
+      "wyjasnienie": "W GCHQ Clifford Cocks wymyślił to samo w 1973, ale tajnie. patent RSA wygasł we wrześniu 2000",
+      "trudnosc": 52
+    },
+    {
+      "id": "[obraz it/kr-rsa-zabawka.svg] Na czym opiera się bezpieczeństwo RSA?→na trudności rozkładu dużego n na dwie liczby pierwsze",
+      "tresc": "Na czym opiera się bezpieczeństwo RSA?",
+      "odpowiedzi": [
+        "na trudności rozkładu dużego n na dwie liczby pierwsze"
+      ],
+      "bledne": [
+        "na tajności samego algorytmu szyfrowania",
+        "na długości hasła wybranego przez użytkownika",
+        "na nieliniowych S-boxach w każdej rundzie"
+      ],
+      "wyjasnienie": "tu n = 61·53 = 3233 — w praktyce n ma co najmniej 2048 bitów",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "python",
+        "tekst": ">>> p, q = 61, 53            # tajne liczby pierwsze\n>>> n = p * q; n\n3233\n>>> phi = (p - 1) * (q - 1); phi\n3120\n>>> e = 17                     # publiczny wykładnik\n>>> d = pow(e, -1, phi); d    # prywatny\n2753\n>>> c = pow(65, e, n); c       # szyfrowanie m = 65\n2790\n>>> pow(c, d, n)              # odszyfrowanie\n65\n# złamanie = rozkład n na p·q (tu trywialny)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Dlaczego surowe RSA bez dopełnienia jest niebezpieczne i co stosować?→jest deterministyczne i podatne na manipulacje — do szyfrowania OAEP, do podpisu PSS",
+      "tresc": "Dlaczego surowe RSA bez dopełnienia jest niebezpieczne i co stosować?",
+      "odpowiedzi": [
+        "jest deterministyczne i podatne na manipulacje"
+      ],
+      "bledne": [
+        "jest za wolne — wystarczy dłuższy klucz",
+        "jest bezpieczne",
+        "wszędzie PKCS#1 v1.5"
+      ],
+      "wyjasnienie": "Do szyfrowania OAEP, do podpisu PSS. Bleichenbacher 1998 i ROBOT 2017 łamały PKCS#1 v1.5 przez różne komunikaty błędów",
+      "trudnosc": 70
+    },
+    {
+      "id": "[obraz it/kr-log-java-inne.svg] Dlaczego RSA-2048 z OAEP-SHA256 nie zaszyfruje 300 bajtów?→mieści najwyżej 190 bajtów — RSA szyfruje tylko krótki klucz, dane szyfruje AES",
+      "tresc": "Dlaczego RSA-2048 z OAEP-SHA256 nie zaszyfruje 300 bajtów?",
+      "odpowiedzi": [
+        "mieści najwyżej 190 bajtów"
+      ],
+      "bledne": [
+        "bo 300 to liczba parzysta",
+        "bo trzeba RSA-1024",
+        "bo OAEP jest zepsuty"
+      ],
+      "wyjasnienie": "RSA szyfruje tylko krótki klucz, dane szyfruje AES. 256 − 2·32 − 2 = 190 bajtów",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "InvalidKeyException:\n  Invalid AES key length: 10 bytes\nInvalidAlgorithmParameterException:\n  Wrong IV length: must be 16 bytes long\nIllegalBlockSizeException:            (NoPadding)\n  Input length not multiple of 16 bytes\nIllegalBlockSizeException:      (RSA-2048 OAEP-256)\n  Data must not be longer than 190 bytes\nInvalidAlgorithmParameterException:   (GCM, 64)\n  Unsupported TLen value.  Must be one of\n  {128, 120, 112, 104, 96}\nNoSuchAlgorithmException: Cannot find any\n  provider supporting AES/XYZ/NoPadding",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-podpis.svg] Jak działa podpis cyfrowy?→podpisujący liczy skrót i podpisuje go kluczem prywatnym — każdy sprawdzi to kluczem publicznym",
+      "tresc": "[obraz it/kr-podpis.svg] Jak działa podpis cyfrowy?",
+      "odpowiedzi": [
+        "podpisujący liczy skrót i podpisuje go kluczem prywatnym"
+      ],
+      "bledne": [
+        "szyfruje dokument kluczem publicznym odbiorcy",
+        "dokleja HMAC z hasłem",
+        "wysyła klucz prywatny razem z dokumentem"
+      ],
+      "wyjasnienie": "Każdy sprawdzi to kluczem publicznym. podpis daje niezaprzeczalność, MAC jej nie daje",
+      "trudnosc": 54
+    },
+    {
+      "id": "Co spowodował błąd Sony w PS3 (2010)?→ECDSA z tym samym nonce w każdym podpisie — z dwóch podpisów wyliczono klucz prywatny",
+      "tresc": "Co spowodował błąd Sony w PS3 (2010)?",
+      "odpowiedzi": [
+        "ECDSA z tym samym nonce w każdym podpisie"
+      ],
+      "bledne": [
+        "za krótki klucz RSA",
+        "wyciek przez Heartbleed",
+        "kolizja MD5"
+      ],
+      "wyjasnienie": "Z dwóch podpisów wyliczono klucz prywatny. Ed25519 liczy nonce deterministycznie z klucza i wiadomości — takiej pomyłki nie da się zrobić",
+      "trudnosc": 68
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kto zaproponował krzywe eliptyczne w kryptografii?→Neal Koblitz i Victor Miller, niezależnie w 1985",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kto zaproponował krzywe eliptyczne w kryptografii?",
+      "odpowiedzi": [
+        "Neal Koblitz i Victor Miller, niezależnie w 1985"
+      ],
+      "bledne": [
+        "Ron Rivest razem z RSA w 1977",
+        "Claude Shannon w pracy z 1949",
+        "NIST w konkursie postkwantowym 2024"
+      ],
+      "wyjasnienie": "Curve25519 to Bernstein 2006, Ed25519 to 2011",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-pq.svg] Po co wprowadza się ML-KEM i ML-DSA?→algorytm Shora (1994) na dużym komputerze kwantowym złamie RSA i krzywe — FIPS 203 i 204 (2024) to następcy",
+      "tresc": "[obraz it/kr-pq.svg] Po co wprowadza się ML-KEM i ML-DSA?",
+      "odpowiedzi": [
+        "bo komputer kwantowy (algorytm Shora) złamie RSA i krzywe"
+      ],
+      "bledne": [
+        "bo w 2024 roku złamano szyfr AES-256",
+        "bo znaleziono praktyczne kolizje SHA-256",
+        "bo RSA jest za wolne dla nowych serwerów"
+      ],
+      "wyjasnienie": "Shor 1994; ML-KEM i ML-DSA to standardy FIPS 203 i 204 z 2024 roku. groźba „zbierz teraz, odszyfruj później” dotyczy już dzisiejszych danych",
+      "trudnosc": 64
+    },
+    {
+      "id": "[obraz it/kr-kod-mlkem.svg] Ile bajtów ma szyfrogram ML-KEM-768 w porównaniu z udziałem X25519?→1088 bajtów wobec 32 bajtów",
+      "tresc": "Ile bajtów ma szyfrogram ML-KEM-768 w porównaniu z udziałem X25519?",
+      "odpowiedzi": [
+        "1088 bajtów wobec 32 bajtów"
+      ],
+      "bledne": [
+        "tyle samo",
+        "16 bajtów wobec 32",
+        "4 GB wobec 32 bajtów"
+      ],
+      "wyjasnienie": "dlatego hybryda X25519MLKEM768 wyraźnie powiększa ClientHello w TLS",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var g = KeyPairGenerator.getInstance(\"ML-KEM-768\");\nKeyPair kp = g.generateKeyPair();\nKEM kem = KEM.getInstance(\"ML-KEM\");\nvar en = kem.newEncapsulator(kp.getPublic())\n            .encapsulate();\nbyte[] doWyslania = en.encapsulation(); // 1088 B\nSecretKey k = en.key();                  // 32 B\n// odbiorca: kem.newDecapsulator(prywatny)\n//   .decapsulate(doWyslania) → ten sam klucz\n// klucz publiczny w X.509: 1206 B (surowy 1184)",
+        "kompiluj": false
+      }
+    }
+  ]
+}

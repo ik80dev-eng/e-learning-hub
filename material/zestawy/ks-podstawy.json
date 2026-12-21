@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "ks-podstawy",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — mapa, pojęcia i historia",
+  "kolejnosc": 90,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-mapa.svg] Która rodzina szyfruje szybko duże ilości danych?→szyfry symetryczne, np. AES-GCM i ChaCha20-Poly1305",
+      "tresc": "[obraz it/kr-mapa.svg] Która rodzina szyfruje szybko duże ilości danych?",
+      "odpowiedzi": [
+        "szyfry symetryczne, np. AES-GCM"
+      ],
+      "bledne": [
+        "szyfry asymetryczne, np. RSA",
+        "funkcje skrótu, np. SHA-256",
+        "podpisy cyfrowe, np. Ed25519"
+      ],
+      "wyjasnienie": "Także ChaCha20-Poly1305. asymetryczne są tysiące razy wolniejsze — służą do kluczy i podpisów [obraz it/kr-wyd-asym.svg]",
+      "trudnosc": 48
+    },
+    {
+      "id": "Czym różni się kryptografia symetryczna od asymetrycznej?→symetryczna ma jeden wspólny klucz, asymetryczna parę: publiczny i prywatny",
+      "tresc": "Czym różni się kryptografia symetryczna od asymetrycznej?",
+      "odpowiedzi": [
+        "symetryczna ma jeden klucz, asymetryczna parę"
+      ],
+      "bledne": [
+        "symetryczna jest nowsza od asymetrycznej",
+        "asymetryczna w ogóle nie używa matematyki",
+        "symetryczna nie wymaga żadnego klucza"
+      ],
+      "wyjasnienie": "Para: publiczny i prywatny. problem symetrycznej: jak bezpiecznie przekazać klucz — rozwiązuje go asymetria [obraz it/kr-mapa.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "[obraz it/kr-hybryda.svg] Jak szyfruje się duży plik dla odbiorcy z kluczem publicznym?→losowym kluczem AES, a sam klucz AES szyfruje się kluczem publicznym (hybrydowo)",
+      "tresc": "[obraz it/kr-hybryda.svg] Jak szyfruje się duży plik dla odbiorcy z kluczem publicznym?",
+      "odpowiedzi": [
+        "losowym kluczem AES zaszyfrowanym kluczem publicznym"
+      ],
+      "bledne": [
+        "całym plikiem szyfrowanym RSA blok po bloku",
+        "skrótem SHA-256 pliku zamiast szyfrowania",
+        "kluczem prywatnym nadawcy, żeby był podpis"
+      ],
+      "wyjasnienie": "To szyfrowanie hybrydowe. tak robią TLS, PGP, CMS i JWE",
+      "trudnosc": 54
+    },
+    {
+      "id": "Co mówi zasada Kerckhoffsa (1883)?→system ma być bezpieczny, nawet gdy przeciwnik zna algorytm — tajny jest tylko klucz",
+      "tresc": "Co mówi zasada Kerckhoffsa (1883)?",
+      "odpowiedzi": [
+        "tajny ma być tylko klucz, nie algorytm"
+      ],
+      "bledne": [
+        "algorytm trzeba zawsze ukrywać",
+        "klucz może być jawny, gdy algorytm jest tajny",
+        "szyfr musi dać się użyć ręcznie"
+      ],
+      "wyjasnienie": "System ma być bezpieczny, nawet gdy przeciwnik zna algorytm. dlatego wybieramy jawne, przebadane algorytmy zamiast własnych [obraz it/kr-os-czasu.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "[obraz it/kr-poziomy.svg] Który klucz RSA daje mniej więcej ten sam poziom co AES-128?→RSA 3072 bity",
+      "tresc": "[obraz it/kr-poziomy.svg] Który klucz RSA daje mniej więcej ten sam poziom co AES-128?",
+      "odpowiedzi": [
+        "RSA 3072 bity"
+      ],
+      "bledne": [
+        "RSA 1024 bity",
+        "RSA 2048 bitów",
+        "RSA 128 bitów"
+      ],
+      "wyjasnienie": "RSA 2048 to ok. 112 bitów — krzywe P-256 i X25519 dają 128 bitów przy 32-bajtowych kluczach",
+      "trudnosc": 58
+    },
+    {
+      "id": "Czy kodowanie Base64 albo hex to szyfrowanie?→nie — to tylko zapis bajtów tekstem, każdy odwróci go bez klucza",
+      "tresc": "Czy kodowanie Base64 albo hex to szyfrowanie?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — słabe szyfrowanie",
+        "tak — gdy dane są długie",
+        "tylko z hasłem"
+      ],
+      "wyjasnienie": "To tylko zapis bajtów tekstem, każdy odwróci go bez klucza. częsty błąd: „zaszyfrowane” hasło w Base64 w pliku konfiguracyjnym",
+      "trudnosc": 46
+    },
+    {
+      "id": "[obraz it/kr-kod-zly-random.svg] Dlaczego klucze generuje się przez SecureRandom, a nie Random?→java.util.Random jest przewidywalny — z kilku wyjść można odtworzyć następne",
+      "tresc": "Dlaczego klucze generuje się przez SecureRandom, a nie Random?",
+      "odpowiedzi": [
+        "java.util.Random jest przewidywalny"
+      ],
+      "bledne": [
+        "Random jest wolniejszy",
+        "Random daje tylko liczby parzyste",
+        "SecureRandom ma dłuższą nazwę"
+      ],
+      "wyjasnienie": "Z kilku wyjść można odtworzyć następne. dotyczy kluczy, IV, nonce, soli i tokenów sesji",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// ŹLE: java.util.Random = LCG, 48 bitów stanu\nbyte[] k = new byte[32];\nnew Random().nextBytes(k);\n\n// ŹLE: klucz wprost z hasła\nbyte[] k2 = \"Admin1234!Admin1\".getBytes();\n\n// DOBRZE: CSPRNG systemu\nSecureRandom rnd = new SecureRandom();\nrnd.nextBytes(k);\n// z hasła tylko przez KDF: PBKDF2, Argon2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kto i kiedy jawnie opublikował ideę klucza publicznego?→Whitfield Diffie i Martin Hellman w 1976",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kto i kiedy jawnie opublikował ideę klucza publicznego?",
+      "odpowiedzi": [
+        "Whitfield Diffie i Martin Hellman w 1976"
+      ],
+      "bledne": [
+        "Rivest Shamir i Adleman w 1990",
+        "Alan Turing w 1940",
+        "NIST w 2001"
+      ],
+      "wyjasnienie": "w brytyjskim GCHQ podobne idee (Ellis, Cocks, Williamson) powstały wcześniej, ale były tajne do 1997",
+      "trudnosc": 55
+    },
+    {
+      "id": "Czym jest nonce?→wartość użyta tylko raz z danym kluczem — nie musi być tajna, ale nie może się powtórzyć",
+      "tresc": "Czym jest nonce?",
+      "odpowiedzi": [
+        "wartością użytą tylko raz z danym kluczem"
+      ],
+      "bledne": [
+        "drugim tajnym kluczem do szyfrowania",
+        "solonym skrótem hasła użytkownika",
+        "podpisem cyfrowym wiadomości"
+      ],
+      "wyjasnienie": "Nie musi być tajna, ale nie może się powtórzyć. IV w CBC musi być dodatkowo nieprzewidywalny, nonce w GCM tylko unikalny",
+      "trudnosc": 58
+    },
+    {
+      "id": "Co daje szyfrowanie z uwierzytelnieniem (AEAD)?→poufność, integralność i autentyczność danych w jednej operacji",
+      "tresc": "Co daje szyfrowanie z uwierzytelnieniem (AEAD)?",
+      "odpowiedzi": [
+        "poufność, integralność i autentyczność naraz"
+      ],
+      "bledne": [
+        "tylko poufność, bez wykrywania zmian",
+        "niezaprzeczalność i anonimowość nadawcy",
+        "kompresję danych i większą szybkość"
+      ],
+      "wyjasnienie": "poufność bez integralności pozwala przeciwnikowi zmieniać szyfrogram [obraz it/kr-etm.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego nie projektuje się własnych szyfrów?→bez lat publicznej analizy prawie zawsze mają słabości — używa się standardów i sprawdzonych bibliotek",
+      "tresc": "Dlaczego nie projektuje się własnych szyfrów?",
+      "odpowiedzi": [
+        "bez lat analizy prawie zawsze mają słabości"
+      ],
+      "bledne": [
+        "są zawsze wolniejsze od standardów",
+        "są zakazane prawem w Unii Europejskiej",
+        "nie da się ich uruchomić w Javie"
+      ],
+      "wyjasnienie": "Używa się standardów i sprawdzonych bibliotek. każdy umie zrobić szyfr, którego sam nie złamie — to nic nie znaczy",
+      "trudnosc": 52
+    },
+    {
+      "id": "Co oznacza „128-bitowy poziom bezpieczeństwa”?→złamanie wymaga około 2^128 operacji — praktycznie niewykonalne",
+      "tresc": "Co oznacza „128-bitowy poziom bezpieczeństwa”?",
+      "odpowiedzi": [
+        "złamanie wymaga około 2^128 operacji"
+      ],
+      "bledne": [
+        "klucz ma 128 znaków",
+        "szyfr działa na 128 bajtach",
+        "wystarczy 128 prób"
+      ],
+      "wyjasnienie": "Praktycznie niewykonalne. 2^128 to ok. 3,4·10^38 — miliard komputerów po miliard prób na sekundę potrzebowałby ok. 10^13 lat",
+      "trudnosc": 62
+    }
+  ]
+}

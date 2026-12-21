@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "oa-zaawans",
+  "temat": "it-oauth",
+  "nazwa": "OAuth, OpenID i portfel — zaawansowany",
+  "kolejnosc": 52,
+  "pytania": [
+    {
+      "id": "Z czym DPoP wiąże token?→z kluczem klienta (dowód posiadania)",
+      "tresc": "Z czym DPoP wiąże token?",
+      "odpowiedzi": [
+        "z kluczem klienta (dowód posiadania)"
+      ],
+      "bledne": [
+        "z adresem IP",
+        "z sesją przeglądarki",
+        "z nazwą użytkownika"
+      ],
+      "wyjasnienie": "skradziony token bez klucza nic nie da",
+      "trudnosc": 72
+    },
+    {
+      "id": "Na czym polega PAR (Pushed Authorization Requests)?→na wysłaniu parametrów autoryzacji wprost do serwera przed przekierowaniem",
+      "tresc": "Na czym polega PAR (Pushed Authorization Requests)?",
+      "odpowiedzi": [
+        "na wysłaniu parametrów do serwera przed przekierowaniem"
+      ],
+      "bledne": [
+        "na szyfrowaniu redirect_uri kluczem klienta",
+        "na wypychaniu tokenów do klienta przez WebSocket",
+        "na rejestracji klienta w locie przy logowaniu"
+      ],
+      "trudnosc": 74,
+      "wyjasnienie": "Klient dostaje request_uri i tylko jego przekazuje w przeglądarce — parametry nie lecą przez adres URL."
+    },
+    {
+      "id": "Co oznacza rotacja refresh tokenów?→każde użycie daje nowy refresh token, a stary traci ważność",
+      "tresc": "Co oznacza rotacja refresh tokenów?",
+      "odpowiedzi": [
+        "każde użycie daje nowy refresh token, a stary traci ważność"
+      ],
+      "bledne": [
+        "refresh token zmienia się co godzinę sam",
+        "klient trzyma kilka refresh tokenów naraz",
+        "serwer co tydzień zmienia klucze podpisu"
+      ],
+      "trudnosc": 76,
+      "wyjasnienie": "Jeśli skradziony stary refresh token zostanie użyty, serwer to wykryje i może unieważnić całą rodzinę tokenów."
+    },
+    {
+      "id": "Do czego służy OpenID4VCI?→do wydawania poświadczeń do portfela",
+      "tresc": "Do czego służy OpenID4VCI?",
+      "odpowiedzi": [
+        "do wydawania poświadczeń do portfela"
+      ],
+      "bledne": [
+        "do prezentowania poświadczeń weryfikatorowi",
+        "do logowania do portfela",
+        "do odwoływania poświadczeń"
+      ],
+      "wyjasnienie": "[obraz it/oauth-portfel.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Do czego służy OpenID4VP?→do prezentowania poświadczeń z portfela weryfikatorowi",
+      "tresc": "Do czego służy OpenID4VP?",
+      "odpowiedzi": [
+        "do prezentowania poświadczeń z portfela weryfikatorowi"
+      ],
+      "bledne": [
+        "do wydawania poświadczeń do portfela",
+        "do rejestracji portfela u dostawcy",
+        "do synchronizacji kluczy między urządzeniami"
+      ],
+      "wyjasnienie": "[obraz it/oauth-portfel.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Co umożliwia pre-authorized code w OpenID4VCI?→odebranie poświadczenia bez interaktywnego logowania u wydawcy",
+      "tresc": "Co umożliwia pre-authorized code w OpenID4VCI?",
+      "odpowiedzi": [
+        "odebranie poświadczenia bez interaktywnego logowania u wydawcy"
+      ],
+      "bledne": [
+        "pominięcie podpisu wystawcy",
+        "wydanie poświadczenia bez klucza holdera",
+        "odebranie zawsze bez kodu PIN"
+      ],
+      "wyjasnienie": "kod przychodzi np. w QR, czasem z dodatkowym kodem transakcji",
+      "trudnosc": 82
+    },
+    {
+      "id": "Do czego służy mTLS w OAuth (RFC 8705)?→do uwierzytelnienia klienta i wiązania tokenów z certyfikatem",
+      "tresc": "Do czego służy mTLS w OAuth (RFC 8705)?",
+      "odpowiedzi": [
+        "do uwierzytelnienia klienta i wiązania tokenów z certyfikatem"
+      ],
+      "bledne": [
+        "do szyfrowania tokenów w formacie JWE",
+        "do podpisywania ID tokenów przez serwer",
+        "do rotacji kluczy serwera autoryzacji"
+      ],
+      "trudnosc": 84,
+      "wyjasnienie": "Klient uwierzytelnia się certyfikatem TLS, a token dostaje odcisk certyfikatu (cnf.x5t#S256) — bez tego certyfikatu jest bezużyteczny."
+    },
+    {
+      "id": "Czym jest FAPI 2.0?→profilem bezpieczeństwa OAuth dla wysokiego ryzyka (np. bankowość)",
+      "tresc": "Czym jest FAPI 2.0?",
+      "odpowiedzi": [
+        "profilem bezpieczeństwa OAuth dla wysokiego ryzyka"
+      ],
+      "bledne": [
+        "nową wersją protokołu OAuth 3.0",
+        "formatem tokenów dla bankowości",
+        "biblioteką Java do logowania"
+      ],
+      "trudnosc": 86,
+      "wyjasnienie": "Np. bankowość otwarta: wymaga m.in. PAR, PKCE i tokenów wiązanych z kluczem (DPoP albo mTLS)."
+    },
+    {
+      "id": "Czym jest private_key_jwt?→uwierzytelnieniem klienta podpisanym JWT",
+      "tresc": "Czym jest private_key_jwt?",
+      "odpowiedzi": [
+        "uwierzytelnieniem klienta podpisanym JWT"
+      ],
+      "bledne": [
+        "podpisem ID tokena",
+        "szyfrowaniem odpowiedzi",
+        "magazynem kluczy"
+      ],
+      "trudnosc": 88,
+      "wyjasnienie": "Klient podpisuje krótki JWT swoim kluczem prywatnym zamiast wysyłać sekret — serwer zna tylko klucz publiczny klienta."
+    },
+    {
+      "id": "Co oznacza response_mode direct_post w OpenID4VP?→portfel wysyła odpowiedź POST-em wprost do weryfikatora",
+      "tresc": "Co oznacza response_mode direct_post w OpenID4VP?",
+      "odpowiedzi": [
+        "portfel wysyła odpowiedź POST-em wprost do weryfikatora"
+      ],
+      "bledne": [
+        "odpowiedź wraca we fragmencie adresu URL",
+        "odpowiedź przychodzi e-mailem do weryfikatora",
+        "odpowiedź zapisuje się w ciasteczku przeglądarki"
+      ],
+      "trudnosc": 90,
+      "wyjasnienie": "Przydatne, gdy portfel jest na innym urządzeniu niż przeglądarka weryfikatora (np. kod QR na komputerze, portfel w telefonie)."
+    },
+    {
+      "id": "Do czego służy Token Exchange (RFC 8693)?→do wymiany jednego tokena na inny (np. dla innego serwisu)",
+      "tresc": "Do czego służy Token Exchange (RFC 8693)?",
+      "odpowiedzi": [
+        "do wymiany jednego tokena na inny (np. dla innego serwisu)"
+      ],
+      "bledne": [
+        "do zamiany hasła użytkownika na token",
+        "do odświeżania klucza podpisu serwera",
+        "do przekazania tokena do przeglądarki"
+      ],
+      "trudnosc": 92,
+      "wyjasnienie": "Np. usługa A wymienia token użytkownika na token z innym aud dla usługi B — z zachowaniem informacji, kto działa w czyim imieniu."
+    },
+    {
+      "id": "O czym mówi claim acr w ID tokenie?→o poziomie pewności uwierzytelnienia",
+      "tresc": "O czym mówi claim acr w ID tokenie?",
+      "odpowiedzi": [
+        "o poziomie pewności uwierzytelnienia"
+      ],
+      "bledne": [
+        "o adresie użytkownika",
+        "o kraju",
+        "o roli"
+      ],
+      "trudnosc": 94,
+      "wyjasnienie": "Authentication Context Class Reference — np. czy było logowanie dwuskładnikowe. Klient może o konkretny poziom poprosić (acr_values)."
+    },
+    {
+      "id": "it-oauth-kod-04",
+      "tresc": "Co w tym dowodzie DPoP wiąże go z konkretnym żądaniem?",
+      "odpowiedzi": [
+        "htm i htu: metoda i adres żądania"
+      ],
+      "bledne": [
+        "jti i iat: numer i czas tokena",
+        "jwk: klucz publiczny klienta",
+        "typ: rodzaj obiektu w nagłówku"
+      ],
+      "wyjasnienie": "Dowód jest ważny tylko dla POST na ten adres i tylko przez chwilę (iat, jednorazowy jti). jwk w nagłówku to klucz, z którym serwer wiąże token (cnf.jkt).",
+      "trudnosc": 78,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"typ\": \"dpop+jwt\",\n  \"alg\": \"ES256\",\n  \"jwk\": {\n    \"kty\": \"EC\",\n    \"crv\": \"P-256\",\n    \"x\": \"l8tFrhx-34tV3hRICRDY9zCkDlpBhF42UQUfWVAWBFs\",\n    \"y\": \"9VE4jf_Ok_o64zbTTlcuNJajHmt6v9TDVrU0CdvGRDA\"\n  }\n}\n.\n{\n  \"jti\": \"e1j3V_bKic8-LAEB\",\n  \"htm\": \"POST\",\n  \"htu\": \"https://api.example.com/faktury\",\n  \"iat\": 1766300000\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

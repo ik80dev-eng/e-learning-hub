@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "ks-mac",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — MAC, HMAC, Poly1305 i AEAD",
+  "kolejnosc": 95,
+  "pytania": [
+    {
+      "id": "Czym różni się MAC od zwykłego skrótu?→MAC wymaga tajnego klucza — tylko jego posiadacz policzy poprawny znacznik",
+      "tresc": "Czym różni się MAC od zwykłego skrótu?",
+      "odpowiedzi": [
+        "MAC wymaga tajnego klucza"
+      ],
+      "bledne": [
+        "MAC jest krótszy",
+        "MAC jest odwracalny",
+        "niczym się nie różni"
+      ],
+      "wyjasnienie": "Tylko jego posiadacz policzy poprawny znacznik. skrót chroni przed przypadkiem, MAC przed przeciwnikiem",
+      "trudnosc": 50
+    },
+    {
+      "id": "[obraz it/kr-hmac.svg] Jak zbudowany jest HMAC?→dwa skróty: wewnętrzny z kluczem XOR ipad i wiadomością, zewnętrzny z kluczem XOR opad i wynikiem wewnętrznego",
+      "tresc": "[obraz it/kr-hmac.svg] Jak zbudowany jest HMAC?",
+      "odpowiedzi": [
+        "z dwóch skrótów: wewnętrznego i zewnętrznego"
+      ],
+      "bledne": [
+        "ze skrótu klucza doklejonego do wiadomości",
+        "z szyfrowania wiadomości szyfrem AES",
+        "ze skrótu wiadomości XOR-owanego z kluczem"
+      ],
+      "wyjasnienie": "Wewnętrzny: (klucz XOR ipad) + wiadomość; zewnętrzny: (klucz XOR opad) + wynik wewnętrznego. Bellare, Canetti i Krawczyk 1996, RFC 2104",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-log-dgst.svg] Po co liczy się HMAC dla klucza „Jefe” z RFC 4231?→żeby sprawdzić implementację — wynik musi zaczynać się od 5bdcc146",
+      "tresc": "Po co liczy się HMAC dla klucza „Jefe” z RFC 4231?",
+      "odpowiedzi": [
+        "żeby sprawdzić implementację"
+      ],
+      "bledne": [
+        "żeby złamać klucz",
+        "żeby zmierzyć szybkość",
+        "żeby wygenerować hasło"
+      ],
+      "wyjasnienie": "Wynik musi zaczynać się od 5bdcc146. ten sam wynik dają openssl, Java (Mac) i Python (hmac) [obraz it/kr-kod-hmac.svg]",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ echo -n abc | openssl dgst -sha256\nSHA2-256(stdin)= ba7816bf8f01cfea414140de5dae2223\n                 b00361a396177a9cb410ff61f20015ad\n$ echo -n abd | openssl dgst -sha256\nSHA2-256(stdin)= a52d159f262b2c6ddb724a61840befc3\n                 6eb30c88877a4030b65cbe86298449c9\n# różnych bitów: 122 z 256 (efekt lawiny)\n$ echo -n abc | openssl dgst -sha3-256\nSHA3-256(stdin)= 3a985da74fe225b2045c172d6bd390bd\n                 855f086e3e9d525b46bfe24511431532\n$ echo -n \"what do ya want for nothing?\" |\n    openssl dgst -sha256 -hmac Jefe\nSHA2-256(stdin)= 5bdcc146bf60754e6a042426089575c7\n                 5a003f089d2739839dec58b964ec3843\n# RFC 4231, przypadek 2 — zgodne",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-zle-equals.svg] Dlaczego porównanie znacznika przez Arrays.equals to błąd?→kończy przy pierwszej różnicy — po czasie odpowiedzi można zgadywać znacznik bajt po bajcie",
+      "tresc": "Dlaczego porównanie znacznika przez Arrays.equals to błąd?",
+      "odpowiedzi": [
+        "kończy przy pierwszej różnicy"
+      ],
+      "bledne": [
+        "jest za wolne",
+        "nie działa dla tablic",
+        "zmienia zawartość tablicy"
+      ],
+      "wyjasnienie": "Po czasie odpowiedzi można zgadywać znacznik bajt po bajcie. używaj MessageDigest.isEqual albo hmac.compare_digest w Pythonie",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "byte[] ok = mac.doFinal(dane);\n\n// ŹLE: wychodzi przy pierwszym różnym bajcie\nif (Arrays.equals(ok, odKlienta)) { /*…*/ }\n\n// DOBRZE: czas nie zależy od treści\nif (MessageDigest.isEqual(ok, odKlienta)) {\n    // przyjmij\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Czy HMAC-SHA1 jest bezpieczny, skoro SHA-1 ma kolizje?→tak, w praktyce — bezpieczeństwo HMAC nie opiera się na odporności na kolizje",
+      "tresc": "Czy HMAC-SHA1 jest bezpieczny, skoro SHA-1 ma kolizje?",
+      "odpowiedzi": [
+        "tak, w praktyce"
+      ],
+      "bledne": [
+        "nie — złamany w 2017",
+        "tylko z kluczem 4096 bitów",
+        "tylko w TOTP"
+      ],
+      "wyjasnienie": "Bezpieczeństwo HMAC nie opiera się na odporności na kolizje. dlatego TOTP z HMAC-SHA1 wciąż jest w porządku — nowe systemy: HMAC-SHA256",
+      "trudnosc": 60
+    },
+    {
+      "id": "[obraz it/kr-etm.svg] Która kolejność szyfrowania i MAC jest bezpieczna?→najpierw szyfrowanie, potem MAC liczony na szyfrogramie (encrypt-then-MAC)",
+      "tresc": "[obraz it/kr-etm.svg] Która kolejność szyfrowania i MAC jest bezpieczna?",
+      "odpowiedzi": [
+        "encrypt-then-MAC: MAC liczony na szyfrogramie"
+      ],
+      "bledne": [
+        "MAC-then-encrypt: MAC przed szyfrowaniem",
+        "MAC tekstu jawnego obok szyfrogramu",
+        "sam szyfr bez żadnego MAC"
+      ],
+      "wyjasnienie": "Bellare i Namprempre 2000 — MAC-then-encrypt w TLS umożliwił Lucky13 i POODLE",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/kr-poly.svg] Kto zaprojektował Poly1305 i na co trzeba uważać?→Bernstein (2005) — klucz Poly1305 może uwierzytelnić tylko jedną wiadomość",
+      "tresc": "[obraz it/kr-poly.svg] Kto zaprojektował Poly1305 i na co trzeba uważać?",
+      "odpowiedzi": [
+        "Bernstein; klucz tylko do jednej wiadomości"
+      ],
+      "bledne": [
+        "NIST; działa wyłącznie z AES",
+        "Rivest; tag ma tylko 32 bity",
+        "IBM; nie przyjmuje kluczy"
+      ],
+      "wyjasnienie": "Poly1305 zaprojektował Daniel J. Bernstein w 2005 roku. w ChaCha20-Poly1305 klucz jednorazowy powstaje z pierwszego bloku ChaCha20 dla danego nonce",
+      "trudnosc": 64
+    },
+    {
+      "id": "[obraz it/kr-log-poly.svg] Jak szybko sprawdzić integrację Poly1305?→wektorem z RFC 8439 — dla podanego klucza i tekstu tag musi wynosić a8061dc1…27a9",
+      "tresc": "Jak szybko sprawdzić integrację Poly1305?",
+      "odpowiedzi": [
+        "wektorem z RFC 8439"
+      ],
+      "bledne": [
+        "porównaniem z MD5",
+        "szyfrując dwa razy",
+        "tag zawsze z samych zer"
+      ],
+      "wyjasnienie": "Dla podanego klucza i tekstu tag musi wynosić a8061dc1…27a9. wektory z RFC wyłapują błędy kodowania bajtów i kolejności",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "log",
+        "tekst": ">>> from cryptography.hazmat.primitives.poly1305 \\\n...     import Poly1305\n>>> klucz = bytes.fromhex(\n...   \"85d6be7857556d337f4452fe42d506a8\"\n...   \"0103808afb0db2fd4abff6af4149f51b\")\n>>> Poly1305.generate_tag(klucz,\n...   b\"Cryptographic Forum Research Group\").hex()\n'a8061dc1305136c6c22b8baf0c0127a9'\n# zgodne z RFC — ten klucz tylko dla 1 wiadomości",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co to jest GMAC?→GCM bez szyfrowania — samo uwierzytelnienie danych",
+      "tresc": "Co to jest GMAC?",
+      "odpowiedzi": [
+        "GCM bez szyfrowania"
+      ],
+      "bledne": [
+        "MAC zbudowany na SHA-3",
+        "HMAC dla Javy",
+        "generator kluczy"
+      ],
+      "wyjasnienie": "Samo uwierzytelnienie danych. stosowany np. w IPsec (RFC 4543) i w MACsec dla Ethernetu",
+      "trudnosc": 58
+    },
+    {
+      "id": "Czym są dane AAD w AEAD?→dane chronione tagiem, ale nieszyfrowane — np. nagłówek albo identyfikator rekordu",
+      "tresc": "Czym są dane AAD w AEAD?",
+      "odpowiedzi": [
+        "dane chronione tagiem, ale nieszyfrowane"
+      ],
+      "bledne": [
+        "dodatkowy klucz pomocniczy do tagu",
+        "padding dopisywany do ostatniego bloku",
+        "zaszyfrowany skrót całej wiadomości"
+      ],
+      "wyjasnienie": "Np. nagłówek albo identyfikator rekordu. przykład: numer faktury powiązany z szyfrogramem [obraz it/kr-kod-gcm.svg]",
+      "trudnosc": 56
+    },
+    {
+      "id": "[obraz it/kr-log-java-inne.svg] Jaką długość tagu GCM ustawić w Javie?→128 bitów — krótsze tylko świadomie, a Java nie przyjmie mniej niż 96",
+      "tresc": "Jaką długość tagu GCM ustawić w Javie?",
+      "odpowiedzi": [
+        "128 bitów"
+      ],
+      "bledne": [
+        "32 bity dla szybkości",
+        "0 bitów",
+        "256 bitów"
+      ],
+      "wyjasnienie": "Krótsze tylko świadomie, a Java nie przyjmie mniej niż 96. krótszy tag to łatwiejsze podrobienie wiadomości",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "InvalidKeyException:\n  Invalid AES key length: 10 bytes\nInvalidAlgorithmParameterException:\n  Wrong IV length: must be 16 bytes long\nIllegalBlockSizeException:            (NoPadding)\n  Input length not multiple of 16 bytes\nIllegalBlockSizeException:      (RSA-2048 OAEP-256)\n  Data must not be longer than 190 bytes\nInvalidAlgorithmParameterException:   (GCM, 64)\n  Unsupported TLen value.  Must be one of\n  {128, 120, 112, 104, 96}\nNoSuchAlgorithmException: Cannot find any\n  provider supporting AES/XYZ/NoPadding",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Czy JWT podpisany HS256 jest zaszyfrowany?→nie — HS256 to HMAC-SHA256: integralność i autentyczność, a treść jest jawna",
+      "tresc": "Czy JWT podpisany HS256 jest zaszyfrowany?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — szyfrem AES",
+        "tak — szyfrem RSA",
+        "tylko token odświeżania"
+      ],
+      "wyjasnienie": "HS256 to HMAC-SHA256: integralność i autentyczność, a treść jest jawna. poufność dałoby dopiero JWE",
+      "trudnosc": 54
+    }
+  ]
+}

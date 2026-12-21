@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "jo-zaawans",
+  "temat": "it-jose",
+  "nazwa": "JWE, nested JWT i SD-JWT — zaawansowany",
+  "kolejnosc": 49,
+  "pytania": [
+    {
+      "id": "Z ilu części składa się JWE w zapisie kompaktowym?→5",
+      "tresc": "Z ilu części składa się JWE w zapisie kompaktowym?",
+      "odpowiedzi": [
+        "5"
+      ],
+      "bledne": [
+        "3",
+        "4",
+        "2"
+      ],
+      "wyjasnienie": "nagłówek.zaszyfrowany klucz.IV.szyfrogram.tag [obraz it/jose-jwe-czesci.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Co określa alg w nagłówku JWE?→jak uzgodnić albo zaszyfrować klucz treści",
+      "tresc": "Co określa alg w nagłówku JWE?",
+      "odpowiedzi": [
+        "jak uzgodnić albo zaszyfrować klucz treści"
+      ],
+      "bledne": [
+        "którym szyfrem zaszyfrowano treść",
+        "którym algorytmem podpisano treść",
+        "czy treść jest skompresowana"
+      ],
+      "wyjasnienie": "[obraz it/jose-jwe-czesci.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Co określa enc w nagłówku JWE?→szyfr treści (np. A256GCM)",
+      "tresc": "Co określa enc w nagłówku JWE?",
+      "odpowiedzi": [
+        "szyfr treści (np. A256GCM)"
+      ],
+      "bledne": [
+        "sposób szyfrowania klucza",
+        "krzywą EC",
+        "format daty"
+      ],
+      "trudnosc": 76,
+      "wyjasnienie": "enc to szyfr samej treści (np. A256GCM), a alg — sposób, w jaki odbiorca dostaje klucz do tej treści."
+    },
+    {
+      "id": "Czym jest ECDH-ES w JWE?→uzgodnieniem klucza Diffie-Hellmana na krzywych eliptycznych z kluczem jednorazowym nadawcy",
+      "tresc": "Czym jest ECDH-ES w JWE?",
+      "odpowiedzi": [
+        "uzgodnieniem klucza ECDH z jednorazowym kluczem nadawcy"
+      ],
+      "bledne": [
+        "podpisem ECDSA z kluczem wystawcy",
+        "szyfrem blokowym na krzywych eliptycznych",
+        "funkcją skrótu opartą na krzywej P-256"
+      ],
+      "trudnosc": 78,
+      "wyjasnienie": "ECDH-ES = Ephemeral-Static: nadawca tworzy jednorazową parę kluczy (epk w nagłówku), odbiorca używa swojego stałego klucza."
+    },
+    {
+      "id": "Jaka jest zwykle kolejność w zagnieżdżonym JWT?→najpierw podpis (JWS), potem szyfrowanie (JWE)",
+      "tresc": "Jaka jest zwykle kolejność w zagnieżdżonym JWT?",
+      "odpowiedzi": [
+        "najpierw podpis (JWS), potem szyfrowanie (JWE)"
+      ],
+      "bledne": [
+        "najpierw szyfrowanie a potem podpis",
+        "dwa podpisy",
+        "dwa tokeny obok siebie"
+      ],
+      "wyjasnienie": "wiadomo, kto wystawił, a przeczytać może tylko odbiorca [obraz it/jose-nested.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Jak SD-JWT zapisuje w ładunku ukryte pola?→jako skróty (hashe) w tablicy _sd",
+      "tresc": "Jak SD-JWT zapisuje w ładunku ukryte pola?",
+      "odpowiedzi": [
+        "jako skróty (hashe) w tablicy _sd"
+      ],
+      "bledne": [
+        "jako zaszyfrowane wartości",
+        "jako puste pola",
+        "jako osobne tokeny"
+      ],
+      "wyjasnienie": "holder ujawnia disclosure, weryfikator liczy hash i porównuje [obraz it/jose-sd-jwt.svg]",
+      "trudnosc": 82
+    },
+    {
+      "id": "Czym jest disclosure w SD-JWT?→Base64URL z tablicy [sól, nazwa, wartość]",
+      "tresc": "Czym jest disclosure w SD-JWT?",
+      "odpowiedzi": [
+        "Base64URL z tablicy [sól, nazwa, wartość]"
+      ],
+      "bledne": [
+        "podpisanym tokenem z jednym claimem",
+        "kluczem publicznym holdera w Base64",
+        "zaszyfrowanym claimem dla weryfikatora"
+      ],
+      "trudnosc": 84,
+      "wyjasnienie": "Np. [\"2GLC42sKQveCfGfryNRN9w\",\"given_name\",\"Irek\"] zakodowane Base64URL. W tokenie jest tylko skrót tego napisu."
+    },
+    {
+      "id": "Po co sól w disclosure?→żeby z hasha nie dało się zgadnąć wartości",
+      "tresc": "Po co sól w disclosure?",
+      "odpowiedzi": [
+        "żeby z hasha nie dało się zgadnąć wartości"
+      ],
+      "bledne": [
+        "żeby skrócić token",
+        "żeby zaszyfrować wartość",
+        "żeby skrócić podpis"
+      ],
+      "wyjasnienie": "bez soli hash z „rok_urodzenia: 1979” łatwo zgadnąć",
+      "trudnosc": 86
+    },
+    {
+      "id": "Co udowadnia Key Binding JWT (KB-JWT)?→że prezentujący ma klucz związany z poświadczeniem",
+      "tresc": "Co udowadnia Key Binding JWT (KB-JWT)?",
+      "odpowiedzi": [
+        "że prezentujący ma klucz związany z poświadczeniem"
+      ],
+      "bledne": [
+        "że wystawca jest na liście zaufanych",
+        "że poświadczenie jeszcze nie wygasło",
+        "że weryfikator ma ważny certyfikat"
+      ],
+      "wyjasnienie": "[obraz it/jose-sd-jwt.svg]",
+      "trudnosc": 88
+    },
+    {
+      "id": "Jakim znakiem oddziela się elementy SD-JWT?→tyldą ~",
+      "tresc": "Jakim znakiem oddziela się elementy SD-JWT?",
+      "odpowiedzi": [
+        "tyldą ~"
+      ],
+      "bledne": [
+        "kropką",
+        "przecinkiem",
+        "średnikiem"
+      ],
+      "wyjasnienie": "wystawca-JWT~disclosure~disclosure~KB-JWT",
+      "trudnosc": 90
+    },
+    {
+      "id": "Co zawiera claim cnf w SD-JWT VC?→klucz publiczny holdera",
+      "tresc": "Co zawiera claim cnf w SD-JWT VC?",
+      "odpowiedzi": [
+        "klucz publiczny holdera"
+      ],
+      "bledne": [
+        "listę disclosure",
+        "podpis wystawcy",
+        "czas ważności"
+      ],
+      "trudnosc": 92,
+      "wyjasnienie": "cnf (confirmation) zawiera np. jwk holdera. KB-JWT podpisany tym kluczem dowodzi, że prezentuje właściciel poświadczenia."
+    },
+    {
+      "id": "Jak SD-JWT pozwala pokazać tylko część danych?→holder dołącza tylko wybrane disclosure",
+      "tresc": "Jak SD-JWT pozwala pokazać tylko część danych?",
+      "odpowiedzi": [
+        "holder dołącza tylko wybrane disclosure"
+      ],
+      "bledne": [
+        "wystawca wydaje osobny token na każde pole",
+        "weryfikator odszyfrowuje wybrane pola",
+        "dane są maskowane gwiazdkami"
+      ],
+      "wyjasnienie": "[obraz it/jose-sd-jwt.svg]",
+      "trudnosc": 94
+    },
+    {
+      "id": "it-jose-kod-06",
+      "tresc": "Co ujawnia ten disclosure SD-JWT?",
+      "odpowiedzi": [
+        "imię: Irek"
+      ],
+      "bledne": [
+        "sól: given_name",
+        "wiek użytkownika",
+        "klucz holdera"
+      ],
+      "wyjasnienie": "Po zdekodowaniu Base64URL to tablica [sól, nazwa, wartość]: [\"2GLC42sKQveCfGfryNRN9w\",\"given_name\",\"Irek\"].",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwiZ2l2ZW5fbmFtZSIsIklyZWsiXQ",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jose-kod-07",
+      "tresc": "Gdzie weryfikator szuka wyniku tego kodu?",
+      "odpowiedzi": [
+        "w tablicy _sd podpisanego tokena"
+      ],
+      "bledne": [
+        "w nagłówku kid tokena",
+        "w claimie cnf holdera",
+        "w podpisie KB-JWT"
+      ],
+      "wyjasnienie": "Skrót disclosure (8DVZqKVSrpIddUxpt6lvz-gTCMk0gSC--iwej6YS1QI) musi być w _sd — dopiero wtedy wiadomo, że wystawca podpisał tę wartość. Algorytm skrótu podaje claim _sd_alg (domyślnie sha-256).",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import base64, hashlib\ndisclosure = \"WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwiZ2l2ZW5fbmFtZSIsIklyZWsiXQ\"\ncyfra = hashlib.sha256(disclosure.encode()).digest()\nprint(base64.urlsafe_b64encode(cyfra).rstrip(b\"=\").decode())",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jose-kod-08",
+      "tresc": "Do czego służy epk w tym nagłówku JWE?",
+      "odpowiedzi": [
+        "to jednorazowy klucz publiczny nadawcy"
+      ],
+      "bledne": [
+        "to klucz prywatny odbiorcy wiadomości",
+        "to podpis wystawcy nagłówka",
+        "to klucz AES do odszyfrowania treści"
+      ],
+      "wyjasnienie": "Odbiorca łączy epk ze swoim kluczem prywatnym (ECDH) i wylicza ten sam klucz treści. Nadawca po wysłaniu zapomina swój klucz jednorazowy.",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"alg\": \"ECDH-ES\",\n  \"enc\": \"A256GCM\",\n  \"epk\": {\n    \"kty\": \"EC\",\n    \"crv\": \"P-256\",\n    \"x\": \"gI0GAILBdu7T53akrFmMyGcsF3n5dO7MmwNBHKW5SV0\",\n    \"y\": \"SLW_xSffzlPWrHEVI30DHM_4egVwt3NQqeUD7nMFpps\"\n  }\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

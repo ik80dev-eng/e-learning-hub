@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kt-podstawy",
+  "temat": "it-krypto",
+  "nazwa": "Kryptografia — podstawy",
+  "kolejnosc": 59,
+  "pytania": [
+    {
+      "id": "Czym różni się szyfrowanie symetryczne od asymetrycznego?→symetryczne ma jeden wspólny klucz, asymetryczne parę kluczy",
+      "tresc": "Czym różni się szyfrowanie symetryczne od asymetrycznego?",
+      "odpowiedzi": [
+        "symetryczne ma jeden wspólny klucz, asymetryczne parę kluczy"
+      ],
+      "bledne": [
+        "symetryczne jest zawsze wolniejsze od asymetrycznego",
+        "asymetryczne w ogóle nie używa kluczy",
+        "niczym — to dwie nazwy tego samego"
+      ],
+      "wyjasnienie": "jak jeden klucz do skrzynki a kłódka, którą każdy zatrzaśnie, ale otworzy tylko właściciel [obraz it/krypto-sym-asym.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Który z tych algorytmów jest symetryczny?→AES",
+      "tresc": "Który z tych algorytmów jest symetryczny?",
+      "odpowiedzi": [
+        "AES"
+      ],
+      "bledne": [
+        "RSA",
+        "ECDSA",
+        "Ed25519"
+      ],
+      "wyjasnienie": "[obraz it/krypto-sym-asym.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Co robi funkcja skrótu (hash)?→zamienia dane dowolnej długości na skrót stałej długości",
+      "tresc": "Co robi funkcja skrótu (hash)?",
+      "odpowiedzi": [
+        "zamienia dane dowolnej długości na skrót stałej długości"
+      ],
+      "bledne": [
+        "szyfruje dane kluczem, żeby nikt ich nie odczytał",
+        "kompresuje dane bez straty informacji",
+        "podpisuje dane kluczem prywatnym"
+      ],
+      "wyjasnienie": "zmiana jednej litery zmienia cały skrót",
+      "trudnosc": 22
+    },
+    {
+      "id": "Ile bitów ma skrót SHA-256?→256",
+      "tresc": "Ile bitów ma skrót SHA-256?",
+      "odpowiedzi": [
+        "256"
+      ],
+      "bledne": [
+        "128",
+        "512",
+        "64"
+      ],
+      "wyjasnienie": "32 bajty, zapisane szesnastkowo to 64 znaki",
+      "trudnosc": 24
+    },
+    {
+      "id": "Czym jest podpis cyfrowy?→skrótem danych podpisanym kluczem prywatnym, który sprawdza się kluczem publicznym",
+      "tresc": "Czym jest podpis cyfrowy?",
+      "odpowiedzi": [
+        "skrótem danych podpisanym kluczem prywatnym"
+      ],
+      "bledne": [
+        "szyfrowaniem dokumentu kluczem publicznym",
+        "zeskanowanym podpisem odręcznym w PDF",
+        "hasłem, którym otwiera się dokument"
+      ],
+      "wyjasnienie": "Sprawdza go każdy, kto ma klucz publiczny podpisującego. [obraz it/krypto-podpis.svg]",
+      "trudnosc": 26
+    },
+    {
+      "id": "Który klucz trzeba trzymać w tajemnicy?→prywatny",
+      "tresc": "Który klucz trzeba trzymać w tajemnicy?",
+      "odpowiedzi": [
+        "prywatny"
+      ],
+      "bledne": [
+        "publiczny",
+        "oba",
+        "żaden"
+      ],
+      "trudnosc": 28,
+      "wyjasnienie": "Klucz publiczny rozdaje się wszystkim. Kto pozna klucz prywatny, może podpisywać i odszyfrowywać jako właściciel."
+    },
+    {
+      "id": "Czym jest certyfikat X.509?→kluczem publicznym z danymi właściciela, podpisanym przez CA",
+      "tresc": "Czym jest certyfikat X.509?",
+      "odpowiedzi": [
+        "kluczem publicznym z danymi, podpisanym przez CA"
+      ],
+      "bledne": [
+        "kluczem prywatnym zapisanym w pliku",
+        "hasłem do serwera zapisanym w PEM",
+        "zaszyfrowanym dokumentem z podpisem"
+      ],
+      "trudnosc": 30,
+      "wyjasnienie": "Certyfikat wiąże klucz publiczny z nazwą (np. domeną albo osobą), a podpis CA za to poręcza."
+    },
+    {
+      "id": "Co robi urząd certyfikacji (CA)?→poświadcza podpisem, do kogo należy klucz publiczny",
+      "tresc": "Co robi urząd certyfikacji (CA)?",
+      "odpowiedzi": [
+        "poświadcza podpisem, do kogo należy klucz publiczny"
+      ],
+      "bledne": [
+        "przechowuje klucze prywatne użytkowników",
+        "szyfruje ruch",
+        "sprzedaje domeny"
+      ],
+      "wyjasnienie": "przy podpisie kwalifikowanym CA prowadzi kwalifikowany dostawca usług zaufania (QTSP) [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 32
+    },
+    {
+      "id": "Czym jest MAC (np. HMAC)?→skrótem z tajnym kluczem, który potwierdza integralność i pochodzenie",
+      "tresc": "Czym jest MAC (np. HMAC)?",
+      "odpowiedzi": [
+        "skrótem liczonym z tajnym kluczem"
+      ],
+      "bledne": [
+        "podpisem kluczem prywatnym nadawcy",
+        "adresem sprzętowym karty sieciowej",
+        "szyfrem blokowym z kluczem 128 bitów"
+      ],
+      "wyjasnienie": "Potwierdza integralność i pochodzenie danych. w przeciwieństwie do podpisu obie strony znają ten sam klucz",
+      "trudnosc": 34
+    },
+    {
+      "id": "Dlaczego haseł nie przechowuje się jako zwykły skrót SHA-256?→bo jest za szybki i łatwo zgadywać hasła",
+      "tresc": "Dlaczego haseł nie przechowuje się jako zwykły skrót SHA-256?",
+      "odpowiedzi": [
+        "bo jest za szybki i łatwo zgadywać hasła"
+      ],
+      "bledne": [
+        "bo da się go odwrócić",
+        "bo daje za długi wynik",
+        "bo jest symetryczny"
+      ],
+      "wyjasnienie": "do haseł: Argon2, scrypt albo bcrypt — wolne i z solą",
+      "trudnosc": 36
+    },
+    {
+      "id": "Co oznacza kryptografia postkwantowa?→algorytmy odporne na ataki komputerów kwantowych, działające na zwykłych komputerach",
+      "tresc": "Co oznacza kryptografia postkwantowa?",
+      "odpowiedzi": [
+        "algorytmy odporne na komputery kwantowe"
+      ],
+      "bledne": [
+        "szyfrowanie za pomocą komputera kwantowego",
+        "kryptografię wprowadzaną po 2030 roku",
+        "kwantową dystrybucję klucza światłowodem"
+      ],
+      "trudnosc": 38,
+      "wyjasnienie": "Działają na zwykłych komputerach — nie potrzeba do nich żadnego sprzętu kwantowego."
+    },
+    {
+      "id": "Który z tych algorytmów złamie duży komputer kwantowy (algorytm Shora)?→RSA",
+      "tresc": "Który z tych algorytmów złamie duży komputer kwantowy (algorytm Shora)?",
+      "odpowiedzi": [
+        "RSA"
+      ],
+      "bledne": [
+        "AES-256",
+        "SHA-256",
+        "ML-KEM"
+      ],
+      "wyjasnienie": "Shor łamie RSA i krzywe eliptyczne; AES i SHA tylko osłabia Grover — dlatego AES-256",
+      "trudnosc": 40
+    }
+  ]
+}

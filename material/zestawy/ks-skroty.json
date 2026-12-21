@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "ks-skroty",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — funkcje skrótu: MD5, SHA-1, SHA-2, SHA-3",
+  "kolejnosc": 94,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-skrot-wlasnosci.svg] Jakie trzy właściwości ma kryptograficzna funkcja skrótu?→odporność na odwrócenie, na drugi przeciwobraz i na kolizje",
+      "tresc": "[obraz it/kr-skrot-wlasnosci.svg] Jakie trzy właściwości ma kryptograficzna funkcja skrótu?",
+      "odpowiedzi": [
+        "odporność na odwrócenie, drugi przeciwobraz i kolizje"
+      ],
+      "bledne": [
+        "szyfrowanie kluczem, kompresja i podpis",
+        "odwracalność, kompresja i losowość",
+        "losowość, podpis i stała długość klucza"
+      ],
+      "wyjasnienie": "kolizja to dwie różne wiadomości z tym samym skrótem",
+      "trudnosc": 50
+    },
+    {
+      "id": "[obraz it/kr-log-dgst.svg] Co pokazuje porównanie SHA-256 dla „abc” i „abd”?→efekt lawiny — zmiana jednej litery zmienia ok. połowę bitów skrótu",
+      "tresc": "Co pokazuje porównanie SHA-256 dla „abc” i „abd”?",
+      "odpowiedzi": [
+        "efekt lawiny"
+      ],
+      "bledne": [
+        "że skróty są podobne",
+        "że SHA-256 jest odwracalne",
+        "że to ten sam skrót"
+      ],
+      "wyjasnienie": "Zmiana jednej litery zmienia ok. połowę bitów skrótu. dlatego skrót dobrze wykrywa każdą zmianę danych",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ echo -n abc | openssl dgst -sha256\nSHA2-256(stdin)= ba7816bf8f01cfea414140de5dae2223\n                 b00361a396177a9cb410ff61f20015ad\n$ echo -n abd | openssl dgst -sha256\nSHA2-256(stdin)= a52d159f262b2c6ddb724a61840befc3\n                 6eb30c88877a4030b65cbe86298449c9\n# różnych bitów: 122 z 256 (efekt lawiny)\n$ echo -n abc | openssl dgst -sha3-256\nSHA3-256(stdin)= 3a985da74fe225b2045c172d6bd390bd\n                 855f086e3e9d525b46bfe24511431532\n$ echo -n \"what do ya want for nothing?\" |\n    openssl dgst -sha256 -hmac Jefe\nSHA2-256(stdin)= 5bdcc146bf60754e6a042426089575c7\n                 5a003f089d2739839dec58b964ec3843\n# RFC 4231, przypadek 2 — zgodne",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Jaka jest historia MD5?→Rivest 1991 — kolizje od 2004 (Wang), w 2008 fałszywy certyfikat CA, w 2012 malware Flame",
+      "tresc": "[obraz it/kr-os-czasu.svg] Jaka jest historia MD5?",
+      "odpowiedzi": [
+        "Rivest 1991"
+      ],
+      "bledne": [
+        "nadal bezpieczny do podpisów",
+        "to następca SHA-3",
+        "złamany dopiero kwantowo"
+      ],
+      "wyjasnienie": "Kolizje od 2004 (Wang), w 2008 fałszywy certyfikat CA, w 2012 malware Flame. MD5 tylko jako suma kontrolna tam, gdzie nie ma przeciwnika",
+      "trudnosc": 56
+    },
+    {
+      "id": "Co pokazał atak SHAttered (2017)?→pierwszą praktyczną kolizję SHA-1 — dwa różne pliki PDF z tym samym skrótem (Google i CWI)",
+      "tresc": "Co pokazał atak SHAttered (2017)?",
+      "odpowiedzi": [
+        "pierwszą praktyczną kolizję SHA-1"
+      ],
+      "bledne": [
+        "złamanie SHA-256",
+        "odwrócenie MD5",
+        "wyciek kluczy z Google"
+      ],
+      "wyjasnienie": "Dwa różne pliki PDF z tym samym skrótem (Google i CWI). w 2020 kolizja z wybranym prefiksem kosztowała ok. 45 tys. dolarów — SHA-1 nie nadaje się do podpisów",
+      "trudnosc": 60
+    },
+    {
+      "id": "[obraz it/kr-md-sponge.svg] Czym różni się budowa SHA-2 od SHA-3?→SHA-2 to konstrukcja Merkle–Damgård, SHA-3 to gąbka (sponge) Keccak",
+      "tresc": "[obraz it/kr-md-sponge.svg] Czym różni się budowa SHA-2 od SHA-3?",
+      "odpowiedzi": [
+        "SHA-2 to Merkle–Damgård, SHA-3 to gąbka (Keccak)"
+      ],
+      "bledne": [
+        "SHA-3 to SHA-2 z większą liczbą rund",
+        "SHA-2 jest zbudowane z szyfru blokowego AES",
+        "nie różnią się niczym poza nazwą i datą"
+      ],
+      "wyjasnienie": "inna budowa — atak na jedną nie przenosi się na drugą",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kto zaprojektował Keccak, czyli SHA-3?→Bertoni, Daemen, Peeters i Van Assche — Daemen współtworzył też AES",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kto zaprojektował Keccak, czyli SHA-3?",
+      "odpowiedzi": [
+        "Bertoni, Daemen, Peeters i Van Assche"
+      ],
+      "bledne": [
+        "NSA jak SHA-2",
+        "Rivest jak MD5",
+        "Bernstein jak ChaCha"
+      ],
+      "wyjasnienie": "Daemen współtworzył też AES. konkurs NIST 2007–2012, norma FIPS 202 w 2015",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-length-ext.svg] Dlaczego SHA-256(sekret + wiadomość) to zły MAC?→atak przedłużenia: znając skrót, dopiszesz dane i policzysz nowy poprawny skrót bez sekretu",
+      "tresc": "[obraz it/kr-length-ext.svg] Dlaczego SHA-256(sekret + wiadomość) to zły MAC?",
+      "odpowiedzi": [
+        "atak przedłużenia"
+      ],
+      "bledne": [
+        "SHA-256 jest za wolne",
+        "sekret wycieka w skrócie",
+        "kolizje SHA-256 są łatwe"
+      ],
+      "wyjasnienie": "Znając skrót, dopiszesz dane i policzysz nowy poprawny skrót bez sekretu. HMAC i SHA-3 są na to odporne",
+      "trudnosc": 70
+    },
+    {
+      "id": "[obraz it/kr-log-dgst.svg] Ile bajtów ma skrót SHA-256?→32 bajty, czyli 64 znaki hex",
+      "tresc": "Ile bajtów ma skrót SHA-256?",
+      "odpowiedzi": [
+        "32 bajty, czyli 64 znaki hex"
+      ],
+      "bledne": [
+        "16 bajtów",
+        "256 bajtów",
+        "64 bajty"
+      ],
+      "wyjasnienie": "SHA-512 ma 64 bajty — wersja przycięta to SHA-512/256",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ echo -n abc | openssl dgst -sha256\nSHA2-256(stdin)= ba7816bf8f01cfea414140de5dae2223\n                 b00361a396177a9cb410ff61f20015ad\n$ echo -n abd | openssl dgst -sha256\nSHA2-256(stdin)= a52d159f262b2c6ddb724a61840befc3\n                 6eb30c88877a4030b65cbe86298449c9\n# różnych bitów: 122 z 256 (efekt lawiny)\n$ echo -n abc | openssl dgst -sha3-256\nSHA3-256(stdin)= 3a985da74fe225b2045c172d6bd390bd\n                 855f086e3e9d525b46bfe24511431532\n$ echo -n \"what do ya want for nothing?\" |\n    openssl dgst -sha256 -hmac Jefe\nSHA2-256(stdin)= 5bdcc146bf60754e6a042426089575c7\n                 5a003f089d2739839dec58b964ec3843\n# RFC 4231, przypadek 2 — zgodne",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Do czego NIE nadaje się sama SHA-256?→do przechowywania haseł — jest za szybka, karta graficzna sprawdzi miliardy haseł na sekundę",
+      "tresc": "Do czego NIE nadaje się sama SHA-256?",
+      "odpowiedzi": [
+        "do przechowywania haseł"
+      ],
+      "bledne": [
+        "do skrótu pliku",
+        "do podpisu cyfrowego",
+        "do HMAC"
+      ],
+      "wyjasnienie": "Jest za szybka, karta graficzna sprawdzi miliardy haseł na sekundę. do haseł: Argon2id, bcrypt, scrypt albo PBKDF2 [obraz it/kr-hasla.svg]",
+      "trudnosc": 54
+    },
+    {
+      "id": "Co zmieniają instrukcje SHA-NI?→przyspieszają sprzętowo SHA-1 i SHA-256 — tu SHA-256 ok. 1 870 wobec ok. 840 MB na sekundę dla SHA-512",
+      "tresc": "Co zmieniają instrukcje SHA-NI?",
+      "odpowiedzi": [
+        "sprzętowo przyspieszają SHA-1 i SHA-256"
+      ],
+      "bledne": [
+        "sprzętowo przyspieszają tylko SHA-3",
+        "wyłączają w procesorze stare SHA-1",
+        "nic nie zmieniają w szybkości skrótów"
+      ],
+      "wyjasnienie": "Tu SHA-256 ok. 1 870 MB/s wobec ok. 840 MB/s dla SHA-512 bez wsparcia. bez SHA-NI na 64-bitowym procesorze SHA-512 bywa szybsze niż SHA-256 [obraz it/kr-wyd-sym.svg]",
+      "trudnosc": 64
+    },
+    {
+      "id": "Gdzie stosuje się drzewa skrótów Merkle’a?→w Gicie, blockchainie i Certificate Transparency — dowodzą obecności elementu bez całych danych",
+      "tresc": "Gdzie stosuje się drzewa skrótów Merkle’a?",
+      "odpowiedzi": [
+        "w Gicie, blockchainie i Certificate Transparency"
+      ],
+      "bledne": [
+        "w szyfrowaniu całych dysków (XTS)",
+        "w uzgadnianiu klucza Diffie-Hellmana",
+        "w szyfrze z kluczem jednorazowym"
+      ],
+      "wyjasnienie": "Dowodzą obecności elementu bez przesyłania całych danych. Ralph Merkle współtworzył też ideę klucza publicznego",
+      "trudnosc": 58
+    },
+    {
+      "id": "Jaki skrót wybrać dziś w nowym systemie?→SHA-256 lub SHA-512, ewentualnie SHA-3 — MD5 i SHA-1 tylko dla zgodności",
+      "tresc": "Jaki skrót wybrać dziś w nowym systemie?",
+      "odpowiedzi": [
+        "SHA-256 lub SHA-512, ewentualnie SHA-3"
+      ],
+      "bledne": [
+        "MD5 bo jest szybki",
+        "SHA-1 bo jest krótszy",
+        "CRC32 bo jest prosty"
+      ],
+      "wyjasnienie": "MD5 i SHA-1 tylko dla zgodności. BLAKE2 i BLAKE3 są szybsze, ale rzadziej obecne w normach",
+      "trudnosc": 52
+    }
+  ]
+}

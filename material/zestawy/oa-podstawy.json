@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "oa-podstawy",
+  "temat": "it-oauth",
+  "nazwa": "OAuth i OpenID — podstawy",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "Do czego przede wszystkim służy OAuth 2.0?→do delegowania dostępu (autoryzacji)",
+      "tresc": "Do czego przede wszystkim służy OAuth 2.0?",
+      "odpowiedzi": [
+        "do delegowania dostępu (autoryzacji)"
+      ],
+      "bledne": [
+        "do uwierzytelniania użytkownika",
+        "do szyfrowania danych",
+        "do przechowywania haseł"
+      ],
+      "wyjasnienie": "aplikacja dostaje dostęp do Twoich danych bez Twojego hasła [obraz it/oauth-role.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Co OpenID Connect dodaje do OAuth 2.0?→uwierzytelnianie i ID token",
+      "tresc": "Co OpenID Connect dodaje do OAuth 2.0?",
+      "odpowiedzi": [
+        "uwierzytelnianie i ID token"
+      ],
+      "bledne": [
+        "szyfrowanie",
+        "płatności",
+        "przechowywanie plików"
+      ],
+      "trudnosc": 22,
+      "wyjasnienie": "Sam OAuth mówi tylko, do czego aplikacja ma dostęp. OIDC dodaje ID token z informacją, kto się zalogował."
+    },
+    {
+      "id": "Kto wydaje tokeny w OAuth?→serwer autoryzacji",
+      "tresc": "Kto wydaje tokeny w OAuth?",
+      "odpowiedzi": [
+        "serwer autoryzacji"
+      ],
+      "bledne": [
+        "serwer zasobów",
+        "klient",
+        "przeglądarka"
+      ],
+      "wyjasnienie": "[obraz it/oauth-role.svg]",
+      "trudnosc": 24
+    },
+    {
+      "id": "Kim jest resource owner w OAuth?→właścicielem danych (użytkownikiem)",
+      "tresc": "Kim jest resource owner w OAuth?",
+      "odpowiedzi": [
+        "właścicielem danych (użytkownikiem)"
+      ],
+      "bledne": [
+        "serwerem z danymi",
+        "aplikacją klienta",
+        "dostawcą chmury"
+      ],
+      "wyjasnienie": "[obraz it/oauth-role.svg]",
+      "trudnosc": 26
+    },
+    {
+      "id": "Do czego służy access token?→do wywoływania API (serwera zasobów)",
+      "tresc": "Do czego służy access token?",
+      "odpowiedzi": [
+        "do wywoływania API (serwera zasobów)"
+      ],
+      "bledne": [
+        "do potwierdzenia tożsamości w kliencie",
+        "do wylogowania",
+        "do szyfrowania danych"
+      ],
+      "wyjasnienie": "[obraz it/oauth-id-vs-access.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Do czego służy ID token?→mówi klientowi, kim jest zalogowany użytkownik",
+      "tresc": "Do czego służy ID token?",
+      "odpowiedzi": [
+        "mówi klientowi, kim jest zalogowany użytkownik"
+      ],
+      "bledne": [
+        "służy do wywoływania API zasobów",
+        "odświeża tokeny dostępu w tle",
+        "loguje aplikację do bazy danych"
+      ],
+      "wyjasnienie": "ID token jest dla klienta, access token dla API [obraz it/oauth-id-vs-access.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Do czego służy refresh token?→do pobrania nowego access tokena bez ponownego logowania",
+      "tresc": "Do czego służy refresh token?",
+      "odpowiedzi": [
+        "do pobrania nowego access tokena bez ponownego logowania"
+      ],
+      "bledne": [
+        "do szyfrowania tokena dostępu",
+        "do wylogowania ze wszystkich urządzeń",
+        "do zmiany hasła użytkownika"
+      ],
+      "trudnosc": 32,
+      "wyjasnienie": "Refresh token jest długo ważny i trafia tylko do serwera autoryzacji — nigdy do API."
+    },
+    {
+      "id": "Czym jest scope w OAuth?→zakresem dostępu, o który prosi klient",
+      "tresc": "Czym jest scope w OAuth?",
+      "odpowiedzi": [
+        "zakresem dostępu, o który prosi klient"
+      ],
+      "bledne": [
+        "czasem życia tokena",
+        "adresem serwera",
+        "typem klienta"
+      ],
+      "trudnosc": 34,
+      "wyjasnienie": "Np. scope=openid profile faktury.read. Użytkownik zgadza się na zakres, a API sprawdza go w tokenie."
+    },
+    {
+      "id": "Czym jest redirect_uri?→adresem, na który serwer autoryzacji odsyła wynik",
+      "tresc": "Czym jest redirect_uri?",
+      "odpowiedzi": [
+        "adresem, na który serwer autoryzacji odsyła wynik"
+      ],
+      "bledne": [
+        "adresem API serwera zasobów",
+        "adresem strony logowania użytkownika",
+        "adresem zestawu kluczy JWKS"
+      ],
+      "trudnosc": 36,
+      "wyjasnienie": "Serwer autoryzacji odsyła kod tylko na zarejestrowany wcześniej adres — inaczej kod mógłby trafić do atakującego."
+    },
+    {
+      "id": "Który przepływ zaleca się dla aplikacji z użytkownikiem?→Authorization Code z PKCE",
+      "tresc": "Który przepływ zaleca się dla aplikacji z użytkownikiem?",
+      "odpowiedzi": [
+        "Authorization Code z PKCE"
+      ],
+      "bledne": [
+        "Implicit",
+        "Resource Owner Password",
+        "Client Credentials"
+      ],
+      "wyjasnienie": "[obraz it/oauth-pkce.svg]",
+      "trudnosc": 38
+    },
+    {
+      "id": "Do czego służy przepływ Client Credentials?→do komunikacji serwer–serwer bez użytkownika",
+      "tresc": "Do czego służy przepływ Client Credentials?",
+      "odpowiedzi": [
+        "do komunikacji serwer–serwer bez użytkownika"
+      ],
+      "bledne": [
+        "do logowania w aplikacji mobilnej",
+        "do odświeżania tokena",
+        "do rejestracji klienta"
+      ],
+      "trudnosc": 40,
+      "wyjasnienie": "Usługa loguje się własnym client_id i sekretem (albo private_key_jwt) i dostaje token dla siebie — bez użytkownika."
+    },
+    {
+      "id": "Jak nazywa się dokument discovery OpenID Connect?→openid-configuration",
+      "tresc": "Jak nazywa się dokument discovery OpenID Connect?",
+      "odpowiedzi": [
+        "openid-configuration"
+      ],
+      "bledne": [
+        "jwks.json",
+        "oauth-token",
+        "userinfo"
+      ],
+      "wyjasnienie": "pełna ścieżka: .well-known/openid-configuration — są tam adresy endpointów i JWKS",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-oauth-kod-03",
+      "tresc": "Jaki przepływ OAuth pokazuje to polecenie?",
+      "odpowiedzi": [
+        "Client Credentials"
+      ],
+      "bledne": [
+        "Authorization Code",
+        "Implicit",
+        "Device Code"
+      ],
+      "wyjasnienie": "Brak użytkownika i przekierowań: usługa loguje się własnym client_id i sekretem (tu Basic Auth z -u) i dostaje token dla siebie — typowe serwer–serwer.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "curl -u raporty:Sekret123 \\\n  -d grant_type=client_credentials \\\n  -d scope=faktury.read \\\n  https://auth.example.com/token",
+        "kompiluj": false
+      }
+    }
+  ]
+}

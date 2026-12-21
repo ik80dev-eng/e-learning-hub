@@ -6,6 +6,30 @@
       "obszar": "it",
       "nazwa": "AI · Sieci neuronowe",
       "app": "cwicz"
+    },
+    {
+      "id": "it-krypto",
+      "obszar": "it",
+      "nazwa": "Bezpieczeństwo · Kryptografia, PKI i postkwantowa",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-krypto-praktyk",
+      "obszar": "it",
+      "nazwa": "Bezpieczeństwo · Kryptografia dla praktyka (senior)",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-jose",
+      "obszar": "it",
+      "nazwa": "Bezpieczeństwo · JWT, JWS, JWE i SD-JWT",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-oauth",
+      "obszar": "it",
+      "nazwa": "Bezpieczeństwo · OAuth 2.0 i OpenID Connect",
+      "app": "cwicz"
     }
   ]
 }

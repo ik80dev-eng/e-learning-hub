@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "ks-otp-hasla",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — hasła jednorazowe (HOTP, TOTP) i hasła",
+  "kolejnosc": 97,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-hotp.svg] Z czego składa się HOTP (RFC 4226)?→HMAC-SHA1 z sekretu i licznika, potem dynamiczne przycięcie do 6–8 cyfr",
+      "tresc": "[obraz it/kr-hotp.svg] Z czego składa się HOTP (RFC 4226)?",
+      "odpowiedzi": [
+        "HMAC-SHA1 z sekretu i licznika, przycięty do cyfr"
+      ],
+      "bledne": [
+        "SHA-256 z hasła użytkownika i daty",
+        "szyfrowanie bieżącego czasu AES-em",
+        "losowe cyfry wysyłane przez serwer"
+      ],
+      "wyjasnienie": "Dynamiczne przycięcie do 6–8 cyfr. licznik rośnie przy każdym wygenerowanym kodzie",
+      "trudnosc": 54
+    },
+    {
+      "id": "[obraz it/kr-log-hotp.svg] Jak działa dynamiczne przycięcie dla licznika 1 w tym wektorze?→ostatni bajt 0xab daje przesunięcie 11 — bierze się 4 bajty od tej pozycji, bez bitu znaku, modulo milion",
+      "tresc": "Jak działa dynamiczne przycięcie dla licznika 1 w tym wektorze?",
+      "odpowiedzi": [
+        "ostatni bajt 0xab daje przesunięcie 11"
+      ],
+      "bledne": [
+        "bierze się pierwsze 6 cyfr hex",
+        "pozycję losuje serwer",
+        "sumuje się wszystkie bajty"
+      ],
+      "wyjasnienie": "Bierze się 4 bajty od tej pozycji, bez bitu znaku, modulo milion. wynik 287082 — zgodny z RFC 4226 [obraz it/kr-hotp.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "sekret = \"12345678901234567890\" (ASCII)\n# HOTP, 6 cyfr: HMAC-SHA1 … → kod\nlicznik 0: cc93cf18508d94934c64…cde4b0  → 755224\nlicznik 1: 75a48a19d4cbe100644e…2d33ab  → 287082\nlicznik 2: 0bacb7fa082fef307822…16ff44  → 359152\n# licznik 1 krok po kroku:\n  ostatni bajt 0xab → przesunięcie 11\n  bajty c1397eea & 7fffffff = 1094287082\n  1094287082 mod 1000000 = 287082\n# TOTP, 8 cyfr, SHA-1, krok 30 s:\n  czas 59         → T = 1        → 94287082\n  czas 1111111109 → T = 37037036 → 07081804",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-anim-totp.gif] Czym TOTP (RFC 6238) różni się od HOTP?→licznikiem jest czas: liczba 30-sekundowych okresów od 1970 roku",
+      "tresc": "[obraz it/kr-anim-totp.gif] Czym TOTP (RFC 6238) różni się od HOTP?",
+      "odpowiedzi": [
+        "licznikiem jest czas"
+      ],
+      "bledne": [
+        "używa SHA-3",
+        "kod ma 12 cyfr",
+        "serwer wysyła kod SMS-em"
+      ],
+      "wyjasnienie": "Liczba 30-sekundowych okresów od 1970 roku. reszta algorytmu to dokładnie HOTP [obraz it/kr-totp-okno.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "[obraz it/kr-log-hotp.svg] Dlaczego TOTP dla czasu 59 s daje ten sam kod co HOTP dla licznika 1?→59 podzielone przez 30 to 1 — ten sam licznik, tylko 8 cyfr: 94287082",
+      "tresc": "Dlaczego TOTP dla czasu 59 s daje ten sam kod co HOTP dla licznika 1?",
+      "odpowiedzi": [
+        "59 podzielone przez 30 to 1"
+      ],
+      "bledne": [
+        "przypadek",
+        "bo 59 to liczba pierwsza",
+        "bo TOTP używa SHA-256"
+      ],
+      "wyjasnienie": "Ten sam licznik, tylko 8 cyfr: 94287082. tak RFC 6238 pozwala sprawdzić własną implementację",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "sekret = \"12345678901234567890\" (ASCII)\n# HOTP, 6 cyfr: HMAC-SHA1 … → kod\nlicznik 0: cc93cf18508d94934c64…cde4b0  → 755224\nlicznik 1: 75a48a19d4cbe100644e…2d33ab  → 287082\nlicznik 2: 0bacb7fa082fef307822…16ff44  → 359152\n# licznik 1 krok po kroku:\n  ostatni bajt 0xab → przesunięcie 11\n  bajty c1397eea & 7fffffff = 1094287082\n  1094287082 mod 1000000 = 287082\n# TOTP, 8 cyfr, SHA-1, krok 30 s:\n  czas 59         → T = 1        → 94287082\n  czas 1111111109 → T = 37037036 → 07081804",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Jak serwer radzi sobie z rozjazdem zegara przy TOTP?→przyjmuje kod z bieżącego i sąsiedniego okna oraz zapamiętuje użyty kod",
+      "tresc": "Jak serwer radzi sobie z rozjazdem zegara przy TOTP?",
+      "odpowiedzi": [
+        "przyjmuje sąsiednie okno i pamięta użyty kod"
+      ],
+      "bledne": [
+        "wyłącza sprawdzanie czasu na serwerze",
+        "prosi wtedy dodatkowo o hasło",
+        "przyjmuje kody z całej ostatniej doby"
+      ],
+      "wyjasnienie": "zapamiętany kod blokuje ponowne użycie w tym samym oknie [obraz it/kr-totp-okno.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Jakie jest główne ryzyko kodów jednorazowych przez SMS?→przejęcie numeru (SIM swap) i podsłuch sieci przez SS7",
+      "tresc": "Jakie jest główne ryzyko kodów jednorazowych przez SMS?",
+      "odpowiedzi": [
+        "przejęcie numeru (SIM swap) i podsłuch sieci przez SS7"
+      ],
+      "bledne": [
+        "za krótki, 6-cyfrowy kod do zgadnięcia",
+        "zbyt wysoki koszt wysyłki wiadomości",
+        "brak HMAC przy generowaniu kodu"
+      ],
+      "wyjasnienie": "NIST od 2017 traktuje SMS jako metodę ograniczoną",
+      "trudnosc": 50
+    },
+    {
+      "id": "[obraz it/kr-skey.svg] Na czym polega S/KEY (pomysł Lamporta z 1981)?→na łańcuchu skrótów: hasła to kolejne skróty sekretu zużywane od końca, serwer pamięta ostatni",
+      "tresc": "[obraz it/kr-skey.svg] Na czym polega S/KEY (pomysł Lamporta z 1981)?",
+      "odpowiedzi": [
+        "na łańcuchu skrótów"
+      ],
+      "bledne": [
+        "na losowych kodach z papierowej listy",
+        "na kodzie z czasu",
+        "na podpisie RSA"
+      ],
+      "wyjasnienie": "Hasła to kolejne skróty sekretu zużywane od końca, serwer pamięta ostatni. wyciek bazy serwera nie zdradza następnego hasła",
+      "trudnosc": 62
+    },
+    {
+      "id": "Czym różni się klucz FIDO2 (WebAuthn) od kodu TOTP?→podpisuje wyzwanie powiązane z domeną — fałszywa strona nic nie dostanie",
+      "tresc": "Czym różni się klucz FIDO2 (WebAuthn) od kodu TOTP?",
+      "odpowiedzi": [
+        "podpisuje wyzwanie powiązane z domeną"
+      ],
+      "bledne": [
+        "jest krótszy",
+        "działa tylko przez SMS",
+        "to inny zapis TOTP"
+      ],
+      "wyjasnienie": "Fałszywa strona nic nie dostanie. kod TOTP można przepisać na stronie phishingowej w czasie rzeczywistym",
+      "trudnosc": 56
+    },
+    {
+      "id": "[obraz it/kr-hasla.svg] Dlaczego hasła zapisuje się przez Argon2id lub bcrypt, a nie SHA-256?→są celowo wolne, a Argon2 i scrypt także pamięciożerne — spowalniają łamanie na kartach graficznych",
+      "tresc": "[obraz it/kr-hasla.svg] Dlaczego hasła zapisuje się przez Argon2id lub bcrypt, a nie SHA-256?",
+      "odpowiedzi": [
+        "są celowo wolne i spowalniają łamanie"
+      ],
+      "bledne": [
+        "dają krótszy zapis w bazie danych",
+        "administrator może je w razie czego odwrócić",
+        "są szybsze przy logowaniu użytkownika"
+      ],
+      "wyjasnienie": "Argon2 i scrypt są do tego pamięciożerne — karty graficzne tracą przewagę. bcrypt: Provos i Mazières 1999, scrypt: Percival 2009, Argon2: zwycięzca PHC 2015",
+      "trudnosc": 54
+    },
+    {
+      "id": "[obraz it/kr-log-hasla.svg] Co zawiera zapis hasła Argon2id z tego logu?→algorytm, wersję, parametry (64 MiB, 3 przebiegi, 4 wątki), sól i skrót — komplet do weryfikacji",
+      "tresc": "Co zawiera zapis hasła Argon2id z tego logu?",
+      "odpowiedzi": [
+        "algorytm, parametry, sól i skrót"
+      ],
+      "bledne": [
+        "tylko sam skrót hasła",
+        "hasło zaszyfrowane AES-em",
+        "klucz serwera do weryfikacji"
+      ],
+      "wyjasnienie": "Także wersję; parametry: 64 MiB, 3 przebiegi, 4 wątki — komplet do weryfikacji. dzięki temu dla nowych haseł można podnosić parametry [obraz it/kr-kod-py-argon.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": ">>> ph = PasswordHasher()          # argon2-cffi\n>>> ph.hash(\"haslo123\")            # 94 ms\n'$argon2id$v=19$m=65536,t=3,p=4$2/O/ERkxegzTkqBe\n Wcae/A$6Vv8IZNMbNJ/yrAORgX3d7ht6+Efnnq4Rso1g8KKmlI'\n>>> bcrypt.hashpw(b\"haslo123\", gensalt(12))  # 219 ms\nb'$2b$12$R8C6HC7K6e7vlJVxufj1QuWMjYu2kA5UhCAHsta9m\n  09aw4t/sCy6y'\n# argon2id: wersja 19, m = 64 MiB, t = 3, p = 4,\n#   sól (Base64), skrót — wszystko w jednym napisie\n# bcrypt: $2b$, koszt 12 (2^12 rund), sól, skrót",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-pbkdf2.svg] Ile iteracji PBKDF2-HMAC-SHA256 zaleca OWASP (2023)?→600 000",
+      "tresc": "Ile iteracji PBKDF2-HMAC-SHA256 zaleca OWASP (2023)?",
+      "odpowiedzi": [
+        "600 000"
+      ],
+      "bledne": [
+        "1 000",
+        "10",
+        "100 bez soli"
+      ],
+      "wyjasnienie": "tu w Javie zajęło to ok. 137 ms na jedno hasło",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var f = SecretKeyFactory\n    .getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] sol = new byte[16];\nnew SecureRandom().nextBytes(sol);\nvar spec = new PBEKeySpec(haslo, sol,\n                          600_000, 256);\nbyte[] klucz = f.generateSecret(spec)\n                .getEncoded();\nspec.clearPassword();\n// zmierzone tu: ok. 137 ms na jedno hasło",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Po co sól, a po co pieprz (pepper) przy hasłach?→sól: losowa i jawna, psuje tablice tęczowe — pieprz: tajny, poza bazą, pomaga po wycieku samej bazy",
+      "tresc": "Po co sól, a po co pieprz (pepper) przy hasłach?",
+      "odpowiedzi": [
+        "sól jest jawna i unikalna, pieprz tajny poza bazą"
+      ],
+      "bledne": [
+        "sól szyfruje hasło, a pieprz je podpisuje",
+        "pieprz to drugie hasło podawane przez użytkownika",
+        "to jest to samo, tylko inna nazwa"
+      ],
+      "wyjasnienie": "Sól psuje tablice tęczowe; pieprz pomaga, gdy wycieknie sama baza. sól musi być inna dla każdego hasła",
+      "trudnosc": 60
+    }
+  ]
+}

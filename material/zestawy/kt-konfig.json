@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "kt-konfig",
+  "temat": "it-krypto",
+  "nazwa": "Kryptografia — przykłady (OpenSSL, Java)",
+  "kolejnosc": 62,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-openssl-csr.svg] Co powstaje w drugim poleceniu?→wniosek o certyfikat (CSR, PKCS #10)",
+      "tresc": "Co powstaje w drugim poleceniu?",
+      "odpowiedzi": [
+        "wniosek o certyfikat (CSR, PKCS #10)"
+      ],
+      "bledne": [
+        "certyfikat podpisany przez CA",
+        "kopia klucza prywatnego",
+        "lista CRL"
+      ],
+      "wyjasnienie": "ten plik wysyłasz do CA — klucz prywatny zostaje u Ciebie [obraz it/krypto-pkcs.svg]",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl genpkey -algorithm EC \\\n  -pkeyopt ec_paramgen_curve:P-256 \\\n  -out klucz.pem\nopenssl req -new -key klucz.pem \\\n  -subj \"/CN=nauka.example\" -out wniosek.csr",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-csr.svg] Jaki klucz powstaje w pierwszym poleceniu?→klucz EC na krzywej P-256",
+      "tresc": "Jaki klucz powstaje w pierwszym poleceniu?",
+      "odpowiedzi": [
+        "klucz EC na krzywej P-256"
+      ],
+      "bledne": [
+        "klucz RSA 2048",
+        "klucz AES-256",
+        "klucz ML-KEM"
+      ],
+      "trudnosc": 48,
+      "wyjasnienie": "genpkey -algorithm EC z ec_paramgen_curve:P-256 — klucz na krzywej eliptycznej P-256 (secp256r1).",
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl genpkey -algorithm EC \\\n  -pkeyopt ec_paramgen_curve:P-256 \\\n  -out klucz.pem\nopenssl req -new -key klucz.pem \\\n  -subj \"/CN=nauka.example\" -out wniosek.csr",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-x509.svg] Kto wystawił ten certyfikat?→pośredni CA Let's Encrypt (R11)",
+      "tresc": "Kto wystawił ten certyfikat?",
+      "odpowiedzi": [
+        "pośredni CA Let's Encrypt (R11)"
+      ],
+      "bledne": [
+        "sam nauka.example",
+        "główny CA (root)",
+        "przeglądarka"
+      ],
+      "wyjasnienie": "issuer = wystawca, subject = właściciel [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "subject=CN = nauka.example\nissuer=C = US, O = Let's Encrypt, CN = R11\nnotAfter=Mar 10 12:00:00 2027 GMT\nX509v3 Basic Constraints: critical\n    CA:FALSE",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-x509.svg] Czy tym certyfikatem można podpisać inny certyfikat?→nie — ma CA:FALSE",
+      "tresc": "Czy tym certyfikatem można podpisać inny certyfikat?",
+      "odpowiedzi": [
+        "nie — ma CA:FALSE"
+      ],
+      "bledne": [
+        "tak — każdy certyfikat może",
+        "tak — do 2027 roku",
+        "tylko w HSM"
+      ],
+      "trudnosc": 52,
+      "wyjasnienie": "Basic Constraints CA:FALSE oznacza certyfikat końcowy (np. serwera) — nie może wystawiać innych certyfikatów.",
+      "kod": {
+        "jezyk": "text",
+        "tekst": "subject=CN = nauka.example\nissuer=C = US, O = Let's Encrypt, CN = R11\nnotAfter=Mar 10 12:00:00 2027 GMT\nX509v3 Basic Constraints: critical\n    CA:FALSE",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-verify.svg] Co sprawdziło to polecenie?→łańcuch od certyfikatu serwera do zaufanego roota",
+      "tresc": "Co sprawdziło to polecenie?",
+      "odpowiedzi": [
+        "łańcuch od certyfikatu serwera do zaufanego roota"
+      ],
+      "bledne": [
+        "tylko datę ważności certyfikatu",
+        "zgodność klucza prywatnego serwera",
+        "rekord DNS domeny z certyfikatu"
+      ],
+      "wyjasnienie": "-untrusted = pośrednie certyfikaty, którym samym nie ufamy [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl verify -CAfile root.pem \\\n  -untrusted posredni.pem serwer.pem\nserwer.pem: OK",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-pkcs12.svg] Co jest w pliku magazyn.p12?→klucz prywatny, certyfikat i łańcuch pod hasłem",
+      "tresc": "Co jest w pliku magazyn.p12?",
+      "odpowiedzi": [
+        "klucz prywatny, certyfikat i łańcuch pod hasłem"
+      ],
+      "bledne": [
+        "tylko certyfikat bez klucza prywatnego",
+        "tylko klucz publiczny w formacie PEM",
+        "lista odwołanych certyfikatów (CRL)"
+      ],
+      "wyjasnienie": "[obraz it/krypto-pkcs.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl pkcs12 -export \\\n  -inkey klucz.pem -in cert.pem \\\n  -certfile lancuch.pem \\\n  -out magazyn.p12",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-keytool.svg] Do czego służy to polecenie?→wyświetla wpisy magazynu kluczy",
+      "tresc": "Do czego służy to polecenie?",
+      "odpowiedzi": [
+        "wyświetla wpisy magazynu kluczy"
+      ],
+      "bledne": [
+        "tworzy nowy certyfikat",
+        "usuwa hasło magazynu",
+        "wysyła klucz do CA"
+      ],
+      "wyjasnienie": "keytool to narzędzie z JDK; PKCS12 to domyślny typ magazynu od Javy 9",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "keytool -list -v -storetype PKCS12 \\\n  -keystore magazyn.p12",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-java-podpis.svg] Czego potrzeba, by sprawdzić ten podpis?→klucza publicznego i tych samych danych",
+      "tresc": "Czego potrzeba, by sprawdzić ten podpis?",
+      "odpowiedzi": [
+        "klucza publicznego i tych samych danych"
+      ],
+      "bledne": [
+        "klucza prywatnego",
+        "hasła do magazynu",
+        "tylko certyfikatu CA"
+      ],
+      "wyjasnienie": "Signature.initVerify(kluczPubliczny), update(dane), verify(podpis) [obraz it/krypto-podpis.svg]",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Signature s =\n  Signature.getInstance(\"SHA256withECDSA\");\ns.initSign(kluczPrywatny);\ns.update(dane);\nbyte[] podpis = s.sign();",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-java-aesgcm.svg] Czego nie wolno robić z iv przy tym samym kluczu?→użyć go drugi raz",
+      "tresc": "Czego nie wolno robić z iv przy tym samym kluczu?",
+      "odpowiedzi": [
+        "użyć go drugi raz"
+      ],
+      "bledne": [
+        "losować go",
+        "wysyłać go jawnie razem z szyfrogramem",
+        "ustawiać 12 bajtów"
+      ],
+      "wyjasnienie": "IV (nonce) nie jest tajny, ale musi być unikalny — powtórka w GCM łamie poufność i integralność",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "byte[] iv = new byte[12];\nrandom.nextBytes(iv);\nCipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\nc.init(Cipher.ENCRYPT_MODE, klucz,\n       new GCMParameterSpec(128, iv));\nbyte[] szyfrogram = c.doFinal(dane);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-mlkem.svg] Do czego posłuży taki klucz?→do uzgadniania klucza odpornego na komputer kwantowy",
+      "tresc": "Do czego posłuży taki klucz?",
+      "odpowiedzi": [
+        "do uzgadniania klucza odpornego na komputer kwantowy"
+      ],
+      "bledne": [
+        "do podpisywania dokumentów PDF",
+        "do liczenia kodów HMAC dla API",
+        "do połączeń TLS 1.0 ze starymi klientami"
+      ],
+      "wyjasnienie": "[obraz it/krypto-hybryda.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl genpkey -algorithm ML-KEM-768 \\\n  -out kem.pem",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-mldsa.svg] Dlaczego podpis ma 3309 bajtów?→podpisy ML-DSA są dużo większe niż ECDSA",
+      "tresc": "Dlaczego podpis ma 3309 bajtów?",
+      "odpowiedzi": [
+        "podpisy ML-DSA są dużo większe niż ECDSA"
+      ],
+      "bledne": [
+        "plik jest zaszyfrowany",
+        "dołączono certyfikat",
+        "to błąd OpenSSL"
+      ],
+      "wyjasnienie": "dla porównania ECDSA P-256 ma 64 bajty",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl genpkey -algorithm ML-DSA-65 -out k.pem\nopenssl pkeyutl -sign -rawin -inkey k.pem \\\n  -in dane.txt -out dane.sig\nwc -c dane.sig\n3309 dane.sig",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-hybryda.svg] Co uzgodniono w tym połączeniu?→hybrydową wymianę klucza (klasyczną i postkwantową)",
+      "tresc": "Co uzgodniono w tym połączeniu?",
+      "odpowiedzi": [
+        "hybrydową wymianę klucza (klasyczną i postkwantową)"
+      ],
+      "bledne": [
+        "postkwantowy podpis certyfikatu serwera",
+        "szyfr AES-512 dla danych aplikacji",
+        "połączenie TLS 1.2 z kluczem RSA"
+      ],
+      "wyjasnienie": "certyfikat dalej może być klasyczny — hybryda chroni przed „harvest now, decrypt later” [obraz it/krypto-hndl.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl s_client -connect example.com:443 \\\n  -groups X25519MLKEM768\n...\nNegotiated TLS1.3 group: X25519MLKEM768",
+        "kompiluj": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "oa-sredni",
+  "temat": "it-oauth",
+  "nazwa": "OAuth i OpenID — średni",
+  "kolejnosc": 51,
+  "pytania": [
+    {
+      "id": "Przed czym chroni PKCE?→przed przechwyceniem kodu autoryzacji",
+      "tresc": "Przed czym chroni PKCE?",
+      "odpowiedzi": [
+        "przed przechwyceniem kodu autoryzacji"
+      ],
+      "bledne": [
+        "przed wyciekiem refresh tokena z serwera",
+        "przed CSRF na API",
+        "przed zgadnięciem client_id"
+      ],
+      "wyjasnienie": "[obraz it/oauth-pkce.svg]",
+      "trudnosc": 48
+    },
+    {
+      "id": "Czym jest code_challenge w PKCE (metoda S256)?→skrótem SHA-256 z code_verifier w Base64URL",
+      "tresc": "Czym jest code_challenge w PKCE (metoda S256)?",
+      "odpowiedzi": [
+        "skrótem SHA-256 z code_verifier w Base64URL"
+      ],
+      "bledne": [
+        "losowym sekretem klienta",
+        "podpisem tokena",
+        "identyfikatorem sesji"
+      ],
+      "wyjasnienie": "verifier zna tylko klient i pokazuje go dopiero przy wymianie kodu [obraz it/oauth-pkce.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "Do czego służy parametr state?→do ochrony przed CSRF w przekierowaniach",
+      "tresc": "Do czego służy parametr state?",
+      "odpowiedzi": [
+        "do ochrony przed CSRF w przekierowaniach"
+      ],
+      "bledne": [
+        "do wyboru języka",
+        "do przechowania tokena",
+        "do określenia zakresu"
+      ],
+      "wyjasnienie": "[obraz it/oauth-pkce.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "Przed czym chroni parametr nonce w OIDC?→przed powtórnym użyciem ID tokena",
+      "tresc": "Przed czym chroni parametr nonce w OIDC?",
+      "odpowiedzi": [
+        "przed powtórnym użyciem ID tokena"
+      ],
+      "bledne": [
+        "przed wygaśnięciem tokena",
+        "przed zmianą scope",
+        "przed wyciekiem hasła"
+      ],
+      "trudnosc": 54,
+      "wyjasnienie": "Klient losuje nonce przed logowaniem i sprawdza, czy ten sam wrócił w ID tokenie — podstawiony stary token go nie ma."
+    },
+    {
+      "id": "Dlaczego przepływ Implicit jest odradzany?→token wraca w adresie URL i łatwo wycieka",
+      "tresc": "Dlaczego przepływ Implicit jest odradzany?",
+      "odpowiedzi": [
+        "token wraca w adresie URL i łatwo wycieka"
+      ],
+      "bledne": [
+        "jest za wolny dla aplikacji mobilnych",
+        "nie obsługuje parametru scope",
+        "wymaga sekretu klienta w przeglądarce"
+      ],
+      "trudnosc": 56,
+      "wyjasnienie": "Token w adresie URL trafia do historii przeglądarki, logów i nagłówka Referer. Zamiast tego: Authorization Code z PKCE."
+    },
+    {
+      "id": "Czym jest klient publiczny (np. SPA albo aplikacja mobilna)?→klientem, który nie umie bezpiecznie przechować sekretu",
+      "tresc": "Czym jest klient publiczny (np. SPA albo aplikacja mobilna)?",
+      "odpowiedzi": [
+        "klientem, który nie umie bezpiecznie przechować sekretu"
+      ],
+      "bledne": [
+        "klientem, który nie ma użytkowników",
+        "klientem dostępnym bez logowania",
+        "klientem działającym tylko w sieci lokalnej"
+      ],
+      "trudnosc": 58,
+      "wyjasnienie": "Kod SPA i aplikacji mobilnej da się podejrzeć, więc sekret by wyciekł. Dlatego klienci publiczni używają PKCE bez sekretu."
+    },
+    {
+      "id": "Co zwraca endpoint userinfo w OIDC?→informacje o zalogowanym użytkowniku",
+      "tresc": "Co zwraca endpoint userinfo w OIDC?",
+      "odpowiedzi": [
+        "informacje o zalogowanym użytkowniku"
+      ],
+      "bledne": [
+        "nowy access token",
+        "klucze publiczne",
+        "listę klientów"
+      ],
+      "trudnosc": 60,
+      "wyjasnienie": "GET /userinfo z access tokenem zwraca claimy użytkownika (np. name, email) zgodnie z przyznanym scope."
+    },
+    {
+      "id": "Do czego służy introspekcja tokena (RFC 7662)?→do zapytania serwera autoryzacji, czy token jest aktywny",
+      "tresc": "Do czego służy introspekcja tokena (RFC 7662)?",
+      "odpowiedzi": [
+        "do zapytania serwera autoryzacji, czy token jest aktywny"
+      ],
+      "bledne": [
+        "do odszyfrowania treści tokena przez API",
+        "do wydania nowego tokena bez logowania",
+        "do zmiany scope już wydanego tokena"
+      ],
+      "trudnosc": 62,
+      "wyjasnienie": "API wysyła token do serwera autoryzacji i dostaje np. {\"active\":true,\"scope\":\"…\",\"exp\":…}. Działa też dla tokenów nieprzezroczystych."
+    },
+    {
+      "id": "Czym jest nieprzezroczysty (opaque) access token?→losowym ciągiem, który sprawdza się u wydawcy",
+      "tresc": "Czym jest nieprzezroczysty (opaque) access token?",
+      "odpowiedzi": [
+        "losowym ciągiem, który sprawdza się u wydawcy"
+      ],
+      "bledne": [
+        "JWT z podpisem, który API sprawdza samo",
+        "zaszyfrowanym JWT czytelnym tylko dla API",
+        "tokenem bez daty ważności"
+      ],
+      "trudnosc": 64,
+      "wyjasnienie": "Taki token nic nie mówi sam z siebie — API musi zapytać wydawcę (introspekcja). Za to łatwo go natychmiast unieważnić."
+    },
+    {
+      "id": "Co oznacza claim azp w ID tokenie?→klienta, dla którego wydano token",
+      "tresc": "Co oznacza claim azp w ID tokenie?",
+      "odpowiedzi": [
+        "klienta, dla którego wydano token"
+      ],
+      "bledne": [
+        "serwer zasobów",
+        "czas autoryzacji",
+        "poziom uwierzytelnienia"
+      ],
+      "trudnosc": 66,
+      "wyjasnienie": "authorized party — client_id aplikacji, której wydano token. Ważne, gdy aud zawiera kilka wartości."
+    },
+    {
+      "id": "Logowanie przez Google na stronie internetowej to przykład ___.→OpenID Connect",
+      "tresc": "Logowanie przez Google na stronie internetowej to przykład ___.",
+      "odpowiedzi": [
+        "OpenID Connect"
+      ],
+      "bledne": [
+        "SAML",
+        "Kerberos",
+        "LDAP"
+      ],
+      "trudnosc": 68,
+      "wyjasnienie": "Strona dostaje od Google ID token z informacją, kim jesteś — to uwierzytelnienie, czyli OpenID Connect."
+    },
+    {
+      "id": "Co klient musi sprawdzić w ID tokenie?→podpis, iss, aud, exp i nonce",
+      "tresc": "Co klient musi sprawdzić w ID tokenie?",
+      "odpowiedzi": [
+        "podpis, iss, aud, exp i nonce"
+      ],
+      "bledne": [
+        "tylko podpis",
+        "tylko exp",
+        "nic — przyszedł przez HTTPS"
+      ],
+      "trudnosc": 70,
+      "wyjasnienie": "Podpis (klucz z JWKS wystawcy), iss = oczekiwany wystawca, aud zawiera client_id, exp w przyszłości, nonce = wysłany."
+    },
+    {
+      "id": "it-oauth-kod-01",
+      "tresc": "Jaką wartość code_challenge wyśle klient dla tego code_verifier (S256)?",
+      "odpowiedzi": [
+        "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+      ],
+      "bledne": [
+        "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+        "7c3b1f9e2a4d6c8b0e1f3a5c7e9b2d4f6a8c0e2b4d",
+        "S256:dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFO"
+      ],
+      "wyjasnienie": "challenge = Base64URL(SHA-256(verifier)) — to wektor z RFC 7636. Do /authorize idzie challenge, a sam verifier dopiero przy wymianie kodu na token.",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "import base64, hashlib\nverifier = \"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\"\nchallenge = base64.urlsafe_b64encode(\n    hashlib.sha256(verifier.encode()).digest()).rstrip(b\"=\").decode()",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-oauth-kod-02",
+      "tresc": "Który parametr PKCE musi dołączyć klient w tym żądaniu?",
+      "odpowiedzi": [
+        "code_verifier"
+      ],
+      "bledne": [
+        "code_challenge",
+        "nonce",
+        "state"
+      ],
+      "wyjasnienie": "To wymiana kodu na token (POST /token). Serwer liczy SHA-256 z verifier i porównuje z challenge zapamiętanym przy /authorize — ktoś, kto przechwycił sam kod, verifiera nie zna.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /token HTTP/1.1\nHost: auth.example.com\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=authorization_code\n&code=SplxlOBeZQQYbYS6WxSbIA\n&redirect_uri=https://app.example.com/cb\n&client_id=nauka-web\n&code_verifier=???",
+        "kompiluj": false
+      }
+    }
+  ]
+}

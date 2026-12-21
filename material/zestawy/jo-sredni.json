@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "jo-sredni",
+  "temat": "it-jose",
+  "nazwa": "JWT, JWS, JWE — średni",
+  "kolejnosc": 48,
+  "pytania": [
+    {
+      "id": "Co oznacza ES256?→ECDSA na krzywej P-256 z SHA-256",
+      "tresc": "Co oznacza ES256?",
+      "odpowiedzi": [
+        "ECDSA na krzywej P-256 z SHA-256"
+      ],
+      "bledne": [
+        "RSA 2048 z SHA-256",
+        "HMAC z SHA-256",
+        "AES-256"
+      ],
+      "trudnosc": 45,
+      "wyjasnienie": "ECDSA na krzywej P-256 ze skrótem SHA-256: mały klucz i podpis 64 bajty. Weryfikator potrzebuje tylko klucza publicznego."
+    },
+    {
+      "id": "Co oznacza HS256?→HMAC z SHA-256 i wspólnym sekretem",
+      "tresc": "Co oznacza HS256?",
+      "odpowiedzi": [
+        "HMAC z SHA-256 i wspólnym sekretem"
+      ],
+      "bledne": [
+        "podpis RSA",
+        "ECDSA na P-256",
+        "szyfrowanie AES"
+      ],
+      "trudnosc": 47,
+      "wyjasnienie": "HMAC-SHA256: ten sam sekret służy do podpisu i do sprawdzenia — obie strony muszą go znać."
+    },
+    {
+      "id": "Główna wada HS256, gdy token sprawdza kilka serwisów?→każdy, kto weryfikuje, może też podrabiać tokeny",
+      "tresc": "Główna wada HS256, gdy token sprawdza kilka serwisów?",
+      "odpowiedzi": [
+        "każdy, kto weryfikuje, może też podrabiać tokeny"
+      ],
+      "bledne": [
+        "podpis HMAC jest wolniejszy od RSA",
+        "tokeny HS256 są kilka razy dłuższe",
+        "biblioteki Javy nie obsługują HMAC"
+      ],
+      "trudnosc": 49,
+      "wyjasnienie": "Przy HS256 sekret do weryfikacji to ten sam sekret do podpisu. Dlatego między usługami lepiej ES256/RS256 z kluczem publicznym."
+    },
+    {
+      "id": "Do czego służy kid w nagłówku?→wskazuje klucz do sprawdzenia podpisu",
+      "tresc": "Do czego służy kid w nagłówku?",
+      "odpowiedzi": [
+        "wskazuje klucz do sprawdzenia podpisu"
+      ],
+      "bledne": [
+        "identyfikuje użytkownika",
+        "ustala czas życia",
+        "szyfruje treść"
+      ],
+      "wyjasnienie": "[obraz it/jose-jwks-kid.svg]",
+      "trudnosc": 51
+    },
+    {
+      "id": "Na czym polega atak alg: none?→na podaniu tokena bez podpisu w nadziei, że serwer go przyjmie",
+      "tresc": "Na czym polega atak alg: none?",
+      "odpowiedzi": [
+        "na wysłaniu tokena bez podpisu"
+      ],
+      "bledne": [
+        "na podmianie klucza w zestawie JWKS",
+        "na kradzieży ciasteczka sesji",
+        "na zgadywaniu hasła użytkownika"
+      ],
+      "wyjasnienie": "alg: none znaczy „brak podpisu” — podatny serwer przyjmie taki token jako ważny. [obraz it/jose-alg-none.svg]",
+      "trudnosc": 53
+    },
+    {
+      "id": "Jak bronić się przed alg: none i podmianą algorytmu?→serwer sam przypina oczekiwany algorytm",
+      "tresc": "Jak bronić się przed alg: none i podmianą algorytmu?",
+      "odpowiedzi": [
+        "serwer sam przypina oczekiwany algorytm"
+      ],
+      "bledne": [
+        "serwer czyta alg z nagłówka",
+        "wyłączyć HTTPS",
+        "skrócić token"
+      ],
+      "wyjasnienie": "tak robi nasz serwer — sprawdź w panelu → Tokeny → Eksperymenty [obraz it/jose-alg-none.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "Po co claim jti?→to unikalny identyfikator tokena (np. do odwołania)",
+      "tresc": "Po co claim jti?",
+      "odpowiedzi": [
+        "unikalny identyfikator tokena"
+      ],
+      "bledne": [
+        "identyfikator klucza podpisu",
+        "typ tokena (dostęp lub ID)",
+        "numer wersji formatu JWT"
+      ],
+      "trudnosc": 57,
+      "wyjasnienie": "Przydaje się np. do odwołania tokena albo wykrycia jego ponownego użycia."
+    },
+    {
+      "id": "Dlaczego tokeny dostępu są krótko ważne?→bo trudno je unieważnić przed wygaśnięciem",
+      "tresc": "Dlaczego tokeny dostępu są krótko ważne?",
+      "odpowiedzi": [
+        "bo trudno je unieważnić przed wygaśnięciem"
+      ],
+      "bledne": [
+        "bo tak wymaga Base64",
+        "bo podpis słabnie z czasem",
+        "bo serwer ma mało pamięci"
+      ],
+      "trudnosc": 59,
+      "wyjasnienie": "JWT jest sprawdzany bez pytania wystawcy, więc odwołany token działa do exp. Krótki czas życia + refresh token ogranicza szkody."
+    },
+    {
+      "id": "Ile bajtów ma podpis ES256 w JWS?→64 (r i s po 32)",
+      "tresc": "Ile bajtów ma podpis ES256 w JWS?",
+      "odpowiedzi": [
+        "64 (r i s po 32)"
+      ],
+      "bledne": [
+        "32",
+        "256",
+        "zmienną liczbę jak w DER"
+      ],
+      "wyjasnienie": "[obraz it/jose-jws-czesci.svg]",
+      "trudnosc": 61
+    },
+    {
+      "id": "Na czym polega rotacja kluczy z okresem przejściowym?→nowy klucz podpisuje, a stary jeszcze weryfikuje",
+      "tresc": "Na czym polega rotacja kluczy z okresem przejściowym?",
+      "odpowiedzi": [
+        "nowy klucz podpisuje, a stary jeszcze weryfikuje"
+      ],
+      "bledne": [
+        "oba klucze podpisują",
+        "stary klucz od razu znika",
+        "klucz zmienia się przy każdym żądaniu"
+      ],
+      "wyjasnienie": "[obraz it/jose-rotacja.svg]",
+      "trudnosc": 63
+    },
+    {
+      "id": "Przed czym chroni typ: JWT w nagłówku?→przed pomyleniem tokena dostępu z innym obiektem podpisanym tym samym kluczem",
+      "tresc": "Po co token dostępu ma w nagłówku typ: at+jwt (RFC 9068)?",
+      "odpowiedzi": [
+        "żeby nie pomylić go z innym JWT od tego wystawcy"
+      ],
+      "bledne": [
+        "żeby serwer odrzucił tokeny z alg: none",
+        "żeby token wygasał po 15 minutach",
+        "żeby nie dało się wykraść klucza"
+      ],
+      "trudnosc": 65,
+      "wyjasnienie": "Ten sam klucz może podpisywać ID tokeny, tokeny dostępu i inne JWT. Typ at+jwt pozwala API odrzucić np. ID token podany jako token dostępu. Samo „typ: JWT” niczego nie rozróżnia."
+    },
+    {
+      "id": "Czym Base64URL różni się od Base64?→używa minusa i podkreślnika zamiast plusa i ukośnika",
+      "tresc": "Czym Base64URL różni się od Base64?",
+      "odpowiedzi": [
+        "używa minusa i podkreślnika zamiast plusa i ukośnika"
+      ],
+      "bledne": [
+        "jest dodatkowo szyfrowany kluczem",
+        "daje wynik dwa razy krótszy",
+        "potrafi zakodować tylko liczby"
+      ],
+      "wyjasnienie": "i zwykle pomija znaki dopełnienia",
+      "trudnosc": 67
+    },
+    {
+      "id": "it-jose-kod-03",
+      "tresc": "Co zrobi ten weryfikator z poprawnie podpisanym tokenem, który ma w nagłówku alg: HS256?",
+      "odpowiedzi": [
+        "odrzuci go"
+      ],
+      "bledne": [
+        "przyjmie go",
+        "przełączy się na HMAC",
+        "zignoruje podpis"
+      ],
+      "wyjasnienie": "Selektor kluczy przyjmuje tylko ES256 — algorytm przypina serwer, a nie nagłówek tokena. Tak chroni się przed alg: none i podmianą algorytmu (np. RS256 → HS256 z kluczem publicznym jako sekretem).",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var proc = new DefaultJWTProcessor<SecurityContext>();\nproc.setJWSKeySelector(new JWSVerificationKeySelector<>(\n        JWSAlgorithm.ES256, jwkSource));\nJWTClaimsSet claims = proc.process(token, null);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jose-kod-04",
+      "tresc": "Czego brakuje w tej weryfikacji ID tokena?",
+      "odpowiedzi": [
+        "sprawdzenia aud, iss i nonce"
+      ],
+      "bledne": [
+        "sprawdzenia daty wygaśnięcia",
+        "sprawdzenia podpisu tokena",
+        "niczego — jest kompletna"
+      ],
+      "wyjasnienie": "Podpis i exp nie wystarczą: token wydany dla innej aplikacji (aud) albo przez innego wystawcę (iss) też ma poprawny podpis. nonce chroni przed podstawieniem starego tokena.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "SignedJWT jwt = SignedJWT.parse(idToken);\nif (!jwt.verify(new ECDSAVerifier(kluczIdP))) throw new SecurityException(\"podpis\");\nif (jwt.getJWTClaimsSet().getExpirationTime().before(new Date()))\n    throw new SecurityException(\"wygasł\");\nreturn jwt.getJWTClaimsSet().getSubject();",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jose-kod-05",
+      "tresc": "Co Spring Security zrobi z tym ustawieniem przy starcie?",
+      "odpowiedzi": [
+        "pobierze konfigurację wystawcy i jego JWKS"
+      ],
+      "bledne": [
+        "wyśle testowy token do wystawcy",
+        "utworzy nowy klucz podpisu dla API",
+        "wyłączy sprawdzanie podpisów tokenów"
+      ],
+      "wyjasnienie": "Z issuer-uri Spring czyta /.well-known/openid-configuration, z niej adres JWKS, a potem sprawdza podpis i to, że iss w tokenie to dokładnie ten adres.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "spring:\n  security:\n    oauth2:\n      resourceserver:\n        jwt:\n          issuer-uri: https://auth.example.com",
+        "kompiluj": false
+      }
+    }
+  ]
+}

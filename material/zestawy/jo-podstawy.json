@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "jo-podstawy",
+  "temat": "it-jose",
+  "nazwa": "JWT, JWS, JWE — podstawy",
+  "kolejnosc": 47,
+  "pytania": [
+    {
+      "id": "Z ilu części oddzielonych kropkami składa się JWS w zapisie kompaktowym?→3",
+      "tresc": "Z ilu części oddzielonych kropkami składa się JWS w zapisie kompaktowym?",
+      "odpowiedzi": [
+        "3"
+      ],
+      "bledne": [
+        "2",
+        "4",
+        "5"
+      ],
+      "wyjasnienie": "nagłówek.ładunek.podpis [obraz it/jose-jws-czesci.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Czy treść podpisanego JWT jest zaszyfrowana?→nie — jest tylko zakodowana Base64URL",
+      "tresc": "Czy treść podpisanego JWT jest zaszyfrowana?",
+      "odpowiedzi": [
+        "nie — jest tylko zakodowana Base64URL"
+      ],
+      "bledne": [
+        "tak AES-em",
+        "tak kluczem publicznym",
+        "tylko w HTTPS"
+      ],
+      "wyjasnienie": "każdy może ją odczytać — zobacz panel → Tokeny [obraz it/jose-jws-czesci.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Co oznacza skrót JWS?→podpisaną strukturę JSON",
+      "tresc": "Co oznacza skrót JWS?",
+      "odpowiedzi": [
+        "podpisaną strukturę JSON"
+      ],
+      "bledne": [
+        "zaszyfrowaną strukturę JSON",
+        "zestaw kluczy",
+        "token odświeżania"
+      ],
+      "trudnosc": 22,
+      "wyjasnienie": "JSON Web Signature (RFC 7515): treść + podpis lub HMAC. Treść jest jawna — podpis chroni tylko przed zmianą."
+    },
+    {
+      "id": "Co oznacza skrót JWE?→zaszyfrowaną strukturę JSON",
+      "tresc": "Co oznacza skrót JWE?",
+      "odpowiedzi": [
+        "zaszyfrowaną strukturę JSON"
+      ],
+      "bledne": [
+        "podpisaną strukturę JSON",
+        "format klucza",
+        "protokół logowania"
+      ],
+      "trudnosc": 24,
+      "wyjasnienie": "JSON Web Encryption (RFC 7516): treść zaszyfrowana dla odbiorcy, odczyta ją tylko ten, kto ma klucz."
+    },
+    {
+      "id": "Czym jest JWK?→kluczem kryptograficznym zapisanym jako JSON",
+      "tresc": "Czym jest JWK?",
+      "odpowiedzi": [
+        "kluczem kryptograficznym zapisanym jako JSON"
+      ],
+      "bledne": [
+        "tokenem, który zawiera klucz sesji",
+        "podpisanym dokumentem w formacie JSON",
+        "listą tokenów wydanych przez serwer"
+      ],
+      "trudnosc": 26,
+      "wyjasnienie": "JSON Web Key (RFC 7517), np. {\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":…,\"y\":…}. Zestaw takich kluczy to JWKS."
+    },
+    {
+      "id": "Co oznacza claim exp?→czas wygaśnięcia",
+      "tresc": "Co oznacza claim exp?",
+      "odpowiedzi": [
+        "czas wygaśnięcia"
+      ],
+      "bledne": [
+        "wystawcę",
+        "odbiorcę",
+        "identyfikator tokena"
+      ],
+      "wyjasnienie": "[obraz it/jose-czasy.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Co oznacza claim iss?→wystawcę tokena",
+      "tresc": "Co oznacza claim iss?",
+      "odpowiedzi": [
+        "wystawcę tokena"
+      ],
+      "bledne": [
+        "odbiorcę",
+        "podmiot",
+        "czas wystawienia"
+      ],
+      "trudnosc": 30,
+      "wyjasnienie": "issuer — adres serwera, który wydał token. API przyjmuje tylko tokeny od znanego wystawcy."
+    },
+    {
+      "id": "Co oznacza claim aud?→odbiorcę — dla kogo jest token",
+      "tresc": "Co oznacza claim aud?",
+      "odpowiedzi": [
+        "odbiorcę — dla kogo jest token"
+      ],
+      "bledne": [
+        "wystawcę",
+        "rolę",
+        "wygaśnięcie"
+      ],
+      "trudnosc": 32,
+      "wyjasnienie": "audience — dla kogo token jest przeznaczony. API odrzuca token wydany dla innej usługi, nawet z poprawnym podpisem."
+    },
+    {
+      "id": "Co oznacza claim sub?→podmiot — kogo dotyczy token",
+      "tresc": "Co oznacza claim sub?",
+      "odpowiedzi": [
+        "podmiot, którego dotyczy token"
+      ],
+      "bledne": [
+        "podpis wystawcy tokena",
+        "serwer, który przyjmie token",
+        "sekret użyty do podpisu"
+      ],
+      "trudnosc": 34,
+      "wyjasnienie": "subject — zwykle stały identyfikator użytkownika u wystawcy (nie musi to być login ani e-mail)."
+    },
+    {
+      "id": "Jakim nagłówkiem HTTP przesyła się token dostępu?→Authorization: Bearer token",
+      "tresc": "Jakim nagłówkiem HTTP przesyła się token dostępu?",
+      "odpowiedzi": [
+        "Authorization: Bearer token"
+      ],
+      "bledne": [
+        "Cookie: jwt",
+        "X-Token: jwt",
+        "Accept: jwt"
+      ],
+      "trudnosc": 36,
+      "wyjasnienie": "Authorization: Bearer eyJhbGciOi… — „okaziciel”: kto ma token, ten z niego korzysta. Dlatego tylko przez HTTPS."
+    },
+    {
+      "id": "W jakich jednostkach są czasy exp, iat i nbf?→sekundy od 1970 (UTC)",
+      "tresc": "W jakich jednostkach są czasy exp, iat i nbf?",
+      "odpowiedzi": [
+        "sekundy od 1970 (UTC)"
+      ],
+      "bledne": [
+        "milisekundy od 1970",
+        "data ISO 8601",
+        "minuty od wystawienia"
+      ],
+      "wyjasnienie": "[obraz it/jose-czasy.svg]",
+      "trudnosc": 38
+    },
+    {
+      "id": "Czym jest JWKS?→zestawem kluczy publicznych do sprawdzania podpisów",
+      "tresc": "Czym jest JWKS?",
+      "odpowiedzi": [
+        "zestawem kluczy publicznych do sprawdzania podpisów"
+      ],
+      "bledne": [
+        "listą odwołanych tokenów dostępu",
+        "magazynem haseł użytkowników serwera",
+        "zaszyfrowanym tokenem z kluczami sesji"
+      ],
+      "wyjasnienie": "u nas pod .well-known/jwks.json [obraz it/jose-jwks-kid.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jose-kod-01",
+      "tresc": "Jakim algorytmem podpisano ten token (pierwsza część to nagłówek)?",
+      "odpowiedzi": [
+        "ES256"
+      ],
+      "bledne": [
+        "HS256",
+        "RS256",
+        "none"
+      ],
+      "wyjasnienie": "Pierwsza część po zdekodowaniu Base64URL to {\"alg\":\"ES256\",\"typ\":\"at+jwt\",\"kid\":\"k1\"}. Każdy może to odczytać — np. w panelu → Tokeny.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6ImsxIn0.\neyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20iLCJzdWIiOiJpcmVrIiwiYXVkIjoiYXBpIiwiaWF0IjoxNzY2MzAwMDAwLCJleHAiOjE3NjYzMDA5MDB9.\n<podpis>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jose-kod-02",
+      "tresc": "Jak długo jest ważny ten token?",
+      "odpowiedzi": [
+        "15 minut"
+      ],
+      "bledne": [
+        "15 sekund",
+        "1 godzinę",
+        "900 dni"
+      ],
+      "wyjasnienie": "exp − iat = 1766300900 − 1766300000 = 900 sekund = 15 minut. Czasy w JWT to sekundy od 1970 (UTC).",
+      "trudnosc": 34,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"iss\": \"https://auth.example.com\",\n  \"sub\": \"irek\",\n  \"aud\": \"api\",\n  \"iat\": 1766300000,\n  \"exp\": 1766300900\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}
