@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zl-kolekcje",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność operacji na kolekcjach Javy",
+  "kolejnosc": 147,
+  "pytania": [
+    {
+      "id": "ArrayList.get(i) — złożoność?→O(1)",
+      "tresc": "ArrayList.get(i) — złożoność?",
+      "odpowiedzi": [
+        "O(1)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(log n)",
+        "O(i²)"
+      ],
+      "wyjasnienie": "adres elementu = początek + i·rozmiar — od razu",
+      "trudnosc": 35
+    },
+    {
+      "id": "LinkedList.get(i) — złożoność?→O(n) — trzeba przejść po kolei od początku albo końca",
+      "tresc": "LinkedList.get(i) — złożoność?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "Trzeba przejść po kolei od początku albo końca. Pętla for (i…) list.get(i) na LinkedList to więc O(n²) — używaj iteratora",
+      "trudnosc": 40
+    },
+    {
+      "id": "ArrayList.add(0, x) (wstawienie na początek) — złożoność?→O(n) — przesuwa wszystkie elementy o jeden",
+      "tresc": "ArrayList.add(0, x) (wstawienie na początek) — złożoność?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "Przesuwa wszystkie elementy o jeden. Do częstego dodawania na początek: ArrayDeque.addFirst — O(1)",
+      "trudnosc": 42
+    },
+    {
+      "id": "HashMap.get i put — złożoność typowa?→O(1) średnio",
+      "tresc": "HashMap.get i put — złożoność typowa?",
+      "odpowiedzi": [
+        "O(1) średnio"
+      ],
+      "bledne": [
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "wyjasnienie": "hash wskazuje kubełek, w nim zwykle 0–1 elementów; pesymistycznie O(log n) (drzewo w kubełku)",
+      "trudnosc": 45
+    },
+    {
+      "id": "TreeMap.get i put — złożoność?→O(log n) — drzewo czerwono-czarne",
+      "tresc": "TreeMap.get i put — złożoność?",
+      "odpowiedzi": [
+        "O(log n)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "wyjasnienie": "Drzewo czerwono-czarne. Płacisz log n za klucze posortowane: firstKey, ceilingKey, subMap",
+      "trudnosc": 48
+    },
+    {
+      "id": "PriorityQueue: offer i poll — złożoność?→O(log n)",
+      "tresc": "PriorityQueue: offer i poll — złożoność?",
+      "odpowiedzi": [
+        "O(log n)"
+      ],
+      "bledne": [
+        "O(1) dla obu",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "wyjasnienie": "kopiec binarny: element „przesiewa się” w górę albo w dół o wysokość drzewa; peek — O(1)",
+      "trudnosc": 50
+    },
+    {
+      "id": "ArrayList.contains(x) i HashSet.contains(x) — złożoności?→O(n) i średnio O(1)",
+      "tresc": "ArrayList.contains(x) i HashSet.contains(x) — złożoności?",
+      "odpowiedzi": [
+        "O(n) i średnio O(1)"
+      ],
+      "bledne": [
+        "O(1) i O(1)",
+        "O(log n) i O(n)",
+        "O(n) i O(log n)"
+      ],
+      "wyjasnienie": "dla częstego sprawdzania „czy jest” zawsze zbiór haszujący",
+      "trudnosc": 52
+    },
+    {
+      "id": "ArrayList.remove(obiekt) w pętli for-each — co się stanie?→ConcurrentModificationException",
+      "tresc": "ArrayList.remove(obiekt) w pętli for-each — co się stanie?",
+      "odpowiedzi": [
+        "ConcurrentModificationException"
+      ],
+      "bledne": [
+        "usunie bez problemu",
+        "O(1)",
+        "usunie tylko ostatni"
+      ],
+      "wyjasnienie": "usuwaj przez iterator.remove() albo removeIf — removeIf na ArrayList to O(n) za jednym przejściem",
+      "trudnosc": 55
+    },
+    {
+      "id": "Collections.sort i List.sort — złożoność?→O(n log n) — TimSort, stabilny",
+      "tresc": "Collections.sort i List.sort — złożoność?",
+      "odpowiedzi": [
+        "O(n log n)"
+      ],
+      "bledne": [
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "TimSort, stabilny. Na danych już prawie posortowanych TimSort zbliża się do O(n)",
+      "trudnosc": 58
+    },
+    {
+      "id": "Stream: list.stream().filter(...).findFirst() na milionie elementów, pasujący jest drugi. Ile elementów sprawdzi?→2 — strumienie są leniwe",
+      "tresc": "Stream: list.stream().filter(...).findFirst() na milionie elementów, pasujący jest drugi. Ile elementów sprawdzi?",
+      "odpowiedzi": [
+        "2 — strumienie są leniwe"
+      ],
+      "bledne": [
+        "milion",
+        "połowę",
+        "0"
+      ],
+      "wyjasnienie": "sorted() psuje lenistwo — musi przeczytać wszystko, O(n log n)",
+      "trudnosc": 60
+    },
+    {
+      "id": "ConcurrentHashMap: size() i isEmpty() — czy są kosztowne przy częstym sprawdzaniu?→obie są tanie — liczniki komórkowe, O(liczba liczników)",
+      "tresc": "ConcurrentHashMap: size() i isEmpty() — czy są kosztowne przy częstym sprawdzaniu?",
+      "odpowiedzi": [
+        "obie są tanie"
+      ],
+      "bledne": [
+        "size() to zawsze O(n)",
+        "isEmpty() blokuje mapę",
+        "size() blokuje mapę"
+      ],
+      "wyjasnienie": "Liczniki komórkowe, O(liczba liczników). Ale wynik size() przy współbieżnych zmianach jest tylko przybliżony",
+      "trudnosc": 62
+    },
+    {
+      "id": "Złożoność String.substring w Javie 7u6+?→O(k) — kopiuje k znaków podciągu",
+      "tresc": "Złożoność String.substring w Javie 7u6+?",
+      "odpowiedzi": [
+        "O(k)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "Kopiuje k znaków podciągu. Wcześniej współdzielił tablicę (O(1)), ale trzymał w pamięci cały duży napis",
+      "trudnosc": 64
+    }
+  ]
+}

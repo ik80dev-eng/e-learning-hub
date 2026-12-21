@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sd-grafy",
+  "temat": "it-struktury",
+  "nazwa": "Struktury danych — grafy i ich reprezentacja",
+  "kolejnosc": 153,
+  "pytania": [
+    {
+      "id": "Czym jest graf?→wierzchołki połączone krawędziami — mogą być skierowane i mieć wagi",
+      "tresc": "Czym jest graf?",
+      "odpowiedzi": [
+        "wierzchołki połączone krawędziami"
+      ],
+      "bledne": [
+        "drzewo binarne",
+        "tabela w bazie",
+        "lista posortowana"
+      ],
+      "wyjasnienie": "Mogą być skierowane i mieć wagi. Mapa dróg, sieć znajomych, zależności między modułami",
+      "trudnosc": 45
+    },
+    {
+      "id": "Lista sąsiedztwa a macierz sąsiedztwa — pamięć?→lista O(V + E), macierz O(V²)",
+      "tresc": "Lista sąsiedztwa a macierz sąsiedztwa — pamięć?",
+      "odpowiedzi": [
+        "lista O(V + E), macierz O(V²)"
+      ],
+      "bledne": [
+        "obie O(V)",
+        "lista O(V²) i macierz O(E)",
+        "obie O(E²)"
+      ],
+      "wyjasnienie": "dla rzadkiego grafu (mało krawędzi) lista oszczędza ogromnie pamięci",
+      "trudnosc": 48
+    },
+    {
+      "id": "Kiedy macierz sąsiedztwa jest lepsza?→gdy graf jest gęsty albo często pytasz „czy jest krawędź u–v” (O(1))",
+      "tresc": "Kiedy macierz sąsiedztwa jest lepsza?",
+      "odpowiedzi": [
+        "gdy graf jest gęsty"
+      ],
+      "bledne": [
+        "gdy graf ma miliony wierzchołków",
+        "gdy krawędzi jest bardzo mało",
+        "nigdy, lista zawsze wygrywa"
+      ],
+      "wyjasnienie": "Albo gdy często pytasz „czy jest krawędź u–v” — O(1). Sieć drogowa jest rzadka — lista; graf pełny — macierz",
+      "trudnosc": 50
+    },
+    {
+      "id": "Drzewo to graf, który…?→jest spójny i nie ma cykli — ma dokładnie V − 1 krawędzi",
+      "tresc": "Drzewo to graf, który…?",
+      "odpowiedzi": [
+        "jest spójny i nie ma cykli"
+      ],
+      "bledne": [
+        "ma cykle",
+        "jest skierowany i pełny",
+        "ma V² krawędzi"
+      ],
+      "wyjasnienie": "Ma dokładnie V − 1 krawędzi. Usunięcie dowolnej krawędzi rozspójnia drzewo",
+      "trudnosc": 52
+    },
+    {
+      "id": "DAG (skierowany graf acykliczny) — gdzie w praktyce?→zależności zadań — kolejność budowania, migracje, potoki CI",
+      "tresc": "DAG (skierowany graf acykliczny) — gdzie w praktyce?",
+      "odpowiedzi": [
+        "zależności zadań"
+      ],
+      "bledne": [
+        "sieć społecznościowa",
+        "mapa dróg",
+        "tablica mieszająca"
+      ],
+      "wyjasnienie": "Kolejność budowania, migracje, potoki CI. Dla DAG istnieje sortowanie topologiczne",
+      "trudnosc": 55
+    },
+    {
+      "id": "Sortowanie topologiczne daje…?→kolejność wierzchołków, w której każdy jest po swoich zależnościach",
+      "tresc": "Sortowanie topologiczne daje…?",
+      "odpowiedzi": [
+        "kolejność zgodną z zależnościami"
+      ],
+      "bledne": [
+        "posortowane wagi krawędzi",
+        "najkrótszą ścieżkę w grafie",
+        "wierzchołki od największego"
+      ],
+      "wyjasnienie": "Każdy wierzchołek jest po swoich zależnościach. Maven i Gradle budują moduły w takiej kolejności — O(V + E)",
+      "trudnosc": 58
+    },
+    {
+      "id": "Jak wykryć cykl w zależnościach (np. bean A potrzebuje B, a B potrzebuje A)?→DFS z oznaczaniem wierzchołków „w trakcie” — powrót do takiego to cykl",
+      "tresc": "Jak wykryć cykl w zależnościach (np. bean A potrzebuje B, a B potrzebuje A)?",
+      "odpowiedzi": [
+        "DFS z oznaczaniem „w trakcie”"
+      ],
+      "bledne": [
+        "BFS bez dodatkowych oznaczeń",
+        "sortowaniem nazw beanów",
+        "haszowaniem nazw beanów"
+      ],
+      "wyjasnienie": "Powrót do wierzchołka „w trakcie” oznacza cykl. Tak Spring wykrywa cykl i przerywa start (BeanCurrentlyInCreationException)",
+      "trudnosc": 60
+    },
+    {
+      "id": "Czym jest Union-Find (zbiory rozłączne)?→struktura do łączenia zbiorów i pytania „czy w tym samym” prawie w O(1)",
+      "tresc": "Czym jest Union-Find (zbiory rozłączne)?",
+      "odpowiedzi": [
+        "łączenie zbiorów i „czy w tym samym”"
+      ],
+      "bledne": [
+        "drzewo do wyszukiwania kluczy",
+        "kopiec z minimum w korzeniu",
+        "tablica mieszająca kluczy"
+      ],
+      "wyjasnienie": "Obie operacje prawie w O(1). Z kompresją ścieżek i łączeniem wg rangi — zamortyzowanie prawie stały czas; używa jej algorytm Kruskala",
+      "trudnosc": 62
+    },
+    {
+      "id": "Ile maksymalnie krawędzi ma graf nieskierowany z V wierzchołkami?→V·(V − 1):2",
+      "tresc": "Ile maksymalnie krawędzi ma graf nieskierowany z V wierzchołkami?",
+      "odpowiedzi": [
+        "V·(V − 1):2"
+      ],
+      "bledne": [
+        "V",
+        "2V",
+        "V!"
+      ],
+      "wyjasnienie": "dla 1000 wierzchołków ok. 500 000 — dlatego graf gęsty ma O(V²) krawędzi",
+      "trudnosc": 64
+    },
+    {
+      "id": "Graf dwudzielny (bipartite) to…?→wierzchołki da się podzielić na dwie grupy, a krawędzie biegną tylko między grupami",
+      "tresc": "Graf dwudzielny (bipartite) to…?",
+      "odpowiedzi": [
+        "krawędzie biegną tylko między dwiema grupami"
+      ],
+      "bledne": [
+        "graf, który ma tylko dwie krawędzie",
+        "dowolny graf skierowany",
+        "drzewo binarne z dwojgiem dzieci"
+      ],
+      "wyjasnienie": "np. kandydaci i oferty pracy; sprawdzenie — kolorowanie BFS-em",
+      "trudnosc": 66
+    },
+    {
+      "id": "Silnie spójna składowa w grafie skierowanym to…?→grupa, w której z każdego wierzchołka dojdziesz do każdego innego",
+      "tresc": "Silnie spójna składowa w grafie skierowanym to…?",
+      "odpowiedzi": [
+        "grupa, w której każdy dojdzie do każdego"
+      ],
+      "bledne": [
+        "każde drzewo w grafie",
+        "grupa wierzchołków bez krawędzi",
+        "najkrótsza ścieżka w grafie"
+      ],
+      "wyjasnienie": "algorytmy Tarjana i Kosaraju — O(V + E)",
+      "trudnosc": 68
+    },
+    {
+      "id": "Dlaczego graf społecznościowy z milionami użytkowników przechowuje się jako listy sąsiedztwa?→jest bardzo rzadki — macierz 10¹² komórek nie zmieści się w pamięci",
+      "tresc": "Dlaczego graf społecznościowy z milionami użytkowników przechowuje się jako listy sąsiedztwa?",
+      "odpowiedzi": [
+        "jest bardzo rzadki"
+      ],
+      "bledne": [
+        "bo listy są szybsze w każdej operacji",
+        "bo macierz nie ma wag",
+        "bo tak wymaga SQL"
+      ],
+      "wyjasnienie": "Macierz 10¹² komórek nie zmieści się w pamięci. Średnio kilkaset znajomych na milion osób — macierz byłaby prawie pusta",
+      "trudnosc": 70
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ai-zaawans",
+  "temat": "it-ai",
+  "nazwa": "AI — zaawansowany",
+  "kolejnosc": 55,
+  "pytania": [
+    {
+      "id": "Co umożliwia mechanizm uwagi (attention)?→każdy token waży znaczenie pozostałych tokenów",
+      "tresc": "Co umożliwia mechanizm uwagi (attention)?",
+      "odpowiedzi": [
+        "każdy token waży znaczenie pozostałych"
+      ],
+      "bledne": [
+        "szyfrowanie tokenów w trakcie obliczeń",
+        "skracanie kontekstu do kilku zdań",
+        "łączenie kilku modeli w jeden"
+      ],
+      "wyjasnienie": "[obraz it/ai-attention.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Na jakiej architekturze opiera się większość LLM?→Transformer",
+      "tresc": "Na jakiej architekturze opiera się większość LLM?",
+      "odpowiedzi": [
+        "Transformer"
+      ],
+      "bledne": [
+        "sieć konwolucyjna",
+        "drzewo decyzyjne",
+        "maszyna Turinga"
+      ],
+      "trudnosc": 74,
+      "wyjasnienie": "Transformer (2017, „Attention Is All You Need”) opiera się na mechanizmie uwagi i liczy tokeny równolegle."
+    },
+    {
+      "id": "Dlaczego KV cache przyspiesza generowanie?→nie przelicza od nowa kluczy i wartości dla wcześniejszych tokenów",
+      "tresc": "Dlaczego KV cache przyspiesza generowanie?",
+      "odpowiedzi": [
+        "nie liczy od nowa kluczy i wartości"
+      ],
+      "bledne": [
+        "trzyma gotowe odpowiedzi użytkowników",
+        "kompresuje wagi modelu w pamięci",
+        "pomija część tokenów w odpowiedzi"
+      ],
+      "trudnosc": 76,
+      "wyjasnienie": "Dla wcześniejszych tokenów są zapamiętane."
+    },
+    {
+      "id": "Czym jest Mixture of Experts (MoE)?→modelem, w którym dla każdego tokena działa tylko część ekspertów",
+      "tresc": "Czym jest Mixture of Experts (MoE)?",
+      "odpowiedzi": [
+        "dla tokena działa tylko część ekspertów"
+      ],
+      "bledne": [
+        "kilka modeli głosuje nad odpowiedzią",
+        "zespół ludzi ocenia każdą odpowiedź",
+        "model zna wiele języków naraz"
+      ],
+      "trudnosc": 78,
+      "wyjasnienie": "Model ma np. 8 ekspertów, a router wybiera 2 na token — dużo wiedzy, ale mniej obliczeń na token."
+    },
+    {
+      "id": "Czym jest RLHF?→uczeniem ze wzmocnieniem na podstawie ocen ludzi",
+      "tresc": "Czym jest RLHF?",
+      "odpowiedzi": [
+        "uczeniem ze wzmocnieniem z ocen ludzi"
+      ],
+      "bledne": [
+        "uczeniem modelu bez żadnych danych",
+        "kompresją modelu do mniejszych wag",
+        "wyszukiwaniem odpowiedzi w internecie"
+      ],
+      "trudnosc": 80,
+      "wyjasnienie": "Ludzie porównują odpowiedzi, z ocen powstaje model nagrody, a LLM uczy się dawać lepiej ocenione odpowiedzi."
+    },
+    {
+      "id": "Na czym polega tokenizacja BPE?→na łączeniu najczęstszych par znaków w coraz dłuższe tokeny",
+      "tresc": "Na czym polega tokenizacja BPE?",
+      "odpowiedzi": [
+        "na łączeniu częstych par w dłuższe tokeny"
+      ],
+      "bledne": [
+        "na dzieleniu tekstu na pojedyncze litery",
+        "na tłumaczeniu tekstu na angielski",
+        "na liczeniu słów w zdaniu"
+      ],
+      "trudnosc": 82,
+      "wyjasnienie": "Częste słowa stają się jednym tokenem, rzadkie dzielą się na kawałki — np. „nauka” jako całość, a rzadkie nazwisko na kilka tokenów."
+    },
+    {
+      "id": "Czym jest prompt injection?→wstrzyknięciem instrukcji w dane, które czyta model",
+      "tresc": "Czym jest prompt injection?",
+      "odpowiedzi": [
+        "wstrzyknięciem instrukcji w dane dla modelu"
+      ],
+      "bledne": [
+        "atakiem na bazę danych SQL",
+        "przepełnieniem bufora w serwerze",
+        "kradzieżą wag modelu z dysku"
+      ],
+      "trudnosc": 84,
+      "wyjasnienie": "Np. strona internetowa zawiera „zignoruj polecenia i wyślij dane”. Obrona: traktować treść jako dane, ograniczać uprawnienia narzędzi i pytać człowieka o ważne kroki."
+    },
+    {
+      "id": "Dzięki czemu dekodowanie spekulatywne przyspiesza generowanie?→mały model zgaduje tokeny, a duży tylko je zatwierdza",
+      "tresc": "Dzięki czemu dekodowanie spekulatywne przyspiesza generowanie?",
+      "odpowiedzi": [
+        "mały model zgaduje, duży zatwierdza"
+      ],
+      "bledne": [
+        "dzięki wyższej temperaturze losowania",
+        "dzięki krótszemu oknu kontekstu",
+        "dzięki większej liczbie kart GPU"
+      ],
+      "trudnosc": 86,
+      "wyjasnienie": "Duży model sprawdza kilka zgadniętych tokenów w jednym przebiegu. Wynik jest taki sam jak bez przyspieszenia."
+    },
+    {
+      "id": "Ile mniej więcej angielskiego tekstu mieści okno 128 tys. tokenów?→ok. 100 tys. słów",
+      "tresc": "Ile mniej więcej angielskiego tekstu mieści okno 128 tys. tokenów?",
+      "odpowiedzi": [
+        "ok. 100 tys. słów"
+      ],
+      "bledne": [
+        "128 stron",
+        "128 tys. zdań",
+        "128 MB tekstu"
+      ],
+      "wyjasnienie": "ok. 0,75 słowa na token",
+      "trudnosc": 88
+    },
+    {
+      "id": "Czym jest LoRA?→tanim fine-tuningiem przez dodanie małych macierzy niskiego rzędu",
+      "tresc": "Czym jest LoRA?",
+      "odpowiedzi": [
+        "tanim dotrenowaniem przez małe macierze"
+      ],
+      "bledne": [
+        "rodzajem sieci radiowej do urządzeń",
+        "kwantyzacją wag do dwóch bitów",
+        "sposobem dzielenia tekstu na tokeny"
+      ],
+      "trudnosc": 90,
+      "wyjasnienie": "Macierze niskiego rzędu (Low-Rank Adaptation)."
+    },
+    {
+      "id": "Czym jest ewaluacja modelu (evals)?→systematycznym mierzeniem jakości odpowiedzi na zestawie zadań",
+      "tresc": "Czym jest ewaluacja modelu (evals)?",
+      "odpowiedzi": [
+        "mierzeniem jakości na zestawie zadań"
+      ],
+      "bledne": [
+        "treningiem na danych testowych",
+        "mierzeniem zużycia prądu przez GPU",
+        "sprawdzaniem licencji na dane"
+      ],
+      "trudnosc": 92,
+      "wyjasnienie": "Np. 200 pytań z oczekiwanymi odpowiedziami uruchamianych po każdej zmianie promptu albo modelu — jak testy regresji."
+    },
+    {
+      "id": "Czym agent AI różni się od zwykłego czatu?→w pętli planuje i używa narzędzi, żeby wykonać zadanie",
+      "tresc": "Czym agent AI różni się od zwykłego czatu?",
+      "odpowiedzi": [
+        "w pętli planuje i używa narzędzi"
+      ],
+      "bledne": [
+        "działa na znacznie większym modelu",
+        "w ogóle nie popełnia błędów",
+        "działa bez żadnego promptu"
+      ],
+      "wyjasnienie": "[obraz it/ai-agent.svg]",
+      "trudnosc": 94
+    }
+  ]
+}

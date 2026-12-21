@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zl-optymalizacja",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność — jak zejść z O(n²) do O(n) (wzorce rozwiązań)",
+  "kolejnosc": 148,
+  "pytania": [
+    {
+      "id": "Szukasz w tablicy pary liczb o sumie 100. Jak z O(n²) zrobić O(n)?→jedno przejście z HashSet: dla x sprawdzasz, czy jest 100 − x",
+      "tresc": "Szukasz w tablicy pary liczb o sumie 100. Jak z O(n²) zrobić O(n)?",
+      "odpowiedzi": [
+        "jedno przejście z HashSet"
+      ],
+      "bledne": [
+        "posortować i sprawdzić każdą parę",
+        "dwie pętle od końca",
+        "rekurencja"
+      ],
+      "wyjasnienie": "Dla x sprawdzasz, czy jest 100 − x. Sprawdzanie w zbiorze to średnio O(1), więc całość O(n) czasu i O(n) pamięci",
+      "trudnosc": 50
+    },
+    {
+      "id": "Ta sama para o sumie 100, ale tablica posortowana i bez dodatkowej pamięci. Technika?→dwa wskaźniki od końców — O(n) czasu, O(1) pamięci",
+      "tresc": "Ta sama para o sumie 100, ale tablica posortowana i bez dodatkowej pamięci. Technika?",
+      "odpowiedzi": [
+        "dwa wskaźniki od końców — O(n) czasu, O(1) pamięci"
+      ],
+      "bledne": [
+        "wyszukiwanie binarne dla każdej pary O(n²)",
+        "haszowanie O(n) pamięci",
+        "sortowanie jeszcze raz"
+      ],
+      "wyjasnienie": "za mała suma → lewy w prawo, za duża → prawy w lewo",
+      "trudnosc": 54
+    },
+    {
+      "id": "Sumy wszystkich okien długości k w tablicy n. Jak uniknąć O(n·k)?→okno przesuwne — dodaj wchodzący, odejmij wychodzący element: O(n)",
+      "tresc": "Sumy wszystkich okien długości k w tablicy n. Jak uniknąć O(n·k)?",
+      "odpowiedzi": [
+        "okno przesuwne"
+      ],
+      "bledne": [
+        "posortować",
+        "haszować",
+        "rekurencja"
+      ],
+      "wyjasnienie": "Dodaj wchodzący, odejmij wychodzący element: O(n). Liczysz sumę pierwszego okna raz, potem tylko poprawki",
+      "trudnosc": 56
+    },
+    {
+      "id": "Wiele zapytań „suma elementów od i do j” na stałej tablicy. Co przygotować?→sumy prefiksowe — potem każde zapytanie O(1)",
+      "tresc": "Wiele zapytań „suma elementów od i do j” na stałej tablicy. Co przygotować?",
+      "odpowiedzi": [
+        "sumy prefiksowe"
+      ],
+      "bledne": [
+        "sortowanie",
+        "HashMap pozycji",
+        "drzewo BST"
+      ],
+      "wyjasnienie": "Potem każde zapytanie O(1). Przygotowanie O(n), zapytanie: pref[j+1] − pref[i]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Zliczanie wystąpień słów w tekście n słów — najlepsza struktura?→HashMap słowo → licznik: O(n)",
+      "tresc": "Zliczanie wystąpień słów w tekście n słów — najlepsza struktura?",
+      "odpowiedzi": [
+        "HashMap słowo → licznik: O(n)"
+      ],
+      "bledne": [
+        "lista par i szukanie O(n²)",
+        "TreeMap O(1)",
+        "tablica posortowana O(1)"
+      ],
+      "wyjasnienie": "merge(słowo, 1, Integer::sum)",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego „posortuj najpierw” często pomaga?→po sortowaniu O(n log n) wiele problemów robi się O(n) albo O(log n)",
+      "tresc": "Dlaczego „posortuj najpierw” często pomaga?",
+      "odpowiedzi": [
+        "po sortowaniu wiele problemów jest O(n)"
+      ],
+      "bledne": [
+        "bo sortowanie ma koszt O(1)",
+        "bo znikają z danych duplikaty",
+        "bo zawsze trzeba posortować"
+      ],
+      "wyjasnienie": "Albo O(log n). Samo sortowanie kosztuje O(n log n). Duplikaty, pary, najbliższe wartości, scalanie przedziałów",
+      "trudnosc": 62
+    },
+    {
+      "id": "Memoizacja przy fib(n): co zmienia i jakim kosztem?→z O(2ⁿ) robi O(n) czasu kosztem O(n) pamięci",
+      "tresc": "Memoizacja przy fib(n): co zmienia i jakim kosztem?",
+      "odpowiedzi": [
+        "O(2ⁿ) → O(n) czasu za O(n) pamięci"
+      ],
+      "bledne": [
+        "z O(n) robi O(1) czasu",
+        "nic nie zmienia w czasie",
+        "zmniejsza zużycie pamięci"
+      ],
+      "wyjasnienie": "każdą wartość liczymy raz i zapamiętujemy; wersja iteracyjna z dwiema zmiennymi — O(1) pamięci",
+      "trudnosc": 64
+    },
+    {
+      "id": "N+1 zapytań do bazy w pętli po n encjach — jaka to złożoność „sieciowa” i jak ją zbić?→n+1 rund do bazy — złączenie albo jedno zapytanie z IN daje 1–2 rundy",
+      "tresc": "N+1 zapytań do bazy w pętli po n encjach — jaka to złożoność „sieciowa” i jak ją zbić?",
+      "odpowiedzi": [
+        "n+1 rund do bazy"
+      ],
+      "bledne": [
+        "O(1) i nic nie trzeba",
+        "O(log n) indeksem",
+        "O(n²) i cache"
+      ],
+      "wyjasnienie": "Złączenie albo jedno zapytanie z IN daje 1–2 rundy. Jedna runda w sieci kosztuje ms — 1000 rund to sekunda, nawet gdy każde zapytanie jest O(1)",
+      "trudnosc": 66
+    },
+    {
+      "id": "Najczęstszy błąd złożoności w kodzie biznesowym Javy?→list.contains albo stream().filter w pętli po innej liście — ukryte O(n²)",
+      "tresc": "Najczęstszy błąd złożoności w kodzie biznesowym Javy?",
+      "odpowiedzi": [
+        "contains w pętli — ukryte O(n²)"
+      ],
+      "bledne": [
+        "używanie HashMap",
+        "zwykła rekurencja",
+        "używanie StringBuilder"
+      ],
+      "wyjasnienie": "Np. list.contains albo stream().filter w pętli po innej liście. Zamień listę na Set albo Map z kluczem raz, przed pętlą",
+      "trudnosc": 68
+    },
+    {
+      "id": "Wyszukiwanie najbliższej wartości w posortowanej liście przy częstych wstawieniach. Struktura?→TreeSet — floor i ceiling w O(log n), wstawienie O(log n)",
+      "tresc": "Wyszukiwanie najbliższej wartości w posortowanej liście przy częstych wstawieniach. Struktura?",
+      "odpowiedzi": [
+        "TreeSet — floor i ceiling w O(log n), wstawienie O(log n)"
+      ],
+      "bledne": [
+        "ArrayList z sort po każdym wstawieniu",
+        "HashSet",
+        "LinkedList"
+      ],
+      "wyjasnienie": "sortowanie po każdym wstawieniu to O(n log n) na wstawienie",
+      "trudnosc": 70
+    },
+    {
+      "id": "Top 10 z 10 milionów wyników. Jak bez sortowania wszystkiego?→kopiec min o rozmiarze 10 — O(n log 10), czyli praktycznie O(n)",
+      "tresc": "Top 10 z 10 milionów wyników. Jak bez sortowania wszystkiego?",
+      "odpowiedzi": [
+        "kopiec min o rozmiarze 10"
+      ],
+      "bledne": [
+        "pełne sortowanie O(n log n) jest jedyne",
+        "HashMap",
+        "wyszukiwanie binarne"
+      ],
+      "wyjasnienie": "O(n log 10), czyli praktycznie O(n). PriorityQueue o rozmiarze k: dodaj, a gdy za duży — zdejmij najmniejszy",
+      "trudnosc": 72
+    },
+    {
+      "id": "Kiedy NIE warto optymalizować złożoności?→gdy n jest małe i ograniczone, a prostszy kod jest czytelniejszy",
+      "tresc": "Kiedy NIE warto optymalizować złożoności?",
+      "odpowiedzi": [
+        "gdy n jest małe, a prosty kod czytelniejszy"
+      ],
+      "bledne": [
+        "nigdy — zawsze trzeba optymalizować",
+        "gdy kod jest napisany w Javie",
+        "gdy algorytm ma już złożoność O(1)"
+      ],
+      "wyjasnienie": "najpierw mierz (profiler), potem optymalizuj — 20 elementów w konfiguracji to nie problem O(n²)",
+      "trudnosc": 74
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zl-senior",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność — senior: pamięć, cache, współbieżność, systemy",
+  "kolejnosc": 149,
+  "pytania": [
+    {
+      "id": "Dlaczego przejście po int[] jest wiele razy szybsze niż po LinkedList<Integer>, choć oba to O(n)?→tablica leży w pamięci po kolei — procesor czyta ją z cache, a lista skacze po stercie",
+      "tresc": "Dlaczego przejście po int[] jest wiele razy szybsze niż po LinkedList<Integer>, choć oba to O(n)?",
+      "odpowiedzi": [
+        "tablica leży w pamięci po kolei"
+      ],
+      "bledne": [
+        "bo LinkedList ma gorszą złożoność",
+        "bo tablice są w rejestrach",
+        "bo Integer jest wolniejszy tylko przy sortowaniu"
+      ],
+      "wyjasnienie": "Procesor czyta ją z cache, a lista skacze po stercie. Chybienie w cache kosztuje ok. 100 ns, trafienie ok. 1 ns — ta sama klasa O, inny czas o rząd wielkości",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co zmienia boxing (Integer zamiast int) w złożoności i czasie?→klasa O ta sama, ale więcej pamięci, wskaźników i pracy GC — wyraźnie wolniej",
+      "tresc": "Co zmienia boxing (Integer zamiast int) w złożoności i czasie?",
+      "odpowiedzi": [
+        "O to samo, ale więcej pamięci i GC"
+      ],
+      "bledne": [
+        "zmienia O(n) na O(n²)",
+        "niczego nie zmienia",
+        "przyspiesza obliczenia"
+      ],
+      "wyjasnienie": "Integer to obiekt ze wskaźnikiem — wyraźnie wolniej. Integer ma ok. 16 bajtów + wskaźnik, int — 4 bajty",
+      "trudnosc": 72
+    },
+    {
+      "id": "Algorytm równoległy na 8 rdzeniach dla zadania O(n). Najlepszy możliwy zysk?→ok. 8× szybciej, ale nadal O(n) — prawo Amdahla ogranicza zysk częścią sekwencyjną",
+      "tresc": "Algorytm równoległy na 8 rdzeniach dla zadania O(n). Najlepszy możliwy zysk?",
+      "odpowiedzi": [
+        "do 8×, ale nadal O(n)"
+      ],
+      "bledne": [
+        "O(log n)",
+        "O(1)",
+        "64× szybciej"
+      ],
+      "wyjasnienie": "Prawo Amdahla: zysk ogranicza część sekwencyjna. Jeśli 10% pracy jest sekwencyjne, maksymalnie 10× szybciej przy dowolnej liczbie rdzeni",
+      "trudnosc": 74
+    },
+    {
+      "id": "Dlaczego parallelStream na małej liście bywa wolniejszy?→narzut podziału, wątków i łączenia jest większy niż zysk",
+      "tresc": "Dlaczego parallelStream na małej liście bywa wolniejszy?",
+      "odpowiedzi": [
+        "narzut wątków jest większy niż zysk"
+      ],
+      "bledne": [
+        "bo jest O(n²)",
+        "bo używa jednego rdzenia",
+        "bo psuje wyniki"
+      ],
+      "wyjasnienie": "Podział, wątki i łączenie wyników kosztują. Opłaca się dla dużego n i kosztownej pracy na element",
+      "trudnosc": 76
+    },
+    {
+      "id": "B-drzewo w bazie danych ma wysokość 3–4 dla milionów wierszy. Dlaczego nie drzewo binarne?→węzeł B-drzewa ma setki kluczy (strona dysku) — mniej poziomów, mniej odczytów",
+      "tresc": "B-drzewo w bazie danych ma wysokość 3–4 dla milionów wierszy. Dlaczego nie drzewo binarne?",
+      "odpowiedzi": [
+        "węzeł B-drzewa ma setki kluczy (strona dysku)"
+      ],
+      "bledne": [
+        "bo binarne jest O(n)",
+        "bo B-drzewo jest O(1)",
+        "bo bazy nie umieją rekurencji"
+      ],
+      "wyjasnienie": "Mniej poziomów, mniej odczytów. Log₁₀₀ 10⁶ = 3, log₂ 10⁶ = 20 — każdy poziom to potencjalny odczyt z dysku",
+      "trudnosc": 78
+    },
+    {
+      "id": "Złożoność algorytmu w systemie rozproszonym często liczy się w…?→liczbie rund sieciowych i przesłanych bajtów",
+      "tresc": "Złożoność algorytmu w systemie rozproszonym często liczy się w…?",
+      "odpowiedzi": [
+        "rundach sieciowych i bajtach"
+      ],
+      "bledne": [
+        "liczbie pętli for",
+        "linijkach kodu",
+        "liczbie klas"
+      ],
+      "wyjasnienie": "jedna runda w sieci to ms — 10⁶ operacji w pamięci",
+      "trudnosc": 75
+    },
+    {
+      "id": "Consistent hashing: ile kluczy trzeba przenieść po dodaniu serwera (n kluczy, k serwerów)?→ok. n:k — tylko część",
+      "tresc": "Consistent hashing: ile kluczy trzeba przenieść po dodaniu serwera (n kluczy, k serwerów)?",
+      "odpowiedzi": [
+        "ok. n:k — tylko część"
+      ],
+      "bledne": [
+        "wszystkie n",
+        "zero",
+        "n²"
+      ],
+      "wyjasnienie": "zwykłe hash mod k przenosi prawie wszystko",
+      "trudnosc": 80
+    },
+    {
+      "id": "Bloom filter odpowiada „na pewno nie ma” albo „może jest”. Jaka złożoność sprawdzenia?→O(k) — k funkcji haszujących, niezależnie od n",
+      "tresc": "Bloom filter odpowiada „na pewno nie ma” albo „może jest”. Jaka złożoność sprawdzenia?",
+      "odpowiedzi": [
+        "O(k)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "K funkcji haszujących, niezależnie od n. Mało pamięci kosztem fałszywie pozytywnych odpowiedzi — stosowany przed kosztownym odczytem z dysku",
+      "trudnosc": 82
+    },
+    {
+      "id": "Dlaczego regex z zagnieżdżonymi kwantyfikatorami (np. (a+)+$) może zabić serwer?→backtracking daje czas wykładniczy dla złośliwego wejścia (ReDoS)",
+      "tresc": "Dlaczego regex z zagnieżdżonymi kwantyfikatorami (np. (a+)+$) może zabić serwer?",
+      "odpowiedzi": [
+        "backtracking daje czas wykładniczy"
+      ],
+      "bledne": [
+        "regexy są zawsze O(n)",
+        "Java kompiluje je do O(1)",
+        "zajmują bardzo dużo pamięci"
+      ],
+      "wyjasnienie": "Dla złośliwego wejścia — atak ReDoS. Wejście z 30 znakami „a” i „!” na końcu wystarczy na sekundy albo minuty",
+      "trudnosc": 84
+    },
+    {
+      "id": "Zapytanie z paginacją OFFSET 1000000 LIMIT 20 — co z wydajnością?→baza i tak przechodzi milion wierszy — O(offset + limit) — lepiej paginacja kluczem (WHERE id > ostatni)",
+      "tresc": "Zapytanie z paginacją OFFSET 1000000 LIMIT 20 — co z wydajnością?",
+      "odpowiedzi": [
+        "baza i tak przechodzi milion wierszy"
+      ],
+      "bledne": [
+        "O(1) zawsze",
+        "O(log n) dzięki LIMIT",
+        "szybkie bo zwraca 20 wierszy"
+      ],
+      "wyjasnienie": "O(offset + limit) — lepiej paginacja kluczem (WHERE id > ostatni). Keyset pagination używa indeksu: O(log n + limit)",
+      "trudnosc": 78
+    },
+    {
+      "id": "Złożoność czasowa a koszt chmury: algorytm O(n²) na danych rosnących 10× rocznie. Co się stanie z kosztem CPU?→rośnie ok. 100× rocznie",
+      "tresc": "Złożoność czasowa a koszt chmury: algorytm O(n²) na danych rosnących 10× rocznie. Co się stanie z kosztem CPU?",
+      "odpowiedzi": [
+        "rośnie ok. 100× rocznie"
+      ],
+      "bledne": [
+        "rośnie 10×",
+        "nie zmieni się",
+        "maleje dzięki skali"
+      ],
+      "wyjasnienie": "dlatego klasy złożoności to też decyzje budżetowe",
+      "trudnosc": 85
+    },
+    {
+      "id": "Jak udowodnić na rozmowie, że algorytm jest O(n log n)?→rozpisać pracę na poziom (O(n)) i liczbę poziomów (log n) albo użyć twierdzenia o rekurencji uniwersalnej",
+      "tresc": "Jak udowodnić na rozmowie, że algorytm jest O(n log n)?",
+      "odpowiedzi": [
+        "praca na poziom razy liczba poziomów"
+      ],
+      "bledne": [
+        "uruchomić raz na dużych danych",
+        "policzyć linijki kodu",
+        "wystarczy powiedzieć, że jest rekurencja"
+      ],
+      "wyjasnienie": "O(n) na poziom, log n poziomów — albo twierdzenie o rekurencji uniwersalnej. T(n) = 2T(n:2) + O(n) → O(n log n) (master theorem)",
+      "trudnosc": 88
+    }
+  ]
+}

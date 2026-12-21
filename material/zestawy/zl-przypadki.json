@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zl-przypadki",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność — pesymistyczna, średnia, zamortyzowana",
+  "kolejnosc": 145,
+  "pytania": [
+    {
+      "id": "Czym jest złożoność pesymistyczna (najgorszy przypadek)?→górna granica pracy dla najgorszych możliwych danych tego rozmiaru",
+      "tresc": "Czym jest złożoność pesymistyczna (najgorszy przypadek)?",
+      "odpowiedzi": [
+        "górna granica dla najgorszych danych"
+      ],
+      "bledne": [
+        "średnia z wielu uruchomień",
+        "czas na najwolniejszym komputerze",
+        "najkrótszy możliwy czas"
+      ],
+      "wyjasnienie": "Dla danych tego samego rozmiaru. Np. szukanie w liście: element na samym końcu albo go nie ma → n porównań",
+      "trudnosc": 40
+    },
+    {
+      "id": "Jaka jest średnia liczba porównań przy szukaniu elementu, który na pewno jest w liście n?→ok. n:2 — to nadal O(n)",
+      "tresc": "Jaka jest średnia liczba porównań przy szukaniu elementu, który na pewno jest w liście n?",
+      "odpowiedzi": [
+        "ok. n:2 — to nadal O(n)"
+      ],
+      "bledne": [
+        "log n",
+        "1",
+        "n²"
+      ],
+      "wyjasnienie": "średnio w połowie listy; połowa n to wciąż liniowo",
+      "trudnosc": 42
+    },
+    {
+      "id": "Dlaczego dodanie na koniec ArrayList jest „zamortyzowane O(1)”, choć czasem kopiuje całą tablicę?→kopiowanie zdarza się rzadko (tablica rośnie o połowę), więc rozłożone na wszystkie dodania daje stały koszt",
+      "tresc": "Dlaczego dodanie na koniec ArrayList jest „zamortyzowane O(1)”, choć czasem kopiuje całą tablicę?",
+      "odpowiedzi": [
+        "rzadkie kopiowanie rozłożone na wszystkie dodania"
+      ],
+      "bledne": [
+        "kopiowanie tablicy jest darmowe",
+        "Java kopiuje tablicę w tle",
+        "ArrayList to lista wiązana"
+      ],
+      "wyjasnienie": "Tablica rośnie o połowę, więc kopiowań jest mało. Przy wzroście ×1,5 łączna liczba kopiowań dla n dodań to ok. 3n — średnio stała praca na dodanie",
+      "trudnosc": 55
+    },
+    {
+      "id": "Jaka jest złożoność pesymistyczna get w HashMap w Javie 8+, gdy wiele kluczy trafi do jednego kubełka?→O(log n) — kubełek zamienia się w drzewo czerwono-czarne",
+      "tresc": "Jaka jest złożoność pesymistyczna get w HashMap w Javie 8+, gdy wiele kluczy trafi do jednego kubełka?",
+      "odpowiedzi": [
+        "O(log n)"
+      ],
+      "bledne": [
+        "O(1) zawsze",
+        "O(n²)",
+        "O(n) nawet w Javie 21"
+      ],
+      "wyjasnienie": "Kubełek zamienia się w drzewo czerwono-czarne. Od 8 elementów w kubełku (TREEIFY_THRESHOLD) lista staje się drzewem — ochrona przed złośliwymi kluczami",
+      "trudnosc": 58
+    },
+    {
+      "id": "Quicksort: średnio O(n log n), a pesymistycznie?→O(n²) — gdy pivot ciągle dzieli dane bardzo nierówno",
+      "tresc": "Quicksort: średnio O(n log n), a pesymistycznie?",
+      "odpowiedzi": [
+        "O(n²)"
+      ],
+      "bledne": [
+        "O(n log n)",
+        "O(n)",
+        "O(2ⁿ)"
+      ],
+      "wyjasnienie": "Gdy pivot ciągle dzieli dane bardzo nierówno. Np. zawsze pierwszy element jako pivot na już posortowanych danych; ratunek: losowy pivot albo mediana z trzech",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego O(1) nie zawsze jest szybsze od O(n) w praktyce?→O ukrywa stałe — O(1) z kosztem 1 ms bywa wolniejsze od O(n) przy małym n",
+      "tresc": "Dlaczego O(1) nie zawsze jest szybsze od O(n) w praktyce?",
+      "odpowiedzi": [
+        "O ukrywa stałe"
+      ],
+      "bledne": [
+        "bo O(1) jest wolniejsze z definicji",
+        "bo O(n) używa cache",
+        "bo O(1) wymaga rekurencji"
+      ],
+      "wyjasnienie": "O(1) z kosztem 1 ms bywa wolniejsze od O(n) przy małym n. HashMap dla 5 elementów bywa wolniejsza niż przejrzenie 5-elementowej tablicy — liczy hash, skacze po pamięci",
+      "trudnosc": 52
+    },
+    {
+      "id": "Co to amortyzacja w praktyce na przykładzie StringBuilder.append?→rzadkie powiększenie bufora rozłożone na wiele tanich dopisań",
+      "tresc": "Co to amortyzacja w praktyce na przykładzie StringBuilder.append?",
+      "odpowiedzi": [
+        "rzadkie powiększenie rozłożone na wiele dopisań"
+      ],
+      "bledne": [
+        "każde append kopiuje cały tekst",
+        "append zawsze ma koszt O(n)",
+        "StringBuilder nie ma bufora"
+      ],
+      "wyjasnienie": "łączenie w pętli przez + tworzyło nowe obiekty — dla n dopisań O(n²); StringBuilder — O(n)",
+      "trudnosc": 65
+    },
+    {
+      "id": "Kiedy złożoność średnia wprowadza w błąd?→gdy dane mogą być złośliwe albo nietypowe (np. ataki na tablice mieszające)",
+      "tresc": "Kiedy złożoność średnia wprowadza w błąd?",
+      "odpowiedzi": [
+        "gdy dane mogą być złośliwe"
+      ],
+      "bledne": [
+        "nigdy nie wprowadza w błąd",
+        "zawsze przy małym n",
+        "tylko w języku Python"
+      ],
+      "wyjasnienie": "Np. ataki na tablice mieszające. Atak HashDoS: klucze o tym samym hashu zamieniają O(1) w O(n) na każde wstawienie",
+      "trudnosc": 62
+    },
+    {
+      "id": "Co oznacza Ω (omega) i Θ (theta)?→Ω — dolna granica, Θ — dokładne tempo (górna i dolna naraz)",
+      "tresc": "Co oznacza Ω (omega) i Θ (theta)?",
+      "odpowiedzi": [
+        "Ω — dolna granica, Θ — dokładne tempo"
+      ],
+      "bledne": [
+        "Ω — średnia, Θ — najgorszy przypadek",
+        "Ω — czas, Θ — zużycie pamięci",
+        "to po prostu inne nazwy dla O"
+      ],
+      "wyjasnienie": "Θ to górna i dolna granica naraz. W rozmowach O używa się luźno jako „dokładnie tyle”, formalnie to tylko górna granica",
+      "trudnosc": 68
+    },
+    {
+      "id": "Wyszukiwanie binarne: najlepszy przypadek?→O(1) — szukany element jest od razu w środku",
+      "tresc": "Wyszukiwanie binarne: najlepszy przypadek?",
+      "odpowiedzi": [
+        "O(1)"
+      ],
+      "bledne": [
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "wyjasnienie": "Szukany element jest od razu w środku. Najlepszy przypadek rzadko ma znaczenie — liczy się zwykle najgorszy i średni",
+      "trudnosc": 56
+    },
+    {
+      "id": "Ile operacji wykonuje n dodań do ArrayList z początkową pojemnością n (new ArrayList(n))?→O(n) — bez żadnego powiększania i kopiowania",
+      "tresc": "Ile operacji wykonuje n dodań do ArrayList z początkową pojemnością n (new ArrayList(n))?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(n log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "wyjasnienie": "Bez żadnego powiększania i kopiowania. Znając rozmiar z góry, oszczędzasz kopiowania i śmieci dla GC",
+      "trudnosc": 70
+    },
+    {
+      "id": "Dlaczego O(log n) dla drzewa BST jest tylko „gdy zrównoważone”?→niezrównoważone drzewo może się zdegenerować do listy — wtedy O(n)",
+      "tresc": "Dlaczego O(log n) dla drzewa BST jest tylko „gdy zrównoważone”?",
+      "odpowiedzi": [
+        "niezrównoważone drzewo może się zdegenerować do listy"
+      ],
+      "bledne": [
+        "log n jest zawsze",
+        "BST nie ma przypadku pesymistycznego",
+        "bo drzewo ma n poziomów zawsze"
+      ],
+      "wyjasnienie": "Wtedy O(n). Wstawianie posortowanych danych do zwykłego BST robi z niego „listę”; drzewa czerwono-czarne i AVL pilnują wysokości ok. log n",
+      "trudnosc": 66
+    }
+  ]
+}

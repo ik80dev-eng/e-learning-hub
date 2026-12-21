@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ai-podstawy",
+  "temat": "it-ai",
+  "nazwa": "AI — podstawy",
+  "kolejnosc": 53,
+  "pytania": [
+    {
+      "id": "Co oznacza skrót LLM?→duży model językowy",
+      "tresc": "Co oznacza skrót LLM?",
+      "odpowiedzi": [
+        "duży model językowy"
+      ],
+      "bledne": [
+        "system bazodanowy",
+        "język programowania",
+        "protokół sieciowy"
+      ],
+      "trudnosc": 15,
+      "wyjasnienie": "LLM (Large Language Model) to sieć uczona na ogromnej ilości tekstu, żeby przewidywać kolejne słowa (tokeny). Przykłady: Claude, GPT, Llama."
+    },
+    {
+      "id": "Co model językowy przewiduje w każdym kroku?→następny token",
+      "tresc": "Co model językowy przewiduje w każdym kroku?",
+      "odpowiedzi": [
+        "następny token"
+      ],
+      "bledne": [
+        "całą odpowiedź naraz",
+        "intencję użytkownika",
+        "następne zdanie"
+      ],
+      "wyjasnienie": "[obraz it/ai-nastepny-token.svg]",
+      "trudnosc": 17
+    },
+    {
+      "id": "Czym jest token w modelu językowym?→kawałkiem tekstu (np. fragmentem słowa)",
+      "tresc": "Czym jest token w modelu językowym?",
+      "odpowiedzi": [
+        "kawałkiem tekstu, np. fragmentem słowa"
+      ],
+      "bledne": [
+        "jednym pełnym zdaniem",
+        "zawsze jedną literą",
+        "hasłem dostępu do API"
+      ],
+      "wyjasnienie": "po angielsku średnio ok. 4 znaki na token",
+      "trudnosc": 19
+    },
+    {
+      "id": "Czym jest okno kontekstu?→liczbą tokenów, które model widzi naraz",
+      "tresc": "Czym jest okno kontekstu?",
+      "odpowiedzi": [
+        "liczbą tokenów, które model widzi naraz"
+      ],
+      "bledne": [
+        "czasem trwania rozmowy",
+        "liczbą użytkowników",
+        "rozmiarem pliku modelu"
+      ],
+      "trudnosc": 21,
+      "wyjasnienie": "Np. okno 200 tys. tokenów to kilkaset stron tekstu. Czego nie ma w oknie, tego model w danej chwili nie „widzi”."
+    },
+    {
+      "id": "Czym jest halucynacja modelu?→pewnie brzmiącą nieprawdziwą odpowiedzią",
+      "tresc": "Czym jest halucynacja modelu?",
+      "odpowiedzi": [
+        "pewną odpowiedzią, która jest nieprawdziwa"
+      ],
+      "bledne": [
+        "błędem serwera w trakcie odpowiedzi",
+        "zbyt długą odpowiedzią modelu",
+        "odmową odpowiedzi na pytanie"
+      ],
+      "trudnosc": 23,
+      "wyjasnienie": "Model przewiduje prawdopodobny tekst, a nie sprawdza faktów — dlatego bywa pewny siebie i w błędzie. Pomaga podanie źródeł (RAG) i sprawdzanie."
+    },
+    {
+      "id": "Czym jest prompt?→poleceniem albo tekstem wejściowym dla modelu",
+      "tresc": "Czym jest prompt?",
+      "odpowiedzi": [
+        "tekstem wejściowym dla modelu"
+      ],
+      "bledne": [
+        "odpowiedzią wygenerowaną przez model",
+        "jedną z wag sieci neuronowej",
+        "plikiem konfiguracyjnym serwera"
+      ],
+      "trudnosc": 25,
+      "wyjasnienie": "Polecenie, pytanie albo dane do przetworzenia."
+    },
+    {
+      "id": "Na co wpływa temperatura przy generowaniu?→na losowość odpowiedzi",
+      "tresc": "Na co wpływa temperatura przy generowaniu?",
+      "odpowiedzi": [
+        "na losowość odpowiedzi"
+      ],
+      "bledne": [
+        "na szybkość działania",
+        "na długość kontekstu",
+        "na zużycie prądu"
+      ],
+      "wyjasnienie": "0 — zawsze najbardziej prawdopodobne, wyżej — bardziej twórczo [obraz it/ai-nastepny-token.svg]",
+      "trudnosc": 27
+    },
+    {
+      "id": "Czym jest inferencja?→używaniem wytrenowanego modelu do odpowiedzi",
+      "tresc": "Czym jest inferencja?",
+      "odpowiedzi": [
+        "używaniem wytrenowanego modelu do odpowiedzi"
+      ],
+      "bledne": [
+        "uczeniem modelu na danych",
+        "zbieraniem danych",
+        "testowaniem sprzętu"
+      ],
+      "trudnosc": 29,
+      "wyjasnienie": "Trening ustala wagi raz (drogo), a inferencja to każde późniejsze pytanie — liczenie odpowiedzi z gotowymi wagami."
+    },
+    {
+      "id": "Czym są parametry (wagi) modelu?→liczbami wyuczonymi podczas treningu",
+      "tresc": "Czym są parametry (wagi) modelu?",
+      "odpowiedzi": [
+        "liczbami wyuczonymi podczas treningu"
+      ],
+      "bledne": [
+        "ustawieniami użytkownika",
+        "danymi treningowymi",
+        "liczbą serwerów"
+      ],
+      "trudnosc": 31,
+      "wyjasnienie": "Np. model 7B ma ok. 7 miliardów takich liczb. Nie przechowuje danych treningowych wprost — tylko to, czego się z nich nauczył."
+    },
+    {
+      "id": "Czym jest model lokalny?→modelem uruchamianym na własnym komputerze",
+      "tresc": "Czym jest model lokalny?",
+      "odpowiedzi": [
+        "modelem uruchamianym na własnym komputerze"
+      ],
+      "bledne": [
+        "modelem tylko po polsku",
+        "modelem bez wag",
+        "modelem w chmurze producenta"
+      ],
+      "trudnosc": 33,
+      "wyjasnienie": "Dane nie wychodzą z komputera, ale potrzebna jest mocna karta graficzna albo dużo RAM — np. przez Ollamę albo LM Studio."
+    },
+    {
+      "id": "Na jakim sprzęcie najczęściej liczy się sieci neuronowe?→na GPU",
+      "tresc": "Na jakim sprzęcie najczęściej liczy się sieci neuronowe?",
+      "odpowiedzi": [
+        "na GPU"
+      ],
+      "bledne": [
+        "na dysku SSD",
+        "na karcie sieciowej",
+        "na zasilaczu"
+      ],
+      "trudnosc": 35,
+      "wyjasnienie": "GPU wykonuje tysiące mnożeń macierzy równolegle, a sieć to głównie mnożenie macierzy."
+    },
+    {
+      "id": "Czym jest model multimodalny?→modelem przyjmującym różne rodzaje danych (np. tekst i obraz)",
+      "tresc": "Czym jest model multimodalny?",
+      "odpowiedzi": [
+        "modelem przyjmującym różne rodzaje danych (np. tekst i obraz)"
+      ],
+      "bledne": [
+        "modelem działającym na wielu komputerach",
+        "modelem mówiącym wieloma językami",
+        "modelem w wielu wersjach"
+      ],
+      "trudnosc": 37,
+      "wyjasnienie": "Np. wrzucasz zdjęcie wykresu i pytasz, co pokazuje."
+    }
+  ]
+}

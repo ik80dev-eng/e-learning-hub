@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "sd-drzewa",
+  "temat": "it-struktury",
+  "nazwa": "Struktury danych — drzewa: BST, zrównoważone, kopce",
+  "kolejnosc": 152,
+  "pytania": [
+    {
+      "id": "Czym jest drzewo BST (binarne drzewo poszukiwań)?→każdy węzeł ma po lewej mniejsze klucze, po prawej większe",
+      "tresc": "Czym jest drzewo BST (binarne drzewo poszukiwań)?",
+      "odpowiedzi": [
+        "lewe poddrzewo mniejsze, prawe większe"
+      ],
+      "bledne": [
+        "każdy węzeł ma dwoje dzieci",
+        "korzeń jest zawsze najmniejszy",
+        "same liście są posortowane"
+      ],
+      "wyjasnienie": "szukanie schodzi w lewo albo w prawo — tyle kroków, ile wysokość drzewa [obraz sha256:9a8f931aa4ad4bc57fb1ef380695d9b1a2720a461073da7844b24632f2c6ec2f.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "Jaka jest wysokość zrównoważonego drzewa binarnego z n węzłami?→ok. log₂ n",
+      "tresc": "Jaka jest wysokość zrównoważonego drzewa binarnego z n węzłami?",
+      "odpowiedzi": [
+        "ok. log₂ n"
+      ],
+      "bledne": [
+        "n",
+        "n:2",
+        "pierwiastek z n"
+      ],
+      "wyjasnienie": "milion kluczy → ok. 20 poziomów, więc szukanie ok. 20 porównań",
+      "trudnosc": 44
+    },
+    {
+      "id": "Co się dzieje, gdy do zwykłego BST wstawisz liczby 1, 2, 3, …, n po kolei?→drzewo staje się „listą” w prawo — operacje O(n)",
+      "tresc": "Co się dzieje, gdy do zwykłego BST wstawisz liczby 1, 2, 3, …, n po kolei?",
+      "odpowiedzi": [
+        "drzewo staje się „listą” w prawo"
+      ],
+      "bledne": [
+        "drzewo samo się równoważy",
+        "powstaje kopiec",
+        "wysokość log n"
+      ],
+      "wyjasnienie": "Operacje O(n). Dlatego TreeMap używa drzewa czerwono-czarnego, które się równoważy rotacjami",
+      "trudnosc": 46
+    },
+    {
+      "id": "Czym jest drzewo czerwono-czarne?→samorównoważące BST — gwarantuje wysokość O(log n) dzięki kolorom i rotacjom",
+      "tresc": "Czym jest drzewo czerwono-czarne?",
+      "odpowiedzi": [
+        "samorównoważące BST"
+      ],
+      "bledne": [
+        "kopiec z kolorami",
+        "graf z cyklami",
+        "drzewo bez kluczy"
+      ],
+      "wyjasnienie": "Gwarantuje wysokość O(log n) dzięki kolorom i rotacjom. Używają go TreeMap, TreeSet i kubełki HashMap po zamianie w drzewo",
+      "trudnosc": 50
+    },
+    {
+      "id": "Przejście drzewa BST w porządku in-order (lewe, węzeł, prawe) daje…?→klucze posortowane rosnąco",
+      "tresc": "Przejście drzewa BST w porządku in-order (lewe, węzeł, prawe) daje…?",
+      "odpowiedzi": [
+        "klucze posortowane rosnąco"
+      ],
+      "bledne": [
+        "klucze od korzenia",
+        "odwrotną kolejność",
+        "losową kolejność"
+      ],
+      "wyjasnienie": "dlatego TreeMap iteruje w kolejności kluczy",
+      "trudnosc": 48
+    },
+    {
+      "id": "Czym jest kopiec (heap) binarny min?→drzewo, w którym rodzic jest nie większy niż dzieci — minimum zawsze w korzeniu",
+      "tresc": "Czym jest kopiec (heap) binarny min?",
+      "odpowiedzi": [
+        "rodzic nie większy niż dzieci"
+      ],
+      "bledne": [
+        "posortowana rosnąco tablica",
+        "BST z minimum na samym dole",
+        "zwykła lista z priorytetami"
+      ],
+      "wyjasnienie": "Minimum jest zawsze w korzeniu. Zapisany w tablicy: dzieci i to 2i+1 i 2i+2 — bez wskaźników [obraz sha256:9a8f931aa4ad4bc57fb1ef380695d9b1a2720a461073da7844b24632f2c6ec2f.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "Złożoność wstawienia i zdjęcia minimum z kopca?→O(log n) obie",
+      "tresc": "Złożoność wstawienia i zdjęcia minimum z kopca?",
+      "odpowiedzi": [
+        "O(log n) obie"
+      ],
+      "bledne": [
+        "O(1) i O(n)",
+        "O(n) obie",
+        "O(n log n) obie"
+      ],
+      "wyjasnienie": "element wędruje w górę albo w dół o wysokość kopca — log n",
+      "trudnosc": 55
+    },
+    {
+      "id": "Ile kosztuje zbudowanie kopca z n elementów naraz (heapify)?→O(n) — mniej niż n wstawień po O(log n)",
+      "tresc": "Ile kosztuje zbudowanie kopca z n elementów naraz (heapify)?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(n log n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "Mniej niż n wstawień po O(log n). Większość węzłów jest nisko i przesiewa się o mało poziomów — suma daje O(n)",
+      "trudnosc": 58
+    },
+    {
+      "id": "Czym jest trie (drzewo przedrostkowe)?→drzewo, w którym każda krawędź to litera — słowa o wspólnym początku dzielą ścieżkę",
+      "tresc": "Czym jest trie (drzewo przedrostkowe)?",
+      "odpowiedzi": [
+        "drzewo, w którym krawędź to litera"
+      ],
+      "bledne": [
+        "drzewo binarne z liczbami",
+        "kopiec przechowujący słowa",
+        "tablica mieszająca słów"
+      ],
+      "wyjasnienie": "Słowa o wspólnym początku dzielą ścieżkę. Podpowiedzi w wyszukiwarce: znajdź wszystkie słowa na „prog” w O(długość przedrostka)",
+      "trudnosc": 60
+    },
+    {
+      "id": "B-drzewo różni się od BST tym, że…?→węzeł ma wiele kluczy i wielu potomków — drzewo jest niskie i szerokie",
+      "tresc": "B-drzewo różni się od BST tym, że…?",
+      "odpowiedzi": [
+        "węzeł ma wiele kluczy i wielu potomków"
+      ],
+      "bledne": [
+        "ma tylko dwa klucze",
+        "nie jest posortowane",
+        "nie ma korzenia"
+      ],
+      "wyjasnienie": "Drzewo jest niskie i szerokie. Idealne na dysk: jeden węzeł = jedna strona; indeksy baz danych",
+      "trudnosc": 62
+    },
+    {
+      "id": "Kiedy TreeMap zamiast HashMap?→gdy potrzebujesz kolejności kluczy albo zapytań o zakres (najbliższy, od–do)",
+      "tresc": "Kiedy TreeMap zamiast HashMap?",
+      "odpowiedzi": [
+        "gdy potrzebujesz kolejności albo zakresów"
+      ],
+      "bledne": [
+        "zawsze, bo jest szybsza",
+        "gdy kluczy jest bardzo mało",
+        "gdy klucze są liczbami"
+      ],
+      "wyjasnienie": "Np. najbliższy klucz albo przedział od–do. FloorKey, ceilingKey, headMap, tailMap — w HashMap tego nie ma",
+      "trudnosc": 65
+    },
+    {
+      "id": "Jak znaleźć k-ty najmniejszy element w BST szybciej niż O(n)?→trzymać w węzłach rozmiar poddrzewa — wtedy O(log n)",
+      "tresc": "Jak znaleźć k-ty najmniejszy element w BST szybciej niż O(n)?",
+      "odpowiedzi": [
+        "trzymać w węzłach rozmiar poddrzewa"
+      ],
+      "bledne": [
+        "nie da się",
+        "posortować drzewo",
+        "haszować węzły"
+      ],
+      "wyjasnienie": "Wtedy O(log n). Drzewo rozszerzone (order statistic tree)",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-alg-nowe-02",
+      "tresc": "Do drzewa BST z rysunku wstawiasz liczbę 5. Gdzie trafi? [obraz sha256:9a8f931aa4ad4bc57fb1ef380695d9b1a2720a461073da7844b24632f2c6ec2f.svg]",
+      "odpowiedzi": [
+        "prawe dziecko węzła 4"
+      ],
+      "bledne": [
+        "lewe dziecko węzła 6",
+        "prawe dziecko węzła 1",
+        "lewe dziecko węzła 4"
+      ],
+      "wyjasnienie": "5 < 8 → w lewo, 5 > 3 → w prawo do 6, 5 < 6 → w lewo do 4, 5 > 4 → prawe dziecko 4. Każdy krok to jedno porównanie, więc wstawianie kosztuje tyle, ile wysokość drzewa.",
+      "trudnosc": 40
+    }
+  ]
+}

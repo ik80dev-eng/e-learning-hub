@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "al-sortowanie",
+  "temat": "it-algorytmy",
+  "nazwa": "Algorytmy — sortowanie i ich złożoność",
+  "kolejnosc": 157,
+  "pytania": [
+    {
+      "id": "Sortowanie bąbelkowe — złożoność i dlaczego?→O(n²) — n przejść, w każdym porównania sąsiadów",
+      "tresc": "Sortowanie bąbelkowe — złożoność i dlaczego?",
+      "odpowiedzi": [
+        "O(n²)"
+      ],
+      "bledne": [
+        "O(n log n)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "N przejść, w każdym porównania sąsiadów. Dla 10 000 elementów ok. 50 mln porównań — tylko do nauki",
+      "trudnosc": 25
+    },
+    {
+      "id": "Sortowanie przez wstawianie — kiedy jest dobre?→dla małych albo prawie posortowanych danych — wtedy blisko O(n)",
+      "tresc": "Sortowanie przez wstawianie — kiedy jest dobre?",
+      "odpowiedzi": [
+        "dla małych albo prawie posortowanych danych"
+      ],
+      "bledne": [
+        "dla dużych losowych danych",
+        "nigdy",
+        "tylko dla liczb ujemnych"
+      ],
+      "wyjasnienie": "Wtedy blisko O(n). Pesymistycznie O(n²); używane w środku TimSorta dla krótkich fragmentów",
+      "trudnosc": 30
+    },
+    {
+      "id": "Sortowanie przez scalanie (merge sort) — złożoność i dlaczego?→O(n log n) zawsze — log n poziomów dzielenia, na każdym O(n) scalania",
+      "tresc": "Sortowanie przez scalanie (merge sort) — złożoność i dlaczego?",
+      "odpowiedzi": [
+        "O(n log n) zawsze"
+      ],
+      "bledne": [
+        "O(n²) pesymistycznie",
+        "O(n)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "Log n poziomów dzielenia, na każdym O(n) scalania. Potrzebuje O(n) dodatkowej pamięci; jest stabilne [obraz sha256:839bef3a3dee82cc46ebc53e27a6d7764ecd94909437122fe3793b76947d68b6.svg]",
+      "trudnosc": 35
+    },
+    {
+      "id": "Quicksort — złożoność średnia i pesymistyczna?→średnio O(n log n), pesymistycznie O(n²)",
+      "tresc": "Quicksort — złożoność średnia i pesymistyczna?",
+      "odpowiedzi": [
+        "średnio O(n log n), najgorzej O(n²)"
+      ],
+      "bledne": [
+        "zawsze O(n log n)",
+        "zawsze O(n²)",
+        "średnio O(n), najgorzej O(n log n)"
+      ],
+      "wyjasnienie": "sortuje w miejscu (O(log n) stosu), w praktyce bardzo szybki dzięki cache",
+      "trudnosc": 40
+    },
+    {
+      "id": "Co znaczy, że sortowanie jest stabilne?→równe elementy zachowują kolejność sprzed sortowania",
+      "tresc": "Co znaczy, że sortowanie jest stabilne?",
+      "odpowiedzi": [
+        "równe elementy zachowują kolejność"
+      ],
+      "bledne": [
+        "zawsze trwa tyle samo czasu",
+        "nie zużywa dodatkowej pamięci",
+        "nigdy nie rzuca wyjątków"
+      ],
+      "wyjasnienie": "sortujesz zamówienia po dacie, potem stabilnie po kliencie — w obrębie klienta zostają po dacie",
+      "trudnosc": 42
+    },
+    {
+      "id": "Jaki algorytm stosuje Java w Arrays.sort(int[]) a jaki w Collections.sort?→dual-pivot quicksort dla prymitywów, TimSort (stabilny) dla obiektów",
+      "tresc": "Jaki algorytm stosuje Java w Arrays.sort(int[]) a jaki w Collections.sort?",
+      "odpowiedzi": [
+        "dual-pivot quicksort i TimSort"
+      ],
+      "bledne": [
+        "merge sort w obu przypadkach",
+        "bąbelkowe w obu przypadkach",
+        "heapsort w obu przypadkach"
+      ],
+      "wyjasnienie": "Quicksort dla prymitywów, stabilny TimSort dla obiektów. Dla prymitywów stabilność nie ma znaczenia — równe int są nierozróżnialne",
+      "trudnosc": 45
+    },
+    {
+      "id": "Dolna granica sortowania przez porównania to…?→Ω(n log n) — nie da się szybciej, porównując elementy",
+      "tresc": "Dolna granica sortowania przez porównania to…?",
+      "odpowiedzi": [
+        "Ω(n log n)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "wyjasnienie": "Nie da się szybciej, porównując elementy. Jest n! możliwych kolejności, każde porównanie daje 1 bit, potrzeba log₂(n!) ≈ n log n porównań",
+      "trudnosc": 48
+    },
+    {
+      "id": "Jak posortować milion ocen w skali 1–6 w O(n)?→sortowanie przez zliczanie — policz wystąpienia każdej oceny",
+      "tresc": "Jak posortować milion ocen w skali 1–6 w O(n)?",
+      "odpowiedzi": [
+        "sortowanie przez zliczanie"
+      ],
+      "bledne": [
+        "quicksortem",
+        "bąbelkowo",
+        "nie da się poniżej n log n"
+      ],
+      "wyjasnienie": "Policz wystąpienia każdej oceny. Nie porównuje elementów, więc granica n log n go nie dotyczy — O(n + k)",
+      "trudnosc": 52
+    },
+    {
+      "id": "Sortowanie pozycyjne (radix sort) — kiedy?→dla liczb albo napisów o stałej długości — O(d·(n + k))",
+      "tresc": "Sortowanie pozycyjne (radix sort) — kiedy?",
+      "odpowiedzi": [
+        "dla liczb albo napisów o stałej długości — O(d·(n + k))"
+      ],
+      "bledne": [
+        "dla dowolnych obiektów z Comparatorem",
+        "dla grafów",
+        "dla małych tablic"
+      ],
+      "wyjasnienie": "np. sortowanie milionów numerów telefonów",
+      "trudnosc": 55
+    },
+    {
+      "id": "Heapsort — zalety i wady?→gwarantowane O(n log n) i O(1) pamięci, ale niestabilny i gorszy dla cache",
+      "tresc": "Heapsort — zalety i wady?",
+      "odpowiedzi": [
+        "pewne O(n log n), O(1) pamięci, ale niestabilny"
+      ],
+      "bledne": [
+        "najszybszy w praktyce i stabilny",
+        "zawsze działa w czasie O(n)",
+        "wymaga dodatkowej pamięci O(n)"
+      ],
+      "wyjasnienie": "I gorzej wykorzystuje cache. Introsort przełącza quicksort na heapsort, gdy rekurencja jest za głęboka",
+      "trudnosc": 58
+    },
+    {
+      "id": "Dane nie mieszczą się w RAM (100 GB do posortowania, 8 GB pamięci). Podejście?→sortowanie zewnętrzne: posortuj kawałki w pamięci, zapisz, potem scal k-drogowo",
+      "tresc": "Dane nie mieszczą się w RAM (100 GB do posortowania, 8 GB pamięci). Podejście?",
+      "odpowiedzi": [
+        "sortowanie zewnętrzne"
+      ],
+      "bledne": [
+        "quicksort na dysku",
+        "bąbelkowe po blokach",
+        "nie da się"
+      ],
+      "wyjasnienie": "Posortuj kawałki w pamięci, zapisz, potem scal k-drogowo. Scalanie k plików z kopcem min — O(n log k)",
+      "trudnosc": 62
+    },
+    {
+      "id": "Comparator naruszający przechodniość (np. porównanie z tolerancją) — co może zrobić TimSort?→rzucić IllegalArgumentException: Comparison method violates its general contract",
+      "tresc": "Comparator naruszający przechodniość (np. porównanie z tolerancją) — co może zrobić TimSort?",
+      "odpowiedzi": [
+        "rzucić IllegalArgumentException"
+      ],
+      "bledne": [
+        "posortować wolniej",
+        "zignorować",
+        "zawsze posortować poprawnie"
+      ],
+      "wyjasnienie": "Comparison method violates its general contract. Comparator musi być spójny: a < b i b < c ⇒ a < c",
+      "trudnosc": 65
+    }
+  ]
+}

@@ -72,6 +72,30 @@
       "obszar": "it",
       "nazwa": "Infrastruktura · Docker",
       "app": "cwicz"
+    },
+    {
+      "id": "it-zlozonosc",
+      "obszar": "it",
+      "nazwa": "Algorytmy · Złożoność i notacja O",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-struktury",
+      "obszar": "it",
+      "nazwa": "Algorytmy · Struktury danych",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-algorytmy",
+      "obszar": "it",
+      "nazwa": "Algorytmy · Sortowanie, grafy, programowanie dynamiczne",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-ai",
+      "obszar": "it",
+      "nazwa": "AI · Technologie AI",
+      "app": "cwicz"
     }
   ]
 }
