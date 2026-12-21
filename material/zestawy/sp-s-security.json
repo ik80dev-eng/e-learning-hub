@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "sp-s-security",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — Security w praktyce",
+  "kolejnosc": 63,
+  "pytania": [
+    {
+      "id": "Czym różni się 401 od 403 w Spring Security?→401 — nie wiadomo kim jesteś, 403 — wiadomo, ale nie wolno (albo zły token CSRF)",
+      "tresc": "Czym różni się 401 od 403 w Spring Security?",
+      "odpowiedzi": [
+        "401"
+      ],
+      "bledne": [
+        "to synonimy",
+        "401 dla adminów i 403 dla uczniów",
+        "403 przy złym haśle"
+      ],
+      "wyjasnienie": "Nie wiadomo kim jesteś, 403 — wiadomo, ale nie wolno (albo zły token CSRF). [obraz it/http-kody.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "[obraz it/sps-log-csrf.svg] Zalogowany użytkownik dostaje 403 na POST. Przyczyna?→żądanie z ciasteczkiem sesji bez tokena CSRF",
+      "tresc": "Zalogowany użytkownik dostaje 403 na POST. Przyczyna?",
+      "odpowiedzi": [
+        "POST z sesją, ale bez tokena CSRF"
+      ],
+      "bledne": [
+        "wygasło hasło użytkownika",
+        "brakuje roli ADMIN",
+        "zły certyfikat klienta"
+      ],
+      "wyjasnienie": "przy sesji w ciasteczku CSRF musi zostać [obraz it/spring-csrf.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ curl -i -X POST -b sesja.txt \\\n    https://nauka-seb.duckdns.org/api/cele\nHTTP/1.1 403\nDEBUG o.s.security.web.csrf.CsrfFilter :\nInvalid CSRF token found for\n  https://nauka-seb.duckdns.org/api/cele\nDEBUG o.s.s.w.access.AccessDeniedHandlerImpl :\n  Responding with 403 status code",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-security-kolejnosc.svg] Czy niezalogowany otworzy adres z publiczne w ścieżce?→nie — wygrywa pierwsza pasująca reguła, a ta wymaga logowania",
+      "tresc": "Czy niezalogowany otworzy adres z publiczne w ścieżce?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — permitAll jest silniejsze",
+        "tak — reguły są sortowane",
+        "start się nie uda"
+      ],
+      "wyjasnienie": "Wygrywa pierwsza pasująca reguła, a ta wymaga logowania. reguły od najbardziej szczegółowej do najogólniejszej",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "http.authorizeHttpRequests(a -> a\n    .requestMatchers(\"/api/**\").authenticated()\n    .requestMatchers(\"/api/publiczne/**\").permitAll()\n    .requestMatchers(\"/admin/**\").hasRole(\"ADMIN\")\n    .anyRequest().denyAll());",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-security-kolejnosc.svg] Jak poprawić tę konfigurację?→przenieść regułę dla publicznych ścieżek przed regułę ogólną dla api",
+      "tresc": "Jak poprawić tę konfigurację?",
+      "odpowiedzi": [
+        "publiczną regułę przenieść przed ogólną"
+      ],
+      "bledne": [
+        "dodać @Order(1) na klasie",
+        "zamienić permitAll na anonymous",
+        "usunąć regułę denyAll"
+      ],
+      "wyjasnienie": "anyRequest musi być ostatnie — Spring wymusza to przy starcie",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "http.authorizeHttpRequests(a -> a\n    .requestMatchers(\"/api/**\").authenticated()\n    .requestMatchers(\"/api/publiczne/**\").permitAll()\n    .requestMatchers(\"/admin/**\").hasRole(\"ADMIN\")\n    .anyRequest().denyAll());",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co oznacza prefiks {bcrypt} w zapisanym haśle?→DelegatingPasswordEncoder wie, którym algorytmem sprawdzić to hasło",
+      "tresc": "Co oznacza prefiks {bcrypt} w zapisanym haśle?",
+      "odpowiedzi": [
+        "encoder wie, którym algorytmem to sprawdzić"
+      ],
+      "bledne": [
+        "hasło jest zapisane jawnie",
+        "hasło jest zaszyfrowane AES",
+        "hasło już wygasło"
+      ],
+      "wyjasnienie": "To DelegatingPasswordEncoder. można zmienić algorytm bez resetu wszystkich haseł",
+      "trudnosc": 64
+    },
+    {
+      "id": "Co sprawdza serwer zasobów Spring przy tokenie JWT?→podpis, czas ważności i wydawcę — odbiorcę (aud) tylko gdy go skonfigurujesz",
+      "tresc": "Co sprawdza serwer zasobów Spring przy tokenie JWT?",
+      "odpowiedzi": [
+        "podpis, czas ważności i wydawcę"
+      ],
+      "bledne": [
+        "tylko format Base64",
+        "tylko podpis",
+        "nic — zaufa każdemu tokenowi"
+      ],
+      "wyjasnienie": "Odbiorcę (aud) tylko gdy go skonfigurujesz. spring.security.oauth2.resourceserver.jwt.audiences — bez tego token dla innej usługi też przejdzie [obraz it/jose-jwks-kid.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Dlaczego w metodzie @Async SecurityContextHolder jest pusty?→kontekst bezpieczeństwa siedzi w ThreadLocal wątku żądania, a @Async działa w innym wątku",
+      "tresc": "Dlaczego w metodzie @Async SecurityContextHolder jest pusty?",
+      "odpowiedzi": [
+        "kontekst jest w ThreadLocal innego wątku"
+      ],
+      "bledne": [
+        "@Async wylogowuje użytkownika",
+        "Security nie działa z wątkami",
+        "sesja użytkownika wygasła"
+      ],
+      "wyjasnienie": "@Async działa w innym wątku niż żądanie. DelegatingSecurityContextExecutor przenosi kontekst",
+      "trudnosc": 78
+    },
+    {
+      "id": "Jak chronić logowanie przed zgadywaniem haseł w Spring Security?→Security nie robi tego samo — potrzebny limit prób (np. Bucket4j albo proxy) i blokada",
+      "tresc": "Jak chronić logowanie przed zgadywaniem haseł w Spring Security?",
+      "odpowiedzi": [
+        "Security nie robi tego samo"
+      ],
+      "bledne": [
+        "włączyć CSRF",
+        "ustawić BCrypt o sile 4",
+        "wyłączyć sesje"
+      ],
+      "wyjasnienie": "Potrzebny limit prób (np. Bucket4j albo proxy) i blokada. BCrypt spowalnia każdą próbę, ale nie ogranicza ich liczby",
+      "trudnosc": 66
+    },
+    {
+      "id": "Którymi endpointami Actuatora trzeba się zająć w Security przed wystawieniem na świat?→wszystkimi poza health — szczególnie heapdump, env i loggers",
+      "tresc": "Którymi endpointami Actuatora trzeba się zająć w Security przed wystawieniem na świat?",
+      "odpowiedzi": [
+        "wszystkimi poza health"
+      ],
+      "bledne": [
+        "tylko info",
+        "żadnymi — są bezpieczne",
+        "tylko metrics"
+      ],
+      "wyjasnienie": "Szczególnie heapdump, env i loggers. heapdump to zrzut pamięci z hasłami i tokenami",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co robi http.oauth2Login() w Spring Security?→logowanie użytkownika przez zewnętrzny serwer OIDC (np. Google) przepływem z kodem",
+      "tresc": "Co robi http.oauth2Login() w Spring Security?",
+      "odpowiedzi": [
+        "logowanie przez zewnętrzny serwer OIDC"
+      ],
+      "bledne": [
+        "wystawia własne tokeny JWT",
+        "sprawdza tokeny Bearer w API",
+        "szyfruje hasła w bazie"
+      ],
+      "wyjasnienie": "Np. Google, przepływem z kodem. serwer zasobów to oauth2ResourceServer — inna rola [obraz it/oauth-role.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Gdzie trzymać sesję, gdy aplikacja ma dwie instancje za proxy?→we wspólnym magazynie (np. Spring Session w Redis albo JDBC) albo bez sesji",
+      "tresc": "Gdzie trzymać sesję, gdy aplikacja ma dwie instancje za proxy?",
+      "odpowiedzi": [
+        "we wspólnym magazynie albo bez sesji"
+      ],
+      "bledne": [
+        "w pamięci każdej instancji",
+        "w pliku na dysku",
+        "w ciasteczku jako hasło"
+      ],
+      "wyjasnienie": "Np. Spring Session w Redis albo JDBC. inaczej użytkownik wylogowuje się przy każdym przełączeniu instancji",
+      "trudnosc": 76
+    },
+    {
+      "id": "Po co SecurityFilterChain z securityMatcher dla api i drugi dla reszty?→różne zasady dla API (token, bez sesji) i stron (sesja, CSRF, formularz)",
+      "tresc": "Po co SecurityFilterChain z securityMatcher dla api i drugi dla reszty?",
+      "odpowiedzi": [
+        "różne zasady dla API i dla stron"
+      ],
+      "bledne": [
+        "dla szybszego startu",
+        "bo Spring wymaga dwóch",
+        "do testów jednostkowych"
+      ],
+      "wyjasnienie": "API: token bez sesji; strony: sesja, CSRF, formularz. łańcuchy sprawdzane w kolejności @Order [obraz it/spring-lancuchy.svg]",
+      "trudnosc": 68
+    }
+  ]
+}

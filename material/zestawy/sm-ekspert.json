@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "sm-ekspert",
+  "temat": "it-spring-moduly",
+  "nazwa": "Spring moduły — ekspert",
+  "kolejnosc": 88,
+  "pytania": [
+    {
+      "id": "Co robi BeanFactoryPostProcessor, a co BeanPostProcessor?→pierwszy zmienia definicje beanów przed utworzeniem, drugi — gotowe obiekty",
+      "tresc": "Co robi BeanFactoryPostProcessor, a co BeanPostProcessor?",
+      "odpowiedzi": [
+        "pierwszy zmienia definicje beanów przed utworzeniem, drugi"
+      ],
+      "bledne": [
+        "oba robią to samo",
+        "pierwszy działa po zamknięciu kontekstu",
+        "drugi tylko w testach"
+      ],
+      "wyjasnienie": "Gotowe obiekty. np. PropertySourcesPlaceholderConfigurer i AutoProxyCreator [obraz it/sm-cykl-beana.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Jak Spring rozwiązuje cykliczną zależność przez pola?→wczesną referencją do jeszcze nieskończonego singletona — przy konstruktorach to błąd",
+      "tresc": "Jak Spring rozwiązuje cykliczną zależność przez pola?",
+      "odpowiedzi": [
+        "wczesną referencją do nieskończonego singletona"
+      ],
+      "bledne": [
+        "tworzy dwa obiekty każdej z klas",
+        "pomija jedną z zależności przy starcie",
+        "zawsze od razu przerywa start aplikacji"
+      ],
+      "wyjasnienie": "Przy wstrzykiwaniu przez konstruktory cykl to błąd. Boot 2.6+ domyślnie zabrania cykli — to sygnał złego podziału",
+      "trudnosc": 82
+    },
+    {
+      "id": "Co daje Spring AOT i obraz natywny GraalVM?→przetwarza kontekst przy budowie — aplikacja startuje w milisekundach z małą pamięcią",
+      "tresc": "Co daje Spring AOT i obraz natywny GraalVM?",
+      "odpowiedzi": [
+        "przetwarza kontekst przy budowie"
+      ],
+      "bledne": [
+        "przyspiesza tylko testy",
+        "wyłącza wstrzykiwanie",
+        "działa wyłącznie na ARM"
+      ],
+      "wyjasnienie": "Aplikacja startuje w milisekundach z małą pamięcią. koszt: brak dowolnej refleksji i dłuższa kompilacja",
+      "trudnosc": 83
+    },
+    {
+      "id": "[obraz it/kod-sm-autoconfig.svg] Jak dodać własną autokonfigurację do biblioteki?→klasa @AutoConfiguration wpisana do pliku AutoConfiguration.imports w META-INF",
+      "tresc": "Jak dodać własną autokonfigurację do biblioteki?",
+      "odpowiedzi": [
+        "klasa @AutoConfiguration wpisana do AutoConfiguration.imports"
+      ],
+      "bledne": [
+        "klasa z @Component w pakiecie aplikacji",
+        "plik application.yml dołączony do biblioteki",
+        "adnotacja @EnableAuto na klasie main"
+      ],
+      "wyjasnienie": "Plik leży w META-INF/spring. spring.factories do autokonfiguracji wycofano w Boot 3 [obraz it/sm-autokonfig.svg]",
+      "trudnosc": 84,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@AutoConfiguration\n@ConditionalOnClass(Clock.class)\npublic class ZegarAutoConfiguration {\n  @Bean\n  @ConditionalOnMissingBean\n  Clock zegar() { return Clock.systemUTC(); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Po co włączyć wątki wirtualne w Spring Boot 3.2+?→żeby każde żądanie blokujące nie zajmowało wątku systemowego",
+      "tresc": "Po co włączyć wątki wirtualne w Spring Boot 3.2+?",
+      "odpowiedzi": [
+        "żeby blokujące żądania nie zajmowały wątków systemowych"
+      ],
+      "bledne": [
+        "żeby wyłączyć pulę połączeń z bazą danych",
+        "żeby kod działał całkowicie bez maszyny JVM",
+        "żeby uniknąć transakcji w warstwie serwisów"
+      ],
+      "wyjasnienie": "spring.threads.virtual.enabled=true — Tomcat i @Async na wirtualnych",
+      "trudnosc": 85
+    },
+    {
+      "id": "Czym różni się RestClient od WebClient?→RestClient jest synchroniczny i prosty, WebClient — reaktywny",
+      "tresc": "Czym różni się RestClient od WebClient?",
+      "odpowiedzi": [
+        "RestClient jest synchroniczny i prosty, WebClient"
+      ],
+      "bledne": [
+        "RestClient działa tylko w testach",
+        "WebClient jest wycofany",
+        "niczym"
+      ],
+      "wyjasnienie": "Reaktywny. RestTemplate jest w trybie utrzymania — RestClient to następca",
+      "trudnosc": 86
+    },
+    {
+      "id": "Jak działa zapytanie z rzutowaniem na interfejs (projection) w Spring Data?→pobiera tylko kolumny potrzebne do getterów interfejsu",
+      "tresc": "Jak działa zapytanie z rzutowaniem na interfejs (projection) w Spring Data?",
+      "odpowiedzi": [
+        "pobiera tylko kolumny potrzebne do getterów interfejsu"
+      ],
+      "bledne": [
+        "pobiera całą encję i obcina wynikowy JSON",
+        "tworzy w bazie trwały widok SQL",
+        "kopiuje tabelę do tymczasowej"
+      ],
+      "wyjasnienie": "mniej danych i bez zarządzania encjami",
+      "trudnosc": 87
+    },
+    {
+      "id": "Co robi spring.jpa.open-in-view i dlaczego Boot o nim ostrzega?→trzyma sesję JPA do końca żądania — ukrywa N+1 i trzyma połączenie",
+      "tresc": "Co robi spring.jpa.open-in-view i dlaczego Boot o nim ostrzega?",
+      "odpowiedzi": [
+        "trzyma sesję JPA do końca żądania"
+      ],
+      "bledne": [
+        "włącza widoki SQL",
+        "otwiera port bazy",
+        "cache w przeglądarce"
+      ],
+      "wyjasnienie": "Ukrywa N+1 i trzyma połączenie. zalecane false i pobieranie danych w serwisie [obraz it/sm-n-plus-1.svg]",
+      "trudnosc": 88
+    },
+    {
+      "id": "Czym różni się Hibernate flush od commit?→flush wysyła SQL do bazy w transakcji, commit zatwierdza transakcję",
+      "tresc": "Czym różni się Hibernate flush od commit?",
+      "odpowiedzi": [
+        "flush wysyła SQL, commit zatwierdza"
+      ],
+      "bledne": [
+        "flush czyści bazę, commit usuwa encje",
+        "flush zatwierdza, commit wysyła SQL",
+        "to dwie nazwy tej samej operacji"
+      ],
+      "wyjasnienie": "Flush wysyła SQL do bazy wewnątrz transakcji. FlushMode.AUTO robi flush przed zapytaniem, które mogłoby widzieć zmiany [obraz it/sm-jpa-stany.svg]",
+      "trudnosc": 89
+    },
+    {
+      "id": "Jak Spring Security chroni przed atakiem session fixation?→po zalogowaniu zmienia identyfikator sesji",
+      "tresc": "Jak Spring Security chroni przed atakiem session fixation?",
+      "odpowiedzi": [
+        "po zalogowaniu zmienia identyfikator sesji"
+      ],
+      "bledne": [
+        "szyfruje ciasteczko z identyfikatorem",
+        "blokuje JavaScript na stronie logowania",
+        "wymaga od klienta certyfikatu mTLS"
+      ],
+      "wyjasnienie": "sessionFixation().changeSessionId() — domyślnie włączone",
+      "trudnosc": 90
+    },
+    {
+      "id": "Jak działa serwer zasobów OAuth2 (oauth2ResourceServer.jwt) w Spring Security?→sprawdza podpis i czas tokenu JWT kluczem z JWKS wydawcy",
+      "tresc": "Jak działa serwer zasobów OAuth2 (oauth2ResourceServer.jwt) w Spring Security?",
+      "odpowiedzi": [
+        "sprawdza podpis i ważność JWT kluczem z JWKS"
+      ],
+      "bledne": [
+        "loguje użytkownika loginem i hasłem",
+        "wydaje tokeny JWT dla klientów",
+        "przechowuje sesje użytkowników w bazie"
+      ],
+      "wyjasnienie": "role z claimu scope → SCOPE_… albo własny konwerter [obraz it/kod-sm-security.svg]",
+      "trudnosc": 91
+    },
+    {
+      "id": "Do czego służą Testcontainers z @ServiceConnection?→test uruchamia prawdziwą bazę w Dockerze i Boot sam ustawia połączenie",
+      "tresc": "Do czego służą Testcontainers z @ServiceConnection?",
+      "odpowiedzi": [
+        "test dostaje prawdziwą bazę w Dockerze"
+      ],
+      "bledne": [
+        "do testów całkowicie bez bazy danych",
+        "do atrap zewnętrznych usług HTTP",
+        "do testów interfejsu w przeglądarce"
+      ],
+      "wyjasnienie": "Boot sam ustawia połączenie do kontenera. zamiast H2, które zachowuje się inaczej niż PostgreSQL [obraz it/sm-kontekst-testy.svg]",
+      "trudnosc": 92
+    },
+    {
+      "id": "it-spring-boot4-02",
+      "tresc": "W jakim pakiecie jest ObjectMapper z Jacksona 3, którego domyślnie używa Spring Boot 4?",
+      "odpowiedzi": [
+        "tools.jackson.databind"
+      ],
+      "bledne": [
+        "com.fasterxml.jackson.databind",
+        "org.springframework.json",
+        "jakarta.json.bind"
+      ],
+      "wyjasnienie": "Jackson 3 zmienił pakiety z com.fasterxml.jackson na tools.jackson (adnotacje zostały w com.fasterxml.jackson.annotation). Boot 4 konfiguruje Jacksona 3, a wsparcie Jacksona 2 jest wycofywane — przy migracji trzeba poprawić importy.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-spring-boot4-03",
+      "tresc": "Co Spring Framework 7 wbudował w rdzeń, co wcześniej wymagało osobnej biblioteki (np. Spring Retry)?",
+      "odpowiedzi": [
+        "ponawianie wywołań i limit współbieżności"
+      ],
+      "bledne": [
+        "serwer bazy danych w pamięci",
+        "własny język szablonów stron",
+        "generator klientów OpenAPI"
+      ],
+      "wyjasnienie": "Np. @Retryable na metodzie beana (po włączeniu @EnableResilientMethods) i @ConcurrencyLimit — bez dodatkowej zależności.",
+      "trudnosc": 74
+    }
+  ]
+}

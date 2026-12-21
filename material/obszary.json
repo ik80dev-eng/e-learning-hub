@@ -54,6 +54,18 @@
       "obszar": "it",
       "nazwa": "Architektura · REST API",
       "app": "cwicz"
+    },
+    {
+      "id": "it-spring",
+      "obszar": "it",
+      "nazwa": "Java i Spring · Spring i Spring Boot",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-spring-moduly",
+      "obszar": "it",
+      "nazwa": "Java i Spring · 5 najważniejszych modułów Springa",
+      "app": "cwicz"
     }
   ]
 }

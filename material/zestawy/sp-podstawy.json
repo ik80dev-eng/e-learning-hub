@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sp-podstawy",
+  "temat": "it-spring",
+  "nazwa": "Spring — podstawy",
+  "kolejnosc": 44,
+  "pytania": [
+    {
+      "id": "Co robi adnotacja @RestController?→oznacza klasę obsługującą żądania HTTP i zwracającą dane (np. JSON)",
+      "tresc": "Co robi adnotacja @RestController?",
+      "odpowiedzi": [
+        "obsługuje HTTP i zwraca dane"
+      ],
+      "bledne": [
+        "tworzy tabelę w bazie",
+        "uruchamia testy",
+        "konfiguruje Dockera"
+      ],
+      "trudnosc": 18,
+      "wyjasnienie": "Np. JSON."
+    },
+    {
+      "id": "Czym jest bean w Springu?→obiektem zarządzanym przez kontener Springa",
+      "tresc": "Czym jest bean w Springu?",
+      "odpowiedzi": [
+        "obiektem z kontenera Springa"
+      ],
+      "bledne": [
+        "klasą testową w JUnit",
+        "plikiem konfiguracyjnym",
+        "wątkiem serwera Tomcat"
+      ],
+      "wyjasnienie": "Kontener go tworzy i nim zarządza. [obraz it/spring-di.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Wstrzykiwanie zależności (DI) polega na tym, że ___.→obiekt dostaje zależności z zewnątrz",
+      "tresc": "Wstrzykiwanie zależności (DI) polega na tym, że ___.",
+      "odpowiedzi": [
+        "obiekt dostaje zależności z zewnątrz"
+      ],
+      "bledne": [
+        "obiekt sam tworzy zależności przez new",
+        "zależności pobiera Maven",
+        "kod jest kopiowany do klasy"
+      ],
+      "wyjasnienie": "najlepiej przez konstruktor — jak u nas GoalController(GoalService …) [obraz it/spring-di.svg]",
+      "trudnosc": 22
+    },
+    {
+      "id": "W którym pliku są ustawienia aplikacji Spring Boot?→application.properties",
+      "tresc": "W którym pliku są ustawienia aplikacji Spring Boot?",
+      "odpowiedzi": [
+        "application.properties"
+      ],
+      "bledne": [
+        "pom.xml",
+        "Dockerfile",
+        "schema.sql"
+      ],
+      "wyjasnienie": "albo application.yml",
+      "trudnosc": 24
+    },
+    {
+      "id": "Która adnotacja przypisuje metodę do żądań GET?→@GetMapping",
+      "tresc": "Która adnotacja przypisuje metodę do żądań GET?",
+      "odpowiedzi": [
+        "@GetMapping"
+      ],
+      "bledne": [
+        "@PostMapping",
+        "@Bean",
+        "@Value"
+      ],
+      "trudnosc": 26,
+      "wyjasnienie": "@GetMapping(\"/api/goals/{id}\") = @RequestMapping(method = GET, …). Są też @PostMapping, @PutMapping, @PatchMapping i @DeleteMapping."
+    },
+    {
+      "id": "Co robi @PathVariable?→bierze wartość z fragmentu ścieżki URL",
+      "tresc": "Co robi @PathVariable?",
+      "odpowiedzi": [
+        "bierze wartość z fragmentu ścieżki URL"
+      ],
+      "bledne": [
+        "czyta nagłówek",
+        "czyta ciało żądania",
+        "czyta ciasteczko"
+      ],
+      "wyjasnienie": "/api/goals/{id} → long id [obraz it/spring-zadanie.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Co robi @RequestBody?→zamienia ciało żądania (JSON) na obiekt",
+      "tresc": "Co robi @RequestBody?",
+      "odpowiedzi": [
+        "zamienia ciało żądania (JSON) na obiekt"
+      ],
+      "bledne": [
+        "zwraca JSON",
+        "czyta parametr z URL",
+        "zapisuje do bazy"
+      ],
+      "wyjasnienie": "[obraz it/spring-zadanie.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Którą adnotacją wstrzykniesz wartość z application.properties?→@Value",
+      "tresc": "Którą adnotacją wstrzykniesz wartość z application.properties?",
+      "odpowiedzi": [
+        "@Value"
+      ],
+      "bledne": [
+        "@Autowired",
+        "@Component",
+        "@Bean"
+      ],
+      "trudnosc": 32,
+      "wyjasnienie": "Np. @Value(\"${nauka.runda:8}\") int runda — po dwukropku wartość domyślna. Dla grupy ustawień lepsze jest @ConfigurationProperties."
+    },
+    {
+      "id": "Na jakim porcie domyślnie startuje Spring Boot?→8080",
+      "tresc": "Na jakim porcie domyślnie startuje Spring Boot?",
+      "odpowiedzi": [
+        "8080"
+      ],
+      "bledne": [
+        "80",
+        "443",
+        "3000"
+      ],
+      "trudnosc": 34,
+      "wyjasnienie": "Zmienisz go przez server.port=9090 albo zmienną SERVER_PORT. server.port=0 losuje wolny port (przydatne w testach)."
+    },
+    {
+      "id": "Co dodaje spring-boot-starter-web?→Spring MVC i wbudowany serwer Tomcat",
+      "tresc": "Co dodaje spring-boot-starter-web?",
+      "odpowiedzi": [
+        "Spring MVC i wbudowany serwer Tomcat"
+      ],
+      "bledne": [
+        "bazę danych",
+        "logowanie użytkowników",
+        "obsługę Dockera"
+      ],
+      "trudnosc": 36,
+      "wyjasnienie": "Starter web dokłada Spring MVC, Jacksona i wbudowanego Tomcata — aplikacja startuje jako zwykły JAR, bez instalowania serwera."
+    },
+    {
+      "id": "@Service, @Repository i @Controller to odmiany adnotacji ___.→@Component",
+      "tresc": "@Service, @Repository i @Controller to odmiany adnotacji ___.",
+      "odpowiedzi": [
+        "@Component"
+      ],
+      "bledne": [
+        "@Bean",
+        "@Configuration",
+        "@Entity"
+      ],
+      "trudnosc": 38,
+      "wyjasnienie": "Wszystkie są oznaczone @Component, więc skanowanie je znajduje. Różne nazwy mówią, do której warstwy należy klasa."
+    },
+    {
+      "id": "Co oznacza kod HTTP 404?→nie znaleziono zasobu",
+      "tresc": "Co oznacza kod HTTP 404?",
+      "odpowiedzi": [
+        "nie znaleziono zasobu"
+      ],
+      "bledne": [
+        "błąd serwera",
+        "brak uprawnień",
+        "sukces"
+      ],
+      "wyjasnienie": "401 — nie zalogowany, 403 — zalogowany, ale bez uprawnień",
+      "trudnosc": 40
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "sp-s-web",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — Web MVC w praktyce",
+  "kolejnosc": 61,
+  "pytania": [
+    {
+      "id": "[obraz it/sps-log-walidacja.svg] Co oznacza ten wynik?→@Valid odrzucił pole need — Spring zwrócił 400 bez wejścia do metody",
+      "tresc": "Co oznacza ten wynik?",
+      "odpowiedzi": [
+        "@Valid odrzucił pole need"
+      ],
+      "bledne": [
+        "błąd serwera 500",
+        "brak uprawnień",
+        "zła ścieżka adresu"
+      ],
+      "wyjasnienie": "Spring zwrócił 400 bez wejścia do metody. szczegóły pól dodasz w @RestControllerAdvice albo ProblemDetail",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ curl -s -X POST …/api/cele -d '{\"need\":0}'\n{\"type\":\"about:blank\",\"title\":\"Bad Request\",\n \"status\":400,\"detail\":\"Invalid request content.\"}\nWARN .w.s.m.s.DefaultHandlerExceptionResolver :\n  Resolved [MethodArgumentNotValidException:\n  Validation failed for argument [0] ...:\nField error in object 'nowyCel' on field 'need':\n  rejected value [0]; must be greater than or\n  equal to 1]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Czym jest ProblemDetail w Spring 6?→standardowe ciało błędu HTTP według RFC 9457 (application problem+json)",
+      "tresc": "Czym jest ProblemDetail w Spring 6?",
+      "odpowiedzi": [
+        "standardowe ciało błędu (RFC 9457)"
+      ],
+      "bledne": [
+        "wyjątek Javy",
+        "dziennik błędów",
+        "strona HTML z błędem"
+      ],
+      "wyjasnienie": "application/problem+json. pola type, title, status, detail, instance [obraz it/rest-problem.svg]",
+      "trudnosc": 64
+    },
+    {
+      "id": "Co zrobi Jackson w Spring Boot z nieznanym polem w JSON żądania?→zignoruje je — Boot wyłącza FAIL_ON_UNKNOWN_PROPERTIES",
+      "tresc": "Co zrobi Jackson w Spring Boot z nieznanym polem w JSON żądania?",
+      "odpowiedzi": [
+        "zignoruje je"
+      ],
+      "bledne": [
+        "zwróci 400",
+        "zwróci 500",
+        "zapisze je do bazy"
+      ],
+      "wyjasnienie": "Boot wyłącza FAIL_ON_UNKNOWN_PROPERTIES. dzięki temu starszy serwer znosi nowsze pola klienta",
+      "trudnosc": 60
+    },
+    {
+      "id": "Czym różni się filtr serwletu od HandlerInterceptor?→filtr działa przed DispatcherServlet, interceptor zna już wybrany kontroler",
+      "tresc": "Czym różni się filtr serwletu od HandlerInterceptor?",
+      "odpowiedzi": [
+        "filtr przed DispatcherServlet, interceptor po"
+      ],
+      "bledne": [
+        "to dokładnie to samo",
+        "interceptor działa przed filtrem",
+        "filtr widzi tylko odpowiedź"
+      ],
+      "wyjasnienie": "Interceptor zna już wybrany kontroler. Spring Security to łańcuch filtrów [obraz it/sm-mvc.svg]",
+      "trudnosc": 66
+    },
+    {
+      "id": "Jaki jest domyślny limit rozmiaru jednego pliku w uploadzie multipart w Spring Boot?→1 MB",
+      "tresc": "Jaki jest domyślny limit rozmiaru jednego pliku w uploadzie multipart w Spring Boot?",
+      "odpowiedzi": [
+        "1 MB"
+      ],
+      "bledne": [
+        "10 MB",
+        "100 MB",
+        "bez limitu"
+      ],
+      "wyjasnienie": "spring.servlet.multipart.max-file-size, a dla całego żądania max-request-size (domyślnie 10 MB)",
+      "trudnosc": 55
+    },
+    {
+      "id": "Gdzie konfigurować CORS, gdy aplikacja używa Spring Security?→w Security (http.cors) — inaczej preflight OPTIONS może dostać 401",
+      "tresc": "Gdzie konfigurować CORS, gdy aplikacja używa Spring Security?",
+      "odpowiedzi": [
+        "w Security (http.cors)"
+      ],
+      "bledne": [
+        "tylko w @CrossOrigin",
+        "w nginx obowiązkowo",
+        "w application.yaml w sekcji web"
+      ],
+      "wyjasnienie": "Inaczej preflight OPTIONS może dostać 401. preflight nie niesie ciasteczek ani tokena [obraz it/http-cors.svg]",
+      "trudnosc": 68
+    },
+    {
+      "id": "Co robi ShallowEtagHeaderFilter?→liczy ETag ze skrótu odpowiedzi i odsyła 304, gdy klient ma aktualną wersję",
+      "tresc": "Co robi ShallowEtagHeaderFilter?",
+      "odpowiedzi": [
+        "liczy ETag i odsyła 304 bez zmian"
+      ],
+      "bledne": [
+        "blokuje stare przeglądarki",
+        "szyfruje treść odpowiedzi",
+        "buforuje dane w bazie"
+      ],
+      "wyjasnienie": "ETag ze skrótu odpowiedzi. oszczędza transfer, ale nie pracę serwera — odpowiedź i tak powstaje [obraz it/http-cache.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Kiedy zwrócić ResponseEntity zamiast samego obiektu z kontrolera?→gdy trzeba ustawić kod statusu albo nagłówki, np. 201 z Location",
+      "tresc": "Kiedy zwrócić ResponseEntity zamiast samego obiektu z kontrolera?",
+      "odpowiedzi": [
+        "gdy trzeba ustawić kod albo nagłówki"
+      ],
+      "bledne": [
+        "zawsze, w każdej metodzie",
+        "gdy obiekt jest bardzo duży",
+        "tylko przy zwracaniu błędów"
+      ],
+      "wyjasnienie": "Np. 201 z Location. kod 201 Created z nagłówkiem Location dla nowego zasobu",
+      "trudnosc": 62
+    },
+    {
+      "id": "Co robi Spring MVC z metodą kontrolera zwracającą CompletableFuture?→zwalnia wątek serwera i dokańcza żądanie, gdy wynik będzie gotowy",
+      "tresc": "Co robi Spring MVC z metodą kontrolera zwracającą CompletableFuture?",
+      "odpowiedzi": [
+        "zwalnia wątek i kończy, gdy wynik gotowy"
+      ],
+      "bledne": [
+        "blokuje wątek do samego końca",
+        "zwraca od razu kod 202",
+        "nie obsługuje takiego typu"
+      ],
+      "wyjasnienie": "z wątkami wirtualnymi ten zysk jest mniejszy",
+      "trudnosc": 70
+    },
+    {
+      "id": "Dlaczego nie zwraca się encji JPA prosto z kontrolera?→wyciekają pola wewnętrzne, a relacje grożą rekurencją i leniwym ładowaniem",
+      "tresc": "Dlaczego nie zwraca się encji JPA prosto z kontrolera?",
+      "odpowiedzi": [
+        "wyciekają pola wewnętrzne i grozi rekurencja"
+      ],
+      "bledne": [
+        "odpowiedź jest wolniejsza",
+        "Jackson nie umie zapisać encji",
+        "encje nie mają getterów"
+      ],
+      "wyjasnienie": "Do tego leniwe ładowanie relacji. zwracaj rekord DTO [obraz it/sps-kod-encja.svg]",
+      "trudnosc": 66
+    },
+    {
+      "id": "Do czego służy @JsonIgnore, a dlaczego to słabe rozwiązanie dla API?→ukrywa pole w JSON — ale miesza model bazy z kontraktem API",
+      "tresc": "Do czego służy @JsonIgnore, a dlaczego to słabe rozwiązanie dla API?",
+      "odpowiedzi": [
+        "ukrywa pole w JSON"
+      ],
+      "bledne": [
+        "szyfruje pole",
+        "kasuje pole z bazy",
+        "przyspiesza serializację"
+      ],
+      "wyjasnienie": "Ale miesza model bazy z kontraktem API. osobny DTO pozwala zmieniać bazę bez łamania klientów",
+      "trudnosc": 58
+    },
+    {
+      "id": "Co oznacza Content negotiation w Spring MVC?→wybór formatu odpowiedzi na podstawie nagłówka Accept i typów zwracanych",
+      "tresc": "Co oznacza Content negotiation w Spring MVC?",
+      "odpowiedzi": [
+        "wybór formatu według nagłówka Accept"
+      ],
+      "bledne": [
+        "szyfrowanie treści odpowiedzi",
+        "negocjację wersji protokołu TLS",
+        "kompresję odpowiedzi gzipem"
+      ],
+      "wyjasnienie": "I typów zwracanych przez metodę. brak pasującego formatu = 406 Not Acceptable",
+      "trudnosc": 74
+    }
+  ]
+}

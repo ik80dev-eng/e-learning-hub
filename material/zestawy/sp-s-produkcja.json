@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sp-s-produkcja",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — obserwowalność i produkcja",
+  "kolejnosc": 64,
+  "pytania": [
+    {
+      "id": "Czym różni się liveness od readiness w Actuatorze?→liveness — czy proces żyje (restart), readiness — czy przyjmować ruch",
+      "tresc": "Czym różni się liveness od readiness w Actuatorze?",
+      "odpowiedzi": [
+        "liveness"
+      ],
+      "bledne": [
+        "to synonimy",
+        "liveness dla bazy i readiness dla dysku",
+        "readiness restartuje kontener"
+      ],
+      "wyjasnienie": "Czy proces żyje (restart), readiness — czy przyjmować ruch. baza niedostępna → readiness DOWN, ale nie restart",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego nie dodawać sprawdzenia bazy do liveness?→awaria bazy zrestartowałaby wszystkie instancje naraz, a to nic nie naprawi",
+      "tresc": "Dlaczego nie dodawać sprawdzenia bazy do liveness?",
+      "odpowiedzi": [
+        "awaria bazy zrestartowałaby wszystkie instancje"
+      ],
+      "bledne": [
+        "baza nie ma wskaźnika health",
+        "liveness jest za wolny",
+        "Actuator na to nie pozwala"
+      ],
+      "wyjasnienie": "Restart niczego nie naprawi. zależności zewnętrzne tylko w readiness",
+      "trudnosc": 66
+    },
+    {
+      "id": "Do czego służy Micrometer?→do metryk (liczniki, czasy, rozkłady) wysyłanych np. do Prometheusa",
+      "tresc": "Do czego służy Micrometer?",
+      "odpowiedzi": [
+        "do metryk wysyłanych np. do Prometheusa"
+      ],
+      "bledne": [
+        "do zapisywania logów",
+        "do pisania testów",
+        "do migracji bazy"
+      ],
+      "wyjasnienie": "Liczniki, czasy, rozkłady. actuator prometheus wystawia metryki do pobrania",
+      "trudnosc": 58
+    },
+    {
+      "id": "Jak w logach powiązać wszystkie wpisy jednego żądania przez kilka usług?→przez śledzenie rozproszone — traceId w nagłówku traceparent i w logach",
+      "tresc": "Jak w logach powiązać wszystkie wpisy jednego żądania przez kilka usług?",
+      "odpowiedzi": [
+        "przez śledzenie rozproszone"
+      ],
+      "bledne": [
+        "po godzinie wpisu",
+        "po adresie IP",
+        "po nazwie wątku"
+      ],
+      "wyjasnienie": "TraceId w nagłówku traceparent i w logach. Micrometer Tracing + OpenTelemetry",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jak zmienić poziom logów działającej aplikacji bez restartu?→POST do actuator loggers dla wybranego pakietu",
+      "tresc": "Jak zmienić poziom logów działającej aplikacji bez restartu?",
+      "odpowiedzi": [
+        "POST do actuator loggers"
+      ],
+      "bledne": [
+        "edycją application.yaml",
+        "przez docker exec i kill",
+        "tego nie da się zrobić"
+      ],
+      "wyjasnienie": "Dla wybranego pakietu. zabezpiecz ten endpoint — zmienia zachowanie produkcji",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co mówi metryka hikaricp.connections.pending większa od zera?→wątki czekają na wolne połączenie z puli",
+      "tresc": "Co mówi metryka hikaricp.connections.pending większa od zera?",
+      "odpowiedzi": [
+        "wątki czekają na wolne połączenie z puli"
+      ],
+      "bledne": [
+        "baza jest pusta",
+        "połączenia są szyfrowane",
+        "pula jest za duża"
+      ],
+      "wyjasnienie": "stale > 0 = za mała pula albo za długie transakcje [obraz it/sps-log-hikari.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Co pokazuje actuator startup (z BufferingApplicationStartup)?→kroki startu aplikacji z czasami — co najdłużej trwa",
+      "tresc": "Co pokazuje actuator startup (z BufferingApplicationStartup)?",
+      "odpowiedzi": [
+        "kroki startu aplikacji z czasami"
+      ],
+      "bledne": [
+        "listę użytkowników",
+        "ostatnie żądania",
+        "stan bazy"
+      ],
+      "wyjasnienie": "Co najdłużej trwa. dobre na malince, gdy start trwa minutę",
+      "trudnosc": 72
+    },
+    {
+      "id": "Co robi server.shutdown: graceful razem z readiness?→przy zamykaniu aplikacja zgłasza brak gotowości i kończy trwające żądania",
+      "tresc": "Co robi server.shutdown: graceful razem z readiness?",
+      "odpowiedzi": [
+        "przestaje przyjmować ruch i kończy żądania"
+      ],
+      "bledne": [
+        "restartuje się co noc",
+        "wyłącza wszystkie logi",
+        "odrzuca żądania od razu"
+      ],
+      "wyjasnienie": "Zgłasza brak gotowości (readiness). daj proxy chwilę na zauważenie [obraz it/dks-sygnaly.svg]",
+      "trudnosc": 68
+    },
+    {
+      "id": "Na co uważać z metrykami z tagiem identyfikatora użytkownika (np. userId)?→eksplozja liczby szeregów czasowych — każdy użytkownik to nowa seria",
+      "tresc": "Na co uważać z metrykami z tagiem identyfikatora użytkownika (np. userId)?",
+      "odpowiedzi": [
+        "eksplozja liczby szeregów czasowych"
+      ],
+      "bledne": [
+        "metryki będą wolniejsze o 1 ms",
+        "tag zostanie zaszyfrowany",
+        "Micrometer zabroni startu"
+      ],
+      "wyjasnienie": "Każdy użytkownik to nowa seria. tagi tylko o małej liczbie wartości: metoda, status, ścieżka szablonu",
+      "trudnosc": 74
+    },
+    {
+      "id": "Po co RFC 9457 i traceId w odpowiedzi błędu 500?→użytkownik poda numer, a Ty znajdziesz w logach dokładne żądanie",
+      "tresc": "Po co RFC 9457 i traceId w odpowiedzi błędu 500?",
+      "odpowiedzi": [
+        "żeby po numerze znaleźć żądanie w logach"
+      ],
+      "bledne": [
+        "żeby ukryć błąd przed użytkownikiem",
+        "dla lepszego pozycjonowania SEO",
+        "dla przeglądarki użytkownika"
+      ],
+      "wyjasnienie": "nie pokazuj stosu wywołań klientowi",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co pokazuje actuator info i jak dodać numer wersji z builda?→informacje o aplikacji — numer wersji doda build-info z wtyczki Mavena",
+      "tresc": "Co pokazuje actuator info i jak dodać numer wersji z builda?",
+      "odpowiedzi": [
+        "informacje o aplikacji"
+      ],
+      "bledne": [
+        "stan bazy",
+        "listę ustawień",
+        "logi"
+      ],
+      "wyjasnienie": "Numer wersji doda build-info z wtyczki Mavena. spring-boot-maven-plugin z celem build-info",
+      "trudnosc": 60
+    },
+    {
+      "id": "Jak sprawdzić, co zajmuje pamięć w Javie na produkcji bez restartu?→jcmd z GC.class_histogram albo zrzut sterty i analiza (np. Eclipse MAT)",
+      "tresc": "Jak sprawdzić, co zajmuje pamięć w Javie na produkcji bez restartu?",
+      "odpowiedzi": [
+        "jcmd GC.class_histogram albo zrzut sterty"
+      ],
+      "bledne": [
+        "wystarczy polecenie docker stats",
+        "restart z większym -Xmx",
+        "przeglądanie logów aplikacji"
+      ],
+      "wyjasnienie": "Zrzut analizuje się np. w Eclipse MAT. zrzut sterty zawiera dane — traktuj jak sekret",
+      "trudnosc": 76
+    }
+  ]
+}

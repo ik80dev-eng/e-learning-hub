@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "sp-konfig",
+  "temat": "it-spring",
+  "nazwa": "Spring — przykłady konfiguracji",
+  "kolejnosc": 48,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-spring-port.svg] Na jakim porcie wystartuje ta aplikacja?→9090",
+      "tresc": "Na jakim porcie wystartuje ta aplikacja?",
+      "odpowiedzi": [
+        "9090"
+      ],
+      "bledne": [
+        "8080",
+        "80",
+        "443"
+      ],
+      "wyjasnienie": "server.port nadpisuje domyślne 8080",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "properties",
+        "tekst": "spring.application.name=nauka\nserver.port=9090",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-db.svg] Jakiej bazy użyje aplikacja, gdy nie ustawiono DB_PATH?→pliku nauka.db",
+      "tresc": "Jakiej bazy użyje aplikacja, gdy nie ustawiono DB_PATH?",
+      "odpowiedzi": [
+        "pliku nauka.db"
+      ],
+      "bledne": [
+        "żadnej — błąd startu",
+        "bazy w pamięci",
+        "pliku DB_PATH"
+      ],
+      "wyjasnienie": "${NAZWA:domyślna} — po dwukropku wartość domyślna",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "properties",
+        "tekst": "spring.datasource.url=jdbc:sqlite:${DB_PATH:nauka.db}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-value.svg] Ile wynosi ttl, gdy nie ustawiono nauka.jwt.ttl?→15 minut",
+      "tresc": "Ile wynosi ttl, gdy nie ustawiono nauka.jwt.ttl?",
+      "odpowiedzi": [
+        "15 minut"
+      ],
+      "bledne": [
+        "15 sekund",
+        "15 godzin",
+        "0"
+      ],
+      "wyjasnienie": "PT15M to czas w formacie ISO 8601; Spring sam zamienia go na Duration",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "public TokenService(\n    @Value(\"${nauka.jwt.ttl:PT15M}\") Duration ttl) {\n  this.ttl = ttl;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-profile.svg] Jaką wartość nauka.keys.dir zobaczy aplikacja przy tym uruchomieniu?→klucze-test",
+      "tresc": "Jaką wartość nauka.keys.dir zobaczy aplikacja przy tym uruchomieniu?",
+      "odpowiedzi": [
+        "klucze-test"
+      ],
+      "bledne": [
+        "klucze",
+        "obie naraz",
+        "żadną"
+      ],
+      "wyjasnienie": "plik profilu (application-test) nadpisuje application.properties",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "# application.properties\nnauka.keys.dir=klucze\n# application-test.properties\nnauka.keys.dir=klucze-test\n# start:\nSPRING_PROFILES_ACTIVE=test",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-controller.svg] Co zwróci serwer na GET /api/goals/abc?→błąd 400 (zły typ parametru)",
+      "tresc": "Co zwróci serwer na GET /api/goals/abc?",
+      "odpowiedzi": [
+        "błąd 400 (zły typ parametru)"
+      ],
+      "bledne": [
+        "404",
+        "200 z pustym celem",
+        "500"
+      ],
+      "wyjasnienie": "„abc” nie da się zamienić na long",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@GetMapping(\"/api/goals/{id}\")\npublic Goal get(@PathVariable long id) {\n  return goals.find(id).orElseThrow();\n}\n// żądanie: GET /api/goals/abc",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-security.svg] Kto otworzy /api/home przy tej konfiguracji?→każdy bez logowania",
+      "tresc": "Kto otworzy /api/home przy tej konfiguracji?",
+      "odpowiedzi": [
+        "każdy bez logowania"
+      ],
+      "bledne": [
+        "tylko rodzic",
+        "nikt",
+        "tylko z tokenem"
+      ],
+      "wyjasnienie": "pasuje dopiero anyRequest().permitAll() [obraz it/spring-lancuchy.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "http.authorizeHttpRequests(auth -> auth\n  .requestMatchers(\"/admin/**\")\n    .hasRole(\"ADMIN\")\n  .anyRequest().permitAll());\n// żądanie: GET /api/home",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-security-zle.svg] Co jest nie tak w tej konfiguracji?→anyRequest musi być ostatnie",
+      "tresc": "Co jest nie tak w tej konfiguracji?",
+      "odpowiedzi": [
+        "anyRequest musi być ostatnie"
+      ],
+      "bledne": [
+        "brakuje CSRF",
+        "zła nazwa roli",
+        "brakuje @Bean"
+      ],
+      "wyjasnienie": "Spring Security 6 przerwie start: nie wolno dodawać reguł po anyRequest",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "http.authorizeHttpRequests(auth -> auth\n  .anyRequest().permitAll()\n  .requestMatchers(\"/admin/**\")\n    .hasRole(\"ADMIN\"));",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-konstruktor.svg] Czy temu konstruktorowi brakuje @Autowired?→nie — jedyny konstruktor wystarczy",
+      "tresc": "Czy temu konstruktorowi brakuje @Autowired?",
+      "odpowiedzi": [
+        "nie — jedyny konstruktor wystarczy"
+      ],
+      "bledne": [
+        "tak — bez niego jdbc będzie null",
+        "tak — Spring nie znajdzie klasy",
+        "nie — bo pole jest final"
+      ],
+      "wyjasnienie": "od Spring 4.3 jedyny konstruktor jest używany automatycznie [obraz it/spring-di.svg]",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Service\npublic class GoalService {\n  private final JdbcTemplate jdbc;\n\n  public GoalService(JdbcTemplate jdbc) {\n    this.jdbc = jdbc;\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-transakcja.svg] Czy b() wywołane w a() dostanie nową transakcję?→nie — this.b() omija proxy",
+      "tresc": "Czy b() wywołane w a() dostanie nową transakcję?",
+      "odpowiedzi": [
+        "nie — this.b() omija proxy"
+      ],
+      "bledne": [
+        "tak zawsze",
+        "tak — bo b jest publiczna",
+        "nie — bo a nie ma transakcji"
+      ],
+      "wyjasnienie": "REQUIRES_NEW zadziała dopiero przy wywołaniu przez inny bean [obraz it/spring-proxy.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional\npublic void a() {\n  this.b();\n}\n\n@Transactional(propagation = REQUIRES_NEW)\npublic void b() { /* zapis */ }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-record.svg] Jaką wartość dostanie need po tym żądaniu?→null",
+      "tresc": "Jaką wartość dostanie need po tym żądaniu?",
+      "odpowiedzi": [
+        "null"
+      ],
+      "bledne": [
+        "0",
+        "3",
+        "błąd 400"
+      ],
+      "wyjasnienie": "Integer (obiekt) bez wartości to null; int dałby 0 — dlatego w kodzie need == null ? 3 : need",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "public record GoalInput(String name,\n                        Integer need) {}\n\n// POST /api/goals\n// { \"name\": \"Cel\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-logi.svg] Co zmienią te ustawienia logów?→logi DEBUG tylko z pakietu pl.nauka",
+      "tresc": "Co zmienią te ustawienia logów?",
+      "odpowiedzi": [
+        "logi DEBUG tylko z pakietu pl.nauka"
+      ],
+      "bledne": [
+        "włączą debugger",
+        "pokażą logi DEBUG całego Springa",
+        "wyłączą logi"
+      ],
+      "wyjasnienie": "poziom ustawia się osobno dla każdego pakietu",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "properties",
+        "tekst": "logging.level.root=INFO\nlogging.level.pl.nauka=DEBUG",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-actuator.svg] Które endpointy Actuatora będą dostępne przez HTTP?→health i info",
+      "tresc": "Które endpointy Actuatora będą dostępne przez HTTP?",
+      "odpowiedzi": [
+        "health i info"
+      ],
+      "bledne": [
+        "wszystkie",
+        "żadne",
+        "tylko health"
+      ],
+      "wyjasnienie": "i to dopiero ze starterem spring-boot-starter-actuator",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "properties",
+        "tekst": "management.endpoints.web.exposure.include=health,info",
+        "kompiluj": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sp-s-projekt",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — projektowanie i kompromisy",
+  "kolejnosc": 68,
+  "pytania": [
+    {
+      "id": "Kiedy wybrać WebFlux zamiast MVC na wątkach wirtualnych?→rzadko — gdy potrzebujesz strumieni i przeciwciśnienia (backpressure) w całym łańcuchu",
+      "tresc": "Kiedy wybrać WebFlux zamiast MVC na wątkach wirtualnych?",
+      "odpowiedzi": [
+        "rzadko"
+      ],
+      "bledne": [
+        "zawsze dla wydajności",
+        "przy każdym REST API",
+        "gdy używasz JPA"
+      ],
+      "wyjasnienie": "Gdy potrzebujesz strumieni i przeciwciśnienia (backpressure) w całym łańcuchu. JPA i JDBC są blokujące — MVC z wątkami wirtualnymi jest prostszy",
+      "trudnosc": 64
+    },
+    {
+      "id": "JPA czy JdbcTemplate (albo jOOQ) — kiedy to drugie?→gdy zapytania są złożone albo wydajność SQL musi być pod kontrolą",
+      "tresc": "JPA czy JdbcTemplate (albo jOOQ) — kiedy to drugie?",
+      "odpowiedzi": [
+        "gdy SQL jest złożony albo krytyczny"
+      ],
+      "bledne": [
+        "zawsze — JPA jest przestarzałe",
+        "nigdy — JdbcTemplate jest groźny",
+        "tylko dla bazy SQLite"
+      ],
+      "wyjasnienie": "Wydajność SQL musi być pod kontrolą. w aplikacji można łączyć oba",
+      "trudnosc": 66
+    },
+    {
+      "id": "Czym jest modularny monolit (np. Spring Modulith)?→jedna aplikacja podzielona na moduły z jawnymi granicami i zdarzeniami między nimi",
+      "tresc": "Czym jest modularny monolit (np. Spring Modulith)?",
+      "odpowiedzi": [
+        "aplikacja z modułami o jawnych granicach"
+      ],
+      "bledne": [
+        "zestaw osobnych mikroserwisów",
+        "monolit całkiem bez pakietów",
+        "biblioteka do aplikacji w chmurze"
+      ],
+      "wyjasnienie": "łatwiej go później podzielić niż rozplątać zwykły monolit",
+      "trudnosc": 70
+    },
+    {
+      "id": "Kiedy podział na mikroserwisy ma sens?→gdy niezależne zespoły muszą wdrażać i skalować części osobno",
+      "tresc": "Kiedy podział na mikroserwisy ma sens?",
+      "odpowiedzi": [
+        "gdy niezależne zespoły wdrażają części osobno"
+      ],
+      "bledne": [
+        "zawsze od początku projektu",
+        "gdy aplikacja ma ponad 10 klas",
+        "żeby wszystko działało szybciej"
+      ],
+      "wyjasnienie": "I skalują je osobno. koszt: sieć, spójność danych, obserwowalność",
+      "trudnosc": 66
+    },
+    {
+      "id": "Gdzie walidować dane wejściowe?→na wejściu API (format) i w domenie (reguły biznesowe)",
+      "tresc": "Gdzie walidować dane wejściowe?",
+      "odpowiedzi": [
+        "na wejściu API i w domenie"
+      ],
+      "bledne": [
+        "tylko w przeglądarce",
+        "tylko w bazie danych",
+        "nigdzie — robi to Spring"
+      ],
+      "wyjasnienie": "Format na wejściu, reguły biznesowe w domenie. @Valid w kontrolerze plus sprawdzenia w serwisie",
+      "trudnosc": 62
+    },
+    {
+      "id": "Zdarzenia aplikacyjne zamiast bezpośrednich wywołań serwisów — główny zysk i koszt?→luźniejsze powiązanie modułów — kosztem trudniejszego śledzenia przepływu",
+      "tresc": "Zdarzenia aplikacyjne zamiast bezpośrednich wywołań serwisów — główny zysk i koszt?",
+      "odpowiedzi": [
+        "luźniejsze powiązanie modułów"
+      ],
+      "bledne": [
+        "szybkość — kosztem pamięci",
+        "bezpieczeństwo — kosztem CPU",
+        "mniej kodu — bez kosztów"
+      ],
+      "wyjasnienie": "Kosztem trudniejszego śledzenia przepływu. dobrze z @TransactionalEventListener",
+      "trudnosc": 68
+    },
+    {
+      "id": "Jak testować aplikację Spring rozsądnie (piramida testów)?→dużo testów jednostkowych, warstwy w wycinkach (@WebMvcTest, @DataJpaTest), mniej pełnych @SpringBootTest",
+      "tresc": "Jak testować aplikację Spring rozsądnie (piramida testów)?",
+      "odpowiedzi": [
+        "dużo jednostkowych, wycinki warstw, mało pełnych"
+      ],
+      "bledne": [
+        "tylko pełne testy z kontekstem",
+        "tylko testy wykonywane ręcznie",
+        "tylko testy E2E w przeglądarce"
+      ],
+      "wyjasnienie": "Wycinki: @WebMvcTest, @DataJpaTest. Testcontainers do prawdziwej bazy",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jak zaprojektować endpoint, który klient może bezpiecznie ponowić (np. zapis wyniku)?→z kluczem idempotencji — drugi raz zwraca ten sam wynik bez duplikatu",
+      "tresc": "Jak zaprojektować endpoint, który klient może bezpiecznie ponowić (np. zapis wyniku)?",
+      "odpowiedzi": [
+        "z kluczem idempotencji"
+      ],
+      "bledne": [
+        "z GET zamiast POST",
+        "z dłuższym timeoutem",
+        "z @Async"
+      ],
+      "wyjasnienie": "Drugi raz zwraca ten sam wynik bez duplikatu. ważne przy słabym Wi-Fi na tablecie [obraz it/rest-idempotency.svg]",
+      "trudnosc": 66
+    },
+    {
+      "id": "Konfiguracja: Spring Cloud Config czy zmienne i pliki przy starcie?→przy kilku usługach i jednym hoście wystarczą zmienne i pliki",
+      "tresc": "Konfiguracja: Spring Cloud Config czy zmienne i pliki przy starcie?",
+      "odpowiedzi": [
+        "zmienne i pliki wystarczą"
+      ],
+      "bledne": [
+        "zawsze Config Server",
+        "zawsze wbudowane w JAR",
+        "tylko tabela w bazie"
+      ],
+      "wyjasnienie": "Przy kilku usługach na jednym hoście. Config Server to kolejna usługa do utrzymania",
+      "trudnosc": 60
+    },
+    {
+      "id": "Encje JPA jako model domeny czy osobny model?→małe aplikacje — encje wystarczą, duże z bogatą domeną — osobny model i mapowanie",
+      "tresc": "Encje JPA jako model domeny czy osobny model?",
+      "odpowiedzi": [
+        "małe aplikacje"
+      ],
+      "bledne": [
+        "zawsze encje w kontrolerach",
+        "zawsze osobny model",
+        "nigdy encje"
+      ],
+      "wyjasnienie": "Encje wystarczą, duże z bogatą domeną — osobny model i mapowanie. pragmatyzm: koszt mapowania kontra wyciek szczegółów bazy",
+      "trudnosc": 74
+    },
+    {
+      "id": "Jak rozwijać API, gdy apka na Androida działa offline na starej wersji?→zmiany wstecznie zgodne — nowe pola opcjonalne, stare zostają, wersja przy zmianach łamiących",
+      "tresc": "Jak rozwijać API, gdy apka na Androida działa offline na starej wersji?",
+      "odpowiedzi": [
+        "zmiany wstecznie zgodne"
+      ],
+      "bledne": [
+        "usuwać stare pola od razu",
+        "wymuszać aktualizację przy każdej zmianie",
+        "nie zmieniać API nigdy"
+      ],
+      "wyjasnienie": "Nowe pola opcjonalne, stare zostają, wersja przy zmianach łamiących. tolerant reader po obu stronach [obraz it/rest-wersje.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Spring AOT i obraz natywny GraalVM — główny zysk i koszt?→start w milisekundach i mało RAM — kosztem długiego budowania i ograniczeń refleksji",
+      "tresc": "Spring AOT i obraz natywny GraalVM — główny zysk i koszt?",
+      "odpowiedzi": [
+        "start w milisekundach i mało RAM"
+      ],
+      "bledne": [
+        "szybszy JIT — kosztem RAM",
+        "mniejsze logi — kosztem CPU",
+        "brak kosztów"
+      ],
+      "wyjasnienie": "Kosztem długiego budowania i ograniczeń refleksji. na malince z 1 GB RAM kusi, ale budowanie tylko w CI",
+      "trudnosc": 68
+    }
+  ]
+}

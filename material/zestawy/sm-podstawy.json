@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "sm-podstawy",
+  "temat": "it-spring-moduly",
+  "nazwa": "Spring moduły — podstawy",
+  "kolejnosc": 85,
+  "pytania": [
+    {
+      "id": "Który moduł Springa jest fundamentem pozostałych?→Spring Framework (Core) z kontenerem IoC",
+      "tresc": "Który moduł Springa jest fundamentem pozostałych?",
+      "odpowiedzi": [
+        "Spring Framework z kontenerem IoC"
+      ],
+      "bledne": [
+        "Spring Boot z autokonfiguracją",
+        "Spring Security z filtrami",
+        "Spring Data z repozytoriami"
+      ],
+      "wyjasnienie": "Boot, Data, Security i Web stoją na kontenerze z Core [obraz it/sm-moduly.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Co robi Spring Boot?→uruchamia aplikację Spring z gotową konfiguracją i wbudowanym serwerem",
+      "tresc": "Co robi Spring Boot?",
+      "odpowiedzi": [
+        "uruchamia Springa z gotową konfiguracją"
+      ],
+      "bledne": [
+        "zastępuje Javę własnym językiem",
+        "generuje bazę danych z klas",
+        "pisze testy za programistę"
+      ],
+      "wyjasnienie": "Z wbudowanym serwerem HTTP. „opinie domyślne” — działa od razu, a każdą wartość możesz zmienić [obraz it/sm-moduly.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Do czego służy Spring Web MVC?→do obsługi żądań HTTP przez kontrolery",
+      "tresc": "Do czego służy Spring Web MVC?",
+      "odpowiedzi": [
+        "do obsługi żądań HTTP przez kontrolery"
+      ],
+      "bledne": [
+        "do zapisu w bazie",
+        "do logowania użytkowników",
+        "do wysyłania maili"
+      ],
+      "wyjasnienie": "@RestController + @GetMapping — i masz endpoint REST [obraz it/sm-mvc.svg]",
+      "trudnosc": 22
+    },
+    {
+      "id": "Do czego służy Spring Data JPA?→do pracy z bazą przez repozytoria bez pisania SQL do prostych zapytań",
+      "tresc": "Do czego służy Spring Data JPA?",
+      "odpowiedzi": [
+        "do pracy z bazą przez repozytoria"
+      ],
+      "bledne": [
+        "do szyfrowania haseł użytkowników",
+        "do obsługi żądań HTTP",
+        "do budowania obrazu Dockera"
+      ],
+      "wyjasnienie": "Proste zapytania bez pisania SQL. interfejs extends JpaRepository — Spring sam robi implementację [obraz it/kod-sm-repo.svg]",
+      "trudnosc": 24
+    },
+    {
+      "id": "Do czego służy Spring Security?→do uwierzytelniania i sprawdzania uprawnień",
+      "tresc": "Do czego służy Spring Security?",
+      "odpowiedzi": [
+        "do uwierzytelniania i sprawdzania uprawnień"
+      ],
+      "bledne": [
+        "do szyfrowania dysku serwera",
+        "do kompilacji kodu aplikacji",
+        "do mierzenia wydajności metod"
+      ],
+      "wyjasnienie": "kto jesteś (authentication) i co ci wolno (authorization) [obraz it/sm-security-auth.svg]",
+      "trudnosc": 26
+    },
+    {
+      "id": "Czym jest bean?→obiektem tworzonym i zarządzanym przez kontener Springa",
+      "tresc": "Czym jest bean?",
+      "odpowiedzi": [
+        "obiektem zarządzanym przez kontener Springa"
+      ],
+      "bledne": [
+        "klasą testową uruchamianą przez JUnit",
+        "plikiem konfiguracyjnym aplikacji",
+        "tabelą w bazie danych aplikacji"
+      ],
+      "wyjasnienie": "kontener tworzy go, wstrzykuje zależności i zamyka [obraz it/sm-cykl-beana.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Co oznacza odwrócenie sterowania (IoC)?→obiekty nie tworzą swoich zależności — dostaje je kontener",
+      "tresc": "Co oznacza odwrócenie sterowania (IoC)?",
+      "odpowiedzi": [
+        "obiekty nie tworzą swoich zależności"
+      ],
+      "bledne": [
+        "program działa od końca",
+        "wątki zmieniają kolejność",
+        "kod wywołuje bibliotekę zawsze sam"
+      ],
+      "wyjasnienie": "Dostaje je kontener. „nie dzwoń do nas, my zadzwonimy” [obraz it/spring-di.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Jaki zakres ma bean domyślnie?→singleton — jeden obiekt na cały kontekst",
+      "tresc": "Jaki zakres ma bean domyślnie?",
+      "odpowiedzi": [
+        "singleton — jeden obiekt na cały kontekst"
+      ],
+      "bledne": [
+        "prototype — nowy przy każdym użyciu",
+        "request — jeden na żądanie",
+        "session — jeden na użytkownika"
+      ],
+      "wyjasnienie": "dlatego beany nie powinny trzymać stanu konkretnego użytkownika [obraz it/sm-zakresy.svg]",
+      "trudnosc": 32
+    },
+    {
+      "id": "Co to jest starter w Spring Boot?→zależność zbierająca biblioteki do jednego zadania, np. spring-boot-starter-web",
+      "tresc": "Co to jest starter w Spring Boot?",
+      "odpowiedzi": [
+        "zależność zbierająca biblioteki do jednego zadania"
+      ],
+      "bledne": [
+        "szablon nowego projektu w IDE",
+        "skrypt startowy serwera aplikacji",
+        "pierwszy kontroler w aplikacji"
+      ],
+      "wyjasnienie": "Np. spring-boot-starter-web. jeden wpis w pom.xml zamiast dziesięciu [obraz it/sm-autokonfig.svg]",
+      "trudnosc": 34
+    },
+    {
+      "id": "Gdzie zwykle ustawia się port i adres bazy w aplikacji Boot?→w application.properties albo application.yml",
+      "tresc": "Gdzie zwykle ustawia się port i adres bazy w aplikacji Boot?",
+      "odpowiedzi": [
+        "w application.properties albo application.yml"
+      ],
+      "bledne": [
+        "w pliku pom.xml projektu",
+        "w kodzie klasy z metodą main",
+        "w nagłówku żądania HTTP"
+      ],
+      "wyjasnienie": "można je też nadpisać zmienną środowiskową, np. SERVER_PORT",
+      "trudnosc": 36
+    },
+    {
+      "id": "Co robi adnotacja @Repository?→oznacza beana dostępu do danych i tłumaczy wyjątki bazy na wyjątki Springa",
+      "tresc": "Co robi adnotacja @Repository?",
+      "odpowiedzi": [
+        "oznacza beana dostępu do danych"
+      ],
+      "bledne": [
+        "tworzy tabelę w bazie danych",
+        "włącza cache dla zapytań",
+        "szyfruje dane w bazie"
+      ],
+      "wyjasnienie": "I tłumaczy wyjątki bazy na wyjątki Springa. w Spring Data JPA interfejs repozytorium wystarczy — adnotacja niepotrzebna",
+      "trudnosc": 38
+    },
+    {
+      "id": "Jak Spring Security przechowuje hasła?→jako skrót wolną funkcją z solą, np. BCrypt",
+      "tresc": "Jak Spring Security przechowuje hasła?",
+      "odpowiedzi": [
+        "jako skrót wolną funkcją z solą, np. BCrypt"
+      ],
+      "bledne": [
+        "zaszyfrowane AES w bazie",
+        "jawnym tekstem w pamięci",
+        "w ciasteczku przeglądarki"
+      ],
+      "wyjasnienie": "skrótu nie da się odwrócić — porównuje się skróty",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-spring-boot4-04",
+      "tresc": "Do kiedy linia Spring Boot 3.5 dostawała darmowe poprawki (wsparcie open source)?",
+      "odpowiedzi": [
+        "do czerwca 2026"
+      ],
+      "bledne": [
+        "do czerwca 2030",
+        "bezterminowo",
+        "do grudnia 2024"
+      ],
+      "wyjasnienie": "Boot 4.0 wyszedł w listopadzie 2025. Ostatnia linia 3.x (3.5) miała darmowe wydania do czerwca 2026, a płatne wsparcie komercyjne — dłużej. Starsze linie, np. 3.4, wcześniej. Aplikacja na nieutrzymywanej wersji nie dostaje już poprawek bezpieczeństwa.",
+      "trudnosc": 40
+    }
+  ]
+}

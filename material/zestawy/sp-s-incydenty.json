@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "sp-s-incydenty",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — incydenty z logami",
+  "kolejnosc": 66,
+  "pytania": [
+    {
+      "id": "[obraz it/sps-log-port.svg] Aplikacja nie startuje z tym komunikatem. Pierwszy krok?→sprawdzić, kto słucha na porcie (ss -ltnp) — np. stara instancja",
+      "tresc": "Aplikacja nie startuje z tym komunikatem. Pierwszy krok?",
+      "odpowiedzi": [
+        "sprawdzić, kto słucha na porcie"
+      ],
+      "bledne": [
+        "zwiększyć pamięć -Xmx",
+        "wyczyścić bazę danych",
+        "przebudować plik JAR"
+      ],
+      "wyjasnienie": "Np. ss -ltnp — często stara instancja. albo zmienić server.port",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "***************************\nAPPLICATION FAILED TO START\n***************************\nDescription:\nWeb server failed to start. Port 8090 was\nalready in use.\nAction:\nIdentify and stop the process that's listening\non port 8090 or configure this application to\nlisten on another port.",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-datasource.svg] Aplikacja nie startuje w kontenerze. Najbardziej prawdopodobna przyczyna?→nie ustawiono adresu bazy — np. nie włączył się profil z ustawieniami",
+      "tresc": "Aplikacja nie startuje w kontenerze. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "nie ustawiono adresu bazy"
+      ],
+      "bledne": [
+        "baza ma złe hasło",
+        "port 5432 zamknięty",
+        "brak tabeli"
+      ],
+      "wyjasnienie": "Np. nie włączył się profil z ustawieniami. komunikat mówi wprost: no profiles are currently active",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "APPLICATION FAILED TO START\nDescription:\nFailed to configure a DataSource: 'url' attribute\nis not specified and no embedded datasource\ncould be configured.\nReason: Failed to determine a suitable driver class\nAction: ... If you have database settings to be\nloaded from a particular profile you may need to\nactivate it (no profiles are currently active).",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-unique.svg] Start przerywa ten błąd. Najczystsza poprawka?→@Qualifier w konstruktorze RundaService albo @Primary na jednym zegarze",
+      "tresc": "Start przerywa ten błąd. Najczystsza poprawka?",
+      "odpowiedzi": [
+        "@Qualifier w konstruktorze albo @Primary"
+      ],
+      "bledne": [
+        "usunięcie obu beanów Clock",
+        "@Lazy na klasie RundaService",
+        "zmiana nazwy klasy serwisu"
+      ],
+      "wyjasnienie": "Spring nie zgaduje, którego Clock chcesz",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "APPLICATION FAILED TO START\nDescription:\nParameter 1 of constructor in pl.nauka.learn\n.RundaService required a single bean, but 2\nwere found:\n- zegarUtc: defined by method 'zegarUtc' in Czas\n- zegarPl: defined by method 'zegarPl' in Czas\nAction: Consider marking one of the beans as\n@Primary, updating the consumer to accept\nmultiple beans, or using @Qualifier",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-cykl.svg] Co oznacza ten błąd i jak go naprawić najlepiej?→cykl zależności — wydziel wspólną logikę do trzeciego beana",
+      "tresc": "Co oznacza ten błąd i jak go naprawić najlepiej?",
+      "odpowiedzi": [
+        "cykl zależności"
+      ],
+      "bledne": [
+        "włączyć allow-circular-references",
+        "dodać @Autowired na polach",
+        "zmienić kolejność klas"
+      ],
+      "wyjasnienie": "Wydziel wspólną logikę do trzeciego beana. włączenie cykli to plaster, nie naprawa",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "APPLICATION FAILED TO START\nThe dependencies of some of the beans in the\napplication context form a cycle:\n┌─────┐\n|  celService defined in file [CelService.class]\n↑     ↓\n|  rundaService defined in file [RundaService…]\n└─────┘\nAction: Relying upon circular references is\ndiscouraged and they are prohibited by default.",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-hikari.svg] Pod obciążeniem lecą te błędy. Co sprawdzasz najpierw?→czy transakcje nie trzymają połączeń za długo (np. HTTP w środku)",
+      "tresc": "Pod obciążeniem lecą te błędy. Co sprawdzasz najpierw?",
+      "odpowiedzi": [
+        "czy transakcje nie trzymają połączeń za długo"
+      ],
+      "bledne": [
+        "czy baza ma dość miejsca na dysku",
+        "czy JVM ma dość wątków",
+        "czy certyfikat serwera jest ważny"
+      ],
+      "wyjasnienie": "Np. wywołanie HTTP w środku transakcji. waiting=187 przy active=10 — kolejka do puli",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "WARN  HikariPool-1 - Thread starvation or clock\n      leap detected (housekeeper delta=1m2s)\nERROR o.h.engine.jdbc.spi.SqlExceptionHelper :\n  HikariPool-1 - Connection is not available,\n  request timed out after 30000ms\n(total=10, active=10, idle=0, waiting=187)\nCannotCreateTransactionException: Could not open\n  JPA EntityManager for transaction",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-csrf.svg] Po wdrożeniu panel rodzica nie zapisuje celów (403). Co zmieniło się najpewniej?→front przestał wysyłać nagłówek z tokenem CSRF",
+      "tresc": "Po wdrożeniu panel rodzica nie zapisuje celów (403). Co zmieniło się najpewniej?",
+      "odpowiedzi": [
+        "front nie wysyła nagłówka z tokenem CSRF"
+      ],
+      "bledne": [
+        "wygasł certyfikat strony",
+        "baza jest tylko do odczytu",
+        "zmieniono port aplikacji"
+      ],
+      "wyjasnienie": "sprawdź ciasteczko XSRF-TOKEN i nagłówek X-XSRF-TOKEN",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ curl -i -X POST -b sesja.txt \\\n    https://nauka-seb.duckdns.org/api/cele\nHTTP/1.1 403\nDEBUG o.s.security.web.csrf.CsrfFilter :\nInvalid CSRF token found for\n  https://nauka-seb.duckdns.org/api/cele\nDEBUG o.s.s.w.access.AccessDeniedHandlerImpl :\n  Responding with 403 status code",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-rollback-only.svg] Import kończy się błędem, choć log mówi, że idzie dalej. Co się stało z danymi?→cały import wycofany — wspólna transakcja była oznaczona do wycofania",
+      "tresc": "Import kończy się błędem, choć log mówi, że idzie dalej. Co się stało z danymi?",
+      "odpowiedzi": [
+        "cały import wycofany"
+      ],
+      "bledne": [
+        "zapisano wszystko poza statystykami",
+        "zapisano połowę",
+        "nic się nie zmieniło poza logiem"
+      ],
+      "wyjasnienie": "Wspólna transakcja była oznaczona do wycofania. „silently rolled back” — kod myślał, że obsłużył błąd",
+      "trudnosc": 80,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "WARN  ImportService : Nie zapisano statystyk,\n      import idzie dalej\nERROR o.a.c.c.C.[dispatcherServlet] :\n  Servlet.service() threw exception\norg.springframework.transaction.\n  UnexpectedRollbackException: Transaction\n  silently rolled back because it has been\n  marked as rollback-only",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-rekurencja.svg] Skąd ta rekurencja przy zwracaniu celu?→dwukierunkowa relacja encji Cel i Pytanie serializowana do JSON bez końca",
+      "tresc": "Skąd ta rekurencja przy zwracaniu celu?",
+      "odpowiedzi": [
+        "relacja Cel–Pytanie serializowana bez końca"
+      ],
+      "bledne": [
+        "Jackson ma błąd w tej wersji",
+        "baza zwraca cykliczne dane",
+        "JVM ma za mały stos wątku"
+      ],
+      "wyjasnienie": "Dwukierunkowa relacja encji. zwracaj DTO zamiast encji [obraz it/sps-kod-encja.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "WARN .m.m.a.ExceptionHandlerExceptionResolver :\n  Failure while trying to resolve exception\nHttpMessageNotWritableException: Could not\n  write JSON: Infinite recursion\n  (StackOverflowError) (through reference\n  chain: Cel[\"pytania\"]->PersistentBag[0]\n  ->Pytanie[\"cel\"]->Cel[\"pytania\"]->...)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-optimistic.svg] Użytkownik zgłasza „nie mogę zapisać celu”. Co powinno zobaczyć API po tym wyjątku?→409 Conflict z prośbą o odświeżenie danych",
+      "tresc": "Użytkownik zgłasza „nie mogę zapisać celu”. Co powinno zobaczyć API po tym wyjątku?",
+      "odpowiedzi": [
+        "409 Conflict z prośbą o odświeżenie"
+      ],
+      "bledne": [
+        "500 z całym stosem wywołań",
+        "200 i ciche nadpisanie zmian",
+        "404 Not Found dla celu"
+      ],
+      "wyjasnienie": "zamiast utraty zmian drugiej osoby",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "ObjectOptimisticLockingFailureException:\n  Row was updated or deleted by another\n  transaction (or unsaved-value mapping was\n  incorrect) : [pl.nauka.Cel#42]\nrodzic zapisał cel w panelu na laptopie,\nchwilę wcześniej na telefonie",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Aplikacja po deployu odpowiada 404 na wszystkie adresy API, a log startu jest czysty. Co sprawdzasz?→czy kontrolery są w pakiecie pod klasą z @SpringBootApplication",
+      "tresc": "Aplikacja po deployu odpowiada 404 na wszystkie adresy API, a log startu jest czysty. Co sprawdzasz?",
+      "odpowiedzi": [
+        "czy kontrolery są pod klasą główną"
+      ],
+      "bledne": [
+        "czy baza danych działa",
+        "czy port jest otwarty",
+        "czy JVM ma dość pamięci"
+      ],
+      "wyjasnienie": "W pakiecie klasy z @SpringBootApplication lub niżej. skanowanie komponentów obejmuje tylko pakiet klasy głównej i podpakiety",
+      "trudnosc": 62
+    },
+    {
+      "id": "Testy z @SpringBootTest trwają coraz dłużej, a log pokazuje start kontekstu przy wielu klasach. Przyczyna?→różne konfiguracje testów (np. @MockitoBean w różnych zestawach) psują cache kontekstu",
+      "tresc": "Testy z @SpringBootTest trwają coraz dłużej, a log pokazuje start kontekstu przy wielu klasach. Przyczyna?",
+      "odpowiedzi": [
+        "różne konfiguracje testów psują cache"
+      ],
+      "bledne": [
+        "testy leżą w złym katalogu",
+        "wersja JUnit jest za stara",
+        "komputer ma za mało RAM"
+      ],
+      "wyjasnienie": "Cache kontekstu Springa. wspólna klasa bazowa testów pozwala reużyć kontekst [obraz it/sm-kontekst-testy.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Po aktualizacji Spring Boot część żądań kończy się 404 na ścieżkach z ukośnikiem na końcu. Co się zmieniło?→od Spring 6 dopasowanie z końcowym ukośnikiem jest domyślnie wyłączone",
+      "tresc": "Po aktualizacji Spring Boot część żądań kończy się 404 na ścieżkach z ukośnikiem na końcu. Co się zmieniło?",
+      "odpowiedzi": [
+        "Spring 6 nie dopasowuje końcowego ukośnika"
+      ],
+      "bledne": [
+        "serwer zmienił port po aktualizacji",
+        "Tomcat usunął stare ścieżki",
+        "wygasł certyfikat serwera"
+      ],
+      "wyjasnienie": "popraw klientów albo dodaj przekierowanie",
+      "trudnosc": 70
+    }
+  ]
+}

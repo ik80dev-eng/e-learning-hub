@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sp-zaawans",
+  "temat": "it-spring",
+  "nazwa": "Spring — zaawansowany (Security i wnętrze)",
+  "kolejnosc": 46,
+  "pytania": [
+    {
+      "id": "Czym jest SecurityFilterChain?→łańcuchem filtrów, przez które przechodzi każde żądanie",
+      "tresc": "Czym jest SecurityFilterChain?",
+      "odpowiedzi": [
+        "łańcuchem filtrów dla każdego żądania"
+      ],
+      "bledne": [
+        "listą użytkowników",
+        "tabelą uprawnień w bazie",
+        "zaporą sieciową systemu"
+      ],
+      "wyjasnienie": "[obraz it/spring-lancuchy.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Po co @Order przy kilku SecurityFilterChain?→żeby ustalić, który łańcuch pierwszy dopasowuje żądanie",
+      "tresc": "Po co @Order przy kilku SecurityFilterChain?",
+      "odpowiedzi": [
+        "żeby ustalić, który łańcuch pasuje pierwszy"
+      ],
+      "bledne": [
+        "żeby filtry działały szybciej",
+        "żeby wyłączyć ochronę CSRF",
+        "żeby posortować wpisy w logach"
+      ],
+      "wyjasnienie": "u nas: Bearer (0), Basic (1), panel z sesją (2) [obraz it/spring-lancuchy.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Przed czym chroni token CSRF?→przed żądaniem wysłanym w imieniu zalogowanego przez obcą stronę",
+      "tresc": "Przed czym chroni token CSRF?",
+      "odpowiedzi": [
+        "przed żądaniem obcej strony w Twoim imieniu"
+      ],
+      "bledne": [
+        "przed SQL injection w formularzu",
+        "przed podsłuchem połączenia",
+        "przed zgadywaniem hasła"
+      ],
+      "wyjasnienie": "[obraz it/spring-csrf.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Dlaczego przy tokenie Bearer można wyłączyć CSRF?→przeglądarka nie dołącza nagłówka Authorization sama",
+      "tresc": "Dlaczego przy tokenie Bearer można wyłączyć CSRF?",
+      "odpowiedzi": [
+        "przeglądarka nie dokleja Authorization sama"
+      ],
+      "bledne": [
+        "bo token jest zaszyfrowany",
+        "bo Bearer ma wbudowany CSRF",
+        "bo działa tylko przez HTTPS"
+      ],
+      "wyjasnienie": "CSRF wykorzystuje ciasteczka wysyłane automatycznie [obraz it/spring-csrf.svg]",
+      "trudnosc": 76
+    },
+    {
+      "id": "Dlaczego BCrypt jest lepszy do haseł niż SHA-256?→jest celowo wolny i używa soli",
+      "tresc": "Dlaczego BCrypt jest lepszy do haseł niż SHA-256?",
+      "odpowiedzi": [
+        "jest celowo wolny i używa soli"
+      ],
+      "bledne": [
+        "jest szybszy",
+        "daje krótszy wynik",
+        "da się go odwrócić"
+      ],
+      "trudnosc": 78,
+      "wyjasnienie": "BCrypt celowo zużywa czas (parametr kosztu) i ma sól w zapisie, więc łamanie wycieku na GPU jest bardzo wolne. SHA-256 liczy się miliardy razy na sekundę."
+    },
+    {
+      "id": "Co sprawdza hasRole(\"ADMIN\")?→uprawnienie ROLE_ADMIN",
+      "tresc": "Co sprawdza hasRole(\"ADMIN\")?",
+      "odpowiedzi": [
+        "uprawnienie ROLE_ADMIN"
+      ],
+      "bledne": [
+        "login admin",
+        "adres IP",
+        "czy konto ma hasło"
+      ],
+      "trudnosc": 80,
+      "wyjasnienie": "hasRole dokleja prefiks ROLE_. hasAuthority(\"ROLE_ADMIN\") sprawdza to samo, a hasAuthority(\"SCOPE_faktury\") — uprawnienie z tokenu."
+    },
+    {
+      "id": "SessionCreationPolicy.STATELESS oznacza, że ___.→Spring nie tworzy ani nie używa sesji HTTP",
+      "tresc": "SessionCreationPolicy.STATELESS oznacza, że ___.",
+      "odpowiedzi": [
+        "Spring nie tworzy ani nie używa sesji HTTP"
+      ],
+      "bledne": [
+        "sesje są w bazie",
+        "użytkownik jest zawsze anonimowy",
+        "logowanie jest wyłączone"
+      ],
+      "trudnosc": 82,
+      "wyjasnienie": "Każde żądanie musi nieść poświadczenie (np. token Bearer). Typowe dla API — bez sesji nie trzeba też ochrony CSRF."
+    },
+    {
+      "id": "Czym jest proxy AOP w Springu?→obiektem opakowującym bean, który dokłada zachowanie (np. transakcje)",
+      "tresc": "Czym jest proxy AOP w Springu?",
+      "odpowiedzi": [
+        "obiektem opakowującym bean z dodatkami"
+      ],
+      "bledne": [
+        "kopią bazy danych",
+        "serwerem pośredniczącym HTTP",
+        "klasą testową JUnit"
+      ],
+      "wyjasnienie": "Np. dokłada transakcje. [obraz it/spring-proxy.svg]",
+      "trudnosc": 84
+    },
+    {
+      "id": "Gdzie Spring zamienia wyjątek z kontrolera na odpowiedź HTTP?→w obsłudze wyjątków (np. @ControllerAdvice)",
+      "tresc": "Gdzie Spring zamienia wyjątek z kontrolera na odpowiedź HTTP?",
+      "odpowiedzi": [
+        "w obsłudze wyjątków"
+      ],
+      "bledne": [
+        "w logach systemu",
+        "w bazie danych",
+        "w przeglądarce"
+      ],
+      "trudnosc": 86,
+      "wyjasnienie": "Np. @ControllerAdvice."
+    },
+    {
+      "id": "Kiedy Spring Security generuje domyślną stronę logowania?→przy formLogin bez własnej strony i bez własnego punktu wejścia",
+      "tresc": "Kiedy Spring Security generuje domyślną stronę logowania?",
+      "odpowiedzi": [
+        "przy formLogin bez własnej strony"
+      ],
+      "bledne": [
+        "zawsze, w każdej konfiguracji",
+        "tylko w profilu dev",
+        "gdy aplikacja ma Swaggera"
+      ],
+      "wyjasnienie": "I bez własnego punktu wejścia. własny authenticationEntryPoint ją wyłączył — nasz błąd z PR #19",
+      "trudnosc": 88
+    },
+    {
+      "id": "Co gwarantuje OncePerRequestFilter?→jedno wykonanie filtra na żądanie",
+      "tresc": "Co gwarantuje OncePerRequestFilter?",
+      "odpowiedzi": [
+        "jedno wykonanie filtra na żądanie"
+      ],
+      "bledne": [
+        "jednego użytkownika naraz",
+        "jedno żądanie na sekundę",
+        "jedną sesję"
+      ],
+      "trudnosc": 90,
+      "wyjasnienie": "Przy przekierowaniach wewnętrznych (forward, błędy) zwykły filtr mógłby wykonać się kilka razy. Dobry na filtr sprawdzający token."
+    },
+    {
+      "id": "Którym ustawieniem włączysz wątki wirtualne (Java 21) w Spring Boot?→spring.threads.virtual.enabled=true",
+      "tresc": "Którym ustawieniem włączysz wątki wirtualne (Java 21) w Spring Boot?",
+      "odpowiedzi": [
+        "spring.threads.virtual.enabled=true"
+      ],
+      "bledne": [
+        "java.virtual=on",
+        "spring.async.enabled=true",
+        "server.tomcat.threads=virtual"
+      ],
+      "trudnosc": 92,
+      "wyjasnienie": "Od Boot 3.2 z Javą 21: Tomcat, @Async i harmonogram działają na wątkach wirtualnych — blokujący kod nie zajmuje wątków systemowych."
+    }
+  ]
+}
