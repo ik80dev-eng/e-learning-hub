@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "1.44.0",
+      "date": "2026-12-21",
+      "title": "Wygodny wybór materiału w celu",
+      "changes": [
+        "W „Nowy cel” zestawy są pogrupowane i zwinięte: grupa → temat → zestawy, z licznikiem zaznaczonych",
+        "Jedno pole zaznacza cały temat albo całą grupę; widać, gdy zaznaczona jest tylko część",
+        "Wyszukiwarka zestawów — wystarczy wpisać np. „jvm”, „senior” albo „srodka”",
+        "Na dole ekranu pasek z liczbą zaznaczonych zestawów i pytań, listą do odznaczenia i przyciskiem „Ustaw cel”"
+      ]
+    },
+    {
       "version": "1.43.0",
       "date": "2026-12-20",
       "title": "Kod przy pytaniach",

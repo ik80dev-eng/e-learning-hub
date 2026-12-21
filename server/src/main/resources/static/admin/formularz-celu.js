@@ -120,6 +120,109 @@ const Wybor = ({ name, value, opcje, onChange }) => html`
 const Pole = ({ id, checked, onChange, children }) => html`
   <label class="chk"><input type="checkbox" id=${id} checked=${checked} onChange=${e => onChange(e.currentTarget.checked)} />${children}</label>`;
 
+/* ---------- lista zestawów (R-106): grupy, tematy, wyszukiwarka ---------- */
+
+/** Tekst do wyszukiwania: małe litery, bez polskich znaków. @param {string} t */
+export const doSzukania = t => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+/** Ile zestawów w obszarze, przy którym lista startuje zwinięta. */
+const ZWIN_OD = 30;
+
+/**
+ * Drzewo do listy: grupy z nazw tematów („Infrastruktura · Docker” → grupa „Infrastruktura”, temat „Docker”).
+ * Temat bez kropki tworzy własną grupę bez nagłówka. Kolejność jak w materiale.
+ * @param {{ id: string, name: string, sets: any[] }[]} topics
+ */
+export function grupujTematy(topics) {
+  /** @type {{ id: string, nazwa: string|null, tematy: { id: string, nazwa: string, sets: any[] }[] }[]} */
+  const grupy = [];
+  for (const t of topics) {
+    const i = t.name.indexOf(" · ");
+    const g = i > 0 ? t.name.slice(0, i) : null, nazwa = i > 0 ? t.name.slice(i + 3) : t.name;
+    let gr = g && grupy.find(x => x.nazwa === g);
+    if (!gr) { gr = { id: g ? "g:" + g : "t:" + t.id, nazwa: g, tematy: [] }; grupy.push(gr); }
+    gr.tematy.push({ id: t.id, nazwa, sets: t.sets });
+  }
+  return grupy;
+}
+
+/** Pole z trzema stanami: nic, część (indeterminate), całość. */
+const Trojstan = ({ ile: zazn, z, onChange, etykieta }) => html`
+  <input type="checkbox" class="tri" aria-label=${etykieta} checked=${z > 0 && zazn === z} indeterminate=${zazn > 0 && zazn < z}
+    onChange=${e => onChange(e.currentTarget.checked)} onClick=${e => e.stopPropagation()} />`;
+
+/**
+ * @param {{ area: any, sets: string[], ustaw: (s: string[]) => void }} props
+ */
+function ListaZestawow({ area, sets, ustaw }) {
+  const [szukaj, setSzukaj] = useState("");
+  const wszystkie = area ? area.topics.flatMap(t => t.sets) : [];
+  const [otwarte, setOtwarte] = useState(/** @type {Record<string, boolean>} */ ({}));
+  const zwiniete = wszystkie.length > ZWIN_OD;
+  useEffect(() => { setOtwarte({}); setSzukaj(""); }, [area && area.id]);
+  if (!area) return null;
+  const q = doSzukania(szukaj.trim());
+  const pasuje = (grupa, temat, z) => !q || [grupa || "", temat, z.name, z.id].some(x => doSzukania(x).includes(q));
+  const grupy = grupujTematy(area.topics)
+    .map(g => ({ ...g, tematy: g.tematy.map(t => ({ ...t, widoczne: t.sets.filter(z => pasuje(g.nazwa, t.nazwa, z)) })).filter(t => t.widoczne.length) }))
+    .filter(g => g.tematy.length);
+  const jestOtwarte = id => q ? true : otwarte[id] != null ? otwarte[id] : !zwiniete;
+  const przelaczOtw = id => setOtwarte(o => ({ ...o, [id]: !jestOtwarte(id) }));
+  const zaznacz = (ids, on) => ustaw(on ? [...new Set([...sets, ...ids])] : sets.filter(x => !ids.includes(x)));
+  const licz = lista => lista.filter(z => sets.includes(z.id)).length;
+  const pyt = lista => lista.reduce((a, z) => a + z.items, 0);
+  const strzalka = otw => html`<span class="strz" aria-hidden="true">${otw ? "▾" : "▸"}</span>`;
+
+  const Temat = ({ g, t }) => {
+    const id = "t:" + t.id, otw = jestOtwarte(id), lista = t.widoczne, n = licz(lista);
+    return html`<div class="zt" data-temat=${t.id}>
+      <div class="zh" role="button" tabindex="0" aria-expanded=${otw} onClick=${() => przelaczOtw(id)}
+        onKeyDown=${e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), przelaczOtw(id))}>
+        <${Trojstan} ile=${n} z=${lista.length} etykieta=${"Cały temat " + t.nazwa} onChange=${on => zaznacz(lista.map(z => z.id), on)} />
+        ${strzalka(otw)}<b>${g.nazwa ? t.nazwa : t.nazwa}</b>
+        <span class=${"licz" + (n ? " jest" : "")}>${n}/${lista.length}</span>
+      </div>
+      ${otw && html`<div class="zs">${lista.map(z => html`
+        <label class="chk"><input type="checkbox" value=${z.id} checked=${sets.includes(z.id)}
+          onChange=${e => zaznacz([z.id], e.currentTarget.checked)} /><span>${z.name} <span class="soft nw">(${ile(z.items, SLOWA.pytanie)})</span></span></label>`)}</div>`}
+    </div>`;
+  };
+
+  return html`<div id="gSetsBox">
+    ${wszystkie.length > 8 && html`<input id="gSzukaj" type="search" placeholder="Szukaj zestawu, np. jvm, senior, tls" value=${szukaj}
+      aria-label="Szukaj zestawu" onInput=${e => setSzukaj(e.currentTarget.value)} />`}
+    ${q && !grupy.length && html`<p class="soft" id="gSzukajBrak">Nic nie pasuje do „${szukaj}”.</p>`}
+    <div id="gSets">${grupy.map(g => {
+      if (!g.nazwa) return g.tematy.map(t => Temat({ g, t }));
+      const lista = g.tematy.flatMap(t => t.widoczne), n = licz(lista), otw = jestOtwarte(g.id);
+      return html`<div class="zg" data-grupa=${g.nazwa}>
+        <div class="zh zgh" role="button" tabindex="0" aria-expanded=${otw} onClick=${() => przelaczOtw(g.id)}
+          onKeyDown=${e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), przelaczOtw(g.id))}>
+          <${Trojstan} ile=${n} z=${lista.length} etykieta=${"Cała grupa " + g.nazwa} onChange=${on => zaznacz(lista.map(z => z.id), on)} />
+          ${strzalka(otw)}<b>${g.nazwa}</b>
+          <span class=${"licz" + (n ? " jest" : "")}>${n}/${lista.length} · ${ile(pyt(lista), SLOWA.pytanie)}</span>
+        </div>
+        ${otw && html`<div class="zgt">${g.tematy.map(t => Temat({ g, t }))}</div>`}
+      </div>`;
+    })}</div>
+  </div>`;
+}
+
+/** Przyklejony pasek: ile zaznaczono, lista do odznaczenia i przycisk zapisu (R-106). */
+function PasekZaznaczenia({ area, sets, ustaw, onZapisz, n }) {
+  const [rozwin, setRozwin] = useState(false);
+  if (!sets.length || !area) return null;
+  const wybrane = area.topics.flatMap(t => t.sets.map(z => ({ ...z, temat: t.name }))).filter(z => sets.includes(z.id));
+  return html`<div id="gBar" class="zbar">
+    ${rozwin && html`<ul id="gBarList">${wybrane.map(z => html`<li><span>${z.name} <span class="soft">· ${z.temat}</span></span>
+      <button type="button" class="x" aria-label=${"Usuń " + z.name} onClick=${() => ustaw(sets.filter(x => x !== z.id))}>✕</button></li>`)}</ul>`}
+    <div class="zbr">
+      <button type="button" id="gBarInfo" class="info" aria-expanded=${rozwin} onClick=${() => setRozwin(!rozwin)}>
+        ${rozwin ? "▾" : "▴"} Zaznaczono: ${ile(sets.length, ZESTAW)}, ${ile(n, SLOWA.pytanie)}</button>
+      <button type="button" id="gBarSave" class="go" onClick=${onZapisz}>Ustaw cel</button>
+    </div>
+  </div>`;
+}
+
 /* ---------- formularz ---------- */
 
 /**
@@ -219,12 +322,7 @@ function FormularzCelu({ tree, studentId, api, poZapisie }) {
       })}</div>
       ${podglad && podglad.examples && podglad.examples.length > 0 && !(s.tematy && !s.tematy.length) && html`<h5>Przykłady</h5>
         <ul id="gDiffEx" class="soft" style="margin:4px 0">${podglad.examples.map(x => html`<li>${bezZnacznikow(x.question)} <b>· ${x.difficulty}</b></li>`)}</ul>`}
-    <//>` : html`<div id="gSets">
-      ${area && area.topics.map(t => html`<div><b>${t.name}</b>${t.sets.map(z => html`
-        <label class="chk"><input type="checkbox" value=${z.id} checked=${s.sets.includes(z.id)}
-          onChange=${e => zmien({ sets: e.currentTarget.checked ? [...s.sets, z.id] : s.sets.filter(x => x !== z.id) })} />${z.name}
-          <span class="soft"> (${ile(z.items, SLOWA.pytanie)})</span></label>`)}</div>`)}
-    </div>`}
+    <//>` : html`<${ListaZestawow} area=${area} sets=${s.sets} ustaw=${v => zmien({ sets: v, pool: null })} />`}
 
     <h3 class="sect">Jak uczeń ćwiczy</h3>
     <${Ramka} tytul="📚 Ile pytań ćwiczy"
@@ -319,7 +417,8 @@ function FormularzCelu({ tree, studentId, api, poZapisie }) {
       })}
     </div>
     <div class="row"><button class="go" id="gSave" onClick=${zapisz}>Ustaw cel</button>
-      <span id="gMsg" aria-live="polite" class=${"msg" + (msg ? (msg.ok ? " ok" : " err") : "")}>${msg ? msg.t : ""}</span></div>`;
+      <span id="gMsg" aria-live="polite" class=${"msg" + (msg ? (msg.ok ? " ok" : " err") : "")}>${msg ? msg.t : ""}</span></div>
+    ${!wgTrudnosci && html`<${PasekZaznaczenia} area=${area} sets=${s.sets} n=${n} ustaw=${v => zmien({ sets: v, pool: null })} onZapisz=${zapisz} />`}`;
 }
 
 /**

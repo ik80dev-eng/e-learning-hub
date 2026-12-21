@@ -119,6 +119,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-103](#r-103) | Jakość | Zgłaszanie pytania z aplikacji | POWINNA | E2 | w toku |
 | [R-104](#r-104) | Rodzic | Wyszukiwanie i filtry materiału w panelu | POWINNA | E2 | zatwierdzone |
 | [R-105](#r-105) | Platforma | Progi sprzętowe w monitoringu | MOŻE | E2 | zatwierdzone |
+| [R-106](#r-106) | Rodzic | Wygodny wybór zestawów przy ustawianiu celu | POWINNA | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1878,6 +1879,25 @@ Alerty w Beszel i Uptime Kuma według progów z A-03 (punkt 8): RAM, czas pełne
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+
+### R-106
+
+**Wygodny wybór zestawów przy ustawianiu celu**
+
+- Obszar: Rodzic
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zrobione
+
+W formularzu celu lista zestawów jest pogrupowana: grupa z nazwy tematu (część przed „ · ”, np. „Infrastruktura”) → temat → zestawy. Grupa i temat mają pole „zaznacz wszystko” z trzema stanami (nic, część, całość) i licznik „zaznaczone/wszystkie”. Obszar z ponad 30 zestawami startuje zwinięty, mniejszy — rozwinięty. Nad listą (gdy zestawów jest więcej niż 8) jest wyszukiwarka po nazwie grupy, tematu, zestawu i identyfikatorze, bez rozróżniania wielkości liter i polskich znaków; pasujące tematy same się rozwijają. Na dole ekranu przyklejony pasek: „Zaznaczono: N zestawów, M pytań”, po dotknięciu lista zaznaczonych z ✕ do odznaczenia, oraz przycisk „Ustaw cel”.
+
+Kryteria:
+- obszar „Inżynieria oprogramowania” (ok. 160 zestawów) mieści się na ekranie telefonu jako kilka grup;
+- zaznaczenie całego tematu to jedno dotknięcie; nazwa celu układa się jak dotąd (R-68);
+- zapis celu i jego treść bez zmian; test e2e `[R-106]`.
+
+Historia:
+- 2026-12-21: utworzone na prośbę rodzica („jest już tego tyle w inżynierii oprogramowania, że niewygodnie ustawia się cel”), wybrane punkty 1–3 (grupy z trójstanem, wyszukiwarka, pasek); zrobione w wersji 1.44.0.
 
 ## Analizy
 
