@@ -93,14 +93,14 @@
       "id": "Saga choreografia a orkiestracja?→choreografia — serwisy reagują na zdarzenia nawzajem — orkiestracja — centralny koordynator wydaje polecenia",
       "tresc": "Saga choreografia a orkiestracja?",
       "odpowiedzi": [
-        "choreografia"
+        "choreografia: reagują na zdarzenia, orkiestracja: koordynator"
       ],
       "bledne": [
-        "to synonimy",
+        "to dwie nazwy tego samego podejścia",
         "orkiestracja bez zdarzeń jest niemożliwa",
-        "choreografia wymaga jednej bazy"
+        "choreografia wymaga jednej wspólnej bazy"
       ],
-      "wyjasnienie": "Serwisy reagują na zdarzenia nawzajem — orkiestracja — centralny koordynator wydaje polecenia. Orkiestracja łatwiejsza do śledzenia przy wielu krokach",
+      "wyjasnienie": "W choreografii serwisy same reagują na zdarzenia innych. W orkiestracji centralny koordynator wydaje polecenia kolejnym serwisom i obsługuje kompensacje.",
       "trudnosc": 68
     },
     {

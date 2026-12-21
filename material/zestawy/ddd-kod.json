@@ -160,14 +160,14 @@
       "id": "Walidacja: gdzie sprawdzić, że e-mail ma poprawny format, a gdzie, że klient nie ma zaległości przed zamówieniem?→format — obiekt wartości Email przy tworzeniu — zaległości — reguła domenowa przy składaniu zamówienia",
       "tresc": "Walidacja: gdzie sprawdzić, że e-mail ma poprawny format, a gdzie, że klient nie ma zaległości przed zamówieniem?",
       "odpowiedzi": [
-        "format"
+        "format w obiekcie Email, zaległości w regule domeny"
       ],
       "bledne": [
-        "obie w kontrolerze",
-        "obie w bazie",
-        "obie w JavaScripcie"
+        "obie reguły w kontrolerze REST",
+        "obie reguły w ograniczeniach bazy",
+        "obie reguły w JavaScripcie przeglądarki"
       ],
-      "wyjasnienie": "Obiekt wartości Email przy tworzeniu — zaległości — reguła domenowa przy składaniu zamówienia. Walidacja wejścia a reguły biznesowe to różne rzeczy",
+      "wyjasnienie": "Format e-maila sprawdza obiekt wartości Email przy tworzeniu. Zaległości klienta to reguła domenowa sprawdzana przy składaniu zamówienia.",
       "trudnosc": 68
     },
     {

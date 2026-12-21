@@ -9,14 +9,14 @@
       "id": "Czym różni się 401 od 403 w Spring Security?→401 — nie wiadomo kim jesteś, 403 — wiadomo, ale nie wolno (albo zły token CSRF)",
       "tresc": "Czym różni się 401 od 403 w Spring Security?",
       "odpowiedzi": [
-        "401"
+        "401: nie wiadomo, kim jesteś, 403: nie wolno"
       ],
       "bledne": [
-        "to synonimy",
-        "401 dla adminów i 403 dla uczniów",
-        "403 przy złym haśle"
+        "to dwa synonimy tego samego błędu",
+        "401 dla adminów, 403 dla uczniów",
+        "403 przy złym haśle użytkownika"
       ],
-      "wyjasnienie": "Nie wiadomo kim jesteś, 403 — wiadomo, ale nie wolno (albo zły token CSRF). [obraz it/http-kody.svg]",
+      "wyjasnienie": "401 — brak albo błędne uwierzytelnienie. 403 — wiadomo, kim jesteś, ale nie masz uprawnień (w Spring Security także przy złym tokenie CSRF).",
       "trudnosc": 55
     },
     {

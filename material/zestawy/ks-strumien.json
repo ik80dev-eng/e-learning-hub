@@ -126,14 +126,14 @@
       "id": "Jaki nonce ma ChaCha20-Poly1305 (RFC 8439), a jaki XChaCha20?→96 bitów — XChaCha20 ma 192 bity, więc nonce można spokojnie losować",
       "tresc": "Jaki nonce ma ChaCha20-Poly1305 (RFC 8439), a jaki XChaCha20?",
       "odpowiedzi": [
-        "96 bitów"
+        "96 bitów i 192 bity"
       ],
       "bledne": [
         "32 bity i 64 bity",
-        "nie mają nonce",
-        "128 bitów jak IV w CBC"
+        "oba nie mają nonce",
+        "oba po 128 bitów"
       ],
-      "wyjasnienie": "XChaCha20 ma 192 bity, więc nonce można spokojnie losować. libsodium poleca XChaCha20-Poly1305 właśnie z tego powodu",
+      "wyjasnienie": "ChaCha20-Poly1305 z RFC 8439 ma nonce 96-bitowy, XChaCha20 — 192-bitowy, więc nonce można spokojnie losować. libsodium poleca XChaCha20-Poly1305 właśnie z tego powodu.",
       "trudnosc": 64
     },
     {

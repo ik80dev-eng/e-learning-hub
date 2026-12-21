@@ -135,14 +135,14 @@
       "id": "Encje JPA jako model domeny czy osobny model?→małe aplikacje — encje wystarczą, duże z bogatą domeną — osobny model i mapowanie",
       "tresc": "Encje JPA jako model domeny czy osobny model?",
       "odpowiedzi": [
-        "małe aplikacje"
+        "małe aplikacje: encje, bogata domena: osobny model"
       ],
       "bledne": [
-        "zawsze encje w kontrolerach",
-        "zawsze osobny model",
-        "nigdy encje"
+        "zawsze encje także w kontrolerach",
+        "zawsze osobny model, nawet w CRUD",
+        "nigdy nie używać encji JPA"
       ],
-      "wyjasnienie": "Encje wystarczą, duże z bogatą domeną — osobny model i mapowanie. pragmatyzm: koszt mapowania kontra wyciek szczegółów bazy",
+      "wyjasnienie": "W małych aplikacjach encje wystarczą. Przy bogatej domenie osobny model i mapowanie chronią reguły przed wymaganiami JPA.",
       "trudnosc": 74
     },
     {

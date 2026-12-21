@@ -127,14 +127,14 @@
       "id": "SRP w skali mikroserwisów to…?→jeden serwis — jedna odpowiedzialność biznesowa (granica kontekstu)",
       "tresc": "SRP w skali mikroserwisów to…?",
       "odpowiedzi": [
-        "jeden serwis"
+        "jedna odpowiedzialność biznesowa na serwis"
       ],
       "bledne": [
-        "jeden serwis — jedna tabela",
-        "jeden serwis — jedna metoda",
-        "jeden serwis na zespół zawsze"
+        "jedna tabela w bazie na serwis",
+        "jeden endpoint REST na serwis",
+        "jeden programista na serwis"
       ],
-      "wyjasnienie": "Jedna odpowiedzialność biznesowa (granica kontekstu). Zbyt drobne serwisy rodzą rozproszony monolit",
+      "wyjasnienie": "Granica serwisu to zwykle granica kontekstu biznesowego (np. płatności, magazyn), a nie liczba tabel czy endpointów.",
       "trudnosc": 46
     },
     {
@@ -190,8 +190,13 @@
         "gdy projekt ma dużo testów",
         "gdy klasy są bardzo krótkie"
       ],
-      "wyjasnienie": "Logika rozproszona po wielu miejscach. Spójność ważniejsza niż liczba klas",
-      "trudnosc": 54
+      "wyjasnienie": "Logika jednej reguły rozproszona po wielu miejscach. SRP mówi o jednym powodzie do zmiany — a tu jeden powód (rabat VIP) zmienia 15 klas. Spójność ważniejsza niż liczba klas.",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// Zmiana: „rabat dla klienta VIP rośnie z 5% do 7%”\nRabatPolicy.java            -> stała 5\nRabatValidator.java         -> sprawdza 0..5\nRabatCalculator.java        -> wywołuje policy\nRabatCalculatorFactory.java -> wybiera calculator\nRabatDtoMapper.java         -> zaokrąglenie dla 5%\n… i jeszcze 10 klas, każda z jedną linijką o rabacie\n\n// Spójniej: jedno miejsce z wiedzą o rabacie\nrecord RabatVip(BigDecimal procent) {\n    Pieniadze zastosuj(Pieniadze cena) { … }   // walidacja i zaokrąglenie tutaj\n}",
+        "kompiluj": false
+      }
     }
   ]
 }
