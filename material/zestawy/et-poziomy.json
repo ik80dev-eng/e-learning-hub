@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "et-poziomy",
+  "temat": "it-etsi-ades",
+  "nazwa": "2 · Poziomy B-B, B-T, B-LT, B-LTA",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-et-poziomy-01",
+      "tresc": "Co dodaje poziom B-T w porównaniu z B-B? [obraz sha256:f0a6ad2009a4ec30596c36f77f0a2d4ebaf6416489021d02a81c99e755ddc5c6.svg]",
+      "odpowiedzi": [
+        "znacznik czasu nad wartością podpisu"
+      ],
+      "bledne": [
+        "certyfikaty i odpowiedzi OCSP",
+        "drugi podpis wystawcy",
+        "szyfrowanie dokumentu"
+      ],
+      "wyjasnienie": "Znacznik od TSA dowodzi, że podpis istniał przed czasem T. Czas deklarowany w B-B (signingTime) to tylko oświadczenie podpisującego.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-et-poziomy-02",
+      "tresc": "Co dodaje poziom B-LT? [obraz sha256:f0a6ad2009a4ec30596c36f77f0a2d4ebaf6416489021d02a81c99e755ddc5c6.svg]",
+      "odpowiedzi": [
+        "dane do walidacji: certyfikaty, OCSP i CRL"
+      ],
+      "bledne": [
+        "drugi znacznik czasu nad dokumentem",
+        "podpis organu nadzoru",
+        "kopię dokumentu w chmurze"
+      ],
+      "wyjasnienie": "Z danymi walidacyjnymi w podpisie można go sprawdzić bez sieci, nawet gdy serwer OCSP CA już nie istnieje.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-et-poziomy-03",
+      "tresc": "Po co poziom B-LTA?",
+      "odpowiedzi": [
+        "chroni podpis, gdy algorytmy lub klucze się zestarzeją"
+      ],
+      "bledne": [
+        "przyspiesza walidację podpisu",
+        "zastępuje certyfikat kwalifikowany",
+        "dodaje podpis drugiej osoby"
+      ],
+      "wyjasnienie": "Znacznik archiwalny obejmuje podpis i dane walidacyjne. Przed osłabieniem algorytmu (np. SHA-1 w przeszłości) dodaje się kolejny znacznik.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-et-poziomy-04",
+      "tresc": "Czy rozszerzenie z B-B do B-LTA wymaga ponownego podpisu przez osobę podpisującą?",
+      "odpowiedzi": [
+        "nie, rozszerzenie robi się bez klucza podpisującego"
+      ],
+      "bledne": [
+        "tak, przy każdym poziomie",
+        "tak, ale tylko dla B-LTA",
+        "nie, ale wymaga ponownego certyfikatu"
+      ],
+      "wyjasnienie": "Augmentation dodaje elementy niepodpisane (znaczniki, dane walidacyjne). Może to zrobić np. archiwum lub QTSP.",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-et-poziomy-05",
+      "tresc": "Podpis B-B złożono certyfikatem, który rok później cofnięto. Jak dowieść, że podpis złożono przed cofnięciem?",
+      "odpowiedzi": [
+        "nie da się wiarygodnie — brak znacznika czasu"
+      ],
+      "bledne": [
+        "z pola signingTime w podpisie",
+        "z daty modyfikacji pliku",
+        "z historii poczty e-mail"
+      ],
+      "wyjasnienie": "signingTime może wpisać dowolny czas. Dlatego dla podpisów, które mają żyć długo, minimum to B-T.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-et-poziomy-06",
+      "tresc": "Ile razy można dodawać znacznik archiwalny w B-LTA?",
+      "odpowiedzi": [
+        "wiele razy, przed wygaśnięciem poprzedniego"
+      ],
+      "bledne": [
+        "tylko raz, w chwili złożenia podpisu",
+        "dokładnie dwa razy przez cały okres",
+        "wcale, bo LTA jest poziomem ostatecznym"
+      ],
+      "wyjasnienie": "Każdy znacznik archiwalny chroni wszystko pod nim. Łańcuch znaczników przedłuża weryfikowalność na dziesięciolecia.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-et-poziomy-07",
+      "tresc": "Dlaczego znacznik czasu w B-T obejmuje wartość podpisu, a nie dokument?",
+      "odpowiedzi": [
+        "dowodzi, że ten konkretny podpis już istniał"
+      ],
+      "bledne": [
+        "bo dokument jest za duży dla TSA",
+        "bo TSA nie może znać dokumentu",
+        "bo tak jest szybciej przy XAdES"
+      ],
+      "wyjasnienie": "Znacznik nad SignatureValue wiąże czas z podpisem (signature-time-stamp). Pośrednio obejmuje też dokument, bo podpis zawiera jego skrót.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-et-poziomy-08",
+      "tresc": "Podpis ma poziom B-LT, ale dodano do niego OCSP z datą przed znacznikiem czasu podpisu. Czy to dobrze?",
+      "odpowiedzi": [
+        "nie — OCSP ma być późniejszy niż znacznik"
+      ],
+      "bledne": [
+        "tak, im starsza odpowiedź, tym lepiej",
+        "to nie ma żadnego znaczenia dla walidacji",
+        "tak, OCSP musi pochodzić sprzed podpisu"
+      ],
+      "wyjasnienie": "Dane walidacyjne mają pokazać stan certyfikatu po czasie podpisu (z uwzględnieniem okresu karencji). Starszy OCSP nie wyklucza cofnięcia tuż przed podpisem.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-et-poziomy-09",
+      "tresc": "Jaki poziom wybrać dla umowy, którą trzeba będzie weryfikować za 15 lat?",
+      "odpowiedzi": [
+        "B-LTA, z planem dodawania znaczników archiwalnych"
+      ],
+      "bledne": [
+        "B-B, bo jest najprostszy",
+        "B-T, bo znacznik wystarczy na zawsze",
+        "dowolny, podpis nie traci ważności"
+      ],
+      "wyjasnienie": "Certyfikaty wygasną, CA mogą zniknąć, algorytmy się zestarzeją. Tylko LTA z odnawianiem znaczników to rozwiązuje.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-et-poziomy-10",
+      "tresc": "Kto wystawia znacznik czasu w podpisie kwalifikowanym poziomu T?",
+      "odpowiedzi": [
+        "dostawca znaczników czasu (TSA), np. kwalifikowany"
+      ],
+      "bledne": [
+        "podpisujący na swoim własnym komputerze",
+        "serwer pocztowy nadawcy dokumentu",
+        "producent czytnika plików PDF"
+      ],
+      "wyjasnienie": "Kwalifikowany znacznik czasu ma domniemanie dokładności daty i integralności danych (art. 41 eIDAS).",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-et-poziomy-11",
+      "tresc": "Czy B-LT da się zbudować, gdy CA podpisującego nie publikuje OCSP, tylko CRL?",
+      "odpowiedzi": [
+        "tak, wystarczy dołączyć CRL"
+      ],
+      "bledne": [
+        "nie, OCSP jest obowiązkowe",
+        "tak, ale tylko w PAdES",
+        "nie, trzeba poczekać na OCSP"
+      ],
+      "wyjasnienie": "Dane walidacyjne to OCSP lub CRL. CRL bywa duży, więc OCSP jest wygodniejszy, ale oba są dopuszczalne.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-et-poziomy-12",
+      "tresc": "Jaki jest najwyższy poziom podpisu bazowego zdefiniowany w normach ETSI?",
+      "odpowiedzi": [
+        "B-LTA"
+      ],
+      "bledne": [
+        "B-LT",
+        "B-T",
+        "B-XL"
+      ],
+      "wyjasnienie": "Starsze nazwy (np. XL, A z formatów rozszerzonych) zastąpiono profilami bazowymi B-B, B-T, B-LT, B-LTA.",
+      "trudnosc": 22
+    }
+  ]
+}

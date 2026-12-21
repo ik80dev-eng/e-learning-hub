@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "pk-java",
+  "temat": "it-pki-asn1",
+  "nazwa": "7 · PKI w Javie",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-pk-java-01",
+      "tresc": "Jaką klasą Javy waliduje się ścieżkę certyfikatów według RFC 5280?",
+      "odpowiedzi": [
+        "CertPathValidator z algorytmem PKIX"
+      ],
+      "bledne": [
+        "KeyStore z typem JKS",
+        "MessageDigest z SHA-256",
+        "Cipher z AES"
+      ],
+      "wyjasnienie": "CertPathValidator.getInstance(\"PKIX\").validate(ścieżka, PKIXParameters). Do budowania — CertPathBuilder.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-java-02",
+      "tresc": "Co robi setRevocationEnabled(false) w kodzie?",
+      "odpowiedzi": [
+        "wyłącza sprawdzanie CRL/OCSP w walidacji"
+      ],
+      "bledne": [
+        "wyłącza sprawdzanie podpisów",
+        "wyłącza daty ważności",
+        "włącza OCSP stapling"
+      ],
+      "wyjasnienie": "W teście ścieżek to wygodne, ale w produkcji brak statusu oznacza przyjmowanie cofniętych certyfikatów.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-java-03",
+      "tresc": "Jak w Javie włączyć sprawdzanie OCSP przy walidacji PKIX?",
+      "odpowiedzi": [
+        "PKIXRevocationChecker z CertPathValidator"
+      ],
+      "bledne": [
+        "System.setProperty(\"ocsp\", \"on\")",
+        "KeyStore.load z OCSP",
+        "Signature.initVerify z URL"
+      ],
+      "wyjasnienie": "validator.getRevocationChecker(), opcje (PREFER_CRLS, SOFT_FAIL…) i params.addCertPathChecker(checker).",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-pk-java-04",
+      "tresc": "Co oznacza opcja SOFT_FAIL w PKIXRevocationChecker?",
+      "odpowiedzi": [
+        "brak odpowiedzi OCSP/CRL nie przerywa walidacji"
+      ],
+      "bledne": [
+        "certyfikaty cofnięte są przyjmowane",
+        "walidacja zawsze się udaje",
+        "OCSP jest wyłączony"
+      ],
+      "wyjasnienie": "Wygodne dla dostępności, ryzykowne dla bezpieczeństwa: atakujący blokujący OCSP może przemycić cofnięty certyfikat.",
+      "trudnosc": 64
+    },
+    {
+      "id": "it-pk-java-05",
+      "tresc": "Java wypisała kotwicę jako „C=PL, O=Nauka, CN=Root”, choć root utworzono jako /CN=Root/O=Nauka/C=PL. Dlaczego?",
+      "odpowiedzi": [
+        "X500Principal wyświetla RDN odwrotnie (RFC 2253)"
+      ],
+      "bledne": [
+        "Java zmieniła zawartość certyfikatu",
+        "to w rzeczywistości inny certyfikat",
+        "OpenSSL zapisał nazwę błędnie"
+      ],
+      "wyjasnienie": "Kolejność wyświetlania różni się między narzędziami. Porównuj nazwy w DER lub przez X500Principal.equals, nie przez napisy.",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-java-06",
+      "tresc": "Dlaczego nie porównywać nazw certyfikatów jako tekstu (getName())?",
+      "odpowiedzi": [
+        "narzędzia różnie formatują i kodują nazwy"
+      ],
+      "bledne": [
+        "bo tekst nazwy jest szyfrowany",
+        "bo getName() zawsze zwraca null",
+        "bo Java nie obsługuje kodowania UTF-8"
+      ],
+      "wyjasnienie": "Spacje, kolejność, kodowanie (UTF8String vs PrintableString) dają różne napisy dla „tej samej” nazwy.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pk-java-07",
+      "tresc": "Czym jest TrustAnchor w kodzie?",
+      "odpowiedzi": [
+        "zaufanym punktem startowym ścieżki"
+      ],
+      "bledne": [
+        "listą cofniętych certyfikatów",
+        "kluczem prywatnym urzędu CA",
+        "certyfikatem końcowym użytkownika"
+      ],
+      "wyjasnienie": "Lista kotwic w PKIXParameters. Kotwicy nie umieszcza się w CertPath — ścieżka kończy się na certyfikacie wydanym przez nią.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-java-08",
+      "tresc": "Twoja usługa ładuje cacerts JVM jako kotwice dla podpisów kwalifikowanych. Co jest nie tak?",
+      "odpowiedzi": [
+        "cacerts to kotwice TLS, nie lista eIDAS"
+      ],
+      "bledne": [
+        "plik cacerts jest zawsze pusty",
+        "cacerts zawiera tylko klucze RSA",
+        "nic, to zalecana dobra praktyka"
+      ],
+      "wyjasnienie": "Dla podpisów kwalifikowanych kotwice pochodzą z LOTL/TL (np. przez DSS TLValidationJob). cacerts służy do HTTPS.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-pk-java-09",
+      "tresc": "Jak w Javie odczytać rozszerzenie qcStatements, którego nie ma w API X509Certificate?",
+      "odpowiedzi": [
+        "getExtensionValue(OID) + parser ASN.1"
+      ],
+      "bledne": [
+        "metodą getQcStatements() z JDK",
+        "przez toString() i wyrażenia regularne",
+        "nie da się tego zrobić w Javie"
+      ],
+      "wyjasnienie": "getExtensionValue zwraca OCTET STRING z zakodowaną wartością. Bouncy Castle lub DSS mają gotowe parsery.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-pk-java-10",
+      "tresc": "CertificateFactory w Javie przyjął certyfikat z błędnym kodowaniem BER zamiast DER. Ryzyko?",
+      "odpowiedzi": [
+        "różne parsery różnie rozumieją te dane"
+      ],
+      "bledne": [
+        "certyfikat będzie przetwarzany szybciej",
+        "podpis zawsze okaże się niepoprawny",
+        "brak ryzyka przy poprawnym podpisie"
+      ],
+      "wyjasnienie": "Niekanoniczne kodowanie to źródło ataków (różnice między weryfikatorem podpisu a parserem pól). Ścisłe parsery odrzucają takie dane.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-pk-java-11",
+      "tresc": "Ile certyfikatów zawiera CertPath w teście victim.crt z kodu?",
+      "odpowiedzi": [
+        "trzy: victim, fakeca, int"
+      ],
+      "bledne": [
+        "cztery, razem z certyfikatem root",
+        "jeden, tylko victim.crt",
+        "dwa: victim i fakeca"
+      ],
+      "wyjasnienie": "Root jest kotwicą w PKIXParameters, nie elementem ścieżki. Indeks 1 wskazał fakeca bez keyCertSign.",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-java-12",
+      "tresc": "Która klasa DSS buduje i ocenia łańcuchy z uwzględnieniem list zaufania i POE?",
+      "odpowiedzi": [
+        "CertificateVerifier i SignedDocumentValidator"
+      ],
+      "bledne": [
+        "KeyStoreSignatureToken z plikiem .p12",
+        "PAdESService z parametrami PAdES",
+        "OnlineTSPSource z adresem TSA"
+      ],
+      "wyjasnienie": "DSS ma własny silnik walidacji zgodny z EN 319 102-1 — bogatszy niż PKIX w JDK (czas, POE, kwalifikacje).",
+      "trudnosc": 64
+    }
+  ]
+}

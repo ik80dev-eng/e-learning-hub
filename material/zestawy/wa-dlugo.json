@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wa-dlugo",
+  "temat": "it-walidacja",
+  "nazwa": "7 · Walidacja długoterminowa i POE",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-wa-dlugo-01",
+      "tresc": "Co to jest POE (proof of existence)? [obraz sha256:d6d3308f21001c9c4231061ea5a5b3652575a6304615233dd98fa651bc40ed10.svg]",
+      "odpowiedzi": [
+        "dowód, że obiekt istniał przed daną chwilą"
+      ],
+      "bledne": [
+        "dowód tożsamości podpisującego",
+        "potwierdzenie odbioru e-maila",
+        "punkt wejścia do sieci"
+      ],
+      "wyjasnienie": "Daje go znacznik czasu albo zaufane archiwum. Walidacja podpisów z przeszłości opiera się na POE.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-wa-dlugo-02",
+      "tresc": "Na czym polega „walidacja w przeszłości” (past signature validation)?",
+      "odpowiedzi": [
+        "ocena podpisu na chwilę z POE, a nie na dziś"
+      ],
+      "bledne": [
+        "walidacja przy użyciu starego komputera",
+        "walidacja tylko starych PDF-ów",
+        "pominięcie sprawdzania statusu"
+      ],
+      "wyjasnienie": "EN 319 102-1 „cofa” czas walidacji do najlepszego POE i sprawdza, czy wtedy wszystko było ważne.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-wa-dlugo-03",
+      "tresc": "Dlaczego w B-LT dołącza się OCSP wydany po czasie znacznika, a nie przed?",
+      "odpowiedzi": [
+        "pokazuje, że po podpisie certyfikat nie był cofnięty"
+      ],
+      "bledne": [
+        "bo starszy OCSP jest nieczytelny dla DSS",
+        "bo świeże odpowiedzi OCSP są tańsze",
+        "bo TSA wymaga tego w swojej polityce"
+      ],
+      "wyjasnienie": "OCSP sprzed podpisu nie wyklucza cofnięcia tuż przed podpisem. Dane walidacyjne mają objąć moment podpisu (plus karencję).",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-wa-dlugo-04",
+      "tresc": "Algorytm SHA-1 przestał być akceptowany. Podpis SHA-1 z 2012 ma znacznik archiwalny SHA-256 z 2015. Ocena?",
+      "odpowiedzi": [
+        "POE z 2015 chroni — SHA-1 był wtedy uznawany"
+      ],
+      "bledne": [
+        "zawsze odrzucony z powodu SHA-1",
+        "zawsze ważny bez żadnych warunków",
+        "nie da się go w ogóle ocenić"
+      ],
+      "wyjasnienie": "Kluczowa jest data, od której algorytm uznano za słaby, według polityki. Znacznik sprzed tej daty chroni podpis.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-wa-dlugo-05",
+      "tresc": "Kiedy dodać kolejny znacznik archiwalny do podpisu LTA?",
+      "odpowiedzi": [
+        "przed wygaśnięciem certyfikatu TSA lub algorytmu"
+      ],
+      "bledne": [
+        "codziennie o północy, dla pewności",
+        "tylko gdy ktoś zgłosi błąd walidacji",
+        "nigdy więcej po pierwszym znaczniku"
+      ],
+      "wyjasnienie": "Typowo z zapasem kilku lat. Monitoruj daty certyfikatów TSA i komunikaty o algorytmach (np. ETSI TS 119 312).",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-wa-dlugo-06",
+      "tresc": "Czym jest ETSI TS 119 312?",
+      "odpowiedzi": [
+        "zaleceniami co do algorytmów kryptograficznych"
+      ],
+      "bledne": [
+        "normą formatu archiwalnego PDF/A",
+        "listą zaufanych dostawców znaczników",
+        "protokołem zdalnego podpisu w chmurze"
+      ],
+      "wyjasnienie": "Określa, jakie algorytmy i długości kluczy są odpowiednie i do kiedy. Wersja 2.1.1 (2026-06) obejmuje też ML-DSA.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-wa-dlugo-07",
+      "tresc": "Archiwum przechowuje podpisy LTA i oryginalne dokumenty. Co jeszcze warto zachować?",
+      "odpowiedzi": [
+        "ówczesne polityki walidacji i listy zaufania"
+      ],
+      "bledne": [
+        "kopie przeglądarek internetowych",
+        "hasła wszystkich użytkowników",
+        "adresy IP osób podpisujących"
+      ],
+      "wyjasnienie": "Polityki i TL się zmieniają. Odtworzenie oceny z przeszłości bywa potrzebne w sporze.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-wa-dlugo-08",
+      "tresc": "Kwalifikowana usługa przechowywania podpisów (art. 34 eIDAS) — co zapewnia?",
+      "odpowiedzi": [
+        "weryfikowalność podpisów mimo starzenia się technologii"
+      ],
+      "bledne": [
+        "bezpieczne przechowywanie kluczy prywatnych",
+        "drukowanie i archiwizację umów na papierze",
+        "szyfrowanie dysków z podpisanymi plikami"
+      ],
+      "wyjasnienie": "QTSP przejmuje obowiązek odnawiania znaczników i zachowania danych walidacyjnych (ETSI TS 119 511/119 512).",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-wa-dlugo-09",
+      "tresc": "Walidator nie ma OCSP ani CRL z 2018 r., a podpis ma tylko B-T. Co da się zrobić?",
+      "odpowiedzi": [
+        "szukać danych w archiwach CA lub innych podpisach"
+      ],
+      "bledne": [
+        "zmienić datę systemową na 2018 rok",
+        "podpisać dokument ponownie dziś",
+        "po prostu uznać podpis za ważny"
+      ],
+      "wyjasnienie": "Niektóre CA archiwizują CRL; OCSP może mieć archiveCutoff. Bez tego wynik zostaje INDETERMINATE.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-wa-dlugo-10",
+      "tresc": "Po co rozszerzenie archiveCutoff w odpowiedzi OCSP?",
+      "odpowiedzi": [
+        "responder pamięta cofnięcia po wygaśnięciu"
+      ],
+      "bledne": [
+        "określa datę usunięcia archiwum CA",
+        "skraca ważność samej odpowiedzi OCSP",
+        "wyłącza archiwizację podpisów w DSS"
+      ],
+      "wyjasnienie": "RFC 6960: responder zachowuje informację o cofnięciu od archiveCutoff. To pomaga walidować stare podpisy.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-wa-dlugo-11",
+      "tresc": "Twój system archiwizuje podpisy B-B od lat. Co jest najpilniejsze?",
+      "odpowiedzi": [
+        "rozszerzyć je do LTA, póki dane są dostępne"
+      ],
+      "bledne": [
+        "skasować wszystkie stare podpisy B-B",
+        "przekonwertować je do formatu Worda",
+        "nic, bo B-B jest w pełni wystarczające"
+      ],
+      "wyjasnienie": "Każdy miesiąc zwłoki to ryzyko, że CA usunie stare CRL lub OCSP zniknie. Augmentation jest możliwa bez podpisującego.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-wa-dlugo-12",
+      "tresc": "Dwa systemy walidują ten sam podpis sprzed 10 lat i dają różne wyniki. Najczęstsza przyczyna?",
+      "odpowiedzi": [
+        "różne polityki walidacji i dostępne POE"
+      ],
+      "bledne": [
+        "inny system operacyjny",
+        "inny język interfejsu",
+        "różny rozmiar ekranu"
+      ],
+      "wyjasnienie": "Np. jeden ma historyczne TL i akceptuje SHA-1 z POE, drugi odrzuca SHA-1 bez wyjątków.",
+      "trudnosc": 74
+    }
+  ]
+}

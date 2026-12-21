@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "md-mdoc",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "4 · mdoc: CBOR, MSO i podpis",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-md-mdoc-01",
+      "tresc": "Czym jest MSO w mdoc?",
+      "odpowiedzi": [
+        "podpisanym przez wystawcę zbiorem skrótów"
+      ],
+      "bledne": [
+        "plikiem z ustawieniami aplikacji portfela",
+        "listą czytników dostępnych w pobliżu",
+        "kluczem sesji BLE wynegocjowanym z czytnikiem"
+      ],
+      "wyjasnienie": "Mobile Security Object zawiera skróty wszystkich elementów danych, klucz urządzenia i ważność. Wystawca podpisuje go COSE_Sign1. [obraz sha256:1570a145ac90d26df69beadfd5bc659e1c1134c32c4564975734a3bf2017e6f4.svg]",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "MobileSecurityObject = {\n  \"version\": \"1.0\",\n  \"digestAlgorithm\": \"SHA-256\",\n  \"docType\": \"eu.europa.ec.eudi.pid.1\",\n  \"valueDigests\": {\n    \"eu.europa.ec.eudi.pid.1\": {\n      3:  h'4f2a…',   # given_name\n      7:  h'2399…',   # family_name\n      12: h'a81c…'    # age_over_18\n    }\n  },\n  \"deviceKeyInfo\": { \"deviceKey\": { 1: 2, -1: 1, -2: h'…', -3: h'…' } },\n  \"validityInfo\": { \"signed\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validFrom\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validUntil\": 0(\"2027-03-01T10:00:00Z\") }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-02",
+      "tresc": "Co zawiera IssuerSignedItem? [obraz sha256:1570a145ac90d26df69beadfd5bc659e1c1134c32c4564975734a3bf2017e6f4.svg]",
+      "odpowiedzi": [
+        "digestID, losowe bajty, nazwę i wartość elementu"
+      ],
+      "bledne": [
+        "podpis wystawcy nad jednym atrybutem",
+        "klucz publiczny urządzenia",
+        "certyfikat czytnika"
+      ],
+      "wyjasnienie": "Kod liczy skrót prawdziwego elementu family_name. Odpowiednik disclosure z SD-JWT, tylko w CBOR.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "# Python + cbor2 — jeden element danych mdoc\nitem = {\"digestID\": 7,\n        \"random\": bytes.fromhex(\"8798645b20ea200e19ffabac92624bee\"),\n        \"elementIdentifier\": \"family_name\",\n        \"elementValue\": \"Kowalski\"}\nenc = cbor2.dumps(item)                       # 87 bajtów\ntagged = cbor2.dumps(cbor2.CBORTag(24, enc))  # zakodowany CBOR w CBOR\nprint(hashlib.sha256(tagged).hexdigest())\n# 239950fe9de31e6d03e02370ec7b04c10aa8e2c1befae14fb0d27ea6f3f9d906",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-03",
+      "tresc": "Dlaczego element w kodzie jest owinięty w tag 24 przed liczeniem skrótu?",
+      "odpowiedzi": [
+        "by skrót liczyć z dokładnie tych bajtów, które przesłano"
+      ],
+      "bledne": [
+        "by zaszyfrować element kluczem wystawcy",
+        "by skrócić element o połowę",
+        "tag 24 oznacza datę w CBOR"
+      ],
+      "wyjasnienie": "Tag 24 to „zakodowany CBOR”. Bajty nie są ponownie kodowane, więc nie ma problemu z różnymi kodowaniami tej samej mapy.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "# Python + cbor2 — jeden element danych mdoc\nitem = {\"digestID\": 7,\n        \"random\": bytes.fromhex(\"8798645b20ea200e19ffabac92624bee\"),\n        \"elementIdentifier\": \"family_name\",\n        \"elementValue\": \"Kowalski\"}\nenc = cbor2.dumps(item)                       # 87 bajtów\ntagged = cbor2.dumps(cbor2.CBORTag(24, enc))  # zakodowany CBOR w CBOR\nprint(hashlib.sha256(tagged).hexdigest())\n# 239950fe9de31e6d03e02370ec7b04c10aa8e2c1befae14fb0d27ea6f3f9d906",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-04",
+      "tresc": "Jak w MSO znaleźć skrót elementu family_name z kodu?",
+      "odpowiedzi": [
+        "po digestID 7 w valueDigests dla jego przestrzeni nazw"
+      ],
+      "bledne": [
+        "po nazwie family_name w valueDigests",
+        "po kolejności elementów w mdoc",
+        "po wartości Kowalski w MSO"
+      ],
+      "wyjasnienie": "valueDigests mapuje przestrzeń nazw → digestID → skrót. MSO nie zawiera nazw ani wartości, tylko numery i skróty.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "MobileSecurityObject = {\n  \"version\": \"1.0\",\n  \"digestAlgorithm\": \"SHA-256\",\n  \"docType\": \"eu.europa.ec.eudi.pid.1\",\n  \"valueDigests\": {\n    \"eu.europa.ec.eudi.pid.1\": {\n      3:  h'4f2a…',   # given_name\n      7:  h'2399…',   # family_name\n      12: h'a81c…'    # age_over_18\n    }\n  },\n  \"deviceKeyInfo\": { \"deviceKey\": { 1: 2, -1: 1, -2: h'…', -3: h'…' } },\n  \"validityInfo\": { \"signed\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validFrom\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validUntil\": 0(\"2027-03-01T10:00:00Z\") }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-05",
+      "tresc": "Ile bajtów zajmuje w CBOR wartość logiczna true?",
+      "odpowiedzi": [
+        "1 bajt (0xf5)"
+      ],
+      "bledne": [
+        "4 bajty",
+        "5 bajtów jak tekst \"true\"",
+        "8 bajtów"
+      ],
+      "wyjasnienie": "CBOR ma osobne kody dla prostych wartości. Liczba 18 to też 1 bajt (0x12), a 1000 — 3 bajty (19 03 e8).",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "cbor2.dumps(True)  -> f5\ncbor2.dumps(\"Jan\") -> 63 4a 61 6e\ncbor2.dumps(18)    -> 12\ncbor2.dumps(1000)  -> 19 03 e8",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-06",
+      "tresc": "Kto podpisuje MSO w ekosystemie mDL? [obraz sha256:1570a145ac90d26df69beadfd5bc659e1c1134c32c4564975734a3bf2017e6f4.svg]",
+      "odpowiedzi": [
+        "Document Signer, którego certyfikat wydał IACA"
+      ],
+      "bledne": [
+        "policjant przy kontroli",
+        "producent telefonu",
+        "użytkownik kluczem urządzenia"
+      ],
+      "wyjasnienie": "IACA (Issuing Authority CA) to korzeń wystawcy, np. ministerstwa. Certyfikat DS (Document Signer) jest w x5chain w nagłówku COSE.",
+      "trudnosc": 46
+    },
+    {
+      "id": "it-md-mdoc-07",
+      "tresc": "Skąd czytnik wie, którym IACA ufać?",
+      "odpowiedzi": [
+        "z zaufanej listy korzeni (np. VICAL lub listy zaufania)"
+      ],
+      "bledne": [
+        "z certyfikatu przesłanego przez portfel bez kontroli",
+        "z adresu strony internetowej urzędu",
+        "z ustawień Bluetooth w telefonie"
+      ],
+      "wyjasnienie": "Certyfikat DS przychodzi w x5chain, ale kotwicą musi być IACA z zaufanego źródła. Dla mDL istnieją listy VICAL; w EUDI — listy zaufania.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-md-mdoc-08",
+      "tresc": "Co mówi validityInfo.validUntil w MSO?",
+      "odpowiedzi": [
+        "do kiedy podpis wystawcy nad danymi jest ważny"
+      ],
+      "bledne": [
+        "do kiedy telefon ma ważną gwarancję",
+        "do kiedy czytnik może przechowywać dane",
+        "do kiedy użytkownik może zmienić PIN"
+      ],
+      "wyjasnienie": "MSO bywa krótko ważne (dni, tygodnie) i odnawiane. To ogranicza skutki kradzieży i może zastąpić częste sprawdzanie statusu.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "MobileSecurityObject = {\n  \"version\": \"1.0\",\n  \"digestAlgorithm\": \"SHA-256\",\n  \"docType\": \"eu.europa.ec.eudi.pid.1\",\n  \"valueDigests\": {\n    \"eu.europa.ec.eudi.pid.1\": {\n      3:  h'4f2a…',   # given_name\n      7:  h'2399…',   # family_name\n      12: h'a81c…'    # age_over_18\n    }\n  },\n  \"deviceKeyInfo\": { \"deviceKey\": { 1: 2, -1: 1, -2: h'…', -3: h'…' } },\n  \"validityInfo\": { \"signed\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validFrom\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validUntil\": 0(\"2027-03-01T10:00:00Z\") }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-09",
+      "tresc": "Dlaczego deviceKeyInfo jest w MSO, a nie osobno?",
+      "odpowiedzi": [
+        "by wystawca podpisał powiązanie danych z kluczem"
+      ],
+      "bledne": [
+        "by czytnik mógł zaszyfrować swoje dane",
+        "by zaoszczędzić miejsce w pamięci portfela",
+        "to tylko informacja wyświetlana użytkownikowi"
+      ],
+      "wyjasnienie": "Gdyby klucz urządzenia nie był podpisany przez wystawcę, kopię mdoc można by związać z dowolnym kluczem atakującego.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "MobileSecurityObject = {\n  \"version\": \"1.0\",\n  \"digestAlgorithm\": \"SHA-256\",\n  \"docType\": \"eu.europa.ec.eudi.pid.1\",\n  \"valueDigests\": {\n    \"eu.europa.ec.eudi.pid.1\": {\n      3:  h'4f2a…',   # given_name\n      7:  h'2399…',   # family_name\n      12: h'a81c…'    # age_over_18\n    }\n  },\n  \"deviceKeyInfo\": { \"deviceKey\": { 1: 2, -1: 1, -2: h'…', -3: h'…' } },\n  \"validityInfo\": { \"signed\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validFrom\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validUntil\": 0(\"2027-03-01T10:00:00Z\") }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-10",
+      "tresc": "Jak w mdoc rozwiązano odpowiednik wabików z SD-JWT?",
+      "odpowiedzi": [
+        "nie ma ich — liczba elementów w MSO jest jawna"
+      ],
+      "bledne": [
+        "MSO też zawiera fałszywe skróty",
+        "elementy są szyfrowane",
+        "liczbę elementów ukrywa COSE"
+      ],
+      "wyjasnienie": "MSO pokazuje digestID wszystkich elementów. Wystawca może jednak wydawać pełny, stały zestaw elementów dla wszystkich, by niczego nie zdradzać.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-md-mdoc-11",
+      "tresc": "W jakim formacie jest klucz urządzenia w MSO z kodu?",
+      "odpowiedzi": [
+        "COSE_Key (mapa z kluczami liczbowymi)"
+      ],
+      "bledne": [
+        "JWK w JSON",
+        "PEM z nagłówkiem BEGIN",
+        "certyfikat X.509 DER"
+      ],
+      "wyjasnienie": "COSE_Key: 1 = kty (2 = EC2), -1 = krzywa (1 = P-256), -2 i -3 = współrzędne x i y. To odpowiednik JWK w świecie CBOR.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "MobileSecurityObject = {\n  \"version\": \"1.0\",\n  \"digestAlgorithm\": \"SHA-256\",\n  \"docType\": \"eu.europa.ec.eudi.pid.1\",\n  \"valueDigests\": {\n    \"eu.europa.ec.eudi.pid.1\": {\n      3:  h'4f2a…',   # given_name\n      7:  h'2399…',   # family_name\n      12: h'a81c…'    # age_over_18\n    }\n  },\n  \"deviceKeyInfo\": { \"deviceKey\": { 1: 2, -1: 1, -2: h'…', -3: h'…' } },\n  \"validityInfo\": { \"signed\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validFrom\": 0(\"2026-12-01T10:00:00Z\"),\n                    \"validUntil\": 0(\"2027-03-01T10:00:00Z\") }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-12",
+      "tresc": "Czytnik sprawdził podpis MSO, ale nie porównał skrótów elementów. Jaki atak to umożliwia?",
+      "odpowiedzi": [
+        "podmianę wartości elementów przy zachowaniu podpisu"
+      ],
+      "bledne": [
+        "odczytanie klucza prywatnego IACA",
+        "zablokowanie połączenia BLE",
+        "nic, podpis MSO wystarcza"
+      ],
+      "wyjasnienie": "Podpis chroni skróty, a nie wartości. Bez porównania skrótu z IssuerSignedItem atakujący wpisze dowolne dane.",
+      "trudnosc": 55
+    }
+  ]
+}

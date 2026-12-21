@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "eu-podstawy",
+  "temat": "it-eudi-arf",
+  "nazwa": "1 · Po co portfel EUDI",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-eu-podstawy-01",
+      "tresc": "Czym jest europejski portfel tożsamości cyfrowej (EUDI Wallet)?",
+      "odpowiedzi": [
+        "aplikacją do przechowywania i pokazywania danych o sobie"
+      ],
+      "bledne": [
+        "kontem bankowym prowadzonym przez Komisję Europejską",
+        "kartą płatniczą z chipem do płacenia w UE",
+        "bazą danych obywateli wszystkich państw UE"
+      ],
+      "wyjasnienie": "Portfel to aplikacja (najczęściej w telefonie), w której trzymasz cyfrowy dowód tożsamości i inne zaświadczenia, i pokazujesz je tylko wtedy, gdy sam zdecydujesz. Dane są u Ciebie, nie w centralnej bazie. [obraz sha256:bdad4fd8eba0ca9d9ce6099f903b6ea6fc1bf7b152f18176aa899b7ea4680738.svg]",
+      "trudnosc": 5
+    },
+    {
+      "id": "it-eu-podstawy-02",
+      "tresc": "Które rozporządzenie wprowadziło obowiązek udostępnienia portfeli EUDI?",
+      "odpowiedzi": [
+        "eIDAS 2.0, czyli rozporządzenie (UE) 2024/1183"
+      ],
+      "bledne": [
+        "RODO, czyli rozporządzenie (UE) 2016/679",
+        "dyrektywa PSD2 o usługach płatniczych",
+        "akt o sztucznej inteligencji (AI Act)"
+      ],
+      "wyjasnienie": "eIDAS 2.0 (2024/1183) zmienia pierwotne eIDAS (910/2014). Weszło w życie 20 maja 2024 i nakazuje każdemu państwu udostępnić co najmniej jeden portfel.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-eu-podstawy-03",
+      "tresc": "Do kiedy każde państwo UE ma udostępnić obywatelom co najmniej jeden portfel EUDI?",
+      "odpowiedzi": [
+        "do końca 2026 roku"
+      ],
+      "bledne": [
+        "do końca 2024 roku",
+        "do końca 2030 roku",
+        "nie ma żadnego terminu"
+      ],
+      "wyjasnienie": "Termin to 24 miesiące od wejścia w życie aktów wykonawczych z listopada 2024, czyli koniec 2026. Stan na grudzień 2026: państwa właśnie uruchamiają swoje portfele. [obraz sha256:e61c85cd3715f486b0c78056e8e5f596746dac22492a07f5ba574422c3ca0659.svg]",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-eu-podstawy-04",
+      "tresc": "Ile kosztuje portfel EUDI dla osoby fizycznej?",
+      "odpowiedzi": [
+        "jest bezpłatny"
+      ],
+      "bledne": [
+        "10 euro rocznie",
+        "tyle, ile ustali bank",
+        "płaci się za każde użycie"
+      ],
+      "wyjasnienie": "Rozporządzenie wprost wymaga, by portfel był darmowy dla osób fizycznych. Darmowy jest też podpis kwalifikowany do celów nieprofesjonalnych.",
+      "trudnosc": 6
+    },
+    {
+      "id": "it-eu-podstawy-05",
+      "tresc": "Czy korzystanie z portfela EUDI jest obowiązkowe dla obywatela?",
+      "odpowiedzi": [
+        "nie, jest dobrowolne"
+      ],
+      "bledne": [
+        "tak, od 2027 roku dla wszystkich",
+        "tak, ale tylko dla przedsiębiorców",
+        "tak, dla osób po 18. roku życia"
+      ],
+      "wyjasnienie": "Portfel jest dobrowolny. Kto go nie ma, nie może być przez to dyskryminowany — usługi publiczne muszą być dostępne także inną drogą.",
+      "trudnosc": 7
+    },
+    {
+      "id": "it-eu-podstawy-06",
+      "tresc": "Czym jest PID w portfelu EUDI?",
+      "odpowiedzi": [
+        "zestawem danych identyfikujących osobę"
+      ],
+      "bledne": [
+        "numerem identyfikacyjnym telefonu",
+        "kodem PIN do odblokowania portfela",
+        "identyfikatorem procesu w systemie"
+      ],
+      "wyjasnienie": "PID (Person Identification Data) to cyfrowy odpowiednik danych z dowodu: nazwisko, imię, data i miejsce urodzenia, obywatelstwo. Wydaje go dostawca wskazany przez państwo.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-eu-podstawy-07",
+      "tresc": "Kto decyduje, które dane z portfela trafią do sklepu lub urzędu?",
+      "odpowiedzi": [
+        "użytkownik, który zatwierdza każde udostępnienie"
+      ],
+      "bledne": [
+        "sklep, który sam pobiera, czego potrzebuje",
+        "dostawca portfela, według swojego regulaminu",
+        "Komisja Europejska, dla każdego sklepu z osobna"
+      ],
+      "wyjasnienie": "Każda prezentacja wymaga zgody użytkownika. Portfel pokazuje, kto pyta i o jakie dane, a użytkownik może odmówić.",
+      "trudnosc": 7
+    },
+    {
+      "id": "it-eu-podstawy-08",
+      "tresc": "Sklep z winem chce tylko wiedzieć, czy masz 18 lat. Co pozwala to zrobić bez podawania daty urodzenia?",
+      "odpowiedzi": [
+        "atrybut age_over_18 udostępniony osobno"
+      ],
+      "bledne": [
+        "skan całego dowodu osobistego",
+        "podanie numeru PESEL",
+        "podpis kwalifikowany na zamówieniu"
+      ],
+      "wyjasnienie": "Portfel może przekazać tylko jeden atrybut, np. age_over_18 = true. To przykład minimalizacji danych: sklep dowiaduje się tylko tego, co musi.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-eu-podstawy-09",
+      "tresc": "Czym portfel EUDI różni się od zdjęcia dowodu w telefonie?",
+      "odpowiedzi": [
+        "dane są podpisane przez wystawcę i da się je sprawdzić"
+      ],
+      "bledne": [
+        "portfel ma lepszą jakość zdjęcia dowodu",
+        "zdjęcie dowodu jest zawsze szyfrowane",
+        "niczym — to dokładnie to samo"
+      ],
+      "wyjasnienie": "Zdjęcie łatwo podrobić. Atestacja w portfelu ma podpis cyfrowy wystawcy, a RP sprawdza go kryptograficznie, łącznie z tym, czy dane nie zostały zmienione.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-eu-podstawy-10",
+      "tresc": "Czy portfelem EUDI można się posłużyć w innym kraju UE niż własny?",
+      "odpowiedzi": [
+        "tak, ma być honorowany w całej Unii"
+      ],
+      "bledne": [
+        "nie, tylko w kraju wydania",
+        "tylko w krajach strefy euro",
+        "tylko po wymianie na zagraniczny"
+      ],
+      "wyjasnienie": "Portfele są wzajemnie uznawane. Wspólne protokoły i formaty (ARF) sprawiają, że polski portfel zadziała np. w hiszpańskim banku.",
+      "trudnosc": 9
+    },
+    {
+      "id": "it-eu-podstawy-11",
+      "tresc": "Czym jest ARF (Architecture and Reference Framework)?",
+      "odpowiedzi": [
+        "dokumentem opisującym architekturę i wymagania portfeli"
+      ],
+      "bledne": [
+        "ustawą krajową o dowodach osobistych",
+        "aplikacją wzorcową do pobrania w sklepie",
+        "rejestrem wszystkich portfeli w UE"
+      ],
+      "wyjasnienie": "ARF publikuje Komisja na GitHubie. Opisuje role, formaty, protokoły i wymagania wysokiego poziomu. Sam nie jest prawem — wiążące są rozporządzenie i akty wykonawcze.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-eu-podstawy-12",
+      "tresc": "Jakie dwa formaty danych PID muszą obsługiwać portfele?",
+      "odpowiedzi": [
+        "ISO mdoc i SD-JWT VC"
+      ],
+      "bledne": [
+        "PDF i XML",
+        "X.509 i PKCS#12",
+        "JSON-LD i CSV"
+      ],
+      "wyjasnienie": "Akt wykonawczy wymaga wydawania PID w dwóch formatach: mdoc (ISO/IEC 18013-5, CBOR) do weryfikacji z bliska i SD-JWT VC (JSON) do zastosowań w sieci.",
+      "trudnosc": 15
+    }
+  ]
+}

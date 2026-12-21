@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "et-jades",
+  "temat": "it-etsi-ades",
+  "nazwa": "6 · JAdES",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-et-jades-01",
+      "tresc": "Jaki parametr nagłówka zawiera czas podpisu w nowych podpisach JAdES (od 15.07.2025)?",
+      "odpowiedzi": [
+        "iat"
+      ],
+      "bledne": [
+        "sigT",
+        "exp",
+        "nbf"
+      ],
+      "wyjasnienie": "TS 119 182-1 v1.2.1 zastąpił sigT standardowym iat. Od 15 lipca 2025 nowe podpisy mają używać iat; walidatory wciąż rozumieją sigT w starych podpisach.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// chroniony nagłówek JAdES B-B (po zdekodowaniu base64url)\n{\n  \"alg\": \"ES256\",\n  \"typ\": \"jose\",\n  \"cty\": \"json\",\n  \"iat\": 1766342840,\n  \"x5t#S256\": \"pPXDLP2vAJ5um9WTa3mZUbW4-2gQJ0uZQQmqpbCh4QQ\",\n  \"x5c\": [\"MIIBnjCCAUOgAwIBAgIUU2agda7caNM1Im93T4KG+SMtpJAw…\"],\n  \"crit\": [\"iat\"]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-02",
+      "tresc": "Po co x5t#S256 w chronionym nagłówku z kodu?",
+      "odpowiedzi": [
+        "wiąże podpis ze skrótem certyfikatu podpisującego"
+      ],
+      "bledne": [
+        "zawiera klucz prywatny podpisującego",
+        "określa algorytm szyfrowania",
+        "podaje czas ważności podpisu"
+      ],
+      "wyjasnienie": "To odpowiednik signingCertificateV2. Wartość to base64url z SHA-256 certyfikatu (tu z certyfikatu z tematu CAdES: a4f5c32c…).",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// chroniony nagłówek JAdES B-B (po zdekodowaniu base64url)\n{\n  \"alg\": \"ES256\",\n  \"typ\": \"jose\",\n  \"cty\": \"json\",\n  \"iat\": 1766342840,\n  \"x5t#S256\": \"pPXDLP2vAJ5um9WTa3mZUbW4-2gQJ0uZQQmqpbCh4QQ\",\n  \"x5c\": [\"MIIBnjCCAUOgAwIBAgIUU2agda7caNM1Im93T4KG+SMtpJAw…\"],\n  \"crit\": [\"iat\"]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-03",
+      "tresc": "Dlaczego iat jest wymienione w crit w kodzie?",
+      "odpowiedzi": [
+        "walidator musi go rozumieć albo odrzucić podpis"
+      ],
+      "bledne": [
+        "by zaszyfrować wartość iat w nagłówku",
+        "bo iat jest w JAdES całkiem opcjonalne",
+        "by skrócić nagłówek o kilka bajtów"
+      ],
+      "wyjasnienie": "crit (RFC 7515) wymienia parametry, których nie wolno ignorować. JAdES wymaga, by jego parametry znalazły się w crit.",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// chroniony nagłówek JAdES B-B (po zdekodowaniu base64url)\n{\n  \"alg\": \"ES256\",\n  \"typ\": \"jose\",\n  \"cty\": \"json\",\n  \"iat\": 1766342840,\n  \"x5t#S256\": \"pPXDLP2vAJ5um9WTa3mZUbW4-2gQJ0uZQQmqpbCh4QQ\",\n  \"x5c\": [\"MIIBnjCCAUOgAwIBAgIUU2agda7caNM1Im93T4KG+SMtpJAw…\"],\n  \"crit\": [\"iat\"]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-04",
+      "tresc": "Dlaczego JAdES-B-T i wyższe wymagają serializacji JSON, a nie compact?",
+      "odpowiedzi": [
+        "potrzebny jest nagłówek niechroniony etsiU"
+      ],
+      "bledne": [
+        "compact nie obsługuje ES256",
+        "compact nie ma podpisu",
+        "JSON jest szybszy"
+      ],
+      "wyjasnienie": "Znacznik czasu i dane walidacyjne dodaje się po podpisie. Compact ma tylko nagłówek chroniony — zmiana unieważniłaby podpis.",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"payload\": \"eyJrd290YSI6IDEyMDAuMDB9\",\n  \"signatures\": [{\n    \"protected\": \"eyJhbGciOiJFUzI1NiIsImlhdCI6MTc2NjM0Mjg0MCwi…\",\n    \"header\": {\n      \"etsiU\": [\n        \"eyJzaWdUc3QiOnsidHN0VG9rZW5zIjpbeyJ2YWwiOiJNSUlL…\",\n        \"eyJ4VmFscyI6W3sieDUwOUNlcnQiOiJNSUlD…\",\n        \"eyJyVmFscyI6eyJvY3NwVmFscyI6W3sidmFsIjoiTUlJR…\"\n      ]\n    },\n    \"signature\": \"y6e1qCcEbJQK…\"\n  }]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-05",
+      "tresc": "Co zawiera tablica etsiU w kodzie?",
+      "odpowiedzi": [
+        "niepodpisane składniki: znacznik, certyfikaty, OCSP"
+      ],
+      "bledne": [
+        "kopie dokumentu zapisane w różnych formatach",
+        "podpisy kolejnych osób na tym dokumencie",
+        "klucze publiczne wszystkich odbiorców"
+      ],
+      "wyjasnienie": "sigTst (znacznik), xVals (certyfikaty), rVals (statusy). Każdy element jest osobno zakodowany base64url, by zachować dokładne bajty.",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"payload\": \"eyJrd290YSI6IDEyMDAuMDB9\",\n  \"signatures\": [{\n    \"protected\": \"eyJhbGciOiJFUzI1NiIsImlhdCI6MTc2NjM0Mjg0MCwi…\",\n    \"header\": {\n      \"etsiU\": [\n        \"eyJzaWdUc3QiOnsidHN0VG9rZW5zIjpbeyJ2YWwiOiJNSUlL…\",\n        \"eyJ4VmFscyI6W3sieDUwOUNlcnQiOiJNSUlD…\",\n        \"eyJyVmFscyI6eyJvY3NwVmFscyI6W3sidmFsIjoiTUlJR…\"\n      ]\n    },\n    \"signature\": \"y6e1qCcEbJQK…\"\n  }]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-06",
+      "tresc": "Co oznacza sigD z mechanizmem HttpHeaders w kodzie?",
+      "odpowiedzi": [
+        "podpis obejmuje wybrane nagłówki żądania HTTP"
+      ],
+      "bledne": [
+        "podpis obejmuje tylko treść JSON",
+        "podpis jest zaszyfrowany TLS",
+        "podpis zawiera całe żądanie HTTP"
+      ],
+      "wyjasnienie": "JAdES odłączony: dane wskazuje sigD, a nie payload. Tak podpisuje się np. żądania API (Open Banking). Nagłówek digest wiąże też treść.",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// JAdES odłączony: podpis nad nagłówkami HTTP (sigD, mechanizm HTTP_HEADERS)\n\"sigD\": {\n  \"mId\": \"http://uri.etsi.org/19182/HttpHeaders\",\n  \"pars\": [\"(request-target)\", \"host\", \"content-type\", \"digest\"]\n},\n\"b64\": false,\n\"crit\": [\"sigD\", \"b64\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-07",
+      "tresc": "Co robi \"b64\": false w nagłówku JWS?",
+      "odpowiedzi": [
+        "ładunek nie jest kodowany base64url przed podpisem"
+      ],
+      "bledne": [
+        "podpis nie jest kodowany base64url",
+        "nagłówek jest w czystym tekście",
+        "wyłącza podpis"
+      ],
+      "wyjasnienie": "RFC 7797: podpisuje się surowe bajty ładunku. Przydatne przy odłączonych danych i dużych plikach — b64 musi być wtedy w crit.",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// JAdES odłączony: podpis nad nagłówkami HTTP (sigD, mechanizm HTTP_HEADERS)\n\"sigD\": {\n  \"mId\": \"http://uri.etsi.org/19182/HttpHeaders\",\n  \"pars\": [\"(request-target)\", \"host\", \"content-type\", \"digest\"]\n},\n\"b64\": false,\n\"crit\": [\"sigD\", \"b64\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-08",
+      "tresc": "System zewnętrzny przysyła JSON do podpisu i chce go dostać z powrotem z podpisem. Jakie opakowanie JAdES?",
+      "odpowiedzi": [
+        "otaczające (enveloping) — JSON jako ładunek JWS"
+      ],
+      "bledne": [
+        "odłączone przez nagłówki HTTP",
+        "otoczone wewnątrz pliku PDF",
+        "kontener ASiC-E z XAdES"
+      ],
+      "wyjasnienie": "Ładunek jest w JWS. Przy compact wynik to jeden ciąg; przy JSON — obiekt z payload i signatures.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-et-jades-09",
+      "tresc": "Czy w JAdES compact można złożyć dwa równoległe podpisy?",
+      "odpowiedzi": [
+        "nie — compact ma jeden podpis, trzeba JSON"
+      ],
+      "bledne": [
+        "tak, dwa podpisy oddzielone średnikiem",
+        "tak, drugi podpis umieszcza się w crit",
+        "tak, w dwóch osobnych nagłówkach"
+      ],
+      "wyjasnienie": "Serializacja JSON ma tablicę signatures. Każdy podpis ma własny chroniony nagłówek i etsiU.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-et-jades-10",
+      "tresc": "Jaki typ (typ) nagłówka zaleca JAdES dla podpisu compact?",
+      "odpowiedzi": [
+        "jose"
+      ],
+      "bledne": [
+        "JWT",
+        "kb+jwt",
+        "dc+sd-jwt"
+      ],
+      "wyjasnienie": "JAdES compact ma typ jose, a JSON — jose+json. To odróżnia podpis AdES od tokenów (JWT).",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// chroniony nagłówek JAdES B-B (po zdekodowaniu base64url)\n{\n  \"alg\": \"ES256\",\n  \"typ\": \"jose\",\n  \"cty\": \"json\",\n  \"iat\": 1766342840,\n  \"x5t#S256\": \"pPXDLP2vAJ5um9WTa3mZUbW4-2gQJ0uZQQmqpbCh4QQ\",\n  \"x5c\": [\"MIIBnjCCAUOgAwIBAgIUU2agda7caNM1Im93T4KG+SMtpJAw…\"],\n  \"crit\": [\"iat\"]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-11",
+      "tresc": "Twoja usługa przechodzi z JAdES-B-B na B-LT w DSS (kod). Co jeszcze musisz zmienić?",
+      "odpowiedzi": [
+        "serializację na JSON i źródła TSA, OCSP i CRL"
+      ],
+      "bledne": [
+        "tylko algorytm skrótu na SHA-512",
+        "nic więcej, wystarczy poziom",
+        "certyfikat na RSA"
+      ],
+      "wyjasnienie": "Z COMPACT_SERIALIZATION DSS zgłosi błąd przy rozszerzaniu (brak miejsca na etsiU). LT wymaga znacznika czasu i danych walidacyjnych.",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "JAdESService service = new JAdESService(cv);\nJAdESSignatureParameters p = new JAdESSignatureParameters();\np.setSignatureLevel(SignatureLevel.JAdES_BASELINE_B);\np.setSignaturePackaging(SignaturePackaging.ENVELOPING);\np.setJwsSerializationType(JWSSerializationType.COMPACT_SERIALIZATION);\np.setDigestAlgorithm(DigestAlgorithm.SHA256);\np.setSigningCertificate(key.getCertificate());\n// ...\np.setSignatureLevel(SignatureLevel.JAdES_BASELINE_LT);   // <- zmiana",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-jades-12",
+      "tresc": "Jaki nowy format AdES dla CBOR opublikował ETSI w 2026 roku?",
+      "odpowiedzi": [
+        "CB-AdES (ETSI TS 119 152-1)"
+      ],
+      "bledne": [
+        "JAdES 2.0",
+        "XAdES-CBOR",
+        "PAdES-Lite"
+      ],
+      "wyjasnienie": "CB-AdES opiera się na COSE — tak jak JAdES na JOSE. Jest naturalny np. dla mdoc i urządzeń IoT.",
+      "trudnosc": 72
+    }
+  ]
+}

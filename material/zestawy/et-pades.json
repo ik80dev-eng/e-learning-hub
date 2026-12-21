@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "et-pades",
+  "temat": "it-etsi-ades",
+  "nazwa": "4 · PAdES: podpis w PDF",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-et-pades-01",
+      "tresc": "Co oznacza /ByteRange [0 2470 5030 1075] z kodu? [obraz sha256:f700ef9b0c4444c91b4a6199b7e70c700a2cf7343790a0503c102925a14c399c.svg]",
+      "odpowiedzi": [
+        "podpisano bajty 0–2469 i 5030–6104, z pominięciem luki"
+      ],
+      "bledne": [
+        "podpisano tylko pierwsze 2470 bajtów",
+        "podpis zaczyna się w bajcie 5030",
+        "plik ma 1075 stron"
+      ],
+      "wyjasnienie": "Dwa zakresy: [start, długość, start, długość]. Luka 2470–5029 to /Contents z podpisem, który nie może podpisywać sam siebie.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "/Type /Sig\n/Filter /Adobe.PPKLite\n/SubFilter /ETSI.CAdES.detached\n/M (D:20261221194746+01'00')\n/ByteRange [0 2470 5030 1075]\n/Contents <30820350060…000000>\n...\nrozmiar pliku: 6105 bajtów, liczba %%EOF: 2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-pades-02",
+      "tresc": "Ile bajtów zajmuje luka na podpis w PDF z kodu?",
+      "odpowiedzi": [
+        "2560"
+      ],
+      "bledne": [
+        "1075",
+        "2470",
+        "5030"
+      ],
+      "wyjasnienie": "5030 − 2470 = 2560. To znaki < > i zapis szesnastkowy: zmieści ok. 1279 bajtów CMS, a reszta to zera.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "/Type /Sig\n/Filter /Adobe.PPKLite\n/SubFilter /ETSI.CAdES.detached\n/M (D:20261221194746+01'00')\n/ByteRange [0 2470 5030 1075]\n/Contents <30820350060…000000>\n...\nrozmiar pliku: 6105 bajtów, liczba %%EOF: 2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-pades-03",
+      "tresc": "Co oznacza /SubFilter /ETSI.CAdES.detached?",
+      "odpowiedzi": [
+        "PDF zawiera odłączony podpis CAdES (PAdES)"
+      ],
+      "bledne": [
+        "podpis jest zaszyfrowany kluczem odbiorcy",
+        "plik jest w rzeczywistości kontenerem ASiC",
+        "podpis jest zapisany w formacie XAdES"
+      ],
+      "wyjasnienie": "To wartość dla PAdES baseline. Starsze adbe.pkcs7.detached nie spełnia wymagań PAdES (np. brak signingCertificateV2).",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "/Type /Sig\n/Filter /Adobe.PPKLite\n/SubFilter /ETSI.CAdES.detached\n/M (D:20261221194746+01'00')\n/ByteRange [0 2470 5030 1075]\n/Contents <30820350060…000000>\n...\nrozmiar pliku: 6105 bajtów, liczba %%EOF: 2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-pades-04",
+      "tresc": "Dlaczego podpisany PDF z kodu ma dwa znaczniki %%EOF? [obraz sha256:f700ef9b0c4444c91b4a6199b7e70c700a2cf7343790a0503c102925a14c399c.svg]",
+      "odpowiedzi": [
+        "podpis dopisano jako aktualizację przyrostową"
+      ],
+      "bledne": [
+        "plik jest uszkodzony i trzeba go naprawić",
+        "PDF zawiera dwa różne dokumenty",
+        "to wymóg czytnika Adobe Acrobat"
+      ],
+      "wyjasnienie": "Oryginał zostaje nienaruszony, a podpis z nowym słownikiem dopisuje się na końcu. Każdy kolejny podpis to kolejna aktualizacja.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "/Type /Sig\n/Filter /Adobe.PPKLite\n/SubFilter /ETSI.CAdES.detached\n/M (D:20261221194746+01'00')\n/ByteRange [0 2470 5030 1075]\n/Contents <30820350060…000000>\n...\nrozmiar pliku: 6105 bajtów, liczba %%EOF: 2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-pades-05",
+      "tresc": "Co to jest DSS (Document Security Store) w PDF?",
+      "odpowiedzi": [
+        "słownik z certyfikatami, OCSP i CRL do walidacji"
+      ],
+      "bledne": [
+        "usługa podpisu Komisji Europejskiej",
+        "zaszyfrowany schowek na hasła",
+        "wersja PDF dla urządzeń mobilnych"
+      ],
+      "wyjasnienie": "W PAdES-B-LT dane walidacyjne trafiają do /DSS (tablice /Certs, /OCSPs, /CRLs, opcjonalnie /VRI). Uwaga: to inne DSS niż biblioteka DSS Komisji.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-et-pades-06",
+      "tresc": "Czym jest znacznik czasu dokumentu (document timestamp) w PAdES-B-LTA?",
+      "odpowiedzi": [
+        "podpisem TSA nad całym PDF (ETSI.RFC3161)"
+      ],
+      "bledne": [
+        "datą zapisaną w metadanych pliku",
+        "znakiem wodnym z godziną na stronie",
+        "atrybutem signingTime w podpisie CMS"
+      ],
+      "wyjasnienie": "Po dodaniu DSS dopisuje się znacznik dokumentu obejmujący wszystko wcześniej. Kolejne LTA = kolejne DSS i znacznik.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-et-pades-07",
+      "tresc": "Użytkownik po podpisaniu wypełnił pole formularza w PDF. Co pokaże walidator?",
+      "odpowiedzi": [
+        "podpis ważny, ale z oznaczonymi zmianami po nim"
+      ],
+      "bledne": [
+        "podpis zawsze nieważny po każdej zmianie",
+        "podpis ważny bez żadnej dodatkowej uwagi",
+        "plik nie otworzy się już w ogóle"
+      ],
+      "wyjasnienie": "ByteRange obejmuje wersję z chwili podpisu. Walidator analizuje późniejsze aktualizacje i, zależnie od /DocMDP, uznaje je za dozwolone lub nie.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-et-pades-08",
+      "tresc": "Do czego służy /DocMDP w podpisie certyfikującym PDF?",
+      "odpowiedzi": [
+        "określa, jakie zmiany są dozwolone po podpisie"
+      ],
+      "bledne": [
+        "szyfruje dokument kluczem podpisującego",
+        "zawiera skan podpisu odręcznego",
+        "wymusza poziom B-LTA"
+      ],
+      "wyjasnienie": "Poziomy: 1 — żadnych zmian, 2 — wypełnianie formularzy i podpisy, 3 — także adnotacje. Tylko pierwszy podpis może być certyfikujący.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-et-pades-09",
+      "tresc": "Atak „shadow” na PDF polega na…",
+      "odpowiedzi": [
+        "ukryciu treści i odsłonięciu jej w aktualizacji"
+      ],
+      "bledne": [
+        "podsłuchaniu hasła otwierającego PDF",
+        "zmianie czcionki dokumentu po podpisie",
+        "skopiowaniu podpisu do innego pliku PDF"
+      ],
+      "wyjasnienie": "Atakujący przygotowuje dokument z ukrytą treścią i po podpisie dopisuje „niewinną” aktualizację, która ją pokazuje. Walidator musi ostro oceniać zmiany po podpisie.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-et-pades-10",
+      "tresc": "Dlaczego luka /Contents musi być zarezerwowana przed policzeniem skrótu?",
+      "odpowiedzi": [
+        "długość pliku i ByteRange muszą być znane przed podpisem"
+      ],
+      "bledne": [
+        "bo podpis jest zawsze tej samej długości",
+        "bo PDF nie pozwala dopisywać danych",
+        "bo TSA tego wymaga"
+      ],
+      "wyjasnienie": "Skrót obejmuje /ByteRange z ostatecznymi liczbami. Za mała luka = błąd przy wstawianiu podpisu, np. po dodaniu długiego łańcucha lub znacznika.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-et-pades-11",
+      "tresc": "Wizualny obraz podpisu (pieczątka graficzna) w PDF — co oznacza z punktu widzenia bezpieczeństwa?",
+      "odpowiedzi": [
+        "nic sam w sobie — liczy się podpis CMS"
+      ],
+      "bledne": [
+        "że podpis jest na pewno kwalifikowany",
+        "że dokument jest dodatkowo zaszyfrowany",
+        "że podpis ma dołączony znacznik czasu"
+      ],
+      "wyjasnienie": "Obraz można wkleić w dowolny PDF. Wiarygodność daje dopiero walidacja podpisu CMS w słowniku /Sig.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-et-pades-12",
+      "tresc": "Jaka norma ETSI opisuje PAdES?",
+      "odpowiedzi": [
+        "ETSI EN 319 142"
+      ],
+      "bledne": [
+        "ETSI EN 319 122",
+        "ETSI EN 319 132",
+        "ETSI TS 119 182"
+      ],
+      "wyjasnienie": "319 142-1 — bloki i profile bazowe PAdES. 319 122 to CAdES, 319 132 to XAdES, 119 182 to JAdES.",
+      "trudnosc": 42
+    }
+  ]
+}

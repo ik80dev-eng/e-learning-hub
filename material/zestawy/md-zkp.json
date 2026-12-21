@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "md-zkp",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "7 · BBS, ZKP i prawdziwa niepowiązywalność",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-md-zkp-01",
+      "tresc": "Co to jest dowód z wiedzą zerową (ZKP)?",
+      "odpowiedzi": [
+        "dowód prawdziwości twierdzenia bez ujawniania danych"
+      ],
+      "bledne": [
+        "podpis bez klucza prywatnego",
+        "szyfrowanie z kluczem o długości zero",
+        "certyfikat bez daty ważności"
+      ],
+      "wyjasnienie": "Np. „mam ponad 18 lat i mój PID podpisał zaufany wystawca” — bez pokazywania daty, podpisu ani klucza.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-md-zkp-02",
+      "tresc": "Czym podpis BBS różni się od ECDSA w kontekście portfeli?",
+      "odpowiedzi": [
+        "z jednego podpisu powstają niepowiązane dowody"
+      ],
+      "bledne": [
+        "podpis BBS jest zawsze krótszy od ECDSA",
+        "BBS w ogóle nie wymaga klucza prywatnego",
+        "BBS działa wyłącznie na kartach SIM"
+      ],
+      "wyjasnienie": "Posiadacz z podpisu BBS tworzy dowód pochodny z wybranymi atrybutami. Każdy dowód jest losowy, więc RP — nawet w zmowie z wystawcą — nie powiążą prezentacji. [obraz sha256:0f0feb651ad918773744c68f89bd1d6e4636354a17f2395ef3330935703a9713.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-md-zkp-03",
+      "tresc": "Na czym matematycznie opiera się BBS?",
+      "odpowiedzi": [
+        "na iloczynach dwuliniowych (krzywa BLS12-381)"
+      ],
+      "bledne": [
+        "na faktoryzacji dużych liczb, jak RSA",
+        "na kratach, tak jak podpis ML-DSA",
+        "na funkcjach skrótu, jak SLH-DSA"
+      ],
+      "wyjasnienie": "Pairings dają strukturę potrzebną do dowodów. Szkic IRTF CFRG używa krzywej BLS12-381.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-md-zkp-04",
+      "tresc": "Dlaczego BBS nie jest dziś domyślny w EUDI? [obraz sha256:0f0feb651ad918773744c68f89bd1d6e4636354a17f2395ef3330935703a9713.svg]",
+      "odpowiedzi": [
+        "brak akceptacji w wytycznych UE i w secure elementach"
+      ],
+      "bledne": [
+        "jest wyraźnie wolniejszy niż RSA 8192",
+        "nie pozwala na selektywne ujawnianie atrybutów",
+        "jest objęty zakazem eksportu z Unii Europejskiej"
+      ],
+      "wyjasnienie": "Krzywe z iloczynem dwuliniowym nie są na listach algorytmów uzgodnionych (SOG-IS, ECCG) ani w typowych secure elementach telefonów. Do tego BBS nie jest odporny na komputery kwantowe.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-md-zkp-05",
+      "tresc": "Jak ZKP może działać z istniejącymi podpisami ECDSA wystawców?",
+      "odpowiedzi": [
+        "dowodem obwodu, który sprawdza ECDSA w środku"
+      ],
+      "bledne": [
+        "podpisując dane ECDSA dwa razy z rzędu",
+        "zamieniając podpis ECDSA na podpis RSA",
+        "nie może, ZKP wymaga zawsze podpisu BBS"
+      ],
+      "wyjasnienie": "Np. podejście Google (biblioteka longfellow-zk, otwarte w 2025): portfel dowodzi, że ma ważny mdoc z age_over_18, bez ujawniania podpisu. Wystawcy nie muszą zmieniać kluczy.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-md-zkp-06",
+      "tresc": "Główny minus ZKP na ECDSA w porównaniu z BBS?",
+      "odpowiedzi": [
+        "dowód jest cięższy obliczeniowo i większy"
+      ],
+      "bledne": [
+        "wymaga nowego klucza wystawcy",
+        "nie ukrywa podpisu",
+        "działa tylko offline"
+      ],
+      "wyjasnienie": "Obwody arytmetyczne dla ECDSA i SHA-256 są duże. Postęp w 2025–2026 sprawił, że na telefonie trwa to już ułamki sekund do sekund.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-md-zkp-07",
+      "tresc": "Co to jest „ukrycie wystawcy” (issuer hiding)?",
+      "odpowiedzi": [
+        "dowód, że wystawca jest zaufany, bez wskazania go"
+      ],
+      "bledne": [
+        "szyfrowanie nazwy wystawcy w nagłówku JWT",
+        "usuwanie certyfikatu wystawcy z atestacji",
+        "wysyłanie atestacji całkowicie bez podpisu"
+      ],
+      "wyjasnienie": "Przy PID z 27 państw sam wystawca zdradza obywatelstwo. Ukrycie wystawcy to zaawansowana technika ZKP, wciąż w badaniach.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-md-zkp-08",
+      "tresc": "Partie jednorazowych atestacji vs BBS — przed czym partie NIE chronią? [obraz sha256:0f0feb651ad918773744c68f89bd1d6e4636354a17f2395ef3330935703a9713.svg]",
+      "odpowiedzi": [
+        "przed zmową RP z wystawcą"
+      ],
+      "bledne": [
+        "przed zmową dwóch RP",
+        "przed podsłuchem sieci",
+        "przed kradzieżą telefonu"
+      ],
+      "wyjasnienie": "Wystawca zna podpis każdej kopii. Jeśli RP przekaże mu prezentację, wystawca wie, czyja to kopia. BBS i ZKP to eliminują.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-md-zkp-09",
+      "tresc": "Czy ZKP rozwiązuje problem, gdy RP prosi o imię i nazwisko?",
+      "odpowiedzi": [
+        "nie — ujawnione dane same identyfikują osobę"
+      ],
+      "bledne": [
+        "tak, ZKP ukrywa każde dane",
+        "tak, ale tylko w mdoc",
+        "nie dotyczy, ZKP zabrania imion"
+      ],
+      "wyjasnienie": "Niepowiązywalność kryptograficzna nie pomoże, gdy ujawnia się dane identyfikujące. ZKP ma sens przy predykatach (wiek, kraj, ważność).",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-md-zkp-10",
+      "tresc": "Co oznacza „dowód zakresu” (range proof) w kontekście wieku?",
+      "odpowiedzi": [
+        "dowód, że data urodzenia jest przed progiem"
+      ],
+      "bledne": [
+        "dowód, że portfel jest w zasięgu NFC czytnika",
+        "dowód, że atestacja ma ważny zakres dat",
+        "dowód, że wystawca atestacji jest z UE"
+      ],
+      "wyjasnienie": "Zamiast osobnych atrybutów age_over_18, age_over_21… jeden podpisany birth_date i dowód dowolnego progu.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-md-zkp-11",
+      "tresc": "Jaki problem przyszłościowy dotyczy BBS i ZKP opartych na krzywych eliptycznych?",
+      "odpowiedzi": [
+        "komputer kwantowy złamie ich założenia"
+      ],
+      "bledne": [
+        "zbyt mała liczba atrybutów",
+        "brak obsługi języka polskiego",
+        "nie działają w przeglądarkach"
+      ],
+      "wyjasnienie": "Algorytm Shora łamie logarytm dyskretny na krzywych. Trwają badania nad kratowymi podpisami z dowodami (np. kandydaci postkwantowi dla anonimowych poświadczeń).",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-md-zkp-12",
+      "tresc": "Komisja i państwa testują aplikację do weryfikacji wieku (2025–2026). Jaki kierunek techniczny jest tam ważny?",
+      "odpowiedzi": [
+        "dowody wieku bez ujawniania tożsamości, docelowo z ZKP"
+      ],
+      "bledne": [
+        "skan paszportu wysyłany do serwisu",
+        "logowanie przez Facebooka",
+        "PESEL w nagłówku HTTP"
+      ],
+      "wyjasnienie": "Pilotaż weryfikacji wieku zgodny z EUDI zakłada minimalne ujawnienie i jednorazowe atestacje, a w kolejnych wersjach dowody ZKP.",
+      "trudnosc": 68
+    }
+  ]
+}

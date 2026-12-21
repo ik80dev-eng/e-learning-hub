@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "zd-qscd",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "2 · QSCD, HSM i certyfikacja",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-zd-qscd-01",
+      "tresc": "Co oznacza QSCD?",
+      "odpowiedzi": [
+        "kwalifikowane urządzenie do składania podpisu"
+      ],
+      "bledne": [
+        "kwalifikowany serwer certyfikatów",
+        "kolejka podpisów do zatwierdzenia",
+        "standard szyfrowania dysków"
+      ],
+      "wyjasnienie": "Urządzenie spełniające załącznik II eIDAS i certyfikowane. Lokalne (karta, token) albo zdalne (HSM + SAM u QTSP).",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-zd-qscd-02",
+      "tresc": "Jaka norma CEN jest profilem ochrony dla HSM używanych przez dostawców usług zaufania?",
+      "odpowiedzi": [
+        "EN 419 221-5"
+      ],
+      "bledne": [
+        "EN 419 241-1",
+        "EN 319 142-1",
+        "ISO 27001"
+      ],
+      "wyjasnienie": "419 221-5: Cryptographic Module for Trust Services. 419 241-1 to wymagania dla systemów podpisu zdalnego (TW4S).",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-zd-qscd-03",
+      "tresc": "Czym jest EN 419 241-2?",
+      "odpowiedzi": [
+        "profilem ochrony QSCD do podpisu na serwerze"
+      ],
+      "bledne": [
+        "normą formatu PDF z podpisem PAdES",
+        "listą zaufanych modułów HSM w UE",
+        "protokołem OCSP przeznaczonym dla HSM"
+      ],
+      "wyjasnienie": "Opisuje moduł aktywacji podpisu (SAM) w zdalnym QSCD. Razem z HSM (419 221-5) tworzy zdalne QSCD.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-zd-qscd-04",
+      "tresc": "Co gwarantuje certyfikacja Common Criteria HSM według profilu ochrony?",
+      "odpowiedzi": [
+        "niezależną ocenę zabezpieczeń według profilu"
+      ],
+      "bledne": [
+        "że HSM jest najtańszy na całym rynku",
+        "że producent ma siedzibę w Unii",
+        "że HSM nigdy się nie zepsuje"
+      ],
+      "wyjasnienie": "Laboratorium testuje urządzenie, a jednostka certyfikująca wydaje certyfikat. W UE coraz ważniejszy jest schemat EUCC.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-zd-qscd-05",
+      "tresc": "Kto publikuje informację o certyfikowanych QSCD?",
+      "odpowiedzi": [
+        "Komisja Europejska, na podstawie notyfikacji"
+      ],
+      "bledne": [
+        "producent urządzenia na swojej stronie",
+        "każdy CUZ osobno w swoim regulaminie",
+        "Europejski Bank Centralny w raporcie"
+      ],
+      "wyjasnienie": "Akt 2025/1570 opisuje notyfikacje o certyfikowanych QSCD i o utracie certyfikacji.",
+      "trudnosc": 36
+    },
+    {
+      "id": "it-zd-qscd-06",
+      "tresc": "Co oznacza „always sensitive, never extractable” w wyniku pkcs11-tool z kodu?",
+      "odpowiedzi": [
+        "klucz od początku chroniony i nieeksportowalny"
+      ],
+      "bledne": [
+        "klucz jest tymczasowy i wkrótce zniknie",
+        "klucz można wyeksportować po podaniu PIN-u",
+        "klucz jest kopią przeniesioną z innego tokenu"
+      ],
+      "wyjasnienie": "„always/never” oznacza, że atrybut obowiązywał od momentu utworzenia — klucz nie był nigdy jawny, nawet przez chwilę.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-qscd-07",
+      "tresc": "Co oznacza „local” przy kluczu w kodzie?",
+      "odpowiedzi": [
+        "klucz wygenerowano w tokenie, nie zaimportowano"
+      ],
+      "bledne": [
+        "klucz działa tylko bez sieci",
+        "klucz jest w pamięci RAM komputera",
+        "klucz należy do lokalnego admina"
+      ],
+      "wyjasnienie": "CKA_LOCAL = true. Dla QSCD ważne jest, by klucz powstał w urządzeniu — wtedy nikt nie miał jego kopii.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-qscd-08",
+      "tresc": "Jaki OID krzywej widać w EC_PARAMS w kodzie?",
+      "odpowiedzi": [
+        "1.2.840.10045.3.1.7 — P-256 (prime256v1)"
+      ],
+      "bledne": [
+        "1.2.840.113549.1.1.1 — RSA",
+        "1.3.101.112 — Ed25519",
+        "2.16.840.1.101.3.4.2.1 — SHA-256"
+      ],
+      "wyjasnienie": "To krzywa NIST P-256 (secp256r1), używana z ES256 i w certyfikatach kwalifikowanych z ECDSA.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-qscd-09",
+      "tresc": "Do czego służy M-z-N (quorum) przy administracji HSM?",
+      "odpowiedzi": [
+        "kilka osób wspólnie zatwierdza operacje krytyczne"
+      ],
+      "bledne": [
+        "HSM ma M dysków i N zasilaczy",
+        "to limit podpisów na jedną minutę",
+        "to liczba kopii zapasowych kluczy"
+      ],
+      "wyjasnienie": "Np. 3 z 5 kart administratorów do inicjalizacji czy odtworzenia. Jedna osoba nie może sama nadużyć HSM.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-zd-qscd-10",
+      "tresc": "Jak QTSP robi kopię zapasową kluczy w HSM?",
+      "odpowiedzi": [
+        "zaszyfrowaną kluczem innego HSM, w ceremonii"
+      ],
+      "bledne": [
+        "eksportuje klucze do zwykłego pliku PEM",
+        "drukuje klucze na papierze do sejfu",
+        "nie robi, bo klucze są jednorazowe"
+      ],
+      "wyjasnienie": "Klucz wychodzi tylko owinięty (wrap) i da się go odtworzyć tylko w zaufanym HSM. Procedura z ceremonią i świadkami.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-zd-qscd-11",
+      "tresc": "Czym różni się FIPS 140-3 poziom 3 od poziomu 2?",
+      "odpowiedzi": [
+        "wymaga ochrony fizycznej i uwierzytelnienia tożsamości"
+      ],
+      "bledne": [
+        "jest wyraźnie szybszy w obliczeniach",
+        "działa wyłącznie z algorytmem RSA",
+        "jest przeznaczony tylko dla kart płatniczych"
+      ],
+      "wyjasnienie": "Poziom 3: m.in. wykrywanie i reagowanie na próby fizycznego dostępu (zerowanie kluczy) oraz uwierzytelnianie oparte na tożsamości.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-zd-qscd-12",
+      "tresc": "Lokalny QSCD (karta) a zdalny QSCD — kto odpowiada za bezpieczeństwo środowiska?",
+      "odpowiedzi": [
+        "zdalnie — QTSP, przy karcie głównie użytkownik"
+      ],
+      "bledne": [
+        "zawsze tylko sam użytkownik",
+        "zawsze tylko producent karty",
+        "nikt, to wyłącznie sprawa prywatna"
+      ],
+      "wyjasnienie": "Zdalnie QTSP odpowiada za HSM, SAM, sieć i procedury (audyt TS 119 431-1). Karta wymaga dbałości o PIN i komputer użytkownika.",
+      "trudnosc": 44
+    }
+  ]
+}

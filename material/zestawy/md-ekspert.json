@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "md-ekspert",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "8 · Ataki i projektowanie",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-md-ekspert-01",
+      "tresc": "Wystawca SD-JWT używa krótkiej, przewidywalnej soli (np. licznika). Jaki atak to umożliwia?",
+      "odpowiedzi": [
+        "odgadnięcie ukrytych wartości ze skrótów"
+      ],
+      "bledne": [
+        "złamanie podpisu ES256",
+        "podmianę klucza cnf",
+        "zablokowanie listy statusów"
+      ],
+      "wyjasnienie": "RP ma skróty wszystkich atrybutów. Przy słabej soli wystarczy przetestować słownik imion czy dat urodzenia.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-md-ekspert-02",
+      "tresc": "Portfel pokazuje RP te same disclosures z tą samą solą przy każdej prezentacji. Co wynika?",
+      "odpowiedzi": [
+        "sól i skróty stają się identyfikatorem"
+      ],
+      "bledne": [
+        "prezentacja staje się wyraźnie szybsza",
+        "RP nie może wtedy sprawdzić podpisu",
+        "nic złego, bo sól pozostaje tajna"
+      ],
+      "wyjasnienie": "Dlatego partie mają różne sole i podpisy. Ta sama kopia u dwóch RP = te same bajty.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-md-ekspert-03",
+      "tresc": "Weryfikator mdoc przyjmuje MSO z validUntil w przeszłości, „bo podpis jest dobry”. Co to oznacza?",
+      "odpowiedzi": [
+        "akceptuje dane, za które wystawca już nie ręczy"
+      ],
+      "bledne": [
+        "poprawne działanie przy braku sieci",
+        "lepszą ochronę prywatności",
+        "nic, data nie ma znaczenia"
+      ],
+      "wyjasnienie": "Krótka ważność MSO to część modelu bezpieczeństwa (zastępuje częste cofanie). Ignorowanie jej otwiera drogę dla starych lub skradzionych danych.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-md-ekspert-04",
+      "tresc": "Atakujący łączy prawdziwy JWT wystawcy z disclosure z innej atestacji tego samego wystawcy. Co go zatrzyma?",
+      "odpowiedzi": [
+        "skrót disclosure nie będzie w _sd tego JWT"
+      ],
+      "bledne": [
+        "podpis KB-JWT",
+        "data wygaśnięcia",
+        "nic, oba są od tego wystawcy"
+      ],
+      "wyjasnienie": "Każdy disclosure jest związany z konkretnym JWT przez skrót. Podpis wystawcy dotyczy tylko jego _sd.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-md-ekspert-05",
+      "tresc": "Projektujesz wydawanie PID. Ile kopii w partii i jak długo ważnych?",
+      "odpowiedzi": [
+        "kilkadziesiąt kopii, ważnych krótko, z odnawianiem"
+      ],
+      "bledne": [
+        "jedna kopia ważna 10 lat",
+        "tysiąc kopii ważnych bez limitu",
+        "zero, PID tylko online"
+      ],
+      "wyjasnienie": "Kompromis: wystarczająco dużo na tydzień–miesiąc użyć bez sieci, krótka ważność ogranicza szkody, odnawianie refresh tokenem.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-md-ekspert-06",
+      "tresc": "Czytnik mdoc zapisuje całe DeviceResponse z deviceSignature. Jakie ryzyko powstaje?",
+      "odpowiedzi": [
+        "czytnik ma dowód, który może pokazać innym"
+      ],
+      "bledne": [
+        "dane w odpowiedzi będą niepełne",
+        "podpis urządzenia szybko wygasa",
+        "nie ma tu żadnego ryzyka"
+      ],
+      "wyjasnienie": "Podpis urządzenia jest weryfikowalny przez każdego. deviceMac dałby czytnikowi pewność bez możliwości udowodnienia danych osobie trzeciej.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-md-ekspert-07",
+      "tresc": "Weryfikator SD-JWT VC pobiera metadane typu z sieci przy każdej prezentacji, bez vct#integrity. Ryzyko?",
+      "odpowiedzi": [
+        "podmiana metadanych i śledzenie zapytań"
+      ],
+      "bledne": [
+        "zbyt duże zużycie procesora przez RP",
+        "błąd strefy czasowej przy weryfikacji",
+        "brak ryzyka, metadane są publiczne"
+      ],
+      "wyjasnienie": "Serwer metadanych widzi każde zapytanie (prywatność), a bez skrótu integralności może podać zmieniony schemat lub sposób wyświetlania.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-md-ekspert-08",
+      "tresc": "W JSON-ie atestacji ktoś użył dwóch kluczy given_name. Jak powinna zareagować biblioteka SD-JWT?",
+      "odpowiedzi": [
+        "odrzucić atestację"
+      ],
+      "bledne": [
+        "wziąć pierwszą wartość",
+        "wziąć ostatnią wartość",
+        "połączyć obie wartości"
+      ],
+      "wyjasnienie": "Różne parsery JSON wybierają różne wartości — to klasyczny atak na niejednoznaczność. RFC 9901 wymaga odrzucenia duplikatów.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-md-ekspert-09",
+      "tresc": "Zespół chce „dla wygody” zamieniać mdoc na JSON i weryfikować go jak SD-JWT. Co odpowiesz?",
+      "odpowiedzi": [
+        "to złamie skróty — weryfikuj natywnie"
+      ],
+      "bledne": [
+        "dobry pomysł, bo upraszcza kod",
+        "tak, ale tylko dla prawa jazdy mDL",
+        "tak, jeśli zachowa się podpis wystawcy"
+      ],
+      "wyjasnienie": "Podpis i skróty dotyczą oryginalnych bajtów CBOR. Konwersja niszczy możliwość kryptograficznej weryfikacji.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-md-ekspert-10",
+      "tresc": "Twój portfel ma przejść na podpisy postkwantowe. Co jest najtrudniejsze dla mdoc i SD-JWT?",
+      "odpowiedzi": [
+        "duże podpisy ML-DSA i brak wsparcia w SE"
+      ],
+      "bledne": [
+        "zmiana nazw wszystkich atrybutów",
+        "brak polskich znaków w kodowaniu CBOR",
+        "konieczność rezygnacji z formatu JSON"
+      ],
+      "wyjasnienie": "ML-DSA-44 ma podpis ok. 2,4 kB zamiast 64 B. To boli przy NFC i partiach, a WSCD dopiero dostają wsparcie PQC.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-md-ekspert-11",
+      "tresc": "RP pyta o age_over_18 i dostaje true. Czego jeszcze musi być pewna?",
+      "odpowiedzi": [
+        "podpisu, KB-JWT, nonce i statusu atestacji"
+      ],
+      "bledne": [
+        "tylko tego, że wartość to true",
+        "że użytkownik ma włączone NFC",
+        "że telefon ma najnowszy system"
+      ],
+      "wyjasnienie": "Wartość bez kontroli kryptograficznej to tylko deklaracja. Pełna weryfikacja to podpis wystawcy, skrót, KB-JWT/DeviceAuth, odbiorca, świeżość i status.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-md-ekspert-12",
+      "tresc": "Kiedy warto rozważyć BBS zamiast partii ECDSA, mimo braku akceptacji w EUDI?",
+      "odpowiedzi": [
+        "w zamkniętym ekosystemie, gdzie zmowa z wystawcą to realne ryzyko"
+      ],
+      "bledne": [
+        "zawsze, BBS jest lepszy pod każdym względem",
+        "nigdy, BBS jest zakazany prawem",
+        "gdy potrzebny jest podpis kwalifikowany"
+      ],
+      "wyjasnienie": "Np. anonimowe bilety czy ankiety. Trzeba jednak zaakceptować brak wsparcia sprzętowego i ryzyko kwantowe.",
+      "trudnosc": 84
+    }
+  ]
+}

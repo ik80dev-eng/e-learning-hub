@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "eu-ekspert",
+  "temat": "it-eudi-arf",
+  "nazwa": "8 · Projektowanie i incydenty",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-eu-ekspert-01",
+      "tresc": "Projektujesz RP do wypożyczalni aut. Jakie atestacje poprosić?",
+      "odpowiedzi": [
+        "PID z imieniem i nazwiskiem oraz mobilne prawo jazdy"
+      ],
+      "bledne": [
+        "pełny PID z adresem, PESEL i zdjęciem",
+        "tylko age_over_18 bez imienia",
+        "podpis kwalifikowany pod pustym plikiem"
+      ],
+      "wyjasnienie": "Do umowy potrzebna jest tożsamość i uprawnienia do kierowania (mDL, ISO 18013-5). Adres czy PESEL — tylko jeśli są niezbędne, i muszą być w rejestracji RP.",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credentials\": [{\n    \"id\": \"pid\",\n    \"format\": \"dc+sd-jwt\",\n    \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n    \"claims\": [\n      { \"path\": [\"family_name\"] },\n      { \"path\": [\"given_name\"] },\n      { \"path\": [\"birthdate\"] },\n      { \"path\": [\"address\", \"street_address\"] }\n    ]\n  }]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-ekspert-02",
+      "tresc": "Zapytanie RP w kodzie trafia do portfela. Co RP może jeszcze zrobić, by mniej wiedzieć?",
+      "odpowiedzi": [
+        "zrezygnować z adresu, jeśli nie jest niezbędny"
+      ],
+      "bledne": [
+        "dodać prośbę o numer telefonu",
+        "poprosić o wszystkie atrybuty PID",
+        "żądać PID w obu formatach naraz"
+      ],
+      "wyjasnienie": "Każdy atrybut to ryzyko i obowiązek ochrony. Zapytanie DCQL powinno zawierać tylko to, co jest w zarejestrowanym celu.",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credentials\": [{\n    \"id\": \"pid\",\n    \"format\": \"dc+sd-jwt\",\n    \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n    \"claims\": [\n      { \"path\": [\"family_name\"] },\n      { \"path\": [\"given_name\"] },\n      { \"path\": [\"birthdate\"] },\n      { \"path\": [\"address\", \"street_address\"] }\n    ]\n  }]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-ekspert-03",
+      "tresc": "Wystawca PID przechowuje wszystkie wydane podpisy i odpowiada RP na zapytania o „kto to jest”. Czego to narusza?",
+      "odpowiedzi": [
+        "zasady, że wystawca nie śledzi użycia atestacji"
+      ],
+      "bledne": [
+        "formatu daty w PID",
+        "limitu rozmiaru atestacji",
+        "niczego, to dozwolona usługa"
+      ],
+      "wyjasnienie": "To dokładnie atak korelacji wystawca–RP. eIDAS i ARF zakazują śledzenia; RP i wystawca mają być rozdzieleni.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-eu-ekspert-04",
+      "tresc": "RP akceptuje PID bez sprawdzenia podpisu KB-JWT (powiązania z kluczem). Jaki atak umożliwia?",
+      "odpowiedzi": [
+        "użycie skradzionej kopii atestacji przez kogoś innego"
+      ],
+      "bledne": [
+        "przyspieszenie logowania użytkowników",
+        "odczytanie klucza prywatnego wystawcy",
+        "zablokowanie portfela przez wystawcę"
+      ],
+      "wyjasnienie": "Bez dowodu posiadania klucza atestacja staje się tokenem na okaziciela. Atakujący, który ją przechwycił, podaje się za właściciela.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-eu-ekspert-05",
+      "tresc": "RP nie sprawdza nonce w KB-JWT. Co umożliwia?",
+      "odpowiedzi": [
+        "odtworzenie starej prezentacji (replay)"
+      ],
+      "bledne": [
+        "wydanie nowego PID bez zgody",
+        "zmianę nazwiska w atestacji",
+        "zablokowanie listy statusów"
+      ],
+      "wyjasnienie": "Nonce wiąże prezentację z tym jednym żądaniem. Bez jego sprawdzenia przechwyconą prezentację da się odegrać ponownie.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-eu-ekspert-06",
+      "tresc": "Lista statusów wystawcy jest niedostępna. Co robi bezpieczna RP przy wysokim ryzyku (np. kredyt)?",
+      "odpowiedzi": [
+        "wstrzymuje decyzję i ponawia sprawdzenie"
+      ],
+      "bledne": [
+        "przyjmuje PID bez sprawdzania statusu",
+        "odrzuca tego użytkownika na zawsze",
+        "prosi o zdjęcie dowodu przez e-mail"
+      ],
+      "wyjasnienie": "Fail-closed przy wysokim ryzyku. RP może cachować listę zgodnie z jej ttl; przy niskim ryzyku może przyjąć ostatnią znaną wersję.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-eu-ekspert-07",
+      "tresc": "Twój zespół trzyma PID użytkowników w bazie „na wszelki wypadek”. Co zalecasz?",
+      "odpowiedzi": [
+        "przechowywać tylko wynik weryfikacji i potrzebne dane"
+      ],
+      "bledne": [
+        "szyfrować całe PID i trzymać bez końca",
+        "wysyłać kopie PID do partnerów",
+        "nic, to standardowa praktyka"
+      ],
+      "wyjasnienie": "Minimalizacja i ograniczenie przechowywania (RODO). Zweryfikowane, podpisane dane są szczególnie cenne dla atakującego.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-eu-ekspert-08",
+      "tresc": "Portfel pokazuje nazwę RP z certyfikatu dostępu, a strona w przeglądarce ma inną domenę. Co sugeruje?",
+      "odpowiedzi": [
+        "możliwy phishing z przekazanym żądaniem"
+      ],
+      "bledne": [
+        "normalną sytuację przy użyciu CDN",
+        "błąd zegara w telefonie użytkownika",
+        "aktualizację portfela działającą w tle"
+      ],
+      "wyjasnienie": "Atakujący może przekazać prawdziwe żądanie banku na swoją stronę. Dlatego OpenID4VP wiąże odpowiedź z client_id i origin (DC API), a portfel pokazuje, kto pyta.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-eu-ekspert-09",
+      "tresc": "Dostawca portfela znalazł podatność w WSCA jednego modelu telefonu. Co powinien zrobić?",
+      "odpowiedzi": [
+        "unieważnić WUA tych instancji i poinformować wystawców"
+      ],
+      "bledne": [
+        "po cichu wydać łatkę za rok",
+        "unieważnić wszystkie portfele w UE",
+        "nic, dopóki nie ma ataku"
+      ],
+      "wyjasnienie": "Unieważnienie WUA blokuje nowe wydania; wystawcy mogą też cofnąć atestacje kluczy z podatnego WSCD. Akt 2024/2979 wymaga reakcji na naruszenia bezpieczeństwa.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-eu-ekspert-10",
+      "tresc": "Wydajesz PID w partiach po 50 kopii. Jaki problem operacyjny się pojawia?",
+      "odpowiedzi": [
+        "partia się zużywa i trzeba ją odnawiać"
+      ],
+      "bledne": [
+        "kopie mają różne nazwiska",
+        "RP nie umie zweryfikować kopii",
+        "klucz wystawcy wygasa szybciej"
+      ],
+      "wyjasnienie": "Jednorazowe kopie się kończą. Portfel musi odnawiać partię (refresh token w OpenID4VCI), co wymaga łączności i dobrze dobranych limitów.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-eu-ekspert-11",
+      "tresc": "Zarząd pyta: „Czy przyjmując portfel EUDI, możemy zrezygnować z wideoweryfikacji klientów?”. Co odpowiesz?",
+      "odpowiedzi": [
+        "w dużej mierze tak — PID jest na poziomie wysokim"
+      ],
+      "bledne": [
+        "nie, portfel jest tylko do logowania",
+        "tak, ale tylko dla klientów z Polski",
+        "nie, PID nie zawiera nazwiska"
+      ],
+      "wyjasnienie": "PID z portfela daje identyfikację na poziomie wysokim i przepisy AML coraz częściej to uznają. Trzeba jednak sprawdzić krajowe wymogi sektorowe.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-eu-ekspert-12",
+      "tresc": "RP chce sprawdzić wiek tysięcy osób dziennie przy minimalnym ryzyku prywatności. Najlepszy projekt?",
+      "odpowiedzi": [
+        "age_over_18 z partii jednorazowych, bez zapisu danych"
+      ],
+      "bledne": [
+        "pełny PID z zapisem w hurtowni danych",
+        "PESEL z porównaniem w rejestrze",
+        "podpis kwalifikowany pod oświadczeniem"
+      ],
+      "wyjasnienie": "Jeden atrybut logiczny, jednorazowe kopie przeciw korelacji, brak przechowywania. W przyszłości dowody ZKP mogą dać jeszcze silniejszą ochronę.",
+      "trudnosc": 85
+    }
+  ]
+}

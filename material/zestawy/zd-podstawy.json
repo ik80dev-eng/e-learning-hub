@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "zd-podstawy",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "1 · Podpis w chmurze — po co i jak",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-zd-podstawy-01",
+      "tresc": "Na czym polega podpis zdalny (remote signing)?",
+      "odpowiedzi": [
+        "klucz jest w HSM u dostawcy, a podpis autoryzujesz zdalnie"
+      ],
+      "bledne": [
+        "podpis składa się mailem z załącznikiem",
+        "dostawca podpisuje zamiast Ciebie bez pytania",
+        "podpis drukuje się i skanuje"
+      ],
+      "wyjasnienie": "Nie potrzeba karty ani czytnika. Klucz chroni HSM w centrum danych QTSP, a Ty uwierzytelniasz się i zatwierdzasz każdy podpis. [obraz sha256:7989bbbe00018827096be08c3a118d9ad9fee0b9d662dfc2e4cda7a5992efb40.svg]",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-zd-podstawy-02",
+      "tresc": "Jaka jest główna przewaga podpisu zdalnego nad kartą z czytnikiem?",
+      "odpowiedzi": [
+        "działa na każdym urządzeniu, bez sterowników"
+      ],
+      "bledne": [
+        "jest zawsze dokładniejszy matematycznie",
+        "nie wymaga żadnego uwierzytelnienia",
+        "nie ma certyfikatu do sprawdzenia"
+      ],
+      "wyjasnienie": "Telefon, laptop, przeglądarka — wystarczy aplikacja i drugi czynnik. Stąd popularność w bankach i urzędach.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-zd-podstawy-03",
+      "tresc": "Co wysyła aplikacja do dostawcy przy podpisie zdalnym typowo? [obraz sha256:7989bbbe00018827096be08c3a118d9ad9fee0b9d662dfc2e4cda7a5992efb40.svg]",
+      "odpowiedzi": [
+        "tylko skrót dokumentu"
+      ],
+      "bledne": [
+        "cały dokument w czystej postaci",
+        "hasło użytkownika do poczty",
+        "klucz prywatny do zapisania"
+      ],
+      "wyjasnienie": "Dokument zostaje u Ciebie lub w aplikacji. QTSP podpisuje 32 bajty SHA-256 — nie musi widzieć treści.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-zd-podstawy-04",
+      "tresc": "Czy podpis zdalny może być podpisem kwalifikowanym?",
+      "odpowiedzi": [
+        "tak, jeśli QTSP zarządza zdalnym QSCD"
+      ],
+      "bledne": [
+        "nie, kwalifikowany wymaga karty",
+        "tylko dla pieczęci firm",
+        "tylko poza Unią Europejską"
+      ],
+      "wyjasnienie": "eIDAS 2.0 (art. 29a) wprost przewiduje kwalifikowaną usługę zarządzania zdalnym QSCD. Szczegóły w akcie 2025/1567.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-zd-podstawy-05",
+      "tresc": "Kto w Polsce oferuje kwalifikowany podpis zdalny?",
+      "odpowiedzi": [
+        "kwalifikowani dostawcy usług zaufania (CUZ)"
+      ],
+      "bledne": [
+        "wyłącznie operatorzy telefonii",
+        "każdy bank w swojej aplikacji",
+        "tylko urzędy skarbowe"
+      ],
+      "wyjasnienie": "To usługa kwalifikowana wpisana na listę zaufania (NCCert). Banki mogą ją pośredniczyć, ale certyfikat i HSM są u CUZ.",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-zd-podstawy-06",
+      "tresc": "Co to jest HSM?",
+      "odpowiedzi": [
+        "sprzętowy moduł bezpieczeństwa do kluczy"
+      ],
+      "bledne": [
+        "harmonogram serwisu maszyn",
+        "protokół wymiany wiadomości",
+        "format zapisu podpisu w PDF"
+      ],
+      "wyjasnienie": "Hardware Security Module: odporne na manipulację urządzenie, w którym klucze powstają i są używane, ale nie opuszczają go w jawnej postaci.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-zd-podstawy-07",
+      "tresc": "Dlaczego klucz w HSM jest „nieeksportowalny”?",
+      "odpowiedzi": [
+        "nie da się go wyciągnąć z urządzenia"
+      ],
+      "bledne": [
+        "można go eksportować tylko w nocy",
+        "jest zapisany na kartce w sejfie",
+        "jest w każdym podpisie"
+      ],
+      "wyjasnienie": "Atrybuty CKA_SENSITIVE i CKA_EXTRACTABLE=false. Kopie zapasowe — jeśli w ogóle — tylko zaszyfrowane kluczem innego HSM.",
+      "trudnosc": 15,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-podstawy-08",
+      "tresc": "Czym jest drugi czynnik przy podpisie zdalnym?",
+      "odpowiedzi": [
+        "np. kod z SMS, aplikacja lub klucz FIDO"
+      ],
+      "bledne": [
+        "drugi certyfikat w łańcuchu",
+        "drugi podpis świadka",
+        "druga kopia dokumentu"
+      ],
+      "wyjasnienie": "Coś, co wiesz (PIN), i coś, co masz (telefon, klucz). Razem tworzą dane aktywacji podpisu (SAD).",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-zd-podstawy-09",
+      "tresc": "Co oznacza skrót QTSP?",
+      "odpowiedzi": [
+        "kwalifikowany dostawca usług zaufania"
+      ],
+      "bledne": [
+        "kwalifikowany test serwera podpisu",
+        "kolejka transakcji podpisów",
+        "kwalifikowany token sprzętowy"
+      ],
+      "wyjasnienie": "Qualified Trust Service Provider — w Polsce CUZ. Podlega nadzorowi i audytom zgodności.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-zd-podstawy-10",
+      "tresc": "Czy QTSP może sam złożyć podpis w Twoim imieniu bez Twojej zgody?",
+      "odpowiedzi": [
+        "nie wolno — SAM wymaga Twoich danych aktywacji"
+      ],
+      "bledne": [
+        "tak, jeśli ma Twój certyfikat",
+        "tak, raz w miesiącu",
+        "tak, za zgodą banku"
+      ],
+      "wyjasnienie": "W SCAL2 nawet administrator QTSP nie aktywuje klucza bez SAD od użytkownika. To kluczowe dla „wyłącznej kontroli”. [obraz sha256:1332cadc4122f955e0926d2b093cc78937ea1e195eccd6acfafff5a4f369acbb.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-zd-podstawy-11",
+      "tresc": "Co to jest CSC?",
+      "odpowiedzi": [
+        "konsorcjum i API do podpisu w chmurze"
+      ],
+      "bledne": [
+        "certyfikat serwera chmurowego",
+        "skrót dla Common Signature Code",
+        "kontener z plikami do podpisu"
+      ],
+      "wyjasnienie": "Cloud Signature Consortium publikuje CSC API (v2.2 z 6 listopada 2025) — wspólny interfejs do usług podpisu zdalnego.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-zd-podstawy-12",
+      "tresc": "Jak aplikacja może „mówić” z kartą kryptograficzną lub HSM w standardowy sposób?",
+      "odpowiedzi": [
+        "przez interfejs PKCS#11"
+      ],
+      "bledne": [
+        "przez protokół SMTP",
+        "przez plik CSV",
+        "przez wiersz poleceń Windows"
+      ],
+      "wyjasnienie": "PKCS#11 (Cryptoki) to API w C. Java ma dostawcę SunPKCS11, a DSS — Pkcs11SignatureToken. [obraz sha256:f76a52e3deebc925ccc9d78323d0f3e7a4e63ab16e42c717e510ebd1e68f2cbc.svg]",
+      "trudnosc": 22
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "md-mdoc-prez",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "5 · mdoc: z bliska i zdalnie",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-md-mdoc-prez-01",
+      "tresc": "Od czego zaczyna się prezentacja mdoc z bliska? [obraz sha256:fb2d3781bdf190e5ec4aa0e77a26fea2dc5c24a5bd59e3949ca4437e58ba2d84.svg]",
+      "odpowiedzi": [
+        "od Device Engagement przez QR lub NFC"
+      ],
+      "bledne": [
+        "od wpisania PESEL na czytniku",
+        "od wysłania SMS do urzędu",
+        "od pobrania aplikacji przez czytnik"
+      ],
+      "wyjasnienie": "Device Engagement przekazuje efemeryczny klucz portfela i sposób połączenia (BLE, NFC, Wi-Fi Aware). Potem strony zestawiają szyfrowaną sesję.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-md-mdoc-prez-02",
+      "tresc": "Jak powstają klucze sesji między portfelem a czytnikiem? [obraz sha256:fb2d3781bdf190e5ec4aa0e77a26fea2dc5c24a5bd59e3949ca4437e58ba2d84.svg]",
+      "odpowiedzi": [
+        "przez ECDH na kluczach efemerycznych obu stron"
+      ],
+      "bledne": [
+        "z PIN-u wpisanego przez policjanta",
+        "z numeru seryjnego czytnika",
+        "są zapisane na stałe w portfelu"
+      ],
+      "wyjasnienie": "Każda sesja ma nowe klucze (SKDevice, SKReader). Podsłuch BLE nie da danych, a stare sesje nie pomogą w nowych.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-md-mdoc-prez-03",
+      "tresc": "Co oznacza wartość false przy elementach w DeviceRequest z kodu?",
+      "odpowiedzi": [
+        "czytnik nie zamierza zachować tych danych"
+      ],
+      "bledne": [
+        "element nie jest wymagany",
+        "element ma być ukryty",
+        "element ma pustą wartość"
+      ],
+      "wyjasnienie": "To intent_to_retain. Portfel pokazuje użytkownikowi, czy czytnik chce zapisać dane (np. zdjęcie) — to ważne dla decyzji o zgodzie.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "DeviceRequest = {\n  \"version\": \"1.0\",\n  \"docRequests\": [{\n    \"itemsRequest\": 24(<< {\n      \"docType\": \"org.iso.18013.5.1.mDL\",\n      \"nameSpaces\": { \"org.iso.18013.5.1\": {\n          \"family_name\": false,\n          \"portrait\": false,\n          \"driving_privileges\": false,\n          \"age_over_21\": false } }\n    } >>),\n    \"readerAuth\": COSE_Sign1(…)   # certyfikat czytnika\n  }]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-prez-04",
+      "tresc": "Po co readerAuth w żądaniu z kodu?",
+      "odpowiedzi": [
+        "portfel wie, kto pyta, i może ostrzec"
+      ],
+      "bledne": [
+        "by zaszyfrować odpowiedź portfela",
+        "by podpisać mDL w imieniu urzędu",
+        "by zalogować policjanta do systemu"
+      ],
+      "wyjasnienie": "Czytnik podpisuje żądanie certyfikatem. Portfel może pokazać nazwę (np. „Policja”) i odmówić, gdy czytnik nie jest zaufany.",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "DeviceRequest = {\n  \"version\": \"1.0\",\n  \"docRequests\": [{\n    \"itemsRequest\": 24(<< {\n      \"docType\": \"org.iso.18013.5.1.mDL\",\n      \"nameSpaces\": { \"org.iso.18013.5.1\": {\n          \"family_name\": false,\n          \"portrait\": false,\n          \"driving_privileges\": false,\n          \"age_over_21\": false } }\n    } >>),\n    \"readerAuth\": COSE_Sign1(…)   # certyfikat czytnika\n  }]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-mdoc-prez-05",
+      "tresc": "Czym jest SessionTranscript w mdoc?",
+      "odpowiedzi": [
+        "danymi sesji, które portfel podpisuje w DeviceAuth"
+      ],
+      "bledne": [
+        "dziennikiem rozmowy z policjantem",
+        "transkrypcją głosu użytkownika",
+        "listą wszystkich odczytanych mdoc"
+      ],
+      "wyjasnienie": "Zawiera m.in. Device Engagement i klucz czytnika. Podpis nad nim wiąże odpowiedź z tą jedną sesją — nie da się jej odtworzyć gdzie indziej.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-md-mdoc-prez-06",
+      "tresc": "Czym różni się deviceSignature od deviceMac w DeviceAuth?",
+      "odpowiedzi": [
+        "MAC może sprawdzić tylko ten czytnik, podpis — każdy"
+      ],
+      "bledne": [
+        "MAC jest szybszy, ale niebezpieczny",
+        "podpis jest tylko dla mDL z USA",
+        "nie ma różnicy, to aliasy"
+      ],
+      "wyjasnienie": "deviceMac liczy się z klucza ECDH urządzenia i czytnika. Czytnik nie może potem udowodnić osobie trzeciej, że dostał te dane — to lepsza prywatność (zaprzeczalność).",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-md-mdoc-prez-07",
+      "tresc": "Jak przesłać mdoc zdalnie przez internet?",
+      "odpowiedzi": [
+        "przez OpenID4VP albo ISO/IEC 18013-7"
+      ],
+      "bledne": [
+        "mailem jako załącznik CBOR",
+        "przez SMS z kodem QR",
+        "nie da się, mdoc działa tylko z bliska"
+      ],
+      "wyjasnienie": "18013-7 opisuje prezentację online (m.in. przez DC API). OpenID4VP obsługuje format mso_mdoc i definiuje własne przekazanie (handover) w SessionTranscript.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-md-mdoc-prez-08",
+      "tresc": "Co w OpenID4VP zastępuje Device Engagement przy mdoc?",
+      "odpowiedzi": [
+        "handover OpenID4VP (client_id, nonce, response_uri)"
+      ],
+      "bledne": [
+        "kod QR z kluczem efemerycznym portfela",
+        "połączenie NFC z czytnikiem weryfikatora",
+        "nic, sesja w ogóle nie jest potrzebna"
+      ],
+      "wyjasnienie": "SessionTranscript zawiera wtedy skrót danych żądania OpenID4VP. DeviceAuth wiąże odpowiedź z tym weryfikatorem i nonce.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-md-mdoc-prez-09",
+      "tresc": "Policjant prosi o portrait i driving_privileges. Ile danych powinien zobaczyć?",
+      "odpowiedzi": [
+        "tylko te dwa elementy, które zatwierdził użytkownik"
+      ],
+      "bledne": [
+        "cały mDL ze wszystkimi elementami",
+        "wszystkie dokumenty w portfelu",
+        "historię prezentacji użytkownika"
+      ],
+      "wyjasnienie": "Portfel zwraca tylko żądane i zatwierdzone elementy. Reszta zostaje w telefonie.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-md-mdoc-prez-10",
+      "tresc": "Dlaczego użytkownik nie powinien oddawać telefonu do ręki przy kontroli mDL?",
+      "odpowiedzi": [
+        "dane idą przez NFC/BLE, telefon zostaje u Ciebie"
+      ],
+      "bledne": [
+        "bo telefon może się wtedy rozładować",
+        "bo czytnik nie widzi ekranu telefonu",
+        "bo mDL znika po dotknięciu przez obcego"
+      ],
+      "wyjasnienie": "To główna przewaga nad pokazywaniem ekranu: dane idą kryptograficznie, a telefon zostaje u właściciela.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-md-mdoc-prez-11",
+      "tresc": "Czytnik dostaje mdoc i nie sprawdza DeviceAuth. Jakie jest ryzyko?",
+      "odpowiedzi": [
+        "ktoś może pokazać skopiowany mdoc cudzego telefonu"
+      ],
+      "bledne": [
+        "dane będą zaszyfrowane na stałe",
+        "połączenie BLE się zerwie",
+        "nic, DeviceAuth jest opcjonalny"
+      ],
+      "wyjasnienie": "Bez DeviceAuth mdoc to dane na okaziciela. To odpowiednik pominięcia KB-JWT w SD-JWT.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-md-mdoc-prez-12",
+      "tresc": "Po co w mdoc atrybuty age_over_NN zamiast daty urodzenia?",
+      "odpowiedzi": [
+        "by potwierdzić próg wieku bez ujawniania daty"
+      ],
+      "bledne": [
+        "by dane były krótsze w NFC",
+        "by ukryć płeć użytkownika",
+        "bo data nie mieści się w CBOR"
+      ],
+      "wyjasnienie": "ISO 18013-5 definiuje age_over_NN (np. 18, 21, 65) jako osobne elementy z wartością true/false. Ujawnia się tylko jeden.",
+      "trudnosc": 46
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "wa-proces",
+  "temat": "it-walidacja",
+  "nazwa": "6 · EN 319 102-1: wyniki i podwskazania",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-wa-proces-01",
+      "tresc": "Co oznacza podwskazanie HASH_FAILURE? [obraz sha256:7275b27df3db0f4da7dabde50469d19cac6ae8a366e21645e3c4f49f6ea8b0a9.svg]",
+      "odpowiedzi": [
+        "skrót danych się nie zgadza — dane zmieniono"
+      ],
+      "bledne": [
+        "algorytm skrótu jest dziś za słaby",
+        "TSA nie odpowiedziało na czas",
+        "brakuje certyfikatu urzędu CA"
+      ],
+      "wyjasnienie": "To TOTAL-FAILED: podpisane dane różnią się od tych, które ktoś teraz przedstawia.",
+      "trudnosc": 56
+    },
+    {
+      "id": "it-wa-proces-02",
+      "tresc": "Co oznacza podwskazanie TRY_LATER?",
+      "odpowiedzi": [
+        "brak aktualnego statusu — spróbuj później"
+      ],
+      "bledne": [
+        "podpis stanie się ważny za godzinę",
+        "dokument jest zablokowany do edycji",
+        "walidator jest chwilowo przeciążony"
+      ],
+      "wyjasnienie": "Np. OCSP nie odpowiada, a CRL jest nieaktualna. INDETERMINATE, ale z nadzieją na rozstrzygnięcie.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-wa-proces-03",
+      "tresc": "Co oznacza NO_CERTIFICATE_CHAIN_FOUND?",
+      "odpowiedzi": [
+        "brak łańcucha do zaufanej kotwicy"
+      ],
+      "bledne": [
+        "certyfikat podpisującego jest cofnięty",
+        "podpis jest po prostu zbyt stary",
+        "w podpisie brakuje znacznika czasu"
+      ],
+      "wyjasnienie": "Brak certyfikatów pośrednich lub kotwicy w źródłach zaufania. Często naprawia to dodanie AIA lub TL.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-wa-proces-04",
+      "tresc": "Co oznacza OUT_OF_BOUNDS_NO_POE?",
+      "odpowiedzi": [
+        "certyfikat poza ważnością, a brak dowodu czasu"
+      ],
+      "bledne": [
+        "podpis jest poza marginesem strony PDF",
+        "dokument jest za długi dla walidatora",
+        "TSA ma siedzibę poza Unią Europejską"
+      ],
+      "wyjasnienie": "Walidator nie wie, czy podpis złożono w okresie ważności certyfikatu. Znacznik czasu (POE) rozwiązałby problem.",
+      "trudnosc": 64
+    },
+    {
+      "id": "it-wa-proces-05",
+      "tresc": "Co oznacza CRYPTO_CONSTRAINTS_FAILURE_NO_POE?",
+      "odpowiedzi": [
+        "algorytm dziś odrzucany, a brak dowodu wieku"
+      ],
+      "bledne": [
+        "klucz prywatny podpisującego wyciekł",
+        "plik jest zaszyfrowany hasłem",
+        "certyfikat ma niewłaściwy kod kraju"
+      ],
+      "wyjasnienie": "Np. podpis SHA-1 bez znacznika z czasu, gdy SHA-1 był akceptowany. Z POE wynik może być TOTAL-PASSED.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-wa-proces-06",
+      "tresc": "Raport z kodu ma REVOKED_NO_POE. Dlaczego nie TOTAL-FAILED?",
+      "odpowiedzi": [
+        "deklarowany czas sprzed cofnięcia nie jest dowodem"
+      ],
+      "bledne": [
+        "bo certyfikat wcale nie był cofnięty",
+        "bo znacznik pochodzi z przyszłości",
+        "bo podpis jest w formacie XAdES"
+      ],
+      "wyjasnienie": "signingTime 3.11 to deklaracja; jedyny dowód czasu to znacznik z 21.12 — po cofnięciu (1.12). Nie wiadomo, kiedy naprawdę podpisano. [obraz sha256:d6d3308f21001c9c4231061ea5a5b3652575a6304615233dd98fa651bc40ed10.svg]",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "SimpleReport (DSS):\n  SignatureFormat:   PAdES-BASELINE-T\n  Indication:        INDETERMINATE\n  SubIndication:     REVOKED_NO_POE\n  SignatureLevel:    QESig\n  SigningTime:       2026-11-03T09:12:44Z  (deklarowany)\n  BestSignatureTime: 2026-12-21T10:00:05Z\n  Errors:            The past signature validation is not conclusive!\n  Certificate:       revoked 2026-12-01T08:00:00Z, reason: keyCompromise\n  Timestamps:        1 (signature timestamp, genTime 2026-12-21T10:00:05Z)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-proces-07",
+      "tresc": "Co oznacza BestSignatureTime w raporcie z kodu?",
+      "odpowiedzi": [
+        "najwcześniejszy udowodniony czas podpisu"
+      ],
+      "bledne": [
+        "czas, który zadeklarował podpisujący",
+        "czas zakończenia walidacji w DSS",
+        "czas wygaśnięcia certyfikatu podpisującego"
+      ],
+      "wyjasnienie": "To najwcześniejsze POE — tu znacznik z 21.12. Bez znacznika BestSignatureTime = czas walidacji.",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "SimpleReport (DSS):\n  SignatureFormat:   PAdES-BASELINE-T\n  Indication:        INDETERMINATE\n  SubIndication:     REVOKED_NO_POE\n  SignatureLevel:    QESig\n  SigningTime:       2026-11-03T09:12:44Z  (deklarowany)\n  BestSignatureTime: 2026-12-21T10:00:05Z\n  Errors:            The past signature validation is not conclusive!\n  Certificate:       revoked 2026-12-01T08:00:00Z, reason: keyCompromise\n  Timestamps:        1 (signature timestamp, genTime 2026-12-21T10:00:05Z)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-proces-08",
+      "tresc": "Gdyby znacznik czasu w raporcie z kodu pochodził z 5.11.2026, jaki byłby prawdopodobny wynik? [obraz sha256:d6d3308f21001c9c4231061ea5a5b3652575a6304615233dd98fa651bc40ed10.svg]",
+      "odpowiedzi": [
+        "TOTAL-PASSED — POE sprzed cofnięcia 1.12"
+      ],
+      "bledne": [
+        "TOTAL-FAILED z REVOKED",
+        "nadal REVOKED_NO_POE",
+        "NO_CERTIFICATE_CHAIN_FOUND"
+      ],
+      "wyjasnienie": "Dowód, że podpis istniał przed cofnięciem, zmienia ocenę (przy założeniu, że reszta jest w porządku i znacznik jest ważny).",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "SimpleReport (DSS):\n  SignatureFormat:   PAdES-BASELINE-T\n  Indication:        INDETERMINATE\n  SubIndication:     REVOKED_NO_POE\n  SignatureLevel:    QESig\n  SigningTime:       2026-11-03T09:12:44Z  (deklarowany)\n  BestSignatureTime: 2026-12-21T10:00:05Z\n  Errors:            The past signature validation is not conclusive!\n  Certificate:       revoked 2026-12-01T08:00:00Z, reason: keyCompromise\n  Timestamps:        1 (signature timestamp, genTime 2026-12-21T10:00:05Z)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-proces-09",
+      "tresc": "Co to jest „okres karencji” (cautionary period) przy walidacji?",
+      "odpowiedzi": [
+        "odczekanie, aż cofnięcie zdąży się opublikować"
+      ],
+      "bledne": [
+        "czas na zapłatę za złożony podpis",
+        "zaplanowana przerwa techniczna TSA",
+        "okres ważności hasła do konta"
+      ],
+      "wyjasnienie": "Jeśli klucz ukradziono i od razu podpisano, CRL może pokazać cofnięcie dopiero po godzinach. Status sprawdza się po upływie karencji.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-wa-proces-10",
+      "tresc": "Które z poniższych NIE jest raportem DSS?",
+      "odpowiedzi": [
+        "Raport płatności"
+      ],
+      "bledne": [
+        "Simple Report",
+        "Detailed Report",
+        "Diagnostic Data"
+      ],
+      "wyjasnienie": "DSS daje Simple, Detailed, Diagnostic Data i ETSI Validation Report (TS 119 102-2) w XML.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-wa-proces-11",
+      "tresc": "Jaki standard opisuje format raportu walidacji wymagany przez akt 2025/1945?",
+      "odpowiedzi": [
+        "ETSI TS 119 102-2"
+      ],
+      "bledne": [
+        "ETSI TS 119 612",
+        "ETSI EN 319 142",
+        "RFC 6960"
+      ],
+      "wyjasnienie": "TS 119 102-2 (v1.4.1) — Signature Validation Report. Pozwala przenosić wynik walidacji między systemami.",
+      "trudnosc": 64
+    },
+    {
+      "id": "it-wa-proces-12",
+      "tresc": "Kod z DSS drukuje getIndication dla pierwszego podpisu. Co przeoczysz, polegając tylko na tym?",
+      "odpowiedzi": [
+        "podwskazania, poziomu i ostrzeżeń"
+      ],
+      "bledne": [
+        "nazwy pliku podpisanego dokumentu",
+        "rozmiaru podpisu w bajtach",
+        "niczego, to w pełni wystarcza"
+      ],
+      "wyjasnienie": "TOTAL-PASSED dla AdESig to nie QESig. Do decyzji biznesowej potrzebne są też getSignatureQualification i getSubIndication.",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "TLValidationJob job = new TLValidationJob();\njob.setListOfTrustedListSources(new LOTLSource() {{\n    setUrl(\"https://ec.europa.eu/tools/lotl/eu-lotl.xml\");\n    setCertificateSource(certyfikatyPodpisujacychLOTL);   // z OJ UE\n    setPivotSupport(true);\n}});\njob.setOnlineDataLoader(onlineLoaderZCache);\njob.setTrustedListCertificateSource(zaufane);\njob.onlineRefresh();\n\nCommonCertificateVerifier cv = new CommonCertificateVerifier();\ncv.setTrustedCertSources(zaufane);\ncv.setOcspSource(new OnlineOCSPSource());\ncv.setCrlSource(new OnlineCRLSource());\n\nSignedDocumentValidator v = SignedDocumentValidator.fromDocument(podpisany);\nv.setCertificateVerifier(cv);\nReports r = v.validateDocument();\nSystem.out.println(r.getSimpleReport().getIndication(r.getSimpleReport().getFirstSignatureId()));",
+        "kompiluj": false
+      }
+    }
+  ]
+}

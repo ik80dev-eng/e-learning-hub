@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "o4-vci",
+  "temat": "it-openid4vc",
+  "nazwa": "2 · OpenID4VCI: oferta, token, credential",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-o4-vci-01",
+      "tresc": "Co zawiera oferta atestacji (credential offer) w kodzie?",
+      "odpowiedzi": [
+        "wystawcę, typ atestacji i kod wstępnie autoryzowany"
+      ],
+      "bledne": [
+        "podpisaną atestację gotową do zapisu",
+        "klucz prywatny wygenerowany przez wystawcę",
+        "listę RP, które przyjmą atestację"
+      ],
+      "wyjasnienie": "Oferta mówi portfelowi, gdzie iść i co odebrać. Sama atestacja przychodzi dopiero z endpointu credential. [obraz sha256:aea6ec2716157c88fb9dae4737d209c0b6dfaacb0333e2377eb348eaf422b8e6.svg]",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credential_issuer\": \"https://pid.gov.example\",\n  \"credential_configuration_ids\": [\"eu.europa.ec.eudi.pid_vc_sd_jwt\"],\n  \"grants\": {\n    \"urn:ietf:params:oauth:grant-type:pre-authorized_code\": {\n      \"pre-authorized_code\": \"oaKazRN8I0IbtZ0C7JuMn5\",\n      \"tx_code\": { \"length\": 6, \"input_mode\": \"numeric\",\n                   \"description\": \"Kod z SMS-a\" }\n    }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-02",
+      "tresc": "Po co w ofercie jest tx_code?",
+      "odpowiedzi": [
+        "drugi kanał: PIN wysłany np. SMS-em"
+      ],
+      "bledne": [
+        "numer transakcji płatniczej",
+        "kod źródłowy portfela",
+        "identyfikator sesji przeglądarki"
+      ],
+      "wyjasnienie": "Kod wstępnie autoryzowany jest w QR lub linku. Jeśli ktoś go przechwyci, bez tx_code (przesłanego innym kanałem) nie odbierze atestacji.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credential_issuer\": \"https://pid.gov.example\",\n  \"credential_configuration_ids\": [\"eu.europa.ec.eudi.pid_vc_sd_jwt\"],\n  \"grants\": {\n    \"urn:ietf:params:oauth:grant-type:pre-authorized_code\": {\n      \"pre-authorized_code\": \"oaKazRN8I0IbtZ0C7JuMn5\",\n      \"tx_code\": { \"length\": 6, \"input_mode\": \"numeric\",\n                   \"description\": \"Kod z SMS-a\" }\n    }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-03",
+      "tresc": "Kiedy wystawca używa przepływu pre-authorized code zamiast authorization code?",
+      "odpowiedzi": [
+        "gdy użytkownik został już uwierzytelniony poza OAuth"
+      ],
+      "bledne": [
+        "gdy portfel nie ma internetu",
+        "gdy atestacja nie zawiera danych osobowych",
+        "zawsze, drugi przepływ jest przestarzały"
+      ],
+      "wyjasnienie": "Np. w okienku urzędu albo po zalogowaniu na stronie wystawcy. Przepływ z kodem autoryzacji z kolei sam prowadzi użytkownika przez logowanie.",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-o4-vci-04",
+      "tresc": "Jaką wartość ma grant_type w żądaniu do /token przy kodzie wstępnie autoryzowanym?",
+      "odpowiedzi": [
+        "urn:ietf:params:oauth:grant-type:pre-authorized_code"
+      ],
+      "bledne": [
+        "authorization_code",
+        "client_credentials",
+        "urn:ietf:params:oauth:grant-type:jwt-bearer"
+      ],
+      "wyjasnienie": "To typ grantu zdefiniowany w OpenID4VCI. W żądaniu idą też pre-authorized_code i tx_code.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /token HTTP/1.1\nContent-Type: application/x-www-form-urlencoded\nDPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2Ii…\n\ngrant_type=urn:ietf:params:oauth:grant-type:pre-authorized_code\n&pre-authorized_code=oaKazRN8I0IbtZ0C7JuMn5\n&tx_code=493536",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-05",
+      "tresc": "Co zwraca endpoint nonce (nonce_endpoint) wystawcy?",
+      "odpowiedzi": [
+        "świeżą wartość c_nonce do umieszczenia w proof"
+      ],
+      "bledne": [
+        "nowy access token",
+        "gotową atestację w formacie mdoc",
+        "listę cofniętych atestacji"
+      ],
+      "wyjasnienie": "W wersji 1.0 final c_nonce pobiera się z osobnego endpointu (POST). Proof musi zawierać ten nonce, co chroni przed odtworzeniem starego dowodu.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"openid4vci-proof+jwt\", \"alg\": \"ES256\",\n  \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } }\n// ładunek\n{ \"aud\": \"https://pid.gov.example\",\n  \"iat\": 1766313600,\n  \"nonce\": \"wKI4LT17ac15ES9bw8ac4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-06",
+      "tresc": "Jaki typ (typ) musi mieć nagłówek proof JWT w OpenID4VCI?",
+      "odpowiedzi": [
+        "openid4vci-proof+jwt"
+      ],
+      "bledne": [
+        "JWT",
+        "kb+jwt",
+        "dpop+jwt"
+      ],
+      "wyjasnienie": "Jawny typ zapobiega pomyleniu z innymi JWT (np. KB-JWT czy DPoP). Weryfikator wystawcy odrzuci proof o innym typ.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"openid4vci-proof+jwt\", \"alg\": \"ES256\",\n  \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } }\n// ładunek\n{ \"aud\": \"https://pid.gov.example\",\n  \"iat\": 1766313600,\n  \"nonce\": \"wKI4LT17ac15ES9bw8ac4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-07",
+      "tresc": "Co jest w polu aud proof JWT z kodu?",
+      "odpowiedzi": [
+        "identyfikator wystawcy atestacji"
+      ],
+      "bledne": [
+        "identyfikator portfela",
+        "adres endpointu nonce",
+        "nazwa użytkownika"
+      ],
+      "wyjasnienie": "aud = credential_issuer. Dzięki temu proof dla jednego wystawcy nie zadziała u innego.",
+      "trudnosc": 36,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"openid4vci-proof+jwt\", \"alg\": \"ES256\",\n  \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } }\n// ładunek\n{ \"aud\": \"https://pid.gov.example\",\n  \"iat\": 1766313600,\n  \"nonce\": \"wKI4LT17ac15ES9bw8ac4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-08",
+      "tresc": "Portfel wysyła w kodzie dwa proofy w tablicy proofs.jwt. Co dostanie?",
+      "odpowiedzi": [
+        "dwie atestacje, każda związana z innym kluczem"
+      ],
+      "bledne": [
+        "jedną atestację z dwoma kluczami",
+        "błąd — dozwolony jest jeden proof",
+        "dwie identyczne kopie z jednym kluczem"
+      ],
+      "wyjasnienie": "To wydawanie partią (batch). Każda kopia ma własny klucz i podpis, co ogranicza możliwość powiązania prezentacji.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /credential HTTP/1.1\nAuthorization: DPoP Kz~8mXK1EalYznwH-LC-1fBAo.4Ljp~zsPE_NeO.gxU\nDPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…\nContent-Type: application/json\n\n{ \"credential_configuration_id\": \"eu.europa.ec.eudi.pid_vc_sd_jwt\",\n  \"proofs\": { \"jwt\": [\"eyJ0eXAiOiJvcGVuaWQ0dmNpLXByb29mK2p3dCIs…\",\n                      \"eyJ0eXAiOiJvcGVuaWQ0dmNpLXByb29mK2p3dCIs…\"] } }\n\nHTTP/1.1 200 OK\n{ \"credentials\": [ { \"credential\": \"eyJhbGciOiJFUzI1NiIs…~WyJ…~\" },\n                   { \"credential\": \"eyJhbGciOiJFUzI1NiIs…~WyJ…~\" } ],\n  \"notification_id\": \"3fwe98js\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-09",
+      "tresc": "Do czego służy notification_id w odpowiedzi z kodu?",
+      "odpowiedzi": [
+        "portfel zgłasza nim wystawcy, czy przyjął atestację"
+      ],
+      "bledne": [
+        "RP odpytuje nim status atestacji",
+        "to numer faktury za wydanie",
+        "identyfikuje sesję w przeglądarce"
+      ],
+      "wyjasnienie": "Endpoint notification przyjmuje zdarzenia credential_accepted, credential_failure, credential_deleted. Pomaga wystawcy w obsłudze i statystyce.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /credential HTTP/1.1\nAuthorization: DPoP Kz~8mXK1EalYznwH-LC-1fBAo.4Ljp~zsPE_NeO.gxU\nDPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…\nContent-Type: application/json\n\n{ \"credential_configuration_id\": \"eu.europa.ec.eudi.pid_vc_sd_jwt\",\n  \"proofs\": { \"jwt\": [\"eyJ0eXAiOiJvcGVuaWQ0dmNpLXByb29mK2p3dCIs…\",\n                      \"eyJ0eXAiOiJvcGVuaWQ0dmNpLXByb29mK2p3dCIs…\"] } }\n\nHTTP/1.1 200 OK\n{ \"credentials\": [ { \"credential\": \"eyJhbGciOiJFUzI1NiIs…~WyJ…~\" },\n                   { \"credential\": \"eyJhbGciOiJFUzI1NiIs…~WyJ…~\" } ],\n  \"notification_id\": \"3fwe98js\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-10",
+      "tresc": "Wystawca nie może od razu wydać atestacji (np. czeka na ręczną weryfikację). Co zwraca?",
+      "odpowiedzi": [
+        "transaction_id do odebrania później z endpointu deferred"
+      ],
+      "bledne": [
+        "kod błędu 500 i prośbę o ponowienie",
+        "pustą atestację bez danych",
+        "nowy kod wstępnie autoryzowany"
+      ],
+      "wyjasnienie": "Odroczone wydanie (deferred): portfel odpytuje deferred_credential_endpoint z transaction_id, aż atestacja będzie gotowa.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-o4-vci-11",
+      "tresc": "W przepływie authorization code portfel chce PID. Jak informuje, o jaką atestację chodzi?",
+      "odpowiedzi": [
+        "przez authorization_details albo scope"
+      ],
+      "bledne": [
+        "przez nagłówek Accept-Language",
+        "przez nazwę pliku w URL",
+        "nie informuje, wystawca zgaduje"
+      ],
+      "wyjasnienie": "authorization_details typu openid_credential z credential_configuration_id albo scope z metadanych. Po tokenie może poprosić o konkretny identyfikator atestacji.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-o4-vci-12",
+      "tresc": "Atestacja PID wygasła za tydzień. Jak portfel może ją odnowić bez ponownego logowania?",
+      "odpowiedzi": [
+        "refresh tokenem, jeśli wystawca go wydał"
+      ],
+      "bledne": [
+        "podpisując starą atestację ponownie",
+        "zmieniając datę w telefonie",
+        "nie da się, trzeba iść do urzędu"
+      ],
+      "wyjasnienie": "Wystawca może dać refresh token. Portfel uzyskuje nowy access token i pobiera świeże atestacje (także nowe partie).",
+      "trudnosc": 46
+    }
+  ]
+}

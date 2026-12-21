@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "et-xades",
+  "temat": "it-etsi-ades",
+  "nazwa": "5 · XAdES",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-et-xades-01",
+      "tresc": "Ile elementów ds:Reference ma podpis z kodu i do czego się odnoszą?",
+      "odpowiedzi": [
+        "dwa: dokument (URI=\"\") i SignedProperties"
+      ],
+      "bledne": [
+        "jeden: cały plik XML",
+        "trzy: dokument, certyfikat i czas",
+        "żadnego, podpis jest odłączony"
+      ],
+      "wyjasnienie": "Druga referencja wiąże właściwości XAdES z podpisem. Bez niej SigningTime i SigningCertificateV2 nie byłyby chronione. [obraz sha256:cc10b027ace388d52cb2a2d5c6b0945983de216df02c68a4d02388c2862e22d9.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<ds:Signature Id=\"sig-1\">\n  <ds:SignedInfo>\n    <ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n    <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"/>\n    <ds:Reference URI=\"\">\n      <ds:Transforms>\n        <ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/>\n        <ds:Transform Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n      </ds:Transforms>\n      <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/>\n      <ds:DigestValue>3q2+7w…</ds:DigestValue>\n    </ds:Reference>\n    <ds:Reference Type=\"http://uri.etsi.org/01903#SignedProperties\" URI=\"#xades-sig-1\">…</ds:Reference>\n  </ds:SignedInfo>\n  <ds:SignatureValue>…</ds:SignatureValue>\n  <ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIC…</ds:X509Certificate></ds:X509Data></ds:KeyInfo>\n  <ds:Object>\n    <xades:QualifyingProperties Target=\"#sig-1\">\n      <xades:SignedProperties Id=\"xades-sig-1\">\n        <xades:SignedSignatureProperties>\n          <xades:SigningTime>2026-12-21T18:47:20Z</xades:SigningTime>\n          <xades:SigningCertificateV2>…</xades:SigningCertificateV2>\n        </xades:SignedSignatureProperties>\n      </xades:SignedProperties>\n    </xades:QualifyingProperties>\n  </ds:Object>\n</ds:Signature>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-xades-02",
+      "tresc": "Po co transform enveloped-signature w kodzie?",
+      "odpowiedzi": [
+        "wycina podpis przed liczeniem skrótu dokumentu"
+      ],
+      "bledne": [
+        "szyfruje podpis kluczem publicznym odbiorcy",
+        "kompresuje dokument przed złożeniem podpisu",
+        "dodaje do podpisu znacznik czasu z TSA"
+      ],
+      "wyjasnienie": "Podpis jest w środku dokumentu (URI=\"\" = cały dokument). Bez wycięcia skrót obejmowałby sam podpis — pętla bez wyjścia.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<ds:Signature Id=\"sig-1\">\n  <ds:SignedInfo>\n    <ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n    <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"/>\n    <ds:Reference URI=\"\">\n      <ds:Transforms>\n        <ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/>\n        <ds:Transform Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n      </ds:Transforms>\n      <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/>\n      <ds:DigestValue>3q2+7w…</ds:DigestValue>\n    </ds:Reference>\n    <ds:Reference Type=\"http://uri.etsi.org/01903#SignedProperties\" URI=\"#xades-sig-1\">…</ds:Reference>\n  </ds:SignedInfo>\n  <ds:SignatureValue>…</ds:SignatureValue>\n  <ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIC…</ds:X509Certificate></ds:X509Data></ds:KeyInfo>\n  <ds:Object>\n    <xades:QualifyingProperties Target=\"#sig-1\">\n      <xades:SignedProperties Id=\"xades-sig-1\">\n        <xades:SignedSignatureProperties>\n          <xades:SigningTime>2026-12-21T18:47:20Z</xades:SigningTime>\n          <xades:SigningCertificateV2>…</xades:SigningCertificateV2>\n        </xades:SignedSignatureProperties>\n      </xades:SignedProperties>\n    </xades:QualifyingProperties>\n  </ds:Object>\n</ds:Signature>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-xades-03",
+      "tresc": "Po co kanonikalizacja (c14n) w XAdES?",
+      "odpowiedzi": [
+        "by ten sam XML miał zawsze te same bajty przed skrótem"
+      ],
+      "bledne": [
+        "by przetłumaczyć znaczniki na angielski",
+        "by zaszyfrować przestrzenie nazw",
+        "by skrócić podpis"
+      ],
+      "wyjasnienie": "XML może różnić się spacjami, kolejnością atrybutów czy zapisem przestrzeni nazw, a znaczyć to samo. Kanonikalizacja ujednolica zapis.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<ds:Signature Id=\"sig-1\">\n  <ds:SignedInfo>\n    <ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n    <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"/>\n    <ds:Reference URI=\"\">\n      <ds:Transforms>\n        <ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/>\n        <ds:Transform Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n      </ds:Transforms>\n      <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/>\n      <ds:DigestValue>3q2+7w…</ds:DigestValue>\n    </ds:Reference>\n    <ds:Reference Type=\"http://uri.etsi.org/01903#SignedProperties\" URI=\"#xades-sig-1\">…</ds:Reference>\n  </ds:SignedInfo>\n  <ds:SignatureValue>…</ds:SignatureValue>\n  <ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIC…</ds:X509Certificate></ds:X509Data></ds:KeyInfo>\n  <ds:Object>\n    <xades:QualifyingProperties Target=\"#sig-1\">\n      <xades:SignedProperties Id=\"xades-sig-1\">\n        <xades:SignedSignatureProperties>\n          <xades:SigningTime>2026-12-21T18:47:20Z</xades:SigningTime>\n          <xades:SigningCertificateV2>…</xades:SigningCertificateV2>\n        </xades:SignedSignatureProperties>\n      </xades:SignedProperties>\n    </xades:QualifyingProperties>\n  </ds:Object>\n</ds:Signature>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-xades-04",
+      "tresc": "Gdzie w XAdES jest znacznik czasu poziomu B-T? [obraz sha256:cc10b027ace388d52cb2a2d5c6b0945983de216df02c68a4d02388c2862e22d9.svg]",
+      "odpowiedzi": [
+        "w UnsignedProperties jako SignatureTimeStamp"
+      ],
+      "bledne": [
+        "w SignedProperties jako SigningTime",
+        "w ds:KeyInfo obok certyfikatu",
+        "w nagłówku HTTP"
+      ],
+      "wyjasnienie": "Atrybuty niepodpisane dodaje się po podpisie. Dalej: CertificateValues, RevocationValues (LT), ArchiveTimeStamp (LTA).",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-et-xades-05",
+      "tresc": "Dokument XML przekazany do podpisu ma inną kolejność atrybutów niż po zapisie przez inną bibliotekę. Co z podpisem?",
+      "odpowiedzi": [
+        "kanonikalizacja sprawi, że skrót będzie ten sam"
+      ],
+      "bledne": [
+        "podpis zawsze będzie nieważny",
+        "podpis stanie się kwalifikowany",
+        "trzeba podpisać od nowa"
+      ],
+      "wyjasnienie": "Kolejność atrybutów nie ma znaczenia po c14n. Ale zmiana spacji w treści elementów czy innego kodowania już może zmienić wynik.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-et-xades-06",
+      "tresc": "Co to jest atak XML Signature Wrapping?",
+      "odpowiedzi": [
+        "podsunięcie aplikacji innego elementu niż podpisany"
+      ],
+      "bledne": [
+        "złamanie algorytmu SHA-256 w referencji",
+        "podsłuch podpisu przesyłanego w sieci",
+        "przepełnienie bufora w parserze XML"
+      ],
+      "wyjasnienie": "Podpis jest poprawny dla elementu o danym Id, ale aplikacja przetwarza inny element. Ochrona: przetwarzaj dokładnie to, co podpisano.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-et-xades-07",
+      "tresc": "Czym różni się XAdES otoczony (enveloped) od otaczającego (enveloping)? [obraz sha256:d62610cdd9ddcec3931e11804aa7d6564566d1e1698ee277ee05f4f7d17313d9.svg]",
+      "odpowiedzi": [
+        "otoczony jest w dokumencie, otaczający go zawiera"
+      ],
+      "bledne": [
+        "otoczony jest szyfrowany, a otaczający nie",
+        "otoczony dotyczy PDF, a otaczający XML",
+        "nie ma między nimi żadnej różnicy"
+      ],
+      "wyjasnienie": "Enveloping: dane w ds:Object wewnątrz ds:Signature. Detached: dane poza plikiem podpisu, wskazane przez URI.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-et-xades-08",
+      "tresc": "Dlaczego XAdES w wersji podpisującej bez Id na SignedProperties jest niepoprawny?",
+      "odpowiedzi": [
+        "referencja nie może wskazać SignedProperties"
+      ],
+      "bledne": [
+        "bo Id jest szyfrowane",
+        "bo brak Id oznacza poziom LTA",
+        "bo parser XML tego nie przyjmie"
+      ],
+      "wyjasnienie": "Reference URI=\"#xades-sig-1\" wymaga elementu o tym Id. Bez niego właściwości nie są objęte podpisem.",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<ds:Signature Id=\"sig-1\">\n  <ds:SignedInfo>\n    <ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n    <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"/>\n    <ds:Reference URI=\"\">\n      <ds:Transforms>\n        <ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/>\n        <ds:Transform Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n      </ds:Transforms>\n      <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/>\n      <ds:DigestValue>3q2+7w…</ds:DigestValue>\n    </ds:Reference>\n    <ds:Reference Type=\"http://uri.etsi.org/01903#SignedProperties\" URI=\"#xades-sig-1\">…</ds:Reference>\n  </ds:SignedInfo>\n  <ds:SignatureValue>…</ds:SignatureValue>\n  <ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIC…</ds:X509Certificate></ds:X509Data></ds:KeyInfo>\n  <ds:Object>\n    <xades:QualifyingProperties Target=\"#sig-1\">\n      <xades:SignedProperties Id=\"xades-sig-1\">\n        <xades:SignedSignatureProperties>\n          <xades:SigningTime>2026-12-21T18:47:20Z</xades:SigningTime>\n          <xades:SigningCertificateV2>…</xades:SigningCertificateV2>\n        </xades:SignedSignatureProperties>\n      </xades:SignedProperties>\n    </xades:QualifyingProperties>\n  </ds:Object>\n</ds:Signature>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-xades-09",
+      "tresc": "Który algorytm skrótu w kodzie jest użyty dla dokumentu?",
+      "odpowiedzi": [
+        "SHA-256 (xmlenc#sha256)"
+      ],
+      "bledne": [
+        "SHA-1 (xmldsig#sha1)",
+        "MD5",
+        "SHA-512"
+      ],
+      "wyjasnienie": "DigestMethod Algorithm=…xmlenc#sha256. SHA-1 nie jest dopuszczalny dla nowych podpisów kwalifikowanych.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<ds:Signature Id=\"sig-1\">\n  <ds:SignedInfo>\n    <ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n    <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"/>\n    <ds:Reference URI=\"\">\n      <ds:Transforms>\n        <ds:Transform Algorithm=\"http://www.w3.org/2000/09/xmldsig#enveloped-signature\"/>\n        <ds:Transform Algorithm=\"http://www.w3.org/2001/10/xml-exc-c14n#\"/>\n      </ds:Transforms>\n      <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/>\n      <ds:DigestValue>3q2+7w…</ds:DigestValue>\n    </ds:Reference>\n    <ds:Reference Type=\"http://uri.etsi.org/01903#SignedProperties\" URI=\"#xades-sig-1\">…</ds:Reference>\n  </ds:SignedInfo>\n  <ds:SignatureValue>…</ds:SignatureValue>\n  <ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIC…</ds:X509Certificate></ds:X509Data></ds:KeyInfo>\n  <ds:Object>\n    <xades:QualifyingProperties Target=\"#sig-1\">\n      <xades:SignedProperties Id=\"xades-sig-1\">\n        <xades:SignedSignatureProperties>\n          <xades:SigningTime>2026-12-21T18:47:20Z</xades:SigningTime>\n          <xades:SigningCertificateV2>…</xades:SigningCertificateV2>\n        </xades:SignedSignatureProperties>\n      </xades:SignedProperties>\n    </xades:QualifyingProperties>\n  </ds:Object>\n</ds:Signature>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-xades-10",
+      "tresc": "Parser XML przyjmuje encje zewnętrzne (DTD) przy walidacji XAdES. Jakie ryzyko?",
+      "odpowiedzi": [
+        "XXE: odczyt plików serwera i żądania do sieci"
+      ],
+      "bledne": [
+        "wyraźne przyspieszenie walidacji podpisów",
+        "automatyczna zgodność z XAdES-B-LTA",
+        "brak ryzyka, bo to tylko podpisy"
+      ],
+      "wyjasnienie": "Walidator podpisów przyjmuje pliki z zewnątrz. Wyłącz DTD i encje zewnętrzne (FEATURE_SECURE_PROCESSING, disallow-doctype-decl).",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-et-xades-11",
+      "tresc": "Do czego służy xades:DataObjectFormat w SignedProperties?",
+      "odpowiedzi": [
+        "podaje typ MIME podpisanych danych"
+      ],
+      "bledne": [
+        "szyfruje dane obiektu",
+        "określa kolor podpisu",
+        "zawiera klucz publiczny"
+      ],
+      "wyjasnienie": "Np. application/pdf dla dokumentu w kontenerze. Dzięki temu nikt nie zmieni interpretacji danych (np. z tekstu na HTML).",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-et-xades-12",
+      "tresc": "Która norma opisuje XAdES?",
+      "odpowiedzi": [
+        "ETSI EN 319 132"
+      ],
+      "bledne": [
+        "ETSI EN 319 142",
+        "ETSI EN 319 122",
+        "RFC 5652"
+      ],
+      "wyjasnienie": "319 132-1 — bloki i profile bazowe XAdES. RFC 5652 to CMS, podstawa CAdES.",
+      "trudnosc": 48
+    }
+  ]
+}

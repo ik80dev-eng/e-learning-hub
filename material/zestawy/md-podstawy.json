@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "md-podstawy",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "1 · Dwa formaty jednej tożsamości",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-md-podstawy-01",
+      "tresc": "Dlaczego PID w portfelu EUDI wydaje się w dwóch formatach?",
+      "odpowiedzi": [
+        "mdoc służy do weryfikacji z bliska, SD-JWT VC do sieci"
+      ],
+      "bledne": [
+        "jeden format jest dla Androida, drugi dla iPhone'a",
+        "drugi format to kopia zapasowa na wypadek awarii",
+        "jeden jest płatny, drugi bezpłatny"
+      ],
+      "wyjasnienie": "mdoc (ISO 18013-5) wyrósł z mobilnego prawa jazdy i ma protokół NFC/BLE. SD-JWT VC pasuje do świata JSON, OAuth i aplikacji webowych. [obraz sha256:985db7d98e61b1baf005f0a9b6202f1d2b6c4a77bd5459c866a06eb6e9552650.svg]",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-md-podstawy-02",
+      "tresc": "W jakim kodowaniu zapisuje się dane w mdoc?",
+      "odpowiedzi": [
+        "w CBOR"
+      ],
+      "bledne": [
+        "w XML",
+        "w YAML",
+        "w CSV"
+      ],
+      "wyjasnienie": "CBOR to binarny odpowiednik JSON-a (RFC 8949). Jest zwięzły, co ma znaczenie przy NFC i BLE.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-md-podstawy-03",
+      "tresc": "W jakim kodowaniu jest SD-JWT VC?",
+      "odpowiedzi": [
+        "w JSON zakodowanym base64url"
+      ],
+      "bledne": [
+        "w CBOR z podpisem COSE",
+        "w ASN.1 DER jak X.509",
+        "w XML z podpisem XAdES"
+      ],
+      "wyjasnienie": "SD-JWT to JWT (JWS) z doklejonymi disclosures. Wszystko jest tekstem base64url, oddzielonym kropkami i tyldami.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-md-podstawy-04",
+      "tresc": "Co oznacza „selektywne ujawnianie” w obu formatach?",
+      "odpowiedzi": [
+        "pokazanie części atrybutów bez łamania podpisu wystawcy"
+      ],
+      "bledne": [
+        "szyfrowanie każdego atrybutu innym kluczem",
+        "podpisywanie każdego atrybutu osobno przez RP",
+        "usuwanie atrybutów z portfela po użyciu"
+      ],
+      "wyjasnienie": "Wystawca podpisuje skróty atrybutów, a nie same wartości. Portfel ujawnia wartości tylko tych atrybutów, o które poproszono.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-md-podstawy-05",
+      "tresc": "Do czego w obu formatach jest potrzebna losowa sól (salt / random)?",
+      "odpowiedzi": [
+        "by z samego skrótu nie dało się zgadnąć wartości"
+      ],
+      "bledne": [
+        "by przyspieszyć liczenie skrótu",
+        "by zaszyfrować atestację w portfelu",
+        "by atestacja była dłuższa"
+      ],
+      "wyjasnienie": "Bez soli skrót wartości „Jan” byłby zawsze taki sam i łatwo go odgadnąć ze słownika imion. Sól ma co najmniej 128 bitów losowości.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-md-podstawy-06",
+      "tresc": "Jaki dokument jako pierwszy ustandaryzowano w formacie mdoc?",
+      "odpowiedzi": [
+        "mobilne prawo jazdy (mDL)"
+      ],
+      "bledne": [
+        "paszport biometryczny",
+        "legitymację studencką",
+        "kartę płatniczą"
+      ],
+      "wyjasnienie": "ISO/IEC 18013-5:2021 opisuje mDL. Ten sam model danych i protokół posłużył potem dla PID i innych dokumentów.",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-md-podstawy-07",
+      "tresc": "Co to jest „typ dokumentu” (docType) w mdoc?",
+      "odpowiedzi": [
+        "rodzaj dokumentu, np. org.iso.18013.5.1.mDL"
+      ],
+      "bledne": [
+        "nazwa pliku, w którym zapisano mdoc",
+        "data wydania dokumentu przez urząd",
+        "numer seryjny telefonu z portfelem"
+      ],
+      "wyjasnienie": "docType mówi, jaki to dokument. PID w EUDI ma docType eu.europa.ec.eudi.pid.1.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-md-podstawy-08",
+      "tresc": "Czym jest vct w SD-JWT VC?",
+      "odpowiedzi": [
+        "typem atestacji, np. urn:eudi:pid:1"
+      ],
+      "bledne": [
+        "podpisem wystawcy w formacie COSE",
+        "kluczem publicznym portfela",
+        "kodem kraju wystawcy"
+      ],
+      "wyjasnienie": "Verifiable Credential Type. Odpowiada docType w mdoc. Może wskazywać metadane typu (schemat, wyświetlanie).",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-md-podstawy-09",
+      "tresc": "Który format jest bardziej naturalny dla programisty aplikacji webowej?",
+      "odpowiedzi": [
+        "SD-JWT VC, bo to JSON i znane biblioteki JWT"
+      ],
+      "bledne": [
+        "mdoc, bo CBOR czytają wszystkie przeglądarki",
+        "oba tak samo, nie ma różnicy",
+        "żaden, oba wymagają karty kryptograficznej"
+      ],
+      "wyjasnienie": "Ekosystem JOSE (JWT, JWS) jest powszechny w Javie, JS i Pythonie. mdoc wymaga bibliotek CBOR i COSE, ale za to ma gotowy protokół NFC/BLE.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-md-podstawy-10",
+      "tresc": "Czy atestacji w obu formatach można użyć bez internetu, np. przy kontroli drogowej?",
+      "odpowiedzi": [
+        "tak, mdoc z bliska działa w pełni offline"
+      ],
+      "bledne": [
+        "nie, zawsze wymagają połączenia z wystawcą",
+        "tak, ale tylko SD-JWT VC",
+        "tylko w strefie zasięgu 5G"
+      ],
+      "wyjasnienie": "Czytnik weryfikuje podpis MSO kluczem wystawcy z zapisanej listy (IACA). Status może sprawdzić później lub z pamięci podręcznej.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-md-podstawy-11",
+      "tresc": "Co oznacza „powiązanie z urządzeniem” (device binding) w mdoc?",
+      "odpowiedzi": [
+        "mdoc zawiera klucz, którym urządzenie podpisuje prezentację"
+      ],
+      "bledne": [
+        "mdoc można otworzyć tylko w jednym modelu telefonu",
+        "mdoc jest zapisany w pamięci SIM",
+        "mdoc działa tylko z Bluetooth"
+      ],
+      "wyjasnienie": "deviceKeyInfo w MSO zawiera klucz publiczny urządzenia. Przy prezentacji portfel podpisuje lub MAC-uje dane sesji kluczem prywatnym (DeviceAuth).",
+      "trudnosc": 28
+    },
+    {
+      "id": "it-md-podstawy-12",
+      "tresc": "Ile atrybutów musi ujawnić portfel, by pokazać sam wiek z PID?",
+      "odpowiedzi": [
+        "jeden, np. age_over_18"
+      ],
+      "bledne": [
+        "wszystkie obowiązkowe atrybuty PID",
+        "co najmniej trzy, by podpis był ważny",
+        "żadnego, wiek jest w podpisie"
+      ],
+      "wyjasnienie": "Dzięki selektywnemu ujawnianiu wystarczy jeden atrybut. Reszta zostaje jako skróty, których nie da się odwrócić.",
+      "trudnosc": 18
+    }
+  ]
+}

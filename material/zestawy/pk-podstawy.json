@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "pk-podstawy",
+  "temat": "it-pki-asn1",
+  "nazwa": "1 · Certyfikat X.509 w pigułce",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-pk-podstawy-01",
+      "tresc": "Co poświadcza certyfikat X.509?",
+      "odpowiedzi": [
+        "powiązanie klucza publicznego z tożsamością"
+      ],
+      "bledne": [
+        "prawo do korzystania z internetu",
+        "własność komputera",
+        "hasło użytkownika"
+      ],
+      "wyjasnienie": "CA podpisuje strukturę z kluczem publicznym i danymi podmiotu. Kto ufa CA, ufa temu powiązaniu.",
+      "trudnosc": 6
+    },
+    {
+      "id": "it-pk-podstawy-02",
+      "tresc": "Kto podpisuje certyfikat?",
+      "odpowiedzi": [
+        "wystawca, czyli urząd certyfikacji (CA)"
+      ],
+      "bledne": [
+        "właściciel certyfikatu",
+        "przeglądarka użytkownika",
+        "dostawca internetu"
+      ],
+      "wyjasnienie": "Wyjątek: certyfikat główny (root) podpisuje sam siebie — dlatego musi być zaufany z założenia.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-pk-podstawy-03",
+      "tresc": "Ile bajtów ma prawdziwy certyfikat z kodu?",
+      "odpowiedzi": [
+        "539"
+      ],
+      "bledne": [
+        "535",
+        "445",
+        "72"
+      ],
+      "wyjasnienie": "ls pokazuje 539 bajtów. 535 to długość zawartości SEQUENCE, 445 to tbsCertificate, 72 to podpis.",
+      "trudnosc": 15,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-podstawy-04",
+      "tresc": "Czym jest łańcuch certyfikatów?",
+      "odpowiedzi": [
+        "ciągiem od certyfikatu do zaufanego korzenia"
+      ],
+      "bledne": [
+        "listą wszystkich certyfikatów w UE",
+        "historią zmian hasła do konta",
+        "kopią zapasową kluczy prywatnych"
+      ],
+      "wyjasnienie": "Np. Jan ← CA pośrednie ← Root. Każdy certyfikat jest podpisany kluczem następnego. [obraz sha256:2ee0defc9833f0b4ea0873f9b1401f9969c89d3e99888d423c8d3aec6fdebd2a.svg]",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-pk-podstawy-05",
+      "tresc": "Jaka norma opisuje profil certyfikatu X.509 w internecie i walidację ścieżki?",
+      "odpowiedzi": [
+        "RFC 5280"
+      ],
+      "bledne": [
+        "RFC 3161",
+        "RFC 6960",
+        "RFC 9901"
+      ],
+      "wyjasnienie": "3161 — znaczniki czasu, 6960 — OCSP, 9901 — SD-JWT. RFC 5280 jest bazą dla certyfikatów kwalifikowanych (ETSI 319 412).",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-pk-podstawy-06",
+      "tresc": "Czym różni się certyfikat od klucza prywatnego?",
+      "odpowiedzi": [
+        "certyfikat jest publiczny, klucz prywatny — tajny"
+      ],
+      "bledne": [
+        "to jedno i to samo",
+        "certyfikat jest tajny, klucz publiczny",
+        "klucz prywatny jest w certyfikacie"
+      ],
+      "wyjasnienie": "Certyfikat możesz wysłać każdemu. Klucz prywatny zostaje w karcie, HSM lub portfelu.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-pk-podstawy-07",
+      "tresc": "Co oznacza „v3” w certyfikacie X.509 v3?",
+      "odpowiedzi": [
+        "wersję z rozszerzeniami"
+      ],
+      "bledne": [
+        "trzecią kopię certyfikatu",
+        "trzy lata ważności",
+        "trzy podpisy CA"
+      ],
+      "wyjasnienie": "Rozszerzenia (basicConstraints, keyUsage…) pojawiły się w v3. W kodzie pole version ma wartość 2 — liczy się od zera.",
+      "trudnosc": 18,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-podstawy-08",
+      "tresc": "W jakim kodowaniu zapisany jest certyfikat w pliku .der?",
+      "odpowiedzi": [
+        "binarnie, w DER (ASN.1)"
+      ],
+      "bledne": [
+        "w JSON",
+        "w XML",
+        "w CSV"
+      ],
+      "wyjasnienie": "PEM to ten sam DER zakodowany base64 między liniami BEGIN/END CERTIFICATE.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-pk-podstawy-09",
+      "tresc": "Dlaczego certyfikat ma datę ważności?",
+      "odpowiedzi": [
+        "ogranicza czas, w którym klucz może być nadużyty"
+      ],
+      "bledne": [
+        "by CA zarabiało na odnowieniach",
+        "bo DER nie zapisze daty bez końca",
+        "bo tak wymaga przeglądarka"
+      ],
+      "wyjasnienie": "Klucze i algorytmy się starzeją. Krótsza ważność ogranicza skutki kradzieży i ułatwia zmianę algorytmów.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-pk-podstawy-10",
+      "tresc": "Czym jest certyfikat główny (root)?",
+      "odpowiedzi": [
+        "samopodpisanym certyfikatem kotwicy zaufania"
+      ],
+      "bledne": [
+        "certyfikatem z największym kluczem",
+        "pierwszym certyfikatem użytkownika",
+        "certyfikatem administratora Linuksa"
+      ],
+      "wyjasnienie": "Jego podpis niczego nie dowodzi — zaufanie bierze się z tego, że trafił do magazynu zaufanych lub na listę zaufania.",
+      "trudnosc": 16
+    },
+    {
+      "id": "it-pk-podstawy-11",
+      "tresc": "Do czego służy certyfikat pośredni (intermediate CA)?",
+      "odpowiedzi": [
+        "pozwala trzymać klucz roota offline"
+      ],
+      "bledne": [
+        "przyspiesza połączenie z internetem",
+        "zastępuje certyfikat użytkownika",
+        "szyfruje pocztę firmy"
+      ],
+      "wyjasnienie": "Root rzadko podpisuje (ceremonie offline). Codzienną pracę wykonują CA pośrednie, które można w razie problemu cofnąć.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-pk-podstawy-12",
+      "tresc": "Co to jest numer seryjny certyfikatu?",
+      "odpowiedzi": [
+        "unikalny w danym CA identyfikator certyfikatu"
+      ],
+      "bledne": [
+        "numer seryjny komputera właściciela",
+        "numer dowodu osobistego właściciela",
+        "kolejny numer złożonego podpisu"
+      ],
+      "wyjasnienie": "Para wystawca + numer seryjny jednoznacznie wskazuje certyfikat. Po numerze szuka się go na CRL i w OCSP.",
+      "trudnosc": 18
+    }
+  ]
+}

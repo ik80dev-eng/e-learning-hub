@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "wa-status",
+  "temat": "it-walidacja",
+  "nazwa": "2 · CRL i OCSP w praktyce",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-wa-status-01",
+      "tresc": "Który certyfikat jest cofnięty w CRL z kodu i dlaczego?",
+      "odpowiedzi": [
+        "numer seryjny 1001, z powodu kompromitacji klucza"
+      ],
+      "bledne": [
+        "numer 4096, z powodu wygaśnięcia",
+        "wszystkie certyfikaty wystawcy",
+        "żaden, lista jest pusta"
+      ],
+      "wyjasnienie": "Revoked Certificates zawiera 1001 z kodem keyCompromise. 4096 to numer samej listy (CRL Number).",
+      "trudnosc": 28,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl crl -in ca.crl -noout -text\nCertificate Revocation List (CRL):\n        Version 2 (0x1)\n        Signature Algorithm: ecdsa-with-SHA256\n        Issuer: CN = Testowe CA, O = Nauka, C = PL\n        Last Update: Dec 21 18:52:45 2026 GMT\n        Next Update: Dec 28 18:52:45 2026 GMT\n        CRL extensions:\n            X509v3 CRL Number:\n                4096\nRevoked Certificates:\n    Serial Number: 1001\n        Revocation Date: Dec 21 18:52:45 2026 GMT\n        CRL entry extensions:\n            X509v3 CRL Reason Code:\n                Key Compromise\n$ ls -l ca.crl\n-rw-r--r-- 1 root root 382 Dec 21 19:52 ca.crl",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-status-02",
+      "tresc": "Do kiedy walidator może korzystać z CRL z kodu bez pobierania nowej?",
+      "odpowiedzi": [
+        "do 28 grudnia 2026 (Next Update)"
+      ],
+      "bledne": [
+        "do końca 2027 roku",
+        "tylko w dniu wydania",
+        "bez ograniczeń w czasie"
+      ],
+      "wyjasnienie": "Next Update mówi, kiedy najpóźniej ukaże się kolejna lista. Po tym czasie lista jest nieaktualna i trzeba pobrać nową.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl crl -in ca.crl -noout -text\nCertificate Revocation List (CRL):\n        Version 2 (0x1)\n        Signature Algorithm: ecdsa-with-SHA256\n        Issuer: CN = Testowe CA, O = Nauka, C = PL\n        Last Update: Dec 21 18:52:45 2026 GMT\n        Next Update: Dec 28 18:52:45 2026 GMT\n        CRL extensions:\n            X509v3 CRL Number:\n                4096\nRevoked Certificates:\n    Serial Number: 1001\n        Revocation Date: Dec 21 18:52:45 2026 GMT\n        CRL entry extensions:\n            X509v3 CRL Reason Code:\n                Key Compromise\n$ ls -l ca.crl\n-rw-r--r-- 1 root root 382 Dec 21 19:52 ca.crl",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-status-03",
+      "tresc": "Po co CRL ma rozszerzenie CRL Number?",
+      "odpowiedzi": [
+        "pozwala ustalić, która lista jest nowsza"
+      ],
+      "bledne": [
+        "określa liczbę certyfikatów na liście",
+        "zawiera numer certyfikatu CA",
+        "szyfruje zawartość listy"
+      ],
+      "wyjasnienie": "Numer rośnie z każdą wersją. Walidator nie da się oszukać starszą listą, na której nie ma świeżych cofnięć.",
+      "trudnosc": 32,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl crl -in ca.crl -noout -text\nCertificate Revocation List (CRL):\n        Version 2 (0x1)\n        Signature Algorithm: ecdsa-with-SHA256\n        Issuer: CN = Testowe CA, O = Nauka, C = PL\n        Last Update: Dec 21 18:52:45 2026 GMT\n        Next Update: Dec 28 18:52:45 2026 GMT\n        CRL extensions:\n            X509v3 CRL Number:\n                4096\nRevoked Certificates:\n    Serial Number: 1001\n        Revocation Date: Dec 21 18:52:45 2026 GMT\n        CRL entry extensions:\n            X509v3 CRL Reason Code:\n                Key Compromise\n$ ls -l ca.crl\n-rw-r--r-- 1 root root 382 Dec 21 19:52 ca.crl",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-status-04",
+      "tresc": "Jaki status dla anna.crt zwrócił serwer OCSP w kodzie?",
+      "odpowiedzi": [
+        "revoked, z czasem i powodem keyCompromise"
+      ],
+      "bledne": [
+        "good, certyfikat jest w porządku",
+        "unknown, CA nie zna certyfikatu",
+        "błąd, odpowiedź jest niepodpisana"
+      ],
+      "wyjasnienie": "OCSP (RFC 6960) ma trzy statusy: good, revoked, unknown. Dla jan.crt ten sam serwer zwrócił good. [obraz sha256:7b1e9881b12ebffb080e5ed34caa86e242fa33afd810fbeb7aa9086a2ceac8b8.svg]",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ocsp -respin anna.resp -CAfile ca.crt -issuer ca.crt -cert anna.crt -resp_text\nResponse verify OK\n    OCSP Response Status: successful (0x0)\n    Responder Id: CN = ocsp\n    Cert Status: revoked\n    Revocation Time: Dec 21 18:52:45 2026 GMT\n    Revocation Reason: keyCompromise (0x1)\n    This Update: Dec 21 18:52:49 2026 GMT\n    Next Update: Dec 22 18:52:49 2026 GMT\n\n$ openssl x509 -in ocsp.crt -noout -ext extendedKeyUsage,1.3.6.1.5.5.7.48.1.5\nX509v3 Extended Key Usage: critical\n    OCSP Signing\nOCSP No Check:\n    <NULL>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-status-05",
+      "tresc": "Po co certyfikat respondera OCSP ma rozszerzenie OCSP No Check?",
+      "odpowiedzi": [
+        "by nie sprawdzać statusu samego respondera w pętli"
+      ],
+      "bledne": [
+        "by wyłączyć podpis odpowiedzi OCSP",
+        "by przyspieszyć sieć o połowę",
+        "by OCSP działał bez internetu"
+      ],
+      "wyjasnienie": "Inaczej trzeba by pytać OCSP o certyfikat OCSP. Dlatego taki certyfikat jest krótko ważny.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ocsp -respin anna.resp -CAfile ca.crt -issuer ca.crt -cert anna.crt -resp_text\nResponse verify OK\n    OCSP Response Status: successful (0x0)\n    Responder Id: CN = ocsp\n    Cert Status: revoked\n    Revocation Time: Dec 21 18:52:45 2026 GMT\n    Revocation Reason: keyCompromise (0x1)\n    This Update: Dec 21 18:52:49 2026 GMT\n    Next Update: Dec 22 18:52:49 2026 GMT\n\n$ openssl x509 -in ocsp.crt -noout -ext extendedKeyUsage,1.3.6.1.5.5.7.48.1.5\nX509v3 Extended Key Usage: critical\n    OCSP Signing\nOCSP No Check:\n    <NULL>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-status-06",
+      "tresc": "Czym jest EKU OCSP Signing na certyfikacie respondera?",
+      "odpowiedzi": [
+        "uprawnieniem do podpisywania odpowiedzi OCSP w imieniu CA"
+      ],
+      "bledne": [
+        "uprawnieniem do wystawiania certyfikatów",
+        "uprawnieniem do podpisu dokumentów PDF",
+        "uprawnieniem do szyfrowania poczty"
+      ],
+      "wyjasnienie": "Odpowiedź może podpisać CA albo delegowany responder z tym EKU, wystawiony przez tę CA. Inny podpis walidator odrzuci.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ocsp -respin anna.resp -CAfile ca.crt -issuer ca.crt -cert anna.crt -resp_text\nResponse verify OK\n    OCSP Response Status: successful (0x0)\n    Responder Id: CN = ocsp\n    Cert Status: revoked\n    Revocation Time: Dec 21 18:52:45 2026 GMT\n    Revocation Reason: keyCompromise (0x1)\n    This Update: Dec 21 18:52:49 2026 GMT\n    Next Update: Dec 22 18:52:49 2026 GMT\n\n$ openssl x509 -in ocsp.crt -noout -ext extendedKeyUsage,1.3.6.1.5.5.7.48.1.5\nX509v3 Extended Key Usage: critical\n    OCSP Signing\nOCSP No Check:\n    <NULL>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-status-07",
+      "tresc": "Dlaczego OCSP bywa wygodniejszy od CRL? [obraz sha256:7b1e9881b12ebffb080e5ed34caa86e242fa33afd810fbeb7aa9086a2ceac8b8.svg]",
+      "odpowiedzi": [
+        "odpowiedź dotyczy jednego certyfikatu i jest mała"
+      ],
+      "bledne": [
+        "bo OCSP nie wymaga podpisu",
+        "bo CRL jest zawsze niepoprawna",
+        "bo OCSP działa bez sieci"
+      ],
+      "wyjasnienie": "Duże CA mają CRL po dziesiątki MB. Odpowiedź OCSP z kodu ma ok. 740 bajtów.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-wa-status-08",
+      "tresc": "Jaką wadę prywatności ma OCSP w porównaniu z CRL?",
+      "odpowiedzi": [
+        "serwer OCSP widzi, który certyfikat jest sprawdzany"
+      ],
+      "bledne": [
+        "OCSP ujawnia klucz prywatny",
+        "OCSP zapisuje treść dokumentu",
+        "OCSP wysyła dane do przeglądarki"
+      ],
+      "wyjasnienie": "CA dowiaduje się, kto i kiedy weryfikuje podpis. CRL pobiera się w całości, więc tego nie zdradza.",
+      "trudnosc": 36
+    },
+    {
+      "id": "it-wa-status-09",
+      "tresc": "Serwer OCSP zwraca unknown. Co to oznacza?",
+      "odpowiedzi": [
+        "responder nie zna tego certyfikatu"
+      ],
+      "bledne": [
+        "certyfikat jest w pełni ważny",
+        "certyfikat jest na pewno cofnięty",
+        "sieć jest chwilowo niedostępna"
+      ],
+      "wyjasnienie": "unknown to nie good. Walidator nie może przyjąć certyfikatu jako ważnego tylko na tej podstawie.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-wa-status-10",
+      "tresc": "Odpowiedź OCSP ma thisUpdate sprzed tygodnia. Czy walidator może ją uznać za aktualną?",
+      "odpowiedzi": [
+        "zależy od polityki — zwykle wymaga świeższej odpowiedzi"
+      ],
+      "bledne": [
+        "zawsze tak, odpowiedź się nie starzeje",
+        "nigdy, OCSP ważny jest minutę",
+        "tak, jeśli ma podpis CA"
+      ],
+      "wyjasnienie": "Polityka walidacji określa dopuszczalny wiek danych. Ważna jest relacja do czasu podpisu i do nextUpdate.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-wa-status-11",
+      "tresc": "Co oznacza powód cofnięcia certificateHold?",
+      "odpowiedzi": [
+        "zawieszenie — certyfikat może zostać przywrócony"
+      ],
+      "bledne": [
+        "trwałe cofnięcie z powodu kradzieży",
+        "wygaśnięcie certyfikatu",
+        "zmianę nazwy właściciela"
+      ],
+      "wyjasnienie": "Zawieszony certyfikat nie jest ważny, ale CA może go odwiesić (removeFromCRL). Certyfikaty kwalifikowane rzadko używają zawieszeń.",
+      "trudnosc": 44
+    },
+    {
+      "id": "it-wa-status-12",
+      "tresc": "Po co CRL rozszerzenie ExpiredCertsOnCRL?",
+      "odpowiedzi": [
+        "cofnięte wpisy zostają po wygaśnięciu certyfikatu"
+      ],
+      "bledne": [
+        "usuwa z listy wszystkie wygasłe certyfikaty",
+        "skraca listę do jednej strony wydruku",
+        "dodaje do listy certyfikaty jeszcze ważne"
+      ],
+      "wyjasnienie": "Zwykle CA usuwa wygasłe wpisy. Dla walidacji długoterminowej lepiej, by zostały — inaczej nie da się dowieść cofnięcia po latach.",
+      "trudnosc": 48
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zd-prawo",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "7 · Przepisy i polityki",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-zd-prawo-01",
+      "tresc": "Który akt wykonawczy dotyczy zarządzania zdalnymi QSCD jako usługi kwalifikowanej?",
+      "odpowiedzi": [
+        "2025/1567"
+      ],
+      "bledne": [
+        "2025/1945",
+        "2024/2977",
+        "2025/848"
+      ],
+      "wyjasnienie": "Akt 2025/1567 z 29 lipca 2025 wskazuje ETSI TS 119 431-1 v1.3.1 do oceny zgodności.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-zd-prawo-02",
+      "tresc": "Który artykuł eIDAS 2.0 wprowadza kwalifikowaną usługę zarządzania zdalnymi QSCD?",
+      "odpowiedzi": [
+        "art. 29a"
+      ],
+      "bledne": [
+        "art. 5a",
+        "art. 45f",
+        "art. 3 pkt 1"
+      ],
+      "wyjasnienie": "Art. 29a — podpis, art. 39a — odpowiednio pieczęć. Art. 5a dotyczy portfeli, 45f — PuB-EAA.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-zd-prawo-03",
+      "tresc": "Co oznacza „wyłączna kontrola” podpisującego nad kluczem w kontekście zdalnym?",
+      "odpowiedzi": [
+        "nikt poza nim nie może aktywować klucza"
+      ],
+      "bledne": [
+        "klucz musi być w jego kieszeni",
+        "on sam zarządza HSM",
+        "on jest właścicielem serwera"
+      ],
+      "wyjasnienie": "Kontrola może być zdalna — liczy się, że aktywacja wymaga jego SAD (SCAL2), a nie fizyczne posiadanie.",
+      "trudnosc": 56
+    },
+    {
+      "id": "it-zd-prawo-04",
+      "tresc": "Jakie typowe dokumenty publikuje QTSP dla usługi podpisu zdalnego?",
+      "odpowiedzi": [
+        "politykę certyfikacji, CPS i oświadczenie PDS"
+      ],
+      "bledne": [
+        "kod źródłowy HSM",
+        "listę haseł administratorów",
+        "plany sieci wewnętrznej"
+      ],
+      "wyjasnienie": "CP/CPS opisują procedury, PDS — streszczenie warunków dla użytkownika. Audyt zgodności sprawdza ich realizację.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-zd-prawo-05",
+      "tresc": "Jak często QTSP przechodzi audyt zgodności (CAR)?",
+      "odpowiedzi": [
+        "co najmniej raz na 24 miesiące"
+      ],
+      "bledne": [
+        "raz na 10 lat",
+        "tylko przy zakładaniu firmy",
+        "nigdy, wystarczy wpis na TL"
+      ],
+      "wyjasnienie": "Art. 20 eIDAS: audyt przez jednostkę oceniającą zgodność co najmniej raz na 24 miesiące; nadzór może zlecić dodatkowe.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-zd-prawo-06",
+      "tresc": "Co oznacza ETSI EN 319 411-2 dla podpisu zdalnego?",
+      "odpowiedzi": [
+        "polityki wydawania certyfikatów QC"
+      ],
+      "bledne": [
+        "format podpisu w plikach PDF",
+        "protokół CSC dla podpisu zdalnego",
+        "budowę modułu aktywacji SAM"
+      ],
+      "wyjasnienie": "Akt 2025/1943 wskazuje 319 411-2 i 319 412-x dla certyfikatów kwalifikowanych. Polityka QCP-n-qscd dotyczy kluczy w QSCD (także zdalnym).",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-zd-prawo-07",
+      "tresc": "Jaka identyfikacja jest wymagana przy wydaniu certyfikatu kwalifikowanego do podpisu zdalnego?",
+      "odpowiedzi": [
+        "poziom wysoki albo metoda równoważna"
+      ],
+      "bledne": [
+        "wystarczy potwierdzony adres e-mail",
+        "wystarczy numer telefonu komórkowego",
+        "żadna identyfikacja nie jest wymagana"
+      ],
+      "wyjasnienie": "Art. 24 eIDAS: osobiście, środkiem identyfikacji o poziomie wysokim (np. portfel EUDI, e-dowód) lub metodą równoważną, potwierdzoną przez audyt.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-zd-prawo-08",
+      "tresc": "Czy QTSP może przechowywać kopie podpisywanych dokumentów „na wszelki wypadek”?",
+      "odpowiedzi": [
+        "nie bez podstawy — przy signHash ich nie ma"
+      ],
+      "bledne": [
+        "tak, zawsze przez co najmniej 10 lat",
+        "tak, by sprzedawać statystyki",
+        "musi, bo prawo tego wymaga"
+      ],
+      "wyjasnienie": "Minimalizacja danych (RODO). Przy podpisie skrótu dokumenty zostają u klienta.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-zd-prawo-09",
+      "tresc": "Jakie dane o podpisie zdalnym QTSP musi rejestrować?",
+      "odpowiedzi": [
+        "zdarzenia: kto, kiedy, który klucz, jaka autoryzacja"
+      ],
+      "bledne": [
+        "treść wszystkich dokumentów",
+        "historię przeglądarki użytkownika",
+        "nic, logi są zakazane"
+      ],
+      "wyjasnienie": "Dziennik zdarzeń (audit log) jest kluczowy przy sporze i audycie. Przechowuje się go zgodnie z polityką przez wymagany czas.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-zd-prawo-10",
+      "tresc": "Użytkownik zgłasza, że nie podpisywał umowy, a w logach QTSP jest podpis z jego SAD. Co jest kluczowe w sporze?",
+      "odpowiedzi": [
+        "logi wiążące SAD ze skrótem dokumentu"
+      ],
+      "bledne": [
+        "kolor przycisku „Podpisz” w aplikacji",
+        "rozmiar podpisanego pliku PDF",
+        "nazwa przeglądarki użytkownika"
+      ],
+      "wyjasnienie": "Dowód, że ten skrót autoryzowano tymi czynnikami, w tym czasie. SCAL2 i dobre logi to fundament domniemania z art. 25 ust. 2.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-zd-prawo-11",
+      "tresc": "Podpis zdalny QTSP z innego państwa UE — czy polski sąd uzna go jako kwalifikowany?",
+      "odpowiedzi": [
+        "tak, gdy usługa jest na liście zaufania"
+      ],
+      "bledne": [
+        "nie, tylko podpisy polskich dostawców",
+        "tylko po uzyskaniu apostille",
+        "tylko z tłumaczeniem przysięgłym"
+      ],
+      "wyjasnienie": "Uznawanie transgraniczne wynika z eIDAS. Walidacja przez LOTL i TL państwa dostawcy.",
+      "trudnosc": 56
+    },
+    {
+      "id": "it-zd-prawo-12",
+      "tresc": "Co ENISA publikuje w ramach EUCC dla QSCD (grudzień 2025)?",
+      "odpowiedzi": [
+        "dokument „stanu wiedzy” dla oceny QSCD"
+      ],
+      "bledne": [
+        "listę cen urządzeń",
+        "ranking producentów",
+        "zakaz zdalnych QSCD"
+      ],
+      "wyjasnienie": "EUCC State-of-the-Art dla QSCD (v1, final 16.12.2025) ujednolica ocenę bezpieczeństwa lokalnych urządzeń. Zdalne usługi są poza jego zakresem.",
+      "trudnosc": 64
+    }
+  ]
+}

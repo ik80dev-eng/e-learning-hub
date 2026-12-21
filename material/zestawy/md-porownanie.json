@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "md-porownanie",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "6 · Porównanie i wybór formatu",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-md-porownanie-01",
+      "tresc": "Który format ma wbudowany standard prezentacji przez NFC i BLE? [obraz sha256:985db7d98e61b1baf005f0a9b6202f1d2b6c4a77bd5459c866a06eb6e9552650.svg]",
+      "odpowiedzi": [
+        "ISO mdoc (18013-5)"
+      ],
+      "bledne": [
+        "SD-JWT VC",
+        "oba tak samo",
+        "żaden"
+      ],
+      "wyjasnienie": "SD-JWT VC nie definiuje protokołu z bliska. Do prezentacji offline z bliska w EUDI używa się mdoc.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-md-porownanie-02",
+      "tresc": "Który format łatwiej zintegrować z istniejącym serwerem OAuth/OIDC w Javie?",
+      "odpowiedzi": [
+        "SD-JWT VC"
+      ],
+      "bledne": [
+        "ISO mdoc",
+        "oba wymagają tego samego",
+        "żaden, potrzebny jest SAML"
+      ],
+      "wyjasnienie": "Nimbus JOSE, jose4j i inne biblioteki JWT już są. Brakuje tylko obsługi disclosures i KB-JWT — dostępne są gotowe biblioteki SD-JWT dla Javy.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-md-porownanie-03",
+      "tresc": "Atrybut ma złożoną strukturę (adres z kilkoma polami). Który format pozwala ukryć pojedyncze pola adresu?",
+      "odpowiedzi": [
+        "SD-JWT VC — selektywność na dowolnym poziomie JSON"
+      ],
+      "bledne": [
+        "mdoc — każde pole adresu jest osobnym elementem",
+        "oba wymagają ujawnienia całego adresu",
+        "żaden nie obsługuje adresu"
+      ],
+      "wyjasnienie": "SD-JWT pozwala na zagnieżdżone _sd. W mdoc selektywność jest na poziomie elementu danych; struktura wewnątrz elementu idzie w całości (chyba że wystawca rozbije ją na osobne elementy).",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-md-porownanie-04",
+      "tresc": "Dlaczego mdoc jest mniejszy od SD-JWT VC przy tych samych danych?",
+      "odpowiedzi": [
+        "CBOR jest binarny, SD-JWT ma narzut base64url"
+      ],
+      "bledne": [
+        "mdoc w ogóle nie ma podpisu wystawcy",
+        "mdoc pomija wszystkie dane osobowe",
+        "mdoc jest dodatkowo kompresowany ZIP-em"
+      ],
+      "wyjasnienie": "base64url zwiększa rozmiar o ok. 33%, a JSON ma narzut nazw pól. Przy NFC liczy się każdy bajt.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-md-porownanie-05",
+      "tresc": "Którą odpowiedź portfel podpisuje kluczem urządzenia w każdym z formatów?",
+      "odpowiedzi": [
+        "KB-JWT w SD-JWT, DeviceAuth w mdoc"
+      ],
+      "bledne": [
+        "JWT wystawcy w obu formatach",
+        "MSO w SD-JWT, KB-JWT w mdoc",
+        "żadnej, podpisuje tylko wystawca"
+      ],
+      "wyjasnienie": "Oba mechanizmy pełnią tę samą rolę: dowód posiadania klucza związanego z atestacją, z nonce i odbiorcą.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-md-porownanie-06",
+      "tresc": "Firma buduje kontrolę biletów na koncercie bez internetu. Który format wybrać?",
+      "odpowiedzi": [
+        "mdoc z prezentacją z bliska"
+      ],
+      "bledne": [
+        "SD-JWT VC przez OpenID4VP",
+        "PDF z kodem QR",
+        "SAML z przekierowaniem"
+      ],
+      "wyjasnienie": "Offline, szybko, przez NFC lub BLE, z czytnikiem przy bramce. mdoc ma gotowy, przetestowany protokół.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-md-porownanie-07",
+      "tresc": "Sklep internetowy weryfikuje wiek przez przeglądarkę. Który format jest naturalny?",
+      "odpowiedzi": [
+        "oba przez OpenID4VP i DC API"
+      ],
+      "bledne": [
+        "tylko mdoc przez NFC telefonu",
+        "tylko certyfikat X.509 klienta",
+        "tylko PDF z podpisem PAdES"
+      ],
+      "wyjasnienie": "Zdalnie oba formaty działają przez OpenID4VP. W ekosystemie EUDI weryfikator powinien umieć przyjąć oba.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-md-porownanie-08",
+      "tresc": "Które z poniższych jest wspólne dla mdoc i SD-JWT VC w EUDI?",
+      "odpowiedzi": [
+        "korelacja prezentacji bez partii atestacji"
+      ],
+      "bledne": [
+        "kodowanie danych w formacie CBOR",
+        "protokół prezentacji z bliska przez NFC",
+        "podpis wystawcy w formacie COSE_Sign1"
+      ],
+      "wyjasnienie": "Oba używają klasycznych podpisów (ECDSA). Ten sam podpis i klucz pozwalają łączyć prezentacje, dlatego potrzebne są partie jednorazowych kopii.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-md-porownanie-09",
+      "tresc": "Czy do weryfikacji mdoc potrzebny jest certyfikat X.509?",
+      "odpowiedzi": [
+        "tak, x5chain z certyfikatem DS do IACA"
+      ],
+      "bledne": [
+        "nie, wystarczy klucz wystawcy w JWK",
+        "tylko dla prawa jazdy wydanego w USA",
+        "tylko przy prezentacji przez NFC"
+      ],
+      "wyjasnienie": "mdoc opiera zaufanie na PKI X.509: certyfikat DS w nagłówku COSE, kotwica IACA. SD-JWT VC w HAIP także używa x5c.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-md-porownanie-10",
+      "tresc": "W którym formacie nazwa atrybutu jest częścią podpisanego skrótu?",
+      "odpowiedzi": [
+        "w obu — nazwa jest w disclosure i w IssuerSignedItem"
+      ],
+      "bledne": [
+        "tylko w SD-JWT VC",
+        "tylko w mdoc",
+        "w żadnym, podpisana jest sama wartość"
+      ],
+      "wyjasnienie": "Gdyby nazwa nie była podpisana, wartość imienia dałoby się podać jako nazwisko. Oba formaty łączą sól, nazwę i wartość w jednym skrócie.",
+      "trudnosc": 64
+    },
+    {
+      "id": "it-md-porownanie-11",
+      "tresc": "Biblioteka do mdoc w Twojej usłudze wymaga sprawdzenia skrótów MSO. Co jest najczęstszym błędem implementacji?",
+      "odpowiedzi": [
+        "ponowne kodowanie CBOR przed liczeniem skrótu"
+      ],
+      "bledne": [
+        "użycie SHA-256 zamiast MD5",
+        "zbyt krótki czas sesji BLE",
+        "brak obsługi JSON"
+      ],
+      "wyjasnienie": "Skrót trzeba liczyć z oryginalnych bajtów (tag 24). Dekodowanie i ponowne kodowanie może zmienić kolejność kluczy lub długości i skrót się nie zgodzi.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-md-porownanie-12",
+      "tresc": "Masz jeden backend weryfikatora. Jaka architektura obsłuży oba formaty najprościej?",
+      "odpowiedzi": [
+        "wspólny model wyniku i dwa moduły weryfikacji formatu"
+      ],
+      "bledne": [
+        "dwa osobne systemy z różnymi bazami",
+        "konwersja mdoc do PDF przed weryfikacją",
+        "obsługa tylko jednego formatu"
+      ],
+      "wyjasnienie": "Każdy moduł sprawdza podpis, skróty, powiązanie z kluczem i status, a wynik (zweryfikowane atrybuty, wystawca, ważność) ma jeden kształt dla logiki biznesowej.",
+      "trudnosc": 66
+    }
+  ]
+}

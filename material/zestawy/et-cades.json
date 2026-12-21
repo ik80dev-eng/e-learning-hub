@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "et-cades",
+  "temat": "it-etsi-ades",
+  "nazwa": "3 · CAdES i CMS od środka",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-et-cades-01",
+      "tresc": "W kodzie eContent ma wartość <ABSENT>. Co to oznacza?",
+      "odpowiedzi": [
+        "podpis jest odłączony — dokument jest osobno"
+      ],
+      "bledne": [
+        "dokument jest pusty",
+        "podpis jest uszkodzony",
+        "dokument jest zaszyfrowany"
+      ],
+      "wyjasnienie": "Opcja -binary bez -nodetach daje podpis odłączony (umowa.p7s). Przy otaczającym eContent zawierałby treść umowy.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-02",
+      "tresc": "Czym jest wartość messageDigest w kodzie?",
+      "odpowiedzi": [
+        "skrótem SHA-256 pliku umowa.txt"
+      ],
+      "bledne": [
+        "skrótem certyfikatu podpisującego",
+        "podpisem ECDSA nad plikiem",
+        "losowym identyfikatorem podpisu"
+      ],
+      "wyjasnienie": "Porównaj: c4 0b d9 ec… to dokładnie wynik sha256sum umowa.txt. Weryfikator liczy skrót dokumentu i porównuje z tym atrybutem.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-03",
+      "tresc": "Czym jest wartość w signingCertificateV2 z kodu?",
+      "odpowiedzi": [
+        "skrótem SHA-256 certyfikatu podpisującego"
+      ],
+      "bledne": [
+        "skrótem dokumentu umowa.txt",
+        "numerem seryjnym dokumentu",
+        "kluczem publicznym w PEM"
+      ],
+      "wyjasnienie": "A4F5C32C… = sha256 z certyfikatu w DER. Atrybut jest podpisany, więc nikt nie podmieni certyfikatu na inny z tym samym kluczem.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-04",
+      "tresc": "Co jest podpisywane algorytmem ECDSA w podpisie CAdES?",
+      "odpowiedzi": [
+        "zakodowany zbiór signedAttrs"
+      ],
+      "bledne": [
+        "sam plik umowa.txt",
+        "tylko messageDigest",
+        "certyfikat podpisującego"
+      ],
+      "wyjasnienie": "Gdy są atrybuty podpisane, podpis obejmuje ich DER (SET OF). Dokument jest objęty pośrednio — przez messageDigest.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-05",
+      "tresc": "Który atrybut z kodu odróżnia CAdES od zwykłego podpisu CMS?",
+      "odpowiedzi": [
+        "signingCertificateV2"
+      ],
+      "bledne": [
+        "contentType",
+        "messageDigest",
+        "signingTime"
+      ],
+      "wyjasnienie": "Pozostałe atrybuty są typowe dla każdego podpisu CMS z atrybutami. Odwołanie do certyfikatu jest obowiązkowe w CAdES-B.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-06",
+      "tresc": "unsignedAttrs w kodzie jest puste. Co trzeba tam dodać, by uzyskać CAdES-B-T?",
+      "odpowiedzi": [
+        "signature-time-stamp ze znacznikiem z TSA"
+      ],
+      "bledne": [
+        "drugi atrybut messageDigest z nowym skrótem",
+        "certyfikat CA dopisany w signedAttrs",
+        "datę wygaśnięcia dokumentu w atrybucie"
+      ],
+      "wyjasnienie": "Znacznik czasu to atrybut niepodpisany (id-aa-signatureTimeStampToken) — dodaje się go po podpisie, nie zmieniając wartości podpisu.",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-07",
+      "tresc": "Gdzie CAdES-B-LT przechowuje certyfikaty i odpowiedzi OCSP?",
+      "odpowiedzi": [
+        "w zbiorach certificates i crls w SignedData"
+      ],
+      "bledne": [
+        "w osobnym pliku XML obok podpisu",
+        "w signedAttrs, obok messageDigest",
+        "w nazwie pliku .p7s jako sufiks"
+      ],
+      "wyjasnienie": "SignedData ma zbiory certificates i crls (w tym OCSP jako inny format statusu). LTA dodaje archive-time-stamp-v3 z ats-hash-index.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-et-cades-08",
+      "tresc": "Plik umowa.p7s ma 1002 bajty. Co zajmuje w nim najwięcej miejsca?",
+      "odpowiedzi": [
+        "certyfikat podpisującego"
+      ],
+      "bledne": [
+        "skrót dokumentu",
+        "wartość podpisu ECDSA",
+        "znacznik czasu"
+      ],
+      "wyjasnienie": "Certyfikat ma kilkaset bajtów; skrót 32 B, podpis ECDSA ok. 70 B. Przy B-LT z łańcuchem i OCSP plik rośnie do kilku–kilkunastu kB.",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ echo \"Umowa najmu\" > umowa.txt\n$ openssl cms -sign -cades -binary -in umowa.txt -signer c.pem -inkey k.pem \\\n      -outform DER -out umowa.p7s\n$ openssl cms -cmsout -print -inform DER -in umowa.p7s\n      eContentType: pkcs7-data (1.2.840.113549.1.7.1)\n      eContent: <ABSENT>\n      ...\n        signedAttrs:\n            object: contentType (1.2.840.113549.1.9.3)\n            object: signingTime (1.2.840.113549.1.9.5)\n              UTCTIME:Dec 21 18:47:20 2026 GMT\n            object: messageDigest (1.2.840.113549.1.9.4)\n              c4 0b d9 ec 34 98 3b b4 5d 95 0b ea 9a e1 4d 1c ...\n            object: id-smime-aa-signingCertificateV2 (1.2.840.113549.1.9.16.2.47)\n              OCTET STRING: A4F5C32CFDAF009E6E9BD5936B79...\n        signatureAlgorithm: ecdsa-with-SHA256\n        unsignedAttrs: <ABSENT>\n$ sha256sum umowa.txt\nc40bd9ec34983bb45d950bea9ae14d1c34de936bb35522a3b0c7743f3e5625df  umowa.txt\n$ openssl x509 -in c.pem -outform DER | sha256sum\na4f5c32cfdaf009e6e9bd5936b799951b5b8fb6810274b994109aaa5b0a1e104  -",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-cades-09",
+      "tresc": "Dlaczego CAdES wymaga signing-certificate w atrybutach podpisanych?",
+      "odpowiedzi": [
+        "by nikt nie podmienił certyfikatu dla tego klucza"
+      ],
+      "bledne": [
+        "by skrócić czas walidacji podpisu",
+        "by sam podpis był mniejszy o połowę",
+        "by dokument był dodatkowo zaszyfrowany"
+      ],
+      "wyjasnienie": "Atak podmiany: CA mogłaby wydać inny certyfikat (np. z inną rolą) dla tego samego klucza. Podpisany skrót certyfikatu to wiąże.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-et-cades-10",
+      "tresc": "Czym różni się signingCertificate od signingCertificateV2?",
+      "odpowiedzi": [
+        "V2 pozwala na SHA-256, pierwsza wersja tylko SHA-1"
+      ],
+      "bledne": [
+        "V2 zawiera klucz prywatny",
+        "V2 jest dla XML, pierwsza dla PDF",
+        "nie ma różnicy"
+      ],
+      "wyjasnienie": "RFC 5035 dodał V2 z dowolnym algorytmem skrótu. Nowe podpisy używają V2.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-et-cades-11",
+      "tresc": "Podpisano plik, a potem ktoś zmienił w nim jeden znak. Który krok weryfikacji wykryje zmianę?",
+      "odpowiedzi": [
+        "porównanie skrótu pliku z messageDigest"
+      ],
+      "bledne": [
+        "sprawdzenie łańcucha certyfikatów",
+        "sprawdzenie OCSP",
+        "sprawdzenie signingTime"
+      ],
+      "wyjasnienie": "Podpis nad signedAttrs dalej będzie poprawny matematycznie, ale messageDigest nie zgodzi się ze skrótem zmienionego pliku.",
+      "trudnosc": 36
+    },
+    {
+      "id": "it-et-cades-12",
+      "tresc": "Jaki atrybut CAdES pozwala wskazać, jaką rolę lub zobowiązanie przyjmuje podpisujący?",
+      "odpowiedzi": [
+        "commitment-type-indication"
+      ],
+      "bledne": [
+        "content-hints",
+        "signing-time",
+        "counter-signature"
+      ],
+      "wyjasnienie": "Np. „proof of approval” albo „proof of origin”. Rola podpisującego to osobny atrybut signer-attributes-v2.",
+      "trudnosc": 55
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "o4-vp",
+  "temat": "it-openid4vc",
+  "nazwa": "4 · OpenID4VP: żądanie i odpowiedź",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-o4-vp-01",
+      "tresc": "Jaką wartość ma response_type w żądaniu OpenID4VP?",
+      "odpowiedzi": [
+        "vp_token"
+      ],
+      "bledne": [
+        "code",
+        "id_token",
+        "token"
+      ],
+      "wyjasnienie": "Weryfikator prosi o vp_token. W połączeniu z SIOPv2 można prosić też o id_token, ale w ekosystemie EUDI chodzi o vp_token. [obraz sha256:b7ad47ae480b87ff51f9fc0d6a5d23646e90cd359b413aadf3e2dcd66997ffb8.svg]",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// ładunek podpisanego obiektu żądania (JAR), typ oauth-authz-req+jwt\n{\n  \"client_id\": \"x509_san_dns:bank.example\",\n  \"response_type\": \"vp_token\",\n  \"response_mode\": \"direct_post.jwt\",\n  \"response_uri\": \"https://bank.example/vp/response\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"state\": \"eyJhb…\",\n  \"dcql_query\": {\n    \"credentials\": [{ \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"given_name\"] }, { \"path\": [\"family_name\"] } ] }]\n  },\n  \"client_metadata\": { \"jwks\": { \"keys\": [ { \"kty\": \"EC\", \"use\": \"enc\", \"…\": \"…\" } ] },\n                       \"encrypted_response_enc_values_supported\": [\"A128GCM\"] }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-02",
+      "tresc": "Co oznacza client_id z prefiksem x509_san_dns: w kodzie?",
+      "odpowiedzi": [
+        "żądanie podpisano certyfikatem z tą nazwą DNS"
+      ],
+      "bledne": [
+        "RP działa pod adresem IP z certyfikatu",
+        "żądanie jest niepodpisane",
+        "klient jest portfelem, nie RP"
+      ],
+      "wyjasnienie": "Prefiks mówi portfelowi, jak sprawdzić tożsamość RP: podpis JAR certyfikatem, którego SAN zawiera bank.example, z łańcuchem do zaufanej kotwicy.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// ładunek podpisanego obiektu żądania (JAR), typ oauth-authz-req+jwt\n{\n  \"client_id\": \"x509_san_dns:bank.example\",\n  \"response_type\": \"vp_token\",\n  \"response_mode\": \"direct_post.jwt\",\n  \"response_uri\": \"https://bank.example/vp/response\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"state\": \"eyJhb…\",\n  \"dcql_query\": {\n    \"credentials\": [{ \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"given_name\"] }, { \"path\": [\"family_name\"] } ] }]\n  },\n  \"client_metadata\": { \"jwks\": { \"keys\": [ { \"kty\": \"EC\", \"use\": \"enc\", \"…\": \"…\" } ] },\n                       \"encrypted_response_enc_values_supported\": [\"A128GCM\"] }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-03",
+      "tresc": "Co robi portfel z odpowiedzią przy response_mode=direct_post?",
+      "odpowiedzi": [
+        "wysyła ją POST-em na response_uri"
+      ],
+      "bledne": [
+        "dokleja ją do URL przekierowania",
+        "zapisuje w pliku do pobrania",
+        "wysyła mailem do RP"
+      ],
+      "wyjasnienie": "Odpowiedź nie przechodzi przez przeglądarkę ani URL, więc nie trafi do historii i logów pośredników. To też działa między urządzeniami.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /vp/response HTTP/1.1\nContent-Type: application/x-www-form-urlencoded\n\nvp_token={\"pid\":[\"eyJhbGciOiJFUzI1NiIs…~WyJ…~WyJ…~eyJ0eXAiOiJrYitqd3Qi…\"]}\n&state=eyJhb…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-04",
+      "tresc": "Czym różni się direct_post.jwt od direct_post?",
+      "odpowiedzi": [
+        "odpowiedź jest szyfrowana kluczem RP (JWE)"
+      ],
+      "bledne": [
+        "odpowiedź jest wysyłana dwa razy dla pewności",
+        "odpowiedź zawiera wyłącznie id_token bez vp_token",
+        "nie ma różnicy, to dwie nazwy tego samego"
+      ],
+      "wyjasnienie": "Portfel szyfruje odpowiedź kluczem z client_metadata.jwks i wysyła parametr response. Dane osobowe są chronione także poza TLS (np. w logach load balancera). HAIP tego wymaga.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// ładunek podpisanego obiektu żądania (JAR), typ oauth-authz-req+jwt\n{\n  \"client_id\": \"x509_san_dns:bank.example\",\n  \"response_type\": \"vp_token\",\n  \"response_mode\": \"direct_post.jwt\",\n  \"response_uri\": \"https://bank.example/vp/response\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"state\": \"eyJhb…\",\n  \"dcql_query\": {\n    \"credentials\": [{ \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"given_name\"] }, { \"path\": [\"family_name\"] } ] }]\n  },\n  \"client_metadata\": { \"jwks\": { \"keys\": [ { \"kty\": \"EC\", \"use\": \"enc\", \"…\": \"…\" } ] },\n                       \"encrypted_response_enc_values_supported\": [\"A128GCM\"] }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-05",
+      "tresc": "Po co nonce w żądaniu OpenID4VP?",
+      "odpowiedzi": [
+        "wiąże prezentację z tym jednym żądaniem"
+      ],
+      "bledne": [
+        "zawiera numer klienta w banku",
+        "określa czas ważności atestacji",
+        "wskazuje język interfejsu"
+      ],
+      "wyjasnienie": "Portfel wkłada nonce do KB-JWT (SD-JWT) lub SessionTranscript (mdoc). RP sprawdza, że to jej świeży nonce — inaczej to odtworzenie.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// KB-JWT na końcu prezentacji SD-JWT\n{ \"typ\": \"kb+jwt\", \"alg\": \"ES256\" }\n{ \"iat\": 1766313700,\n  \"aud\": \"x509_san_dns:bank.example\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"sd_hash\": \"Dy-RYwZfaaoC3inJbLslgPvMp09bH-clYP_3qbRqtW4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-06",
+      "tresc": "Jaką wartość ma aud w KB-JWT z kodu i dlaczego?",
+      "odpowiedzi": [
+        "client_id weryfikatora — działa tylko u niego"
+      ],
+      "bledne": [
+        "adres wystawcy, który podpisał atestację PID",
+        "identyfikator instancji portfela użytkownika",
+        "dowolną wartość, bo aud jest ignorowane"
+      ],
+      "wyjasnienie": "Inna RP, która dostanie tę prezentację, zobaczy cudzy aud i odrzuci ją. Przy DC API aud ma postać origin:https://….",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// KB-JWT na końcu prezentacji SD-JWT\n{ \"typ\": \"kb+jwt\", \"alg\": \"ES256\" }\n{ \"iat\": 1766313700,\n  \"aud\": \"x509_san_dns:bank.example\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"sd_hash\": \"Dy-RYwZfaaoC3inJbLslgPvMp09bH-clYP_3qbRqtW4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-07",
+      "tresc": "Co zabezpiecza sd_hash w KB-JWT?",
+      "odpowiedzi": [
+        "dokładnie pokazany zestaw disclosures"
+      ],
+      "bledne": [
+        "klucz prywatny wystawcy atestacji",
+        "nazwę użytkownika zapisaną w portfelu",
+        "adres URL odpowiedzi weryfikatora"
+      ],
+      "wyjasnienie": "sd_hash to skrót SD-JWT z dołączonymi disclosures. Nikt po drodze nie doda ani nie usunie disclosure bez złamania podpisu KB-JWT.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// KB-JWT na końcu prezentacji SD-JWT\n{ \"typ\": \"kb+jwt\", \"alg\": \"ES256\" }\n{ \"iat\": 1766313700,\n  \"aud\": \"x509_san_dns:bank.example\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"sd_hash\": \"Dy-RYwZfaaoC3inJbLslgPvMp09bH-clYP_3qbRqtW4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-08",
+      "tresc": "Jak wygląda vp_token w OpenID4VP 1.0 przy zapytaniu DCQL?",
+      "odpowiedzi": [
+        "obiekt JSON: id zapytania → tablica prezentacji"
+      ],
+      "bledne": [
+        "jeden ciąg znaków z prezentacją",
+        "tablica bez identyfikatorów",
+        "plik XML z podpisem"
+      ],
+      "wyjasnienie": "Klucze to identyfikatory z dcql_query.credentials (np. \"pid\"), wartości to tablice prezentacji (może być kilka, gdy multiple=true).",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /vp/response HTTP/1.1\nContent-Type: application/x-www-form-urlencoded\n\nvp_token={\"pid\":[\"eyJhbGciOiJFUzI1NiIs…~WyJ…~WyJ…~eyJ0eXAiOiJrYitqd3Qi…\"]}\n&state=eyJhb…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-09",
+      "tresc": "Po co parametr state w odpowiedzi direct_post?",
+      "odpowiedzi": [
+        "by RP skojarzyła odpowiedź z właściwą transakcją"
+      ],
+      "bledne": [
+        "by przekazać stan baterii telefonu",
+        "by zapisać wybór użytkownika",
+        "nie jest potrzebny w ogóle"
+      ],
+      "wyjasnienie": "Przy direct_post odpowiedź przychodzi z innego klienta (telefon), więc state lub identyfikator w response_uri wiąże ją z sesją RP.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /vp/response HTTP/1.1\nContent-Type: application/x-www-form-urlencoded\n\nvp_token={\"pid\":[\"eyJhbGciOiJFUzI1NiIs…~WyJ…~WyJ…~eyJ0eXAiOiJrYitqd3Qi…\"]}\n&state=eyJhb…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vp-10",
+      "tresc": "Dlaczego żądanie przekazuje się zwykle przez request_uri, a nie wprost w QR?",
+      "odpowiedzi": [
+        "podpisane żądanie jest za duże do wygodnego QR"
+      ],
+      "bledne": [
+        "bo QR nie może zawierać liter",
+        "bo request_uri jest szyfrowane SMS-em",
+        "bo przeglądarki nie czytają QR"
+      ],
+      "wyjasnienie": "JAR z dcql_query i certyfikatami ma kilka kB. QR zawiera tylko client_id i request_uri; portfel pobiera resztę.",
+      "trudnosc": 44
+    },
+    {
+      "id": "it-o4-vp-11",
+      "tresc": "Kiedy dopuszczalny jest prefiks redirect_uri: w client_id?",
+      "odpowiedzi": [
+        "tylko przy żądaniu niepodpisanym, bez uwierzytelnienia RP"
+      ],
+      "bledne": [
+        "zawsze, to najbezpieczniejszy prefiks",
+        "tylko przy podpisie kwalifikowanym",
+        "tylko w HAIP przy wysokim poziomie"
+      ],
+      "wyjasnienie": "redirect_uri: oznacza, że RP nie jest uwierzytelniona — portfel nie może pokazać zweryfikowanej nazwy. W HAIP i ekosystemie EUDI wymaga się podpisanych żądań.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-o4-vp-12",
+      "tresc": "Co oznacza request_uri_method=post?",
+      "odpowiedzi": [
+        "portfel może wysłać swoje możliwości przy pobieraniu żądania"
+      ],
+      "bledne": [
+        "RP musi odpowiedzieć tylko POST-em",
+        "żądanie jest szyfrowane kluczem portfela",
+        "portfel wysyła od razu vp_token"
+      ],
+      "wyjasnienie": "Portfel POST-uje wallet_metadata (formaty, algorytmy) i wallet_nonce. RP może dopasować żądanie do portfela i związać je z wallet_nonce.",
+      "trudnosc": 58
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "wa-podstawy",
+  "temat": "it-walidacja",
+  "nazwa": "1 · Co znaczy „podpis jest ważny”",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-wa-podstawy-01",
+      "tresc": "Co sprawdza walidator podpisu jako pierwszy krok kryptograficzny?",
+      "odpowiedzi": [
+        "czy skrót dokumentu zgadza się z podpisanym"
+      ],
+      "bledne": [
+        "czy dokument ma estetyczny wygląd",
+        "czy plik ma mniej niż 10 MB danych",
+        "czy autor ma konto w tym systemie"
+      ],
+      "wyjasnienie": "Zmiana choć jednego bajtu dokumentu zmienia skrót. Potem walidator sprawdza podpis kluczem publicznym z certyfikatu.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-wa-podstawy-02",
+      "tresc": "Dlaczego poprawny matematycznie podpis to jeszcze nie „ważny podpis”?",
+      "odpowiedzi": [
+        "trzeba też sprawdzić certyfikat, jego status i zaufanie"
+      ],
+      "bledne": [
+        "bo matematyka bywa w podpisach błędna",
+        "bo podpis musi mieć ładną pieczątkę",
+        "bo każdy podpis wygasa po roku"
+      ],
+      "wyjasnienie": "Ktoś może podpisać własnym certyfikatem „Jan Kowalski”. Liczy się łańcuch do zaufanej kotwicy, ważność w czasie podpisu i brak cofnięcia.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-wa-podstawy-03",
+      "tresc": "Czym jest kotwica zaufania (trust anchor)?",
+      "odpowiedzi": [
+        "certyfikatem, któremu walidator ufa z założenia"
+      ],
+      "bledne": [
+        "pierwszym podpisem złożonym w dokumencie",
+        "kluczem prywatnym osoby podpisującej",
+        "najnowszym certyfikatem w całym łańcuchu"
+      ],
+      "wyjasnienie": "Łańcuch certyfikatów musi kończyć się na kotwicy. W UE kotwice dla podpisów kwalifikowanych pochodzą z list zaufania. [obraz sha256:e9fa43fb235c8e622a272afb6b08eb9f436dd550b8eddf72b96124d3bc9fa649.svg]",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-wa-podstawy-04",
+      "tresc": "Co to znaczy, że certyfikat został cofnięty (unieważniony)?",
+      "odpowiedzi": [
+        "CA ogłosiła, że nie wolno mu już ufać, przed końcem ważności"
+      ],
+      "bledne": [
+        "certyfikat zwyczajnie wygasł z upływem czasu",
+        "właściciel zmienił swoje hasło do konta",
+        "certyfikat przeniesiono na inny komputer"
+      ],
+      "wyjasnienie": "Np. przy kradzieży karty lub zmianie danych. Informację publikuje się w CRL i przez OCSP.",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-wa-podstawy-05",
+      "tresc": "Gdzie certyfikat wskazuje, jak sprawdzić jego status?",
+      "odpowiedzi": [
+        "w rozszerzeniach AIA i CRL Distribution Points"
+      ],
+      "bledne": [
+        "w polu Subject, obok imienia i nazwiska",
+        "w numerze seryjnym samego certyfikatu",
+        "w kluczu publicznym zapisanym w certyfikacie"
+      ],
+      "wyjasnienie": "Kod pokazuje prawdziwy certyfikat z testowego CA: adres OCSP i adres pliku CRL.",
+      "trudnosc": 20,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in jan.crt -noout -ext authorityInfoAccess,crlDistributionPoints\nAuthority Information Access:\n    OCSP - URI:http://ocsp.ca.example\n    CA Issuers - URI:http://ca.example/ca.crt\nX509v3 CRL Distribution Points:\n    Full Name:\n      URI:http://ca.example/ca.crl",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-podstawy-06",
+      "tresc": "Po co znacznik czasu przy podpisie?",
+      "odpowiedzi": [
+        "dowodzi, że podpis istniał przed określoną chwilą"
+      ],
+      "bledne": [
+        "zastępuje certyfikat podpisującego",
+        "szyfruje dokument na czas przesyłki",
+        "mówi, ile trwało podpisywanie"
+      ],
+      "wyjasnienie": "Czas wpisany przez podpisującego (signingTime) to tylko deklaracja. Znacznik od TSA jest niezależnym dowodem.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-wa-podstawy-07",
+      "tresc": "Kto w UE publikuje listę list zaufania (LOTL)?",
+      "odpowiedzi": [
+        "Komisja Europejska"
+      ],
+      "bledne": [
+        "każdy bank centralny osobno",
+        "producent przeglądarki internetowej",
+        "Europejski Bank Inwestycyjny"
+      ],
+      "wyjasnienie": "LOTL wskazuje krajowe listy zaufania i certyfikaty, którymi są podpisane. W Polsce TL prowadzi NCCert (NBP). [obraz sha256:e9fa43fb235c8e622a272afb6b08eb9f436dd550b8eddf72b96124d3bc9fa649.svg]",
+      "trudnosc": 16
+    },
+    {
+      "id": "it-wa-podstawy-08",
+      "tresc": "Walidator nie zdołał pobrać OCSP ani CRL. Jaki wynik powinien zwrócić?",
+      "odpowiedzi": [
+        "INDETERMINATE — brakuje danych"
+      ],
+      "bledne": [
+        "TOTAL-PASSED — brak dowodu cofnięcia",
+        "TOTAL-FAILED — podpis jest fałszywy",
+        "dowolny, zależnie od nastroju"
+      ],
+      "wyjasnienie": "Brak informacji to nie dowód ważności ani nieważności. ETSI EN 319 102-1 ma na to wynik nieokreślony (np. TRY_LATER). [obraz sha256:7275b27df3db0f4da7dabde50469d19cac6ae8a366e21645e3c4f49f6ea8b0a9.svg]",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-wa-podstawy-09",
+      "tresc": "Czy podpis złożony certyfikatem, który dziś już wygasł, może być ważny?",
+      "odpowiedzi": [
+        "tak, jeśli był ważny w chwili podpisu i da się to wykazać"
+      ],
+      "bledne": [
+        "nie, nigdy po wygaśnięciu certyfikatu",
+        "tak, ale tylko przez jeden dzień po wygaśnięciu",
+        "tylko wtedy, gdy podpisujący wyrazi zgodę"
+      ],
+      "wyjasnienie": "Ocenia się stan z chwili podpisu. Do wykazania tej chwili służą znaczniki czasu i dane walidacyjne (poziomy T, LT, LTA).",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-wa-podstawy-10",
+      "tresc": "Co oznacza wynik TOTAL-FAILED? [obraz sha256:7275b27df3db0f4da7dabde50469d19cac6ae8a366e21645e3c4f49f6ea8b0a9.svg]",
+      "odpowiedzi": [
+        "walidator ma pewność, że podpis jest zły"
+      ],
+      "bledne": [
+        "brakuje danych do oceny podpisu",
+        "podpis jest ważny, ale stary",
+        "dokument jest zaszyfrowany"
+      ],
+      "wyjasnienie": "Np. HASH_FAILURE (zmieniony dokument), SIG_CRYPTO_FAILURE (zły podpis) czy REVOKED (cofnięty przed podpisem z dowodem).",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-wa-podstawy-11",
+      "tresc": "Która norma opisuje procedurę walidacji podpisów AdES?",
+      "odpowiedzi": [
+        "ETSI EN 319 102-1"
+      ],
+      "bledne": [
+        "ETSI TS 119 612",
+        "RFC 3161",
+        "RFC 6960"
+      ],
+      "wyjasnienie": "119 612 — format list zaufania, RFC 3161 — znaczniki czasu, RFC 6960 — OCSP. Wszystkie są używane przez procedurę z 319 102-1.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-wa-podstawy-12",
+      "tresc": "Czym jest „polityka walidacji”?",
+      "odpowiedzi": [
+        "regułami: jakie algorytmy, poziomy i kotwice przyjąć"
+      ],
+      "bledne": [
+        "regulaminem sklepu internetowego z podpisami",
+        "listą użytkowników z prawem do podpisu",
+        "harmonogramem kopii zapasowych serwera"
+      ],
+      "wyjasnienie": "Np. „wymagaj QESig, odrzuć SHA-1, wymagaj znacznika czasu”. DSS ma domyślną politykę i pozwala ją dostosować.",
+      "trudnosc": 28
+    }
+  ]
+}

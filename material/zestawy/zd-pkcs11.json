@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "zd-pkcs11",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "5 · PKCS#11 w praktyce",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-zd-pkcs11-01",
+      "tresc": "Ile bajtów ma podpis ECDSA P-256 zwrócony przez PKCS#11 w kodzie?",
+      "odpowiedzi": [
+        "64 — surowe R||S"
+      ],
+      "bledne": [
+        "71 — w DER",
+        "32 — tylko R",
+        "256 — jak RSA-2048"
+      ],
+      "wyjasnienie": "Mechanizm CKM_ECDSA zwraca konkatenację R i S po 32 bajty. CMS wymaga DER, więc trzeba przekodować. [obraz sha256:f76a52e3deebc925ccc9d78323d0f3e7a4e63ab16e42c717e510ebd1e68f2cbc.svg]",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl dgst -sha256 -binary umowa.txt > umowa.sha256\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --sign --mechanism ECDSA --id 01 -i umowa.sha256 -o sig.raw\n$ ls -l sig.raw\n-rw------- 1 root root 64 Dec 21 19:57 sig.raw\n\n$ pkcs11-tool ... --sign --mechanism ECDSA-SHA256 --id 01 -i umowa.txt\nerror: PKCS11 function C_SignInit failed: rv = CKR_MECHANISM_INVALID (0x70)\n\n$ pkcs11-tool ... --login --pin 111111 --list-objects\nerror: PKCS11 function C_Login failed: rv = CKR_PIN_INCORRECT (0xa0)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-02",
+      "tresc": "Dlaczego w kodzie najpierw liczy się SHA-256 w OpenSSL, a potem podpisuje mechanizmem ECDSA?",
+      "odpowiedzi": [
+        "CKM_ECDSA podpisuje gotowy skrót"
+      ],
+      "bledne": [
+        "bo SoftHSM nie zna SHA-256 w ogóle",
+        "by podpis był dłuższy",
+        "bo PKCS#11 nie przyjmuje plików"
+      ],
+      "wyjasnienie": "CKM_ECDSA to „surowe” ECDSA na podanych bajtach. Przy CKM_ECDSA_SHA256 token liczy skrót sam.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl dgst -sha256 -binary umowa.txt > umowa.sha256\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --sign --mechanism ECDSA --id 01 -i umowa.sha256 -o sig.raw\n$ ls -l sig.raw\n-rw------- 1 root root 64 Dec 21 19:57 sig.raw\n\n$ pkcs11-tool ... --sign --mechanism ECDSA-SHA256 --id 01 -i umowa.txt\nerror: PKCS11 function C_SignInit failed: rv = CKR_MECHANISM_INVALID (0x70)\n\n$ pkcs11-tool ... --login --pin 111111 --list-objects\nerror: PKCS11 function C_Login failed: rv = CKR_PIN_INCORRECT (0xa0)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-03",
+      "tresc": "Dlaczego próba z ECDSA-SHA256 w kodzie zakończyła się CKR_MECHANISM_INVALID?",
+      "odpowiedzi": [
+        "SoftHSM 2 nie ma mechanizmu ECDSA ze skrótem"
+      ],
+      "bledne": [
+        "wpisany PIN był błędny",
+        "plik do podpisu był za duży",
+        "klucz został wcześniej cofnięty"
+      ],
+      "wyjasnienie": "Lista mechanizmów (pkcs11-tool -M) zawiera tylko ECDSA. Kod musi umieć liczyć skrót sam — tak robi SunPKCS11.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl dgst -sha256 -binary umowa.txt > umowa.sha256\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --sign --mechanism ECDSA --id 01 -i umowa.sha256 -o sig.raw\n$ ls -l sig.raw\n-rw------- 1 root root 64 Dec 21 19:57 sig.raw\n\n$ pkcs11-tool ... --sign --mechanism ECDSA-SHA256 --id 01 -i umowa.txt\nerror: PKCS11 function C_SignInit failed: rv = CKR_MECHANISM_INVALID (0x70)\n\n$ pkcs11-tool ... --login --pin 111111 --list-objects\nerror: PKCS11 function C_Login failed: rv = CKR_PIN_INCORRECT (0xa0)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-04",
+      "tresc": "Co zwraca token po złym PIN-ie w kodzie?",
+      "odpowiedzi": [
+        "CKR_PIN_INCORRECT"
+      ],
+      "bledne": [
+        "CKR_OK",
+        "CKR_KEY_NOT_FOUND",
+        "CKR_DEVICE_ERROR"
+      ],
+      "wyjasnienie": "Kolejne błędy prowadzą zwykle do CKR_PIN_LOCKED. Odblokować może SO (security officer) — PUK lub so-pin.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl dgst -sha256 -binary umowa.txt > umowa.sha256\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --sign --mechanism ECDSA --id 01 -i umowa.sha256 -o sig.raw\n$ ls -l sig.raw\n-rw------- 1 root root 64 Dec 21 19:57 sig.raw\n\n$ pkcs11-tool ... --sign --mechanism ECDSA-SHA256 --id 01 -i umowa.txt\nerror: PKCS11 function C_SignInit failed: rv = CKR_MECHANISM_INVALID (0x70)\n\n$ pkcs11-tool ... --login --pin 111111 --list-objects\nerror: PKCS11 function C_Login failed: rv = CKR_PIN_INCORRECT (0xa0)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-05",
+      "tresc": "Do czego służy so-pin podany przy inicjalizacji tokenu w kodzie?",
+      "odpowiedzi": [
+        "do administracji tokenem, np. odblokowania PIN-u"
+      ],
+      "bledne": [
+        "do podpisywania dokumentów",
+        "do szyfrowania kopii zapasowej",
+        "do logowania do systemu"
+      ],
+      "wyjasnienie": "Security Officer zarządza tokenem, ale nie powinien móc używać kluczy użytkownika do podpisu.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-06",
+      "tresc": "Jak w PKCS#11 łączy się klucz prywatny, publiczny i certyfikat? [obraz sha256:f76a52e3deebc925ccc9d78323d0f3e7a4e63ab16e42c717e510ebd1e68f2cbc.svg]",
+      "odpowiedzi": [
+        "wspólnym atrybutem CKA_ID"
+      ],
+      "bledne": [
+        "nazwą pliku na dysku",
+        "numerem seryjnym tokenu",
+        "kolejnością w liście obiektów"
+      ],
+      "wyjasnienie": "W kodzie wszystkie trzy obiekty mają ID 01. Java i DSS szukają po CKA_ID/etykiecie pary klucz–certyfikat.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-07",
+      "tresc": "Która funkcja PKCS#11 rozpoczyna operację podpisu z wybranym mechanizmem?",
+      "odpowiedzi": [
+        "C_SignInit"
+      ],
+      "bledne": [
+        "C_Initialize",
+        "C_GenerateKeyPair",
+        "C_Finalize"
+      ],
+      "wyjasnienie": "Kolejność: C_Initialize → C_OpenSession → C_Login → C_FindObjects → C_SignInit → C_Sign.",
+      "trudnosc": 46
+    },
+    {
+      "id": "it-zd-pkcs11-08",
+      "tresc": "Biblioteka PKCS#11 ładuje się w procesie aplikacji. Jakie ryzyko to niesie?",
+      "odpowiedzi": [
+        "błąd w bibliotece może wywrócić lub przejąć proces"
+      ],
+      "bledne": [
+        "biblioteka zużywa za dużo dysku",
+        "aplikacja musi być w C",
+        "nie ma ryzyka"
+      ],
+      "wyjasnienie": "To natywny kod w Twoim procesie. Wybieraj biblioteki producenta HSM z aktualizacjami, a krytyczne usługi izoluj.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-zd-pkcs11-09",
+      "tresc": "Jak sieciowy HSM udostępnia PKCS#11 aplikacji na innym serwerze?",
+      "odpowiedzi": [
+        "biblioteka klienta łączy się z HSM przez sieć (np. TLS)"
+      ],
+      "bledne": [
+        "HSM kopiuje klucze na serwer",
+        "przez udział Windows (SMB)",
+        "nie da się, HSM musi być w serwerze"
+      ],
+      "wyjasnienie": "Biblioteka PKCS#11 jest pośrednikiem — operacje kryptograficzne wykonuje HSM. Uwierzytelnienie klienta i partycje oddzielają aplikacje.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-zd-pkcs11-10",
+      "tresc": "Co oznacza Usage: decrypt, sign przy kluczu podpisu w kodzie i czy to dobrze?",
+      "odpowiedzi": [
+        "pozwala też deszyfrować — lepiej tylko podpis"
+      ],
+      "bledne": [
+        "klucz jest uszkodzony w tokenie",
+        "to wymaganie normy dla QSCD",
+        "klucz jest kluczem symetrycznym"
+      ],
+      "wyjasnienie": "Domyślne atrybuty pkcs11-tool są szerokie. Dla klucza podpisu kwalifikowanego ustawia się tylko CKA_SIGN (rozdzielenie zastosowań).",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ softhsm2-util --init-token --free --label \"CUZ-test\" --so-pin 87654321 --pin 123456\n$ pkcs11-tool --module libsofthsm2.so --login --pin 123456 \\\n      --keypairgen --key-type EC:prime256v1 --label jan-podpis --id 01\nPrivate Key Object; EC\n  label:      jan-podpis\n  ID:         01\n  Usage:      decrypt, sign, signRecover, unwrap\n  Access:     sensitive, always sensitive, never extractable, local\nPublic Key Object; EC  EC_POINT 256 bits\n  EC_PARAMS:  06082a8648ce3d030107 (OID 1.2.840.10045.3.1.7)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-pkcs11-11",
+      "tresc": "Wielowątkowa usługa używa jednej sesji PKCS#11 dla wszystkich wątków. Co może się zdarzyć?",
+      "odpowiedzi": [
+        "CKR_OPERATION_ACTIVE i pomieszane operacje"
+      ],
+      "bledne": [
+        "wyraźnie szybsze podpisy",
+        "automatyczna pula sesji w tokenie",
+        "nic, sesje są w pełni bezpieczne"
+      ],
+      "wyjasnienie": "Sesja ma stan operacji. Używa się puli sesji lub synchronizacji; SunPKCS11 zarządza tym sam.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-zd-pkcs11-12",
+      "tresc": "Jaką wersję PKCS#11 rozwija dziś OASIS (stan 2026)?",
+      "odpowiedzi": [
+        "linię 3.x z nowymi mechanizmami"
+      ],
+      "bledne": [
+        "wersję 1.0 bez zmian od 1995",
+        "PKCS#11 zastąpiono PKCS#12",
+        "PKCS#11 nie jest już rozwijany"
+      ],
+      "wyjasnienie": "OASIS PKCS#11 3.x dodał m.in. EdDSA i interfejsy wersjonowane; prace obejmują też algorytmy postkwantowe.",
+      "trudnosc": 54
+    }
+  ]
+}

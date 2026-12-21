@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "zd-csc",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "4 · CSC API v2",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-zd-csc-01",
+      "tresc": "Jaką wersję CSC API opublikowano 6 listopada 2025?",
+      "odpowiedzi": [
+        "2.2"
+      ],
+      "bledne": [
+        "1.0.4",
+        "3.0",
+        "2.0.0.2"
+      ],
+      "wyjasnienie": "CSC API v2.2. Rok wcześniej istniały 2.0 i 2.1. W październiku 2025 wydano też CSC Data Model v1.0.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-zd-csc-02",
+      "tresc": "Co zwraca POST /csc/v2/credentials/info w kodzie?",
+      "odpowiedzi": [
+        "stan klucza, certyfikaty, tryb autoryzacji, SCAL"
+      ],
+      "bledne": [
+        "gotowy podpis przesłanego dokumentu",
+        "listę wszystkich użytkowników QTSP",
+        "token OAuth do usługi podpisu"
+      ],
+      "wyjasnienie": "Klient dowiaduje się, jakie algorytmy są dostępne, czy certyfikat jest ważny, jak autoryzować i ile podpisów naraz (multisign).",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/credentials/info\n{ \"credentialID\": \"GX0112348\", \"certificates\": \"chain\", \"certInfo\": true, \"authInfo\": true }\n\n200 OK\n{ \"key\": { \"status\": \"enabled\", \"algo\": [\"1.2.840.10045.4.3.2\"], \"len\": 256 },\n  \"cert\": { \"status\": \"valid\", \"certificates\": [\"MIIF…\", \"MIIE…\"],\n            \"subjectDN\": \"CN=Jan Kowalski,C=PL\", \"validTo\": \"20281221120000Z\" },\n  \"authMode\": \"oauth2code\",\n  \"SCAL\": \"2\",\n  \"multisign\": 10,\n  \"lang\": \"pl-PL\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-csc-03",
+      "tresc": "Co oznacza \"authMode\": \"oauth2code\" w kodzie?",
+      "odpowiedzi": [
+        "autoryzacja podpisu przez przepływ OAuth z kodem"
+      ],
+      "bledne": [
+        "podpis bez żadnej autoryzacji",
+        "PIN wpisuje się w API",
+        "autoryzacja przez SMS w API"
+      ],
+      "wyjasnienie": "Użytkownik przechodzi przez stronę QTSP (logowanie, PIN, OTP), a aplikacja dostaje token obejmujący konkretne skróty. [obraz sha256:614baab78dc3888285998fc1afd9f566cc59b945ccec9bc2f9472ce77a8be544.svg]",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/credentials/info\n{ \"credentialID\": \"GX0112348\", \"certificates\": \"chain\", \"certInfo\": true, \"authInfo\": true }\n\n200 OK\n{ \"key\": { \"status\": \"enabled\", \"algo\": [\"1.2.840.10045.4.3.2\"], \"len\": 256 },\n  \"cert\": { \"status\": \"valid\", \"certificates\": [\"MIIF…\", \"MIIE…\"],\n            \"subjectDN\": \"CN=Jan Kowalski,C=PL\", \"validTo\": \"20281221120000Z\" },\n  \"authMode\": \"oauth2code\",\n  \"SCAL\": \"2\",\n  \"multisign\": 10,\n  \"lang\": \"pl-PL\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-csc-04",
+      "tresc": "Co oznacza \"SCAL\": \"2\" w kodzie?",
+      "odpowiedzi": [
+        "klucz używany jest w trybie SCAL2"
+      ],
+      "bledne": [
+        "certyfikat ma 2 lata ważności",
+        "potrzebne są 2 podpisy",
+        "algorytm SHA-2"
+      ],
+      "wyjasnienie": "Dla zdalnego podpisu kwalifikowanego wymagany jest SCAL2.",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/credentials/info\n{ \"credentialID\": \"GX0112348\", \"certificates\": \"chain\", \"certInfo\": true, \"authInfo\": true }\n\n200 OK\n{ \"key\": { \"status\": \"enabled\", \"algo\": [\"1.2.840.10045.4.3.2\"], \"len\": 256 },\n  \"cert\": { \"status\": \"valid\", \"certificates\": [\"MIIF…\", \"MIIE…\"],\n            \"subjectDN\": \"CN=Jan Kowalski,C=PL\", \"validTo\": \"20281221120000Z\" },\n  \"authMode\": \"oauth2code\",\n  \"SCAL\": \"2\",\n  \"multisign\": 10,\n  \"lang\": \"pl-PL\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-csc-05",
+      "tresc": "Jaki scope OAuth służy w CSC do autoryzacji konkretnego podpisu?",
+      "odpowiedzi": [
+        "credential"
+      ],
+      "bledne": [
+        "service",
+        "openid",
+        "offline_access"
+      ],
+      "wyjasnienie": "scope=service — dostęp do usługi (np. lista credentiali), scope=credential — autoryzacja użycia klucza dla wskazanych skrótów.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-zd-csc-06",
+      "tresc": "Co oznacza hashAlgorithmOID 2.16.840.1.101.3.4.2.1 w kodzie?",
+      "odpowiedzi": [
+        "SHA-256"
+      ],
+      "bledne": [
+        "SHA-1",
+        "SHA-512",
+        "MD5"
+      ],
+      "wyjasnienie": "Skrót xAvZ7DSY… to base64 SHA-256 pliku „Umowa najmu” (c40bd9ec… szesnastkowo).",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/signatures/signHash\nAuthorization: Bearer 4/CKN69L8gdSYp5_pwH3XlFQZ3ndFhkXf9P2_TiHRG-bA\n{ \"credentialID\": \"GX0112348\",\n  \"hashes\": [\"xAvZ7DSYO7RdlQvqmuFNHDTek2uzVSKjsMd0Pz5WJd8=\"],\n  \"hashAlgorithmOID\": \"2.16.840.1.101.3.4.2.1\",\n  \"signAlgo\": \"1.2.840.10045.4.3.2\" }\n\n200 OK\n{ \"signatures\": [\"MEUCIQDr0k3k…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-csc-07",
+      "tresc": "Co oznacza signAlgo 1.2.840.10045.4.3.2 w kodzie?",
+      "odpowiedzi": [
+        "ecdsa-with-SHA256"
+      ],
+      "bledne": [
+        "rsaEncryption",
+        "sha256WithRSAEncryption",
+        "Ed25519"
+      ],
+      "wyjasnienie": "Usługa podpisze skrót algorytmem ECDSA na P-256. Wynik w CSC to zwykle podpis w DER zakodowany base64.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/signatures/signHash\nAuthorization: Bearer 4/CKN69L8gdSYp5_pwH3XlFQZ3ndFhkXf9P2_TiHRG-bA\n{ \"credentialID\": \"GX0112348\",\n  \"hashes\": [\"xAvZ7DSYO7RdlQvqmuFNHDTek2uzVSKjsMd0Pz5WJd8=\"],\n  \"hashAlgorithmOID\": \"2.16.840.1.101.3.4.2.1\",\n  \"signAlgo\": \"1.2.840.10045.4.3.2\" }\n\n200 OK\n{ \"signatures\": [\"MEUCIQDr0k3k…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-csc-08",
+      "tresc": "Czym różni się signHash od signDoc w CSC v2? [obraz sha256:614baab78dc3888285998fc1afd9f566cc59b945ccec9bc2f9472ce77a8be544.svg]",
+      "odpowiedzi": [
+        "signDoc tworzy podpis AdES po stronie usługi"
+      ],
+      "bledne": [
+        "signHash jest szybszy o połowę",
+        "signDoc działa tylko z XML",
+        "nie ma różnicy"
+      ],
+      "wyjasnienie": "signHash zwraca surowe wartości podpisu, a klient sam buduje AdES (np. DSS). signDoc przyjmuje dokument lub skrót i oddaje gotowy PAdES/CAdES/XAdES/JAdES.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-zd-csc-09",
+      "tresc": "Twoja aplikacja z DSS używa signHash. Gdzie powstaje struktura PAdES?",
+      "odpowiedzi": [
+        "w Twojej aplikacji — QTSP zwraca tylko podpis"
+      ],
+      "bledne": [
+        "u QTSP w module SAM",
+        "w przeglądarce użytkownika",
+        "w urzędzie certyfikacji"
+      ],
+      "wyjasnienie": "getDataToSign → skrót → signHash → SignatureValue → signDocument. Kod DSS dla zdalnego HSM to dokładnie ten wzorzec.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-zd-csc-10",
+      "tresc": "Token z oauth2/token wygasł między autoryzacją a signHash. Co robi aplikacja?",
+      "odpowiedzi": [
+        "prosi użytkownika o ponowną autoryzację"
+      ],
+      "bledne": [
+        "ponawia signHash bez tokenu",
+        "podpisuje lokalnie kluczem",
+        "zmienia credentialID"
+      ],
+      "wyjasnienie": "Token z SAD jest krótko ważny i jednorazowy. Ponowna autoryzacja jest wymagana — to cecha bezpieczeństwa.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-zd-csc-11",
+      "tresc": "Klient wysyła do signHash 15 skrótów, a credentials/info podaje multisign = 10. Co się stanie?",
+      "odpowiedzi": [
+        "usługa odrzuci żądanie — przekroczony limit"
+      ],
+      "bledne": [
+        "podpisze wszystkie 15 skrótów",
+        "podpisze 10 losowo wybranych",
+        "podpisze tylko pierwszy skrót"
+      ],
+      "wyjasnienie": "multisign to maksymalna liczba podpisów na jedną autoryzację. Trzeba podzielić na dwie partie z osobną zgodą.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/credentials/info\n{ \"credentialID\": \"GX0112348\", \"certificates\": \"chain\", \"certInfo\": true, \"authInfo\": true }\n\n200 OK\n{ \"key\": { \"status\": \"enabled\", \"algo\": [\"1.2.840.10045.4.3.2\"], \"len\": 256 },\n  \"cert\": { \"status\": \"valid\", \"certificates\": [\"MIIF…\", \"MIIE…\"],\n            \"subjectDN\": \"CN=Jan Kowalski,C=PL\", \"validTo\": \"20281221120000Z\" },\n  \"authMode\": \"oauth2code\",\n  \"SCAL\": \"2\",\n  \"multisign\": 10,\n  \"lang\": \"pl-PL\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-csc-12",
+      "tresc": "Po co CSC publikuje osobny Data Model (2025)?",
+      "odpowiedzi": [
+        "do wspólnego opisu danych, np. zgód"
+      ],
+      "bledne": [
+        "do opisu formatu plików PDF",
+        "do publikacji cennika usług",
+        "do prowadzenia listy członków"
+      ],
+      "wyjasnienie": "Data Model ustandaryzował struktury (np. signatureCreationApproval) używane w różnych protokołach, także przy integracji z portfelami.",
+      "trudnosc": 58
+    }
+  ]
+}

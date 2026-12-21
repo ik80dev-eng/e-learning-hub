@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "et-ekspert",
+  "temat": "it-etsi-ades",
+  "nazwa": "8 · ASiC, przepisy i incydenty",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-et-ekspert-01",
+      "tresc": "Po co plik mimetype na początku kontenera ASiC? [obraz sha256:fd995c42d218a33124fb4c4fac7bbf4094450315eef8c107c24d724213533cbb.svg]",
+      "odpowiedzi": [
+        "rozpoznanie typu kontenera bez rozpakowywania"
+      ],
+      "bledne": [
+        "szyfrowanie zawartości ZIP",
+        "przechowywanie certyfikatów",
+        "lista podpisanych plików"
+      ],
+      "wyjasnienie": "Pierwszy, nieskompresowany wpis w ZIP — jego treść widać pod stałym przesunięciem, jak w ODF i EPUB.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-et-ekspert-02",
+      "tresc": "Co podpisuje się w ASiC-E z CAdES? [obraz sha256:fd995c42d218a33124fb4c4fac7bbf4094450315eef8c107c24d724213533cbb.svg]",
+      "odpowiedzi": [
+        "plik ASiCManifest ze skrótami dokumentów"
+      ],
+      "bledne": [
+        "każdy dokument osobnym CAdES",
+        "cały plik ZIP",
+        "tylko plik mimetype"
+      ],
+      "wyjasnienie": "Podpis CAdES (odłączony) obejmuje manifest, a manifest — skróty dokumentów. Jeden podpis obejmuje wiele plików.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-et-ekspert-03",
+      "tresc": "Który akt wykonawczy (2026) wskazuje formaty podpisów, które sektor publiczny musi uznawać?",
+      "odpowiedzi": [
+        "2026/248, zastępujący decyzję 2015/1506"
+      ],
+      "bledne": [
+        "2025/1945 o walidacji podpisów",
+        "2024/2977 o PID",
+        "2025/848 o rejestracji RP"
+      ],
+      "wyjasnienie": "Wskazuje m.in. JAdES (TS 119 182-1 v1.2.1) obok CAdES, XAdES, PAdES i ASiC. Starsze formaty z 2015/1506 uznaje się przejściowo.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-et-ekspert-04",
+      "tresc": "Archiwum ma 20 000 podpisów B-T z 2018 roku. CA już nie działa. Co możesz jeszcze zrobić?",
+      "odpowiedzi": [
+        "rozszerzyć do LTA, jeśli zdobędziesz dane z archiwów"
+      ],
+      "bledne": [
+        "nic, bo wszystkie te podpisy są już nieważne",
+        "podpisać wszystkie dokumenty jeszcze raz",
+        "zmienić datę w podpisach na bieżącą"
+      ],
+      "wyjasnienie": "Kluczowe są historyczne CRL/OCSP (np. z archiwum CA lub listy zaufania). Bez nich walidacja może dać INDETERMINATE.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-et-ekspert-05",
+      "tresc": "Walidator zwraca INDETERMINATE / NO_POE dla podpisu z 2020 r. Co to oznacza?",
+      "odpowiedzi": [
+        "brak dowodu istnienia podpisu przed zdarzeniem"
+      ],
+      "bledne": [
+        "podpis jest na pewno sfałszowany",
+        "dokument zmieniono już po podpisie",
+        "certyfikat podpisującego jest kwalifikowany"
+      ],
+      "wyjasnienie": "POE (proof of existence) dają znaczniki czasu. Bez nich nie da się dowieść, że podpis powstał, gdy certyfikat był ważny.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-et-ekspert-06",
+      "tresc": "Ktoś podpisuje PDF certyfikatem do pieczęci, ale w roli osoby fizycznej. Czy walidator to wykryje?",
+      "odpowiedzi": [
+        "tak — typ certyfikatu (QcType, OID polityki) jest w certyfikacie"
+      ],
+      "bledne": [
+        "nie, wszystkie certyfikaty są takie same",
+        "tylko przy poziomie LTA",
+        "tylko w XAdES"
+      ],
+      "wyjasnienie": "QcStatements i polityka certyfikatu mówią, czy to podpis (esign) czy pieczęć (eseal). Raport DSS pokazuje QESig, QESeal itd.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-et-ekspert-07",
+      "tresc": "Twoja usługa przyjmuje skrót od klienta i podpisuje go bez wglądu w dokument. Jakie ryzyko?",
+      "odpowiedzi": [
+        "podpis pod dokumentem, którego nikt nie widział"
+      ],
+      "bledne": [
+        "podpis będzie zbyt duży dla dokumentu",
+        "skrót nie zmieści się w strukturze CMS",
+        "TSA odrzuci takie żądanie znacznika"
+      ],
+      "wyjasnienie": "To kwestia WYSIWYS i odpowiedzialności. Przy podpisie zdalnym użytkownik musi świadomie autoryzować konkretny dokument (SAD w CSC).",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-et-ekspert-08",
+      "tresc": "PDF podpisano RSA-1024 w 2012 roku z PAdES-LTA odnawianym w 2018 (SHA-256, RSA-3072). Czy podpis jest dziś weryfikowalny?",
+      "odpowiedzi": [
+        "tak — POE sprzed osłabienia RSA-1024 jest zachowany"
+      ],
+      "bledne": [
+        "nie, bo RSA-1024 jest dziś złamany",
+        "tylko w programie Adobe Acrobat",
+        "tak, ale bez możliwości ustalenia daty"
+      ],
+      "wyjasnienie": "Kluczowe: POE podpisu sprzed daty, gdy algorytm przestał być uznawany. Dalej ochronę dają silniejsze znaczniki.",
+      "trudnosc": 84
+    },
+    {
+      "id": "it-et-ekspert-09",
+      "tresc": "Dwóch klientów zgłasza, że Acrobat pokazuje „podpis ważny”, a DSS — INDETERMINATE. Co jest najbardziej prawdopodobne?",
+      "odpowiedzi": [
+        "inne kotwice zaufania i polityki walidacji"
+      ],
+      "bledne": [
+        "błąd w programie Adobe Acrobat",
+        "uszkodzony plik PDF u klienta",
+        "inna strefa czasowa na serwerze"
+      ],
+      "wyjasnienie": "Acrobat ufa liście AATL i EUTL według ustawień, DSS — temu, co skonfigurujesz, i polityce ETSI. Raport DSS pokaże dokładny powód.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-et-ekspert-10",
+      "tresc": "Dlaczego zamiast własnej implementacji PAdES lepiej użyć DSS lub iText/pyHanko?",
+      "odpowiedzi": [
+        "liczne pułapki w PDF i walidacji długoterminowej"
+      ],
+      "bledne": [
+        "bo specyfikacja PAdES jest tajna",
+        "bo własny kod jest zabroniony prawem",
+        "bo Java w ogóle nie obsługuje PDF"
+      ],
+      "wyjasnienie": "Aktualizacje przyrostowe, DSS, ByteRange, DocMDP, ataki shadow — to wymaga dojrzałej biblioteki i testów zgodności (np. ETSI plugtests).",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-et-ekspert-11",
+      "tresc": "Projektujesz archiwum podpisanych umów na 30 lat. Jaki zestaw decyzji?",
+      "odpowiedzi": [
+        "LTA, odnawianie znaczników i monitoring algorytmów"
+      ],
+      "bledne": [
+        "B-B i regularna kopia zapasowa na taśmach",
+        "B-T i wydruk wszystkich umów na papier",
+        "XAdES bez znaczników, w osobnej bazie"
+      ],
+      "wyjasnienie": "Do tego zachowanie oryginałów, wersji walidatorów i polityk. Odnawianie przed wygaśnięciem certyfikatu TSA lub osłabieniem algorytmów.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-et-ekspert-12",
+      "tresc": "Jaką normę stosuje się do podpisów kwalifikowanych przy walidacji według aktu 2025/1945?",
+      "odpowiedzi": [
+        "ETSI TS 119 172-4 i EN 319 102-1"
+      ],
+      "bledne": [
+        "ISO/IEC 27001 i 27002",
+        "RFC 9901 i RFC 7515",
+        "ETSI EN 319 411-1 i 411-2"
+      ],
+      "wyjasnienie": "Akt wykonawczy 2025/1945 (wrzesień 2025) wskazuje TS 119 172-4 (reguły dla podpisów UE z listami zaufania) i TS 119 102-2 (raport walidacji).",
+      "trudnosc": 80
+    }
+  ]
+}

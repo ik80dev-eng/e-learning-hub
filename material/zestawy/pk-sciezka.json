@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "pk-sciezka",
+  "temat": "it-pki-asn1",
+  "nazwa": "5 · Walidacja ścieżki (RFC 5280)",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-pk-sciezka-01",
+      "tresc": "Co oznacza „unable to get local issuer certificate” w kodzie? [obraz sha256:2ee0defc9833f0b4ea0873f9b1401f9969c89d3e99888d423c8d3aec6fdebd2a.svg]",
+      "odpowiedzi": [
+        "brakuje certyfikatu pośredniego w łańcuchu"
+      ],
+      "bledne": [
+        "certyfikat jest cofnięty",
+        "certyfikat wygasł",
+        "zły podpis dokumentu"
+      ],
+      "wyjasnienie": "Bez int.crt openssl nie zbudował ścieżki do root.crt. Najczęstszy błąd konfiguracji serwerów TLS.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl verify -CAfile root.crt -untrusted int.crt leafok.crt\nleafok.crt: OK\n$ openssl verify -CAfile root.crt leafok.crt\nerror 20 at 0 depth lookup: unable to get local issuer certificate\n$ openssl verify -CAfile root.crt -untrusted int.crt leafbad.crt\nerror 47 at 0 depth lookup: permitted subtree violation\n$ openssl verify -CAfile root.crt -untrusted chain.pem leafdeep.crt\nerror 25 at 2 depth lookup: path length constraint exceeded\n$ openssl verify -CAfile root.crt -untrusted c2.pem victim.crt\nerror 32 at 1 depth lookup: key usage does not include certificate signing\n$ openssl verify -CAfile root.crt -untrusted int.crt -attime <2029-01-01> leafok.crt\nerror 10 at 0 depth lookup: certificate has expired",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-sciezka-02",
+      "tresc": "Co oznacza „at 2 depth” w błędzie path length z kodu?",
+      "odpowiedzi": [
+        "błąd dotyczy certyfikatu na głębokości 2"
+      ],
+      "bledne": [
+        "łańcuch ma tylko 2 certyfikaty",
+        "błąd jest w 2. bajcie pliku",
+        "pathlen w certyfikacie wynosi 2"
+      ],
+      "wyjasnienie": "Głębokość 0 to liść, 1 — jego wystawca itd. Tu chodzi o certyfikat pośredni z pathlen:0, pod którym jest kolejne CA.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl verify -CAfile root.crt -untrusted int.crt leafok.crt\nleafok.crt: OK\n$ openssl verify -CAfile root.crt leafok.crt\nerror 20 at 0 depth lookup: unable to get local issuer certificate\n$ openssl verify -CAfile root.crt -untrusted int.crt leafbad.crt\nerror 47 at 0 depth lookup: permitted subtree violation\n$ openssl verify -CAfile root.crt -untrusted chain.pem leafdeep.crt\nerror 25 at 2 depth lookup: path length constraint exceeded\n$ openssl verify -CAfile root.crt -untrusted c2.pem victim.crt\nerror 32 at 1 depth lookup: key usage does not include certificate signing\n$ openssl verify -CAfile root.crt -untrusted int.crt -attime <2029-01-01> leafok.crt\nerror 10 at 0 depth lookup: certificate has expired",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-sciezka-03",
+      "tresc": "Dlaczego victim.crt nie przeszedł walidacji?",
+      "odpowiedzi": [
+        "„fałszywe CA” nie ma keyCertSign"
+      ],
+      "bledne": [
+        "certyfikat victim.crt już wygasł",
+        "brak roota w magazynie zaufanych",
+        "użyto złego algorytmu podpisu"
+      ],
+      "wyjasnienie": "Właściciel zwykłego certyfikatu podpisał nim inny certyfikat. Bez CA:TRUE i keyCertSign to nie przejdzie.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl verify -CAfile root.crt -untrusted int.crt leafok.crt\nleafok.crt: OK\n$ openssl verify -CAfile root.crt leafok.crt\nerror 20 at 0 depth lookup: unable to get local issuer certificate\n$ openssl verify -CAfile root.crt -untrusted int.crt leafbad.crt\nerror 47 at 0 depth lookup: permitted subtree violation\n$ openssl verify -CAfile root.crt -untrusted chain.pem leafdeep.crt\nerror 25 at 2 depth lookup: path length constraint exceeded\n$ openssl verify -CAfile root.crt -untrusted c2.pem victim.crt\nerror 32 at 1 depth lookup: key usage does not include certificate signing\n$ openssl verify -CAfile root.crt -untrusted int.crt -attime <2029-01-01> leafok.crt\nerror 10 at 0 depth lookup: certificate has expired",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-sciezka-04",
+      "tresc": "Które sprawdzenia są w podstawowej walidacji ścieżki RFC 5280?",
+      "odpowiedzi": [
+        "podpisy, daty, status, nazwy, ograniczenia"
+      ],
+      "bledne": [
+        "tylko podpis certyfikatu liścia",
+        "tylko daty ważności wszystkich",
+        "tylko nazwa domeny w liściu"
+      ],
+      "wyjasnienie": "Algorytm z rozdziału 6 RFC 5280 idzie od kotwicy do liścia i dla każdego certyfikatu sprawdza te warunki.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pk-sciezka-05",
+      "tresc": "Od której strony algorytm RFC 5280 przetwarza ścieżkę?",
+      "odpowiedzi": [
+        "od kotwicy zaufania w stronę liścia"
+      ],
+      "bledne": [
+        "od liścia do kotwicy",
+        "losowo",
+        "od najdłuższego certyfikatu"
+      ],
+      "wyjasnienie": "Stan (np. ograniczenia nazw, max długość ścieżki) przenosi się w dół od kotwicy. Budowanie ścieżki zwykle zaczyna się jednak od liścia.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pk-sciezka-06",
+      "tresc": "Czym różni się budowanie ścieżki od jej walidacji?",
+      "odpowiedzi": [
+        "budowanie szuka kandydatów, walidacja sprawdza warunki"
+      ],
+      "bledne": [
+        "to jedno i to samo",
+        "walidacja szuka certyfikatów w sieci",
+        "budowanie sprawdza tylko podpisy"
+      ],
+      "wyjasnienie": "Builder (CertPathBuilder) może próbować wielu ścieżek, np. przy cross-certyfikatach. Validator sprawdza jedną konkretną.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-pk-sciezka-07",
+      "tresc": "Liść był ważny w 2026, a walidacja w 2029 zwraca „certificate has expired”. Czy podpis z 2026 jest nieważny?",
+      "odpowiedzi": [
+        "nie musi — liczy się czas podpisu i POE"
+      ],
+      "bledne": [
+        "tak, zawsze i bez wyjątków",
+        "tak, chyba że certyfikat to root",
+        "nie, bo daty są zawsze ignorowane"
+      ],
+      "wyjasnienie": "Walidacja „na dziś” różni się od walidacji podpisu w przeszłości (EN 319 102-1). openssl -attime pozwala sprawdzić inną datę.",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl verify -CAfile root.crt -untrusted int.crt leafok.crt\nleafok.crt: OK\n$ openssl verify -CAfile root.crt leafok.crt\nerror 20 at 0 depth lookup: unable to get local issuer certificate\n$ openssl verify -CAfile root.crt -untrusted int.crt leafbad.crt\nerror 47 at 0 depth lookup: permitted subtree violation\n$ openssl verify -CAfile root.crt -untrusted chain.pem leafdeep.crt\nerror 25 at 2 depth lookup: path length constraint exceeded\n$ openssl verify -CAfile root.crt -untrusted c2.pem victim.crt\nerror 32 at 1 depth lookup: key usage does not include certificate signing\n$ openssl verify -CAfile root.crt -untrusted int.crt -attime <2029-01-01> leafok.crt\nerror 10 at 0 depth lookup: certificate has expired",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-sciezka-08",
+      "tresc": "Certyfikat pośredni jest w magazynie zaufanych jako kotwica. Co to zmienia?",
+      "odpowiedzi": [
+        "ścieżka kończy się na nim — root nie jest potrzebny"
+      ],
+      "bledne": [
+        "nic, root i tak jest wymagany",
+        "certyfikat staje się nieważny",
+        "walidacja zawsze się nie powiedzie"
+      ],
+      "wyjasnienie": "Kotwicą może być dowolny certyfikat CA. Uwaga: jego ograniczenia (np. nameConstraints) wtedy zwykle nie są stosowane.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-pk-sciezka-09",
+      "tresc": "Jak walidator sprawdza, czy certyfikat A został wydany przez B?",
+      "odpowiedzi": [
+        "issuer A = subject B i klucz B weryfikuje podpis A"
+      ],
+      "bledne": [
+        "porównuje numery seryjne obu certyfikatów",
+        "sprawdza, który ma późniejszą datę wydania",
+        "pyta certyfikat B przez sieć o zgodę"
+      ],
+      "wyjasnienie": "Pomocniczo AKI/SKI. Rozstrzyga kryptograficzna weryfikacja podpisu.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-pk-sciezka-10",
+      "tresc": "Root ma certyfikat samopodpisany z wygasłą datą. Czy łańcuch może być ważny?",
+      "odpowiedzi": [
+        "zależy od implementacji — kotwica to w praktyce klucz i nazwa"
+      ],
+      "bledne": [
+        "nigdy",
+        "zawsze, daty roota się ignoruje w każdym systemie",
+        "tylko w Windows"
+      ],
+      "wyjasnienie": "RFC 5280 traktuje kotwicę jako klucz + nazwę; wiele bibliotek mimo to sprawdza daty roota. Ważna jest polityka konkretnego walidatora.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-pk-sciezka-11",
+      "tresc": "W łańcuchu są dwie wersje certyfikatu pośredniego (stara i nowa z tym samym kluczem). Czy to problem?",
+      "odpowiedzi": [
+        "nie — obie pasują, builder wybierze ważną"
+      ],
+      "bledne": [
+        "tak, zawsze błąd",
+        "tak, klucze się mieszają",
+        "nie dotyczy PKI"
+      ],
+      "wyjasnienie": "Re-wydanie CA z tym samym kluczem (np. nowa data) to typowe przy odnowieniach. Podpis weryfikuje się tym samym kluczem.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pk-sciezka-12",
+      "tresc": "Czym jest cross-certyfikat?",
+      "odpowiedzi": [
+        "certyfikat CA od innego CA, łączący hierarchie"
+      ],
+      "bledne": [
+        "certyfikat wystawiony dla dwóch domen",
+        "certyfikat zawierający dwa klucze",
+        "kopia zapasowa certyfikatu root"
+      ],
+      "wyjasnienie": "Pozwala, by klienci ufający staremu rootowi akceptowali nowy — np. przy migracji. Builder musi wtedy wybrać właściwą ścieżkę.",
+      "trudnosc": 60
+    }
+  ]
+}

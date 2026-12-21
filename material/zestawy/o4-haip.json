@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "o4-haip",
+  "temat": "it-openid4vc",
+  "nazwa": "7 · HAIP 1.0 w praktyce",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-o4-haip-01",
+      "tresc": "Czego NIE robi HAIP 1.0?",
+      "odpowiedzi": [
+        "nie określa, jak ustalić kotwice zaufania"
+      ],
+      "bledne": [
+        "nie profiluje OpenID4VCI",
+        "nie obejmuje formatu mdoc",
+        "nie wymaga ES256"
+      ],
+      "wyjasnienie": "HAIP mocno używa X.509, ale wybór kotwic zaufania (np. listy zaufania EUDI) pozostawia ekosystemowi. Profiluje VCI, VP, SD-JWT VC i mdoc.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-o4-haip-02",
+      "tresc": "Które formaty atestacji obejmuje HAIP 1.0?",
+      "odpowiedzi": [
+        "SD-JWT VC i ISO mdoc"
+      ],
+      "bledne": [
+        "tylko SD-JWT VC",
+        "tylko W3C VC z JSON-LD",
+        "X.509 i PDF"
+      ],
+      "wyjasnienie": "Oba formaty używane w EUDI. Profil ustala m.in. obowiązkowe algorytmy i sposób przekazania klucza wystawcy.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-o4-haip-03",
+      "tresc": "Jaki tryb odpowiedzi OpenID4VP wymaga HAIP przy prezentacji zdalnej bez DC API?",
+      "odpowiedzi": [
+        "direct_post.jwt z szyfrowaniem odpowiedzi"
+      ],
+      "bledne": [
+        "fragment w URL przekierowania",
+        "query w URL przekierowania",
+        "form_post bez szyfrowania"
+      ],
+      "wyjasnienie": "Szyfrowana odpowiedź (JWE, ECDH-ES na P-256) chroni dane osobowe przed pośrednikami i logami. W wariancie DC API odpowiedź też jest szyfrowana.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-o4-haip-04",
+      "tresc": "Jaki mechanizm uwierzytelnienia klienta wymaga HAIP od portfela wobec serwera autoryzacji?",
+      "odpowiedzi": [
+        "atestację portfela (OAuth Attestation-Based Client Authentication)"
+      ],
+      "bledne": [
+        "hasło klienta (client_secret_basic)",
+        "uwierzytelnienie wzajemne mTLS z certyfikatem użytkownika",
+        "brak, portfel jest klientem publicznym bez uwierzytelnienia"
+      ],
+      "wyjasnienie": "Portfel nie może bezpiecznie trzymać client_secret. Atestacja od dostawcy portfela plus dowód posiadania klucza daje uwierzytelnienie bez wspólnego sekretu.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-o4-haip-05",
+      "tresc": "Dlaczego HAIP wymaga DPoP w OpenID4VCI?",
+      "odpowiedzi": [
+        "by access token nie był tokenem na okaziciela"
+      ],
+      "bledne": [
+        "by atestacje były mniejsze",
+        "by obsłużyć stare telefony",
+        "by zastąpić PKCE"
+      ],
+      "wyjasnienie": "Sender-constrained token: bez klucza portfela token jest bezużyteczny. To ważne, bo tokenem odbiera się dane osobowe.",
+      "trudnosc": 64
+    },
+    {
+      "id": "it-o4-haip-06",
+      "tresc": "Interop OpenID Foundation w listopadzie 2025 pokazał 98% zgodności dla jakiej kombinacji?",
+      "odpowiedzi": [
+        "OpenID4VP 1.0 z HAIP i DC API"
+      ],
+      "bledne": [
+        "OpenID4VCI 1.0 z mdoc offline",
+        "SAML z SD-JWT",
+        "Presentation Exchange z JSON-LD"
+      ],
+      "wyjasnienie": "Testy OpenID4VP + HAIP + DC API osiągnęły 98% na 44 parach. OpenID4VCI + HAIP wypadło słabiej (73% i 82% w dwóch konfiguracjach).",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-o4-haip-07",
+      "tresc": "Twój portfel nie obsługuje ES256, tylko Ed25519. Czy jest zgodny z HAIP?",
+      "odpowiedzi": [
+        "nie, ES256 jest obowiązkowy"
+      ],
+      "bledne": [
+        "tak, każdy algorytm jest dozwolony",
+        "tak, Ed25519 jest wymagany",
+        "tylko w trybie testowym"
+      ],
+      "wyjasnienie": "Profil ustala wspólne minimum, by każdy portfel działał z każdym wystawcą i RP. Dodatkowe algorytmy są w porządku, brak ES256 — nie.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-o4-haip-08",
+      "tresc": "Czy można używać HAIP poza Unią Europejską?",
+      "odpowiedzi": [
+        "tak, to ogólny profil OpenID Foundation"
+      ],
+      "bledne": [
+        "nie, to akt prawny UE",
+        "tylko w krajach EOG",
+        "tylko w bankowości"
+      ],
+      "wyjasnienie": "HAIP to specyfikacja OIDF, a ARF się do niej odwołuje. Ten sam profil może służyć np. mDL w USA czy portfelom w Azji.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-o4-haip-09",
+      "tresc": "RP przechodzi z wersji roboczej OpenID4VP (draft 18) na 1.0 final. Która zmiana najczęściej łamie integrację?",
+      "odpowiedzi": [
+        "vp_token jako obiekt z tablicami pod id zapytania"
+      ],
+      "bledne": [
+        "zmiana nazwy RP w certyfikacie",
+        "inny port HTTPS (8443)",
+        "nowy format daty w metadanych"
+      ],
+      "wyjasnienie": "Wersje robocze używały Presentation Exchange i innej struktury vp_token. 1.0 final: DCQL i obiekt id → tablica prezentacji.",
+      "trudnosc": 74,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /vp/response HTTP/1.1\nContent-Type: application/x-www-form-urlencoded\n\nvp_token={\"pid\":[\"eyJhbGciOiJFUzI1NiIs…~WyJ…~WyJ…~eyJ0eXAiOiJrYitqd3Qi…\"]}\n&state=eyJhb…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-haip-10",
+      "tresc": "Gdzie RP zgodna z HAIP umieszcza swój klucz do szyfrowania odpowiedzi?",
+      "odpowiedzi": [
+        "w client_metadata.jwks w żądaniu"
+      ],
+      "bledne": [
+        "w nagłówku Authorization",
+        "w ciasteczku przeglądarki",
+        "w rekordzie DNS TXT"
+      ],
+      "wyjasnienie": "Portfel bierze klucz z client_metadata.jwks podpisanego żądania. Podpis żądania chroni przed podmianą klucza.",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// ładunek podpisanego obiektu żądania (JAR), typ oauth-authz-req+jwt\n{\n  \"client_id\": \"x509_san_dns:bank.example\",\n  \"response_type\": \"vp_token\",\n  \"response_mode\": \"direct_post.jwt\",\n  \"response_uri\": \"https://bank.example/vp/response\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"state\": \"eyJhb…\",\n  \"dcql_query\": {\n    \"credentials\": [{ \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"given_name\"] }, { \"path\": [\"family_name\"] } ] }]\n  },\n  \"client_metadata\": { \"jwks\": { \"keys\": [ { \"kty\": \"EC\", \"use\": \"enc\", \"…\": \"…\" } ] },\n                       \"encrypted_response_enc_values_supported\": [\"A128GCM\"] }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-haip-11",
+      "tresc": "Jak HAIP traktuje parametry opcjonalne w profilowanych specyfikacjach, o których nie mówi?",
+      "odpowiedzi": [
+        "pozostają opcjonalne"
+      ],
+      "bledne": [
+        "stają się zakazane",
+        "stają się obowiązkowe",
+        "są usunięte z protokołu"
+      ],
+      "wyjasnienie": "Specyfikacja wprost mówi, że opcjonalne parametry pozostają opcjonalne, chyba że HAIP stanowi inaczej.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-o4-haip-12",
+      "tresc": "Czy samo spełnienie HAIP wystarcza do zgodności z poziomem wysokim (LoA High)?",
+      "odpowiedzi": [
+        "nie, potrzebne są dodatkowe środki poza HAIP"
+      ],
+      "bledne": [
+        "tak, HAIP gwarantuje LoA High",
+        "tak, jeśli używa się ES256",
+        "nie dotyczy, HAIP to poziom niski"
+      ],
+      "wyjasnienie": "HAIP sam mówi, że jego funkcje trzeba połączyć z dodatkowymi środkami (np. certyfikowane WSCD, proces wydawania, nadzór), by osiągnąć LoA High.",
+      "trudnosc": 74
+    }
+  ]
+}
