@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "zl-podstawy",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność — podstawy: co mierzy notacja O",
+  "kolejnosc": 143,
+  "pytania": [
+    {
+      "id": "Co opisuje notacja O (duże O)?→jak rośnie liczba kroków algorytmu, gdy rośnie rozmiar danych n",
+      "tresc": "Co opisuje notacja O (duże O)?",
+      "odpowiedzi": [
+        "jak rośnie praca, gdy rośnie n"
+      ],
+      "bledne": [
+        "ile sekund trwa program",
+        "ile pamięci ma komputer",
+        "ile linijek ma kod"
+      ],
+      "wyjasnienie": "Liczba kroków algorytmu wobec rozmiaru danych. Nie mierzy sekund, tylko tempo wzrostu: O(n) — 2× więcej danych, ok. 2× więcej pracy [obraz sha256:fb20a66d59ed168774df3b3dbe59723dbab0b66489472edf792ff2f33c4705fb.svg]",
+      "trudnosc": 10
+    },
+    {
+      "id": "Co znaczy O(1)?→czas nie zależy od liczby danych",
+      "tresc": "Co znaczy O(1)?",
+      "odpowiedzi": [
+        "czas nie zależy od liczby danych"
+      ],
+      "bledne": [
+        "jeden krok na każdy element",
+        "jedna sekunda",
+        "algorytm ma jedną pętlę"
+      ],
+      "wyjasnienie": "tablica[5] czyta element tak samo szybko przy 10 i przy 10 milionach elementów — liczy adres od razu",
+      "trudnosc": 12
+    },
+    {
+      "id": "Co znaczy O(n)?→pracy przybywa tyle samo, ile danych — 10× więcej danych, ok. 10× dłużej",
+      "tresc": "Co znaczy O(n)?",
+      "odpowiedzi": [
+        "pracy przybywa tyle samo, ile danych"
+      ],
+      "bledne": [
+        "czas stały",
+        "czas rośnie z kwadratem",
+        "n sekund"
+      ],
+      "wyjasnienie": "10× więcej danych, ok. 10× dłużej. Przykład: szukanie wartości w nieposortowanej liście — w najgorszym razie sprawdzasz wszystkie n elementów",
+      "trudnosc": 14
+    },
+    {
+      "id": "Co znaczy O(n²)?→podwojenie danych daje ok. 4× więcej pracy",
+      "tresc": "Co znaczy O(n²)?",
+      "odpowiedzi": [
+        "podwojenie danych daje ok. 4× więcej pracy"
+      ],
+      "bledne": [
+        "podwojenie daje 2× więcej",
+        "pracy jest 2 razy n",
+        "czas stały"
+      ],
+      "wyjasnienie": "typowo pętla w pętli po tych samych danych: dla n 1000 to ok. 1 000 000 porównań, dla n 1 000 000 już 10¹² — godziny zamiast milisekund",
+      "trudnosc": 16
+    },
+    {
+      "id": "Co znaczy O(log n)?→każdy krok odrzuca stałą część danych (np. połowę), więc kroków jest bardzo mało",
+      "tresc": "Co znaczy O(log n)?",
+      "odpowiedzi": [
+        "każdy krok odrzuca część danych"
+      ],
+      "bledne": [
+        "kroków jest n do kwadratu",
+        "kroków jest n razy log",
+        "czas zawsze jest stały"
+      ],
+      "wyjasnienie": "Np. połowę — więc kroków jest bardzo mało. Wyszukiwanie binarne: 1 000 000 elementów → ok. 20 kroków (2²⁰ ≈ 1 mln), miliard → ok. 30",
+      "trudnosc": 18
+    },
+    {
+      "id": "Dlaczego w O(2n + 5) piszemy po prostu O(n)?→stałe mnożniki i składniki nie zmieniają tempa wzrostu przy dużym n",
+      "tresc": "Dlaczego w O(2n + 5) piszemy po prostu O(n)?",
+      "odpowiedzi": [
+        "stałe nie zmieniają tempa wzrostu"
+      ],
+      "bledne": [
+        "bo 2 to błąd zapisu",
+        "bo 5 jest za małe",
+        "bo O liczy tylko pętle"
+      ],
+      "wyjasnienie": "Przy dużym n liczy się tylko n. O opisuje kształt krzywej: 2n i n rosną liniowo; liczy się klasa, nie dokładna liczba kroków",
+      "trudnosc": 20
+    },
+    {
+      "id": "Dlaczego O(n² + n) upraszcza się do O(n²)?→przy dużym n składnik n jest pomijalny wobec n²",
+      "tresc": "Dlaczego O(n² + n) upraszcza się do O(n²)?",
+      "odpowiedzi": [
+        "przy dużym n składnik n jest pomijalny wobec n²"
+      ],
+      "bledne": [
+        "bo n się skraca",
+        "bo dodawanie jest O(1)",
+        "bo tak umówiono tylko w Javie"
+      ],
+      "wyjasnienie": "dla n 1000: n² = 1 000 000, a n = 1000 — 0,1% całości; zostawiamy składnik, który rośnie najszybciej",
+      "trudnosc": 22
+    },
+    {
+      "id": "Uszereguj od najszybszej: O(n), O(1), O(n²), O(log n), O(n log n). Która jest trzecia?→O(n)",
+      "tresc": "Uszereguj od najszybszej: O(n), O(1), O(n²), O(log n), O(n log n). Która jest trzecia?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(log n)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "kolejność: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!) [obraz sha256:fb20a66d59ed168774df3b3dbe59723dbab0b66489472edf792ff2f33c4705fb.svg]",
+      "trudnosc": 24
+    },
+    {
+      "id": "Ile kroków przy n 1 000 000 dla O(n log n)?→ok. 20 milionów",
+      "tresc": "Ile kroków przy n 1 000 000 dla O(n log n)?",
+      "odpowiedzi": [
+        "ok. 20 milionów"
+      ],
+      "bledne": [
+        "ok. 20",
+        "ok. milion",
+        "ok. bilion"
+      ],
+      "wyjasnienie": "log₂ 1 000 000 ≈ 20, więc n·log n ≈ 1 000 000 · 20 = 20 mln — tak szybkie sortowanie; O(n²) to 10¹² — 50 000 razy więcej",
+      "trudnosc": 26
+    },
+    {
+      "id": "Program O(n) przetwarza 1000 rekordów w 1 ms. Ile mniej więcej zajmie 1 000 000?→ok. 1 sekundy",
+      "tresc": "Program O(n) przetwarza 1000 rekordów w 1 ms. Ile mniej więcej zajmie 1 000 000?",
+      "odpowiedzi": [
+        "ok. 1 sekundy"
+      ],
+      "bledne": [
+        "ok. 1 ms",
+        "ok. 1000 sekund",
+        "ok. 2 ms"
+      ],
+      "wyjasnienie": "1000× więcej danych → 1000× dłużej przy liniowym wzroście",
+      "trudnosc": 28
+    },
+    {
+      "id": "Program O(n²) przetwarza 1000 rekordów w 1 ms. Ile zajmie 1 000 000?→ok. 1 000 000 ms, czyli ok. 17 minut",
+      "tresc": "Program O(n²) przetwarza 1000 rekordów w 1 ms. Ile zajmie 1 000 000?",
+      "odpowiedzi": [
+        "ok. 17 minut"
+      ],
+      "bledne": [
+        "ok. 1 sekundy",
+        "ok. 1000 ms",
+        "ok. 2 ms"
+      ],
+      "wyjasnienie": "1000× więcej danych to 1000² = milion razy więcej pracy: 1 000 000 ms. 1000× więcej danych → 1000² = milion razy dłużej — dlatego O(n²) „nie skaluje się”",
+      "trudnosc": 30
+    },
+    {
+      "id": "Co oznacza złożoność pamięciowa?→ile dodatkowej pamięci potrzebuje algorytm w zależności od n",
+      "tresc": "Co oznacza złożoność pamięciowa?",
+      "odpowiedzi": [
+        "ile dodatkowej pamięci potrzeba przy danym n"
+      ],
+      "bledne": [
+        "ile zajmuje sam kod programu",
+        "ile pamięci RAM ma serwer",
+        "ile plików zapisuje program"
+      ],
+      "wyjasnienie": "np. kopia tablicy to O(n) pamięci, zamiana dwóch zmiennych — O(1)",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-alg-nowe-04",
+      "tresc": "Danych przybyło z 16 do 32. Ile razy więcej kroków zrobi algorytm O(n²)? [obraz sha256:fb20a66d59ed168774df3b3dbe59723dbab0b66489472edf792ff2f33c4705fb.svg]",
+      "odpowiedzi": [
+        "4 razy"
+      ],
+      "bledne": [
+        "2 razy",
+        "16 razy",
+        "32 razy"
+      ],
+      "wyjasnienie": "(32 / 16)² = 2² = 4. Algorytm O(n) zrobiłby 2 razy więcej, a O(log n) tylko o jeden krok więcej (4 → 5).",
+      "trudnosc": 30
+    }
+  ]
+}

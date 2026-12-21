@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "zl-kod",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność — policz z kodu (pętle, rekurencja)",
+  "kolejnosc": 144,
+  "pytania": [
+    {
+      "id": "[obraz it/zl-kod-petla.svg] Jaka jest złożoność czasowa tej metody?→O(n)",
+      "tresc": "Jaka jest złożoność czasowa tej metody?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "jedna pętla przechodzi raz przez wszystkie n elementów, w środku praca O(1)",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "int suma(int[] a) {\n    int s = 0;\n    for (int x : a) {      // n razy\n        s += x;            // O(1)\n    }\n    return s;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/zl-kod-petla-w-petli.svg] Jaka jest złożoność tej metody?→O(n²)",
+      "tresc": "Jaka jest złożoność tej metody?",
+      "odpowiedzi": [
+        "O(n²)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(2n)",
+        "O(n log n)"
+      ],
+      "wyjasnienie": "dla każdego z n elementów wewnętrzna pętla przechodzi do n — razem ok. n·n:2 porównań, a stała ½ odpada",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "boolean maDuplikat(int[] a) {\n    for (int i = 0; i < a.length; i++) {\n        for (int j = i + 1; j < a.length; j++) {\n            if (a[i] == a[j]) return true;\n        }\n    }\n    return false;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/zl-kod-dwie-petle.svg] Dwie pętle jedna po drugiej, każda po n. Jaka złożoność?→O(n)",
+      "tresc": "Dwie pętle jedna po drugiej, każda po n. Jaka złożoność?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(n²)",
+        "O(2ⁿ)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "n + n = 2n → O(n). Pętle obok siebie się dodają, zagnieżdżone — mnożą",
+      "trudnosc": 34,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "int[] minMax(int[] a) {\n    int min = Integer.MAX_VALUE;\n    for (int x : a) min = Math.min(min, x);\n    int max = Integer.MIN_VALUE;\n    for (int x : a) max = Math.max(max, x);\n    return new int[]{min, max};\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/zl-kod-polowienie.svg] Pętla dzieli i przez 2 w każdym kroku. Jaka złożoność?→O(log n)",
+      "tresc": "Pętla dzieli i przez 2 w każdym kroku. Jaka złożoność?",
+      "odpowiedzi": [
+        "O(log n)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(n:2)",
+        "O(1)"
+      ],
+      "wyjasnienie": "ile razy można dzielić n przez 2, aż zostanie 1? log₂ n razy — dla miliona ok. 20",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "int ileKrokow(int n) {\n    int k = 0;\n    for (int i = n; i > 1; i = i / 2) {\n        k++;\n    }\n    return k;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/zl-kod-contains.svg] Jaka jest złożoność, gdy lista to ArrayList z n elementami?→O(n²)",
+      "tresc": "Jaka jest złożoność, gdy lista to ArrayList z n elementami?",
+      "odpowiedzi": [
+        "O(n²)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(n log n)",
+        "O(1)"
+      ],
+      "wyjasnienie": "contains na ArrayList przeszukuje całą listę — O(n) — i robimy to n razy; z HashSet każde contains to średnio O(1), więc całość O(n)",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "List<String> wspolne(List<String> a, List<String> b) {\n    List<String> wynik = new ArrayList<>();\n    for (String x : a) {\n        if (b.contains(x)) wynik.add(x);\n    }\n    return wynik;\n}\n// a i b mają po n elementów, b to ArrayList",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Pętla zewnętrzna po n, wewnętrzna zawsze 10 razy. Złożoność?→O(n)",
+      "tresc": "Pętla zewnętrzna po n, wewnętrzna zawsze 10 razy. Złożoność?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(n²)",
+        "O(10n²)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "10·n — stała 10 nie zależy od danych, więc O(n)",
+      "trudnosc": 40
+    },
+    {
+      "id": "[obraz it/zl-kod-fib.svg] Jaka jest złożoność tej rekurencji?→O(2ⁿ) — wykładnicza",
+      "tresc": "Jaka jest złożoność tej rekurencji?",
+      "odpowiedzi": [
+        "O(2ⁿ) — wykładnicza"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "każde wywołanie robi dwa kolejne — drzewo wywołań podwaja się na każdym poziomie; fib(50) to ok. 10¹⁰ wywołań, z pamiętaniem wyników (memoizacja) — 50",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "long fib(int n) {\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Pętla zewnętrzna po n, a wewnętrzna od 1 do n z krokiem mnożonym przez 2. Złożoność?→O(n log n)",
+      "tresc": "Pętla zewnętrzna po n, a wewnętrzna od 1 do n z krokiem mnożonym przez 2. Złożoność?",
+      "odpowiedzi": [
+        "O(n log n)"
+      ],
+      "bledne": [
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "wewnętrzna wykonuje log n kroków, zewnętrzna n razy — mnożymy",
+      "trudnosc": 50
+    },
+    {
+      "id": "Metoda przechodzi raz po tablicy n elementów i raz po tablicy m elementów (to różne dane). Złożoność?→O(n + m)",
+      "tresc": "Metoda przechodzi raz po tablicy n elementów i raz po tablicy m elementów (to różne dane). Złożoność?",
+      "odpowiedzi": [
+        "O(n + m)"
+      ],
+      "bledne": [
+        "O(n·m)",
+        "O(n)",
+        "O(max)"
+      ],
+      "wyjasnienie": "gdy dane są niezależne, zostawiamy obie zmienne — nie wiemy, która większa",
+      "trudnosc": 44
+    },
+    {
+      "id": "Dla każdego z n zamówień sprawdzasz każdy z m produktów. Złożoność?→O(n·m)",
+      "tresc": "Dla każdego z n zamówień sprawdzasz każdy z m produktów. Złożoność?",
+      "odpowiedzi": [
+        "O(n·m)"
+      ],
+      "bledne": [
+        "O(n + m)",
+        "O(n²)",
+        "O(m)"
+      ],
+      "wyjasnienie": "pętla w pętli po dwóch różnych zbiorach — mnożenie; przy 10 000 × 10 000 to 100 mln porównań",
+      "trudnosc": 48
+    },
+    {
+      "id": "Rekurencja dzieli dane na pół i dla każdej połowy wywołuje się raz, łącząc wyniki w O(n). Złożoność?→O(n log n)",
+      "tresc": "Rekurencja dzieli dane na pół i dla każdej połowy wywołuje się raz, łącząc wyniki w O(n). Złożoność?",
+      "odpowiedzi": [
+        "O(n log n)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "log n poziomów dzielenia, na każdym poziomie łącznie O(n) pracy — tak działa sortowanie przez scalanie",
+      "trudnosc": 55
+    },
+    {
+      "id": "Złożoność pamięciowa rekurencji, która schodzi n poziomów w głąb (np. silnia)?→O(n) — każde wywołanie trzyma ramkę na stosie",
+      "tresc": "Złożoność pamięciowa rekurencji, która schodzi n poziomów w głąb (np. silnia)?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "Każde wywołanie trzyma ramkę na stosie. Dlatego głęboka rekurencja w Javie kończy się StackOverflowError (domyślnie kilka–kilkadziesiąt tysięcy poziomów)",
+      "trudnosc": 52
+    }
+  ]
+}

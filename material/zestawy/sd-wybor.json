@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sd-wybor",
+  "temat": "it-struktury",
+  "nazwa": "Struktury danych — jaką wybrać do konkretnej sytuacji",
+  "kolejnosc": 154,
+  "pytania": [
+    {
+      "id": "Musisz często sprawdzać, czy e-mail już jest zarejestrowany (milion adresów). Struktura?→HashSet — sprawdzenie średnio O(1)",
+      "tresc": "Musisz często sprawdzać, czy e-mail już jest zarejestrowany (milion adresów). Struktura?",
+      "odpowiedzi": [
+        "HashSet"
+      ],
+      "bledne": [
+        "ArrayList",
+        "LinkedList",
+        "TreeMap"
+      ],
+      "wyjasnienie": "Sprawdzenie średnio O(1). Lista — milion porównań na każde sprawdzenie",
+      "trudnosc": 40
+    },
+    {
+      "id": "Zadania mają priorytet i zawsze bierzesz najpilniejsze. Struktura?→kolejka priorytetowa (kopiec) — O(log n) na dodanie i zdjęcie",
+      "tresc": "Zadania mają priorytet i zawsze bierzesz najpilniejsze. Struktura?",
+      "odpowiedzi": [
+        "kolejka priorytetowa (kopiec)"
+      ],
+      "bledne": [
+        "stos",
+        "zwykła kolejka FIFO",
+        "HashSet"
+      ],
+      "wyjasnienie": "O(log n) na dodanie i zdjęcie. PriorityQueue z Comparatorem po priorytecie",
+      "trudnosc": 44
+    },
+    {
+      "id": "Historia „cofnij” w edytorze. Struktura?→stos — cofasz ostatnią zmianę",
+      "tresc": "Historia „cofnij” w edytorze. Struktura?",
+      "odpowiedzi": [
+        "stos"
+      ],
+      "bledne": [
+        "kolejka",
+        "zbiór",
+        "kopiec"
+      ],
+      "wyjasnienie": "Cofasz ostatnią zmianę. „ponów” — drugi stos",
+      "trudnosc": 46
+    },
+    {
+      "id": "Ranking graczy: często dodajesz wynik i pytasz o pozycję gracza i najlepszą dziesiątkę. Struktura?→drzewo zrównoważone posortowane po wyniku (np. TreeMap albo skip list)",
+      "tresc": "Ranking graczy: często dodajesz wynik i pytasz o pozycję gracza i najlepszą dziesiątkę. Struktura?",
+      "odpowiedzi": [
+        "drzewo zrównoważone po wyniku"
+      ],
+      "bledne": [
+        "HashMap z graczem jako kluczem",
+        "ArrayList sortowana po każdym wyniku",
+        "stos z wynikami graczy"
+      ],
+      "wyjasnienie": "Np. TreeMap albo skip list. Redis trzyma rankingi w sorted set (skip list) — O(log n)",
+      "trudnosc": 48
+    },
+    {
+      "id": "Ostatnie 100 odczytów z czujnika, nowe wypychają najstarsze. Struktura?→bufor cykliczny (tablica z indeksem modulo)",
+      "tresc": "Ostatnie 100 odczytów z czujnika, nowe wypychają najstarsze. Struktura?",
+      "odpowiedzi": [
+        "bufor cykliczny"
+      ],
+      "bledne": [
+        "lista rosnąca bez końca",
+        "drzewo zrównoważone",
+        "HashMap z czasem odczytu"
+      ],
+      "wyjasnienie": "Tablica z indeksem modulo. Stała pamięć, wstawienie O(1)",
+      "trudnosc": 50
+    },
+    {
+      "id": "Podpowiadanie słów na podstawie wpisanego początku. Struktura?→trie (drzewo przedrostkowe)",
+      "tresc": "Podpowiadanie słów na podstawie wpisanego początku. Struktura?",
+      "odpowiedzi": [
+        "trie (drzewo przedrostkowe)"
+      ],
+      "bledne": [
+        "HashSet słów",
+        "stos",
+        "kopiec"
+      ],
+      "wyjasnienie": "HashSet musi sprawdzić każde słowo — O(n)",
+      "trudnosc": 52
+    },
+    {
+      "id": "Cache ostatnio używanych obiektów z limitem rozmiaru. Struktura?→LRU: mapa + lista dwukierunkowa (LinkedHashMap z kolejnością dostępu)",
+      "tresc": "Cache ostatnio używanych obiektów z limitem rozmiaru. Struktura?",
+      "odpowiedzi": [
+        "LRU"
+      ],
+      "bledne": [
+        "stos",
+        "sama HashMap",
+        "TreeSet"
+      ],
+      "wyjasnienie": "Mapa + lista dwukierunkowa (LinkedHashMap z kolejnością dostępu). Get i put w O(1), wyrzucanie najdawniej użytego w O(1); w produkcji: Caffeine",
+      "trudnosc": 54
+    },
+    {
+      "id": "Musisz łączyć zbiory znajomych i pytać, czy dwie osoby są w tej samej grupie. Struktura?→Union-Find",
+      "tresc": "Musisz łączyć zbiory znajomych i pytać, czy dwie osoby są w tej samej grupie. Struktura?",
+      "odpowiedzi": [
+        "Union-Find"
+      ],
+      "bledne": [
+        "macierz sąsiedztwa",
+        "lista",
+        "stos"
+      ],
+      "wyjasnienie": "prawie O(1) na operację",
+      "trudnosc": 56
+    },
+    {
+      "id": "Rezerwacje sal: dla godziny chcesz znaleźć najbliższą wolną rezerwację po niej. Struktura?→TreeMap — ceilingKey w O(log n)",
+      "tresc": "Rezerwacje sal: dla godziny chcesz znaleźć najbliższą wolną rezerwację po niej. Struktura?",
+      "odpowiedzi": [
+        "TreeMap — ceilingKey w O(log n)"
+      ],
+      "bledne": [
+        "HashMap",
+        "ArrayList bez sortowania",
+        "kolejka"
+      ],
+      "wyjasnienie": "HashMap nie zna kolejności kluczy",
+      "trudnosc": 58
+    },
+    {
+      "id": "Kolejka zadań między wieloma wątkami producentów i konsumentów. Struktura?→BlockingQueue (np. ArrayBlockingQueue)",
+      "tresc": "Kolejka zadań między wieloma wątkami producentów i konsumentów. Struktura?",
+      "odpowiedzi": [
+        "BlockingQueue (np. ArrayBlockingQueue)"
+      ],
+      "bledne": [
+        "ArrayList",
+        "LinkedList bez synchronizacji",
+        "HashMap"
+      ],
+      "wyjasnienie": "konsument czeka na zadanie bez aktywnego odpytywania, ograniczony rozmiar chroni pamięć",
+      "trudnosc": 60
+    },
+    {
+      "id": "Odczyty bardzo częste, zapisy rzadkie, wiele wątków iteruje po liście słuchaczy. Struktura?→CopyOnWriteArrayList",
+      "tresc": "Odczyty bardzo częste, zapisy rzadkie, wiele wątków iteruje po liście słuchaczy. Struktura?",
+      "odpowiedzi": [
+        "CopyOnWriteArrayList"
+      ],
+      "bledne": [
+        "ArrayList",
+        "LinkedList",
+        "Vector"
+      ],
+      "wyjasnienie": "zapis kopiuje tablicę (O(n)), ale odczyty i iteracja bez blokad i bez ConcurrentModificationException",
+      "trudnosc": 62
+    },
+    {
+      "id": "Sprawdzenie, czy URL był już odwiedzony, przy miliardach adresów i małej pamięci (dopuszczalne rzadkie pomyłki). Struktura?→filtr Blooma",
+      "tresc": "Sprawdzenie, czy URL był już odwiedzony, przy miliardach adresów i małej pamięci (dopuszczalne rzadkie pomyłki). Struktura?",
+      "odpowiedzi": [
+        "filtr Blooma"
+      ],
+      "bledne": [
+        "HashSet adresów",
+        "TreeSet",
+        "lista"
+      ],
+      "wyjasnienie": "kilka bitów na element zamiast kilkudziesięciu bajtów; fałszywe „tak” możliwe, fałszywe „nie” — nigdy",
+      "trudnosc": 64
+    }
+  ]
+}

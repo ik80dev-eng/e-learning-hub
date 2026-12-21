@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "al-grafy",
+  "temat": "it-algorytmy",
+  "nazwa": "Algorytmy — grafy: BFS, DFS, najkrótsze ścieżki",
+  "kolejnosc": 158,
+  "pytania": [
+    {
+      "id": "BFS (przeszukiwanie wszerz) — jak działa i do czego?→odwiedza warstwami od startu (kolejka) — najkrótsza ścieżka w grafie bez wag",
+      "tresc": "BFS (przeszukiwanie wszerz) — jak działa i do czego?",
+      "odpowiedzi": [
+        "odwiedza warstwami od startu (kolejka)"
+      ],
+      "bledne": [
+        "idzie w głąb (stos)",
+        "sortuje wierzchołki",
+        "szuka cykli ujemnych"
+      ],
+      "wyjasnienie": "Najkrótsza ścieżka w grafie bez wag. Złożoność O(V + E) [obraz sha256:ccd31bdd62d28cbd7d2b2476d97e3a4f2fd2485dd7ba777983394e65400e279e.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "DFS (przeszukiwanie w głąb) — jak działa i do czego?→idzie jak najgłębiej, potem się cofa (stos albo rekurencja) — cykle, spójność, sortowanie topologiczne",
+      "tresc": "DFS (przeszukiwanie w głąb) — jak działa i do czego?",
+      "odpowiedzi": [
+        "idzie w głąb, potem się cofa"
+      ],
+      "bledne": [
+        "odwiedza warstwami za pomocą kolejki",
+        "działa wyłącznie w drzewach",
+        "działa tylko w grafach z wagami"
+      ],
+      "wyjasnienie": "Stos albo rekurencja. Do cykli, spójności i sortowania topologicznego. Złożoność O(V + E)",
+      "trudnosc": 42
+    },
+    {
+      "id": "Dlaczego BFS, a nie DFS, znajduje najkrótszą ścieżkę w grafie bez wag?→odwiedza wierzchołki w kolejności odległości — pierwsze dotarcie to najkrótsza droga",
+      "tresc": "Dlaczego BFS, a nie DFS, znajduje najkrótszą ścieżkę w grafie bez wag?",
+      "odpowiedzi": [
+        "odwiedza wierzchołki w kolejności odległości"
+      ],
+      "bledne": [
+        "DFS jest wolniejszy",
+        "DFS nie odwiedza wszystkich",
+        "BFS używa wag"
+      ],
+      "wyjasnienie": "Pierwsze dotarcie to najkrótsza droga. DFS może dojść długą okrężną drogą",
+      "trudnosc": 45
+    },
+    {
+      "id": "Algorytm Dijkstry — do czego i z jakim ograniczeniem?→najkrótsze ścieżki z jednego wierzchołka przy nieujemnych wagach",
+      "tresc": "Algorytm Dijkstry — do czego i z jakim ograniczeniem?",
+      "odpowiedzi": [
+        "najkrótsze ścieżki przy nieujemnych wagach"
+      ],
+      "bledne": [
+        "dowolny graf z dowolnymi wagami",
+        "najkrótsze ścieżki tylko w drzewach",
+        "wykrywanie cykli w grafie skierowanym"
+      ],
+      "wyjasnienie": "Z jednego wierzchołka do wszystkich. Z kopcem O((V + E) log V) [obraz sha256:ccd31bdd62d28cbd7d2b2476d97e3a4f2fd2485dd7ba777983394e65400e279e.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "Dlaczego Dijkstra nie działa z ujemnymi wagami?→zakłada, że raz zamknięty wierzchołek ma już ostateczny dystans — ujemna krawędź może go później skrócić",
+      "tresc": "Dlaczego Dijkstra nie działa z ujemnymi wagami?",
+      "odpowiedzi": [
+        "zamknięty wierzchołek uznaje za ostateczny"
+      ],
+      "bledne": [
+        "kopiec nie przyjmuje liczb ujemnych",
+        "graf rozpada się na kawałki",
+        "działa bez problemu z ujemnymi wagami"
+      ],
+      "wyjasnienie": "Ujemna krawędź mogłaby go później skrócić. Dla ujemnych wag: Bellman-Ford O(V·E), wykrywa też cykle ujemne",
+      "trudnosc": 55
+    },
+    {
+      "id": "A* różni się od Dijkstry tym, że…?→dodaje heurystykę (szacowaną odległość do celu) i idzie najpierw w obiecującą stronę",
+      "tresc": "A* różni się od Dijkstry tym, że…?",
+      "odpowiedzi": [
+        "dodaje heurystykę odległości do celu"
+      ],
+      "bledne": [
+        "w ogóle nie używa kolejki",
+        "działa wyłącznie na drzewach",
+        "ignoruje wagi krawędzi"
+      ],
+      "wyjasnienie": "Idzie najpierw w obiecującą stronę. Mapy i gry — przy dobrej heurystyce odwiedza dużo mniej wierzchołków",
+      "trudnosc": 58
+    },
+    {
+      "id": "Minimalne drzewo rozpinające (MST) — co to i jakim algorytmem?→najtańszy zestaw krawędzi łączący wszystkie wierzchołki — Kruskal albo Prim, O(E log V)",
+      "tresc": "Minimalne drzewo rozpinające (MST) — co to i jakim algorytmem?",
+      "odpowiedzi": [
+        "najtańsze krawędzie łączące wszystko — Kruskal, Prim"
+      ],
+      "bledne": [
+        "najkrótsza ścieżka — algorytm Dijkstry",
+        "wykrywanie cyklu — przeszukiwanie DFS",
+        "sortowanie topologiczne — przez BFS"
+      ],
+      "wyjasnienie": "Złożoność O(E log V). Np. najtańsze okablowanie budynków",
+      "trudnosc": 60
+    },
+    {
+      "id": "Kruskal: jak sprawdza, że dodana krawędź nie zrobi cyklu?→Union-Find — czy końce są już w tym samym zbiorze",
+      "tresc": "Kruskal: jak sprawdza, że dodana krawędź nie zrobi cyklu?",
+      "odpowiedzi": [
+        "Union-Find"
+      ],
+      "bledne": [
+        "DFS przy każdej krawędzi",
+        "macierzą",
+        "sortowaniem"
+      ],
+      "wyjasnienie": "Czy końce są już w tym samym zbiorze. Krawędzie od najtańszych, łączymy zbiory",
+      "trudnosc": 62
+    },
+    {
+      "id": "Jak znaleźć liczbę „wysp” (spójnych obszarów) na mapie z pól lądu i wody?→BFS albo DFS z każdego nieodwiedzonego pola lądu — O(liczba pól)",
+      "tresc": "Jak znaleźć liczbę „wysp” (spójnych obszarów) na mapie z pól lądu i wody?",
+      "odpowiedzi": [
+        "BFS albo DFS z nieodwiedzonych pól lądu"
+      ],
+      "bledne": [
+        "sortowanie wszystkich pól mapy",
+        "algorytm Dijkstry dla każdego pola",
+        "kopiec z polami lądu i wody"
+      ],
+      "wyjasnienie": "Każde pole odwiedzasz raz — O(liczba pól). Klasyczne zadanie: flood fill, jak wiadro z farbą w programie graficznym",
+      "trudnosc": 52
+    },
+    {
+      "id": "Floyd-Warshall — kiedy go użyć?→najkrótsze ścieżki między wszystkimi parami dla małych grafów — O(V³)",
+      "tresc": "Floyd-Warshall — kiedy go użyć?",
+      "odpowiedzi": [
+        "wszystkie pary w małych grafach — O(V³)"
+      ],
+      "bledne": [
+        "grafy z milionami wierzchołków",
+        "szukanie minimalnego drzewa rozpinającego",
+        "sortowanie wierzchołków po wagach"
+      ],
+      "wyjasnienie": "dla V 400 to 64 mln kroków — w porządku; dla 100 000 — nie",
+      "trudnosc": 65
+    },
+    {
+      "id": "Przepływ maksymalny (np. Edmonds-Karp) — przykład z życia?→ile danych przejdzie przez sieć łączy o różnej przepustowości",
+      "tresc": "Przepływ maksymalny (np. Edmonds-Karp) — przykład z życia?",
+      "odpowiedzi": [
+        "ile danych przejdzie przez sieć łączy"
+      ],
+      "bledne": [
+        "najkrótsza trasa kuriera po mieście",
+        "sortowanie zamówień w sklepie",
+        "wyszukiwanie słowa w tekście"
+      ],
+      "wyjasnienie": "Łącza mają różną przepustowość. Też przydział zadań do pracowników (skojarzenia)",
+      "trudnosc": 68
+    },
+    {
+      "id": "Problem komiwojażera (najkrótsza trasa przez wszystkie miasta) — dlaczego trudny?→dokładne rozwiązanie wymaga czasu wykładniczego (NP-trudny) — w praktyce heurystyki",
+      "tresc": "Problem komiwojażera (najkrótsza trasa przez wszystkie miasta) — dlaczego trudny?",
+      "odpowiedzi": [
+        "dokładnie wymaga czasu wykładniczego"
+      ],
+      "bledne": [
+        "jest rozwiązywany w O(n log n)",
+        "w ogóle nie ma rozwiązania",
+        "Dijkstra rozwiązuje go wprost"
+      ],
+      "wyjasnienie": "To problem NP-trudny — w praktyce heurystyki. 20 miast to 6·10¹⁶ tras; programowanie dynamiczne O(n²·2ⁿ), w praktyce przybliżenia",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-alg-nowe-01",
+      "tresc": "Na tym grafie krawędź C–E zdrożała z 8 do 20. Jaka będzie najkrótsza odległość z A do E? [obraz sha256:ccd31bdd62d28cbd7d2b2476d97e3a4f2fd2485dd7ba777983394e65400e279e.svg]",
+      "odpowiedzi": [
+        "11"
+      ],
+      "bledne": [
+        "9",
+        "21",
+        "13"
+      ],
+      "wyjasnienie": "Droga A–C–E kosztuje teraz 1 + 20 = 21, a A–C–B–D–E = 1 + 2 + 5 + 3 = 11. Dijkstra wybierze krótszą: 11.",
+      "trudnosc": 55
+    }
+  ]
+}

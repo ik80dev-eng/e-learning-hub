@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ai-sredni",
+  "temat": "it-ai",
+  "nazwa": "AI — średni",
+  "kolejnosc": 54,
+  "pytania": [
+    {
+      "id": "Czym jest embedding?→wektorem liczb opisującym znaczenie tekstu",
+      "tresc": "Czym jest embedding?",
+      "odpowiedzi": [
+        "wektorem liczb opisującym znaczenie tekstu"
+      ],
+      "bledne": [
+        "skrótem kryptograficznym",
+        "skompresowanym plikiem",
+        "tokenem dostępu"
+      ],
+      "wyjasnienie": "[obraz it/ai-embeddingi.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Na czym polega RAG?→na dołączeniu do promptu fragmentów znalezionych w bazie wiedzy",
+      "tresc": "Na czym polega RAG?",
+      "odpowiedzi": [
+        "na dołączeniu do promptu znalezionych fragmentów"
+      ],
+      "bledne": [
+        "na dotrenowaniu modelu na dokumentach",
+        "na skracaniu odpowiedzi modelu",
+        "na generowaniu obrazów do tekstu"
+      ],
+      "wyjasnienie": "Fragmenty pochodzą z bazy wiedzy (Retrieval-Augmented Generation). [obraz it/ai-rag.svg] [obraz sha256:d6e9d75e7d22625142b1d017830eaf4aaa6c4c89925879a6d17aced293dd4c74.svg]",
+      "trudnosc": 47
+    },
+    {
+      "id": "Do czego służy baza wektorowa?→do wyszukiwania podobnych wektorów (np. podobnych tekstów)",
+      "tresc": "Do czego służy baza wektorowa?",
+      "odpowiedzi": [
+        "do wyszukiwania podobnych wektorów"
+      ],
+      "bledne": [
+        "do przechowywania haseł użytkowników",
+        "do transakcji SQL w bankowości",
+        "do przechowywania plików wideo"
+      ],
+      "wyjasnienie": "Np. tekstów podobnych znaczeniowo. [obraz it/ai-rag.svg]",
+      "trudnosc": 49
+    },
+    {
+      "id": "Co mierzy podobieństwo kosinusowe?→kąt między wektorami",
+      "tresc": "Co mierzy podobieństwo kosinusowe?",
+      "odpowiedzi": [
+        "kąt między wektorami"
+      ],
+      "bledne": [
+        "długość tekstu",
+        "liczbę tokenów",
+        "czas odpowiedzi"
+      ],
+      "wyjasnienie": "[obraz it/ai-embeddingi.svg]",
+      "trudnosc": 51
+    },
+    {
+      "id": "Czym jest fine-tuning?→dotrenowaniem modelu na własnych danych",
+      "tresc": "Czym jest fine-tuning?",
+      "odpowiedzi": [
+        "dotrenowaniem modelu na własnych danych"
+      ],
+      "bledne": [
+        "dodaniem dokumentów do promptu",
+        "zmianą temperatury",
+        "kompresją modelu"
+      ],
+      "trudnosc": 53,
+      "wyjasnienie": "Fine-tuning zmienia wagi — model uczy się stylu albo formatu. Wiedzę o dokumentach łatwiej dodać przez RAG."
+    },
+    {
+      "id": "Na czym polega kwantyzacja modelu?→na zapisaniu wag z mniejszą precyzją (np. 4 bity)",
+      "tresc": "Na czym polega kwantyzacja modelu?",
+      "odpowiedzi": [
+        "na zapisaniu wag z mniejszą precyzją"
+      ],
+      "bledne": [
+        "na usunięciu części warstw sieci",
+        "na dodaniu nowych danych do treningu",
+        "na zaszyfrowaniu wag kluczem"
+      ],
+      "wyjasnienie": "Np. 4 bity zamiast 16 — model zajmuje kilka razy mniej pamięci. Model 7B w 4 bitach zajmuje ok. 4 GB zamiast ok. 14 GB w 16 bitach [obraz it/ai-kwantyzacja.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "Co oznacza model 7B?→ok. 7 miliardów parametrów",
+      "tresc": "Co oznacza model 7B?",
+      "odpowiedzi": [
+        "ok. 7 miliardów parametrów"
+      ],
+      "bledne": [
+        "7 bajtów",
+        "7 warstw",
+        "7 GB danych treningowych"
+      ],
+      "trudnosc": 57,
+      "wyjasnienie": "B = billion (miliard). W 16 bitach 7B zajmuje ok. 14 GB, po kwantyzacji do 4 bitów ok. 4 GB."
+    },
+    {
+      "id": "Czym jest wywoływanie narzędzi (tool calling)?→model zwraca opis wywołania funkcji, które wykonuje aplikacja",
+      "tresc": "Czym jest wywoływanie narzędzi (tool calling)?",
+      "odpowiedzi": [
+        "model zwraca opis wywołania funkcji, które wykonuje aplikacja"
+      ],
+      "bledne": [
+        "model sam uruchamia programy na serwerze",
+        "model pobiera internet",
+        "model pisze do bazy bez aplikacji"
+      ],
+      "wyjasnienie": "[obraz it/ai-narzedzia.svg]",
+      "trudnosc": 59
+    },
+    {
+      "id": "Czym jest system prompt?→instrukcjami ustawiającymi zachowanie modelu w rozmowie",
+      "tresc": "Czym jest system prompt?",
+      "odpowiedzi": [
+        "instrukcjami ustawiającymi zachowanie modelu"
+      ],
+      "bledne": [
+        "pierwszą wiadomością od użytkownika",
+        "plikiem z wagami modelu",
+        "logiem serwera z rozmowy"
+      ],
+      "trudnosc": 61,
+      "wyjasnienie": "Np. „Jesteś pomocnym nauczycielem matematyki, odpowiadaj po polsku”. Użytkownik zwykle go nie widzi."
+    },
+    {
+      "id": "Czym jest few-shot prompting?→podaniem w prompcie kilku przykładów",
+      "tresc": "Czym jest few-shot prompting?",
+      "odpowiedzi": [
+        "podaniem w prompcie kilku przykładów"
+      ],
+      "bledne": [
+        "treningiem na kilku przykładach",
+        "kilkoma modelami naraz",
+        "krótkimi odpowiedziami"
+      ],
+      "trudnosc": 63,
+      "wyjasnienie": "Np. dwa przykłady „pytanie → odpowiedź w JSON” i model trzyma się tego formatu. Wagi się nie zmieniają."
+    },
+    {
+      "id": "Dlaczego model może nie znać najnowszych wydarzeń?→jego wiedza kończy się na dacie danych treningowych",
+      "tresc": "Dlaczego model może nie znać najnowszych wydarzeń?",
+      "odpowiedzi": [
+        "jego wiedza kończy się na danych treningowych"
+      ],
+      "bledne": [
+        "serwerownia nie ma dostępu do internetu",
+        "model jest za mały, by to zapamiętać",
+        "ma ustawioną zbyt niską temperaturę"
+      ],
+      "trudnosc": 65,
+      "wyjasnienie": "Dlatego do aktualnych informacji podłącza się wyszukiwarkę albo narzędzia."
+    },
+    {
+      "id": "Do czego służy MCP (Model Context Protocol)?→do podłączania narzędzi i źródeł danych do modeli",
+      "tresc": "Do czego służy MCP (Model Context Protocol)?",
+      "odpowiedzi": [
+        "do podłączania narzędzi i danych do modeli"
+      ],
+      "bledne": [
+        "do trenowania nowych modeli",
+        "do kompresji wag modeli",
+        "do szyfrowania treści promptów"
+      ],
+      "trudnosc": 67,
+      "wyjasnienie": "Otwarty standard (Anthropic, 2024): serwer MCP udostępnia np. pliki, bazę albo GitHub, a model woła je jak narzędzia."
+    }
+  ]
+}

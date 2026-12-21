@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "al-senior",
+  "temat": "it-algorytmy",
+  "nazwa": "Algorytmy — senior: kompromisy, systemy, rozmowy techniczne",
+  "kolejnosc": 160,
+  "pytania": [
+    {
+      "id": "Problem NP-trudny w biznesie (np. układanie grafiku). Rozsądne podejście?→heurystyka albo algorytm przybliżony z limitem czasu i ograniczonym rozmiarem danych",
+      "tresc": "Problem NP-trudny w biznesie (np. układanie grafiku). Rozsądne podejście?",
+      "odpowiedzi": [
+        "heurystyka z limitem czasu"
+      ],
+      "bledne": [
+        "czekać na szybszy komputer",
+        "zawsze przegląd wszystkich możliwości",
+        "nie da się nic sensownego zrobić"
+      ],
+      "wyjasnienie": "Albo algorytm przybliżony na ograniczonych danych. Solvery (OptaPlanner, Timefold, OR-Tools) robią to dobrze",
+      "trudnosc": 65
+    },
+    {
+      "id": "Jak zaplanować deduplikację 10 mld rekordów na wielu maszynach?→podział po hashu klucza (partycjonowanie), deduplikacja w każdej partycji osobno",
+      "tresc": "Jak zaplanować deduplikację 10 mld rekordów na wielu maszynach?",
+      "odpowiedzi": [
+        "partycje po hashu klucza, każda osobno"
+      ],
+      "bledne": [
+        "wszystko do jednej wielkiej HashMap",
+        "sortowanie bąbelkowe wszystkich rekordów",
+        "porównanie każdego z każdym"
+      ],
+      "wyjasnienie": "to samo robi GROUP BY w Sparku — shuffle po kluczu",
+      "trudnosc": 68
+    },
+    {
+      "id": "Losowanie k elementów ze strumienia o nieznanej długości z równym prawdopodobieństwem?→reservoir sampling — O(n) czasu, O(k) pamięci",
+      "tresc": "Losowanie k elementów ze strumienia o nieznanej długości z równym prawdopodobieństwem?",
+      "odpowiedzi": [
+        "reservoir sampling — O(n) czasu, O(k) pamięci"
+      ],
+      "bledne": [
+        "wczytać wszystko i wylosować",
+        "brać co dziesiąty",
+        "nie da się"
+      ],
+      "wyjasnienie": "i-ty element zastępuje losowy z k z prawdopodobieństwem k:i",
+      "trudnosc": 70
+    },
+    {
+      "id": "Algorytm ograniczania żądań „token bucket” — złożoność na żądanie?→O(1) — dolicz żetony od ostatniego czasu i zdejmij jeden",
+      "tresc": "Algorytm ograniczania żądań „token bucket” — złożoność na żądanie?",
+      "odpowiedzi": [
+        "O(1)"
+      ],
+      "bledne": [
+        "O(n) — liczy wszystkie żądania",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "Dolicz żetony od ostatniego czasu i zdejmij jeden. Okno przesuwne z listą znaczników czasu — O(liczba żądań w oknie)",
+      "trudnosc": 72
+    },
+    {
+      "id": "Czym się różni złożoność czasowa a koszt operacji w bazie (zapytanie z indeksem O(log n), ale 1000 razy w pętli)?→liczba rund do bazy dominuje — lepiej jedno zapytanie zbiorcze",
+      "tresc": "Czym się różni złożoność czasowa a koszt operacji w bazie (zapytanie z indeksem O(log n), ale 1000 razy w pętli)?",
+      "odpowiedzi": [
+        "liczba rund do bazy dominuje"
+      ],
+      "bledne": [
+        "O(log n) jest zawsze tanie",
+        "pętla jest O(1)",
+        "to bez znaczenia"
+      ],
+      "wyjasnienie": "Lepiej jedno zapytanie zbiorcze. 1000 × 1 ms sieci = 1 s",
+      "trudnosc": 74
+    },
+    {
+      "id": "Jak porównać dwa algorytmy uczciwie w Javie?→JMH — rozgrzewka JIT, wiele iteracji, ochrona przed usunięciem martwego kodu",
+      "tresc": "Jak porównać dwa algorytmy uczciwie w Javie?",
+      "odpowiedzi": [
+        "JMH"
+      ],
+      "bledne": [
+        "System.currentTimeMillis raz",
+        "uruchomić w IDE",
+        "policzyć linijki"
+      ],
+      "wyjasnienie": "Rozgrzewka JIT, wiele iteracji, ochrona przed usunięciem martwego kodu. Pierwsze uruchomienia mierzą interpreter, nie skompilowany kod",
+      "trudnosc": 76
+    },
+    {
+      "id": "Hash consistent vs rendezvous hashing — po co w systemach rozproszonych?→przydział kluczy do serwerów tak, by zmiana liczby serwerów przenosiła mało kluczy",
+      "tresc": "Hash consistent vs rendezvous hashing — po co w systemach rozproszonych?",
+      "odpowiedzi": [
+        "zmiana liczby serwerów przenosi mało kluczy"
+      ],
+      "bledne": [
+        "do szyfrowania haseł użytkowników",
+        "do sortowania kluczy w bazie",
+        "do kompresji danych na dysku"
+      ],
+      "wyjasnienie": "Tak przydzielają klucze do serwerów. Zwykłe hash mod n przenosi prawie wszystkie klucze",
+      "trudnosc": 72
+    },
+    {
+      "id": "Merkle tree — do czego?→szybkie porównanie dużych zbiorów danych — różnicę znajdziesz w O(log n) porównań skrótów",
+      "tresc": "Merkle tree — do czego?",
+      "odpowiedzi": [
+        "szybkie porównanie dużych zbiorów"
+      ],
+      "bledne": [
+        "do sortowania dużych zbiorów",
+        "do szyfrowania plików",
+        "do budowy kolejek zadań"
+      ],
+      "wyjasnienie": "Różnicę znajdziesz w O(log n) porównań skrótów. Git, Cassandra (anti-entropy), blockchain, Certificate Transparency",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co mówi pytanie „a co, jeśli dane nie mieszczą się w pamięci?” na rozmowie?→oczekują strumieniowania, zewnętrznego sortowania, partycjonowania albo struktur probabilistycznych",
+      "tresc": "Co mówi pytanie „a co, jeśli dane nie mieszczą się w pamięci?” na rozmowie?",
+      "odpowiedzi": [
+        "strumieniowania, partycjonowania, sortowania zewnętrznego"
+      ],
+      "bledne": [
+        "że trzeba po prostu kupić więcej RAM",
+        "że wybrany algorytm jest całkiem zły",
+        "że rozwiązanie musi być rekurencyjne"
+      ],
+      "wyjasnienie": "Albo struktur probabilistycznych. Myśl w kategoriach przejść po danych i pamięci O(1) lub O(k)",
+      "trudnosc": 80
+    },
+    {
+      "id": "Dlaczego algorytm „teoretycznie lepszy” bywa w praktyce gorszy?→większe stałe, gorsze wykorzystanie cache, złożona implementacja — liczy się n w Twoim systemie",
+      "tresc": "Dlaczego algorytm „teoretycznie lepszy” bywa w praktyce gorszy?",
+      "odpowiedzi": [
+        "większe stałe, gorszy cache, trudny kod"
+      ],
+      "bledne": [
+        "notacja O była źle policzona",
+        "kompilator psuje lepsze algorytmy",
+        "nigdy tak się nie zdarza"
+      ],
+      "wyjasnienie": "Liczy się n w Twoim systemie. Np. kopiec Fibonacciego — lepszy na papierze, rzadko w praktyce",
+      "trudnosc": 82
+    },
+    {
+      "id": "Jak omawiać rozwiązanie na rozmowie technicznej?→najpierw proste poprawne z jego złożonością, potem wąskie gardło i lepsza wersja z kompromisami czasu i pamięci",
+      "tresc": "Jak omawiać rozwiązanie na rozmowie technicznej?",
+      "odpowiedzi": [
+        "najpierw proste poprawne, potem lepsza wersja"
+      ],
+      "bledne": [
+        "od razu najlepsze, bez wyjaśnień",
+        "sam kod, bez żadnych komentarzy",
+        "sama złożoność, bez pisania kodu"
+      ],
+      "wyjasnienie": "Z kompromisami czasu i pamięci. Czas i pamięć, najgorszy przypadek, przypadki brzegowe (pusta lista, duplikaty)",
+      "trudnosc": 84
+    },
+    {
+      "id": "Zadanie: zbiór pytań z trudnością, losuj pulę od najłatwiejszych z k najlepiej dopasowanych. Struktury i złożoność?→sortowanie po trudności O(n log n) albo kopiec dla top k O(n log k)",
+      "tresc": "Zadanie: zbiór pytań z trudnością, losuj pulę od najłatwiejszych z k najlepiej dopasowanych. Struktury i złożoność?",
+      "odpowiedzi": [
+        "sortowanie O(n log n) albo kopiec O(n log k)"
+      ],
+      "bledne": [
+        "HashMap z O(1) dla wszystkiego",
+        "stos ze złożonością O(n²)",
+        "nie da się szybciej niż O(n²)"
+      ],
+      "wyjasnienie": "tak działa cel „wg trudności” w tej aplikacji",
+      "trudnosc": 86
+    }
+  ]
+}

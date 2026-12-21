@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sd-hash",
+  "temat": "it-struktury",
+  "nazwa": "Struktury danych — tablice mieszające (HashMap od środka)",
+  "kolejnosc": 151,
+  "pytania": [
+    {
+      "id": "Jak HashMap znajduje element w O(1)?→liczy hash klucza, z niego numer kubełka w tablicy, a w kubełku porównuje equals",
+      "tresc": "Jak HashMap znajduje element w O(1)?",
+      "odpowiedzi": [
+        "hash → kubełek → porównanie equals"
+      ],
+      "bledne": [
+        "przeszukuje kolejno wszystkie klucze",
+        "sortuje klucze przy każdym dodaniu",
+        "używa wyszukiwania binarnego kluczy"
+      ],
+      "wyjasnienie": "Z hasha klucza liczy numer kubełka w tablicy. Indeks = hash & (pojemność − 1), dlatego pojemność to potęga 2 [obraz sha256:ce9e1bc0f14b728e782444511602d5646f77c121b24d4724ca2f20aa951da74d.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "Co to kolizja w HashMap?→dwa różne klucze trafiają do tego samego kubełka",
+      "tresc": "Co to kolizja w HashMap?",
+      "odpowiedzi": [
+        "dwa różne klucze w jednym kubełku"
+      ],
+      "bledne": [
+        "dwa identyczne klucze w mapie",
+        "przepełnienie pamięci mapy",
+        "błąd w metodzie hashCode"
+      ],
+      "wyjasnienie": "kolizje są normalne — w kubełku lista, przy wielu (8+) drzewo [obraz sha256:ce9e1bc0f14b728e782444511602d5646f77c121b24d4724ca2f20aa951da74d.svg]",
+      "trudnosc": 42
+    },
+    {
+      "id": "Dlaczego klucz w HashMap musi mieć spójne equals i hashCode?→równe obiekty muszą mieć ten sam hash — inaczej mapa ich nie znajdzie",
+      "tresc": "Dlaczego klucz w HashMap musi mieć spójne equals i hashCode?",
+      "odpowiedzi": [
+        "równe obiekty muszą mieć ten sam hash"
+      ],
+      "bledne": [
+        "bo inaczej się nie skompiluje",
+        "bo hashCode musi być unikalny",
+        "bo equals jest wolny"
+      ],
+      "wyjasnienie": "Inaczej mapa ich nie znajdzie. Nadpisany equals bez hashCode = get zwraca null dla „równego” klucza",
+      "trudnosc": 45
+    },
+    {
+      "id": "Co się stanie, gdy zmienisz pole klucza użyte w hashCode po włożeniu do HashMap?→mapa nie znajdzie wpisu — leży w kubełku dla starego hasha",
+      "tresc": "Co się stanie, gdy zmienisz pole klucza użyte w hashCode po włożeniu do HashMap?",
+      "odpowiedzi": [
+        "mapa nie znajdzie wpisu"
+      ],
+      "bledne": [
+        "mapa sama przeniesie wpis",
+        "nic",
+        "zostanie usunięty"
+      ],
+      "wyjasnienie": "Leży w kubełku dla starego hasha. Klucze powinny być niezmienne — String, record, Long",
+      "trudnosc": 48
+    },
+    {
+      "id": "Co to współczynnik wypełnienia (load factor) 0,75?→gdy mapa jest zapełniona w 75%, podwaja tablicę i rozkłada elementy od nowa",
+      "tresc": "Co to współczynnik wypełnienia (load factor) 0,75?",
+      "odpowiedzi": [
+        "przy 75% wypełnienia podwaja tablicę"
+      ],
+      "bledne": [
+        "75% kluczy to kolizje",
+        "limit 75 elementów w mapie",
+        "procent wolnej pamięci mapy"
+      ],
+      "wyjasnienie": "I rozkłada elementy od nowa. Kompromis: niżej — mniej kolizji, więcej pamięci",
+      "trudnosc": 50
+    },
+    {
+      "id": "Ile kosztuje powiększenie HashMap (rehash)?→O(n) — ale zdarza się rzadko, więc put jest zamortyzowanie O(1)",
+      "tresc": "Ile kosztuje powiększenie HashMap (rehash)?",
+      "odpowiedzi": [
+        "O(n)"
+      ],
+      "bledne": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "Ale zdarza się rzadko, więc put jest zamortyzowanie O(1). Znając rozmiar, podaj pojemność: new HashMap<>(n · 4:3 + 1) albo HashMap.newHashMap(n) w Javie 19+",
+      "trudnosc": 52
+    },
+    {
+      "id": "Dlaczego iteracja po HashMap nie ma przewidywalnej kolejności?→kolejność zależy od hashy i rozmiaru tablicy — zmienia się po powiększeniu",
+      "tresc": "Dlaczego iteracja po HashMap nie ma przewidywalnej kolejności?",
+      "odpowiedzi": [
+        "kolejność zależy od hashy i rozmiaru tablicy"
+      ],
+      "bledne": [
+        "kolejność jest celowo losowana",
+        "klucze są sortowane alfabetycznie",
+        "zależy tylko od czasu dodania"
+      ],
+      "wyjasnienie": "Zmienia się po powiększeniu tablicy. Potrzebujesz kolejności dodania — LinkedHashMap, posortowanej — TreeMap",
+      "trudnosc": 55
+    },
+    {
+      "id": "Do czego LinkedHashMap z accessOrder true i removeEldestEntry?→prosty cache LRU — najdawniej używany wypada",
+      "tresc": "Do czego LinkedHashMap z accessOrder true i removeEldestEntry?",
+      "odpowiedzi": [
+        "prosty cache LRU"
+      ],
+      "bledne": [
+        "sortowanie kluczy",
+        "mapa współbieżna",
+        "kolejka priorytetowa"
+      ],
+      "wyjasnienie": "Najdawniej używany wypada. Get przesuwa wpis na koniec, przepełnienie usuwa pierwszy",
+      "trudnosc": 58
+    },
+    {
+      "id": "Czym ConcurrentHashMap różni się od Collections.synchronizedMap?→blokuje drobno (kubełki), odczyty bez blokad — dużo lepiej skaluje się przy wielu wątkach",
+      "tresc": "Czym ConcurrentHashMap różni się od Collections.synchronizedMap?",
+      "odpowiedzi": [
+        "blokuje drobno (kubełki), odczyty bez blokad"
+      ],
+      "bledne": [
+        "jest jednowątkowa",
+        "blokuje całą mapę",
+        "nie pozwala na null w wartościach i to wszystko"
+      ],
+      "wyjasnienie": "Dużo lepiej skaluje się przy wielu wątkach. SynchronizedMap ma jedną blokadę na całość",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego „if (!map.containsKey(k)) map.put(k, v)” jest błędem w ConcurrentHashMap?→dwa wątki mogą jednocześnie przejść sprawdzenie — wyścig",
+      "tresc": "Dlaczego „if (!map.containsKey(k)) map.put(k, v)” jest błędem w ConcurrentHashMap?",
+      "odpowiedzi": [
+        "dwa wątki mogą jednocześnie przejść sprawdzenie"
+      ],
+      "bledne": [
+        "containsKey jest O(n)",
+        "put nie działa po containsKey",
+        "to działa bez zarzutu"
+      ],
+      "wyjasnienie": "Wyścig. Użyj putIfAbsent albo computeIfAbsent — atomowe",
+      "trudnosc": 62
+    },
+    {
+      "id": "Dlaczego dobry hashCode rozkłada wartości równomiernie?→złe rozłożenie wrzuca wiele kluczy do kilku kubełków — O(1) zamienia się w O(n) albo O(log n)",
+      "tresc": "Dlaczego dobry hashCode rozkłada wartości równomiernie?",
+      "odpowiedzi": [
+        "inaczej klucze tłoczą się w kilku kubełkach"
+      ],
+      "bledne": [
+        "inaczej metoda equals nie działa",
+        "hashCode musi być zawsze dodatni",
+        "kubełki muszą być posortowane"
+      ],
+      "wyjasnienie": "Wtedy O(1) zamienia się w O(n) albo O(log n). HashCode zwracający stałą 42 robi z mapy listę",
+      "trudnosc": 64
+    },
+    {
+      "id": "HashSet pod spodem to…?→HashMap z elementami jako kluczami i stałą wartością",
+      "tresc": "HashSet pod spodem to…?",
+      "odpowiedzi": [
+        "HashMap z elementami jako kluczami"
+      ],
+      "bledne": [
+        "tablica posortowana",
+        "lista wiązana",
+        "drzewo czerwono-czarne"
+      ],
+      "wyjasnienie": "Wartość jest stała. Dlatego ma te same złożoności i wymagania co klucze HashMap",
+      "trudnosc": 66
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sd-senior",
+  "temat": "it-struktury",
+  "nazwa": "Struktury danych — senior: pamięć, współbieżność, struktury trwałe",
+  "kolejnosc": 155,
+  "pytania": [
+    {
+      "id": "Ile pamięci zajmuje HashMap<Integer, Integer> z milionem wpisów w porównaniu z int[]?→kilkadziesiąt MB wobec ok. 4–8 MB — narzut obiektów i wskaźników",
+      "tresc": "Ile pamięci zajmuje HashMap<Integer, Integer> z milionem wpisów w porównaniu z int[]?",
+      "odpowiedzi": [
+        "kilkadziesiąt MB wobec ok. 4–8 MB"
+      ],
+      "bledne": [
+        "tyle samo",
+        "mniej niż tablica",
+        "dokładnie 2× więcej"
+      ],
+      "wyjasnienie": "Narzut obiektów i wskaźników. Wpis (Node) + dwa Integer + tablica kubełków — biblioteki typu fastutil trzymają prymitywy",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co to struktura niezmienna (immutable) i trwała (persistent)?→zmiana tworzy nową wersję, stara zostaje — współdzielą większość węzłów",
+      "tresc": "Co to struktura niezmienna (immutable) i trwała (persistent)?",
+      "odpowiedzi": [
+        "zmiana tworzy nową wersję, stara zostaje"
+      ],
+      "bledne": [
+        "kopiuje całość przy każdej zmianie",
+        "zapisuje się na dysk",
+        "jest zablokowana na zawsze"
+      ],
+      "wyjasnienie": "Współdzielą większość węzłów. Bezpieczne między wątkami bez blokad; List.of daje niezmienną listę, ale bez współdzielenia",
+      "trudnosc": 70
+    },
+    {
+      "id": "Skip list — czym jest i gdzie się jej używa?→kilka poziomów list wiązanych „na skróty” — O(log n) probabilistycznie, łatwa do współbieżności",
+      "tresc": "Skip list — czym jest i gdzie się jej używa?",
+      "odpowiedzi": [
+        "kilka poziomów list wiązanych „na skróty”"
+      ],
+      "bledne": [
+        "lista z pominiętymi elementami",
+        "kopiec",
+        "tablica mieszająca"
+      ],
+      "wyjasnienie": "O(log n) probabilistycznie, łatwa do współbieżności. ConcurrentSkipListMap w Javie, sorted set w Redisie",
+      "trudnosc": 72
+    },
+    {
+      "id": "Dlaczego „false sharing” spowalnia liczniki w tablicy używane przez wiele wątków?→sąsiednie liczniki leżą w jednej linii cache — każdy zapis unieważnia ją u innych rdzeni",
+      "tresc": "Dlaczego „false sharing” spowalnia liczniki w tablicy używane przez wiele wątków?",
+      "odpowiedzi": [
+        "sąsiednie liczniki dzielą linię cache"
+      ],
+      "bledne": [
+        "liczniki nadpisują się nawzajem",
+        "Java blokuje całą tablicę",
+        "wątki czekają na odśmiecanie"
+      ],
+      "wyjasnienie": "Każdy zapis unieważnia tę linię u innych rdzeni. LongAdder rozkłada liczniki na osobne komórki z dopełnieniem",
+      "trudnosc": 74
+    },
+    {
+      "id": "Kiedy kopiec d-arny (np. 4 dzieci) bywa szybszy niż binarny?→mniejsza wysokość i lepsze wykorzystanie cache przy wielu wstawieniach",
+      "tresc": "Kiedy kopiec d-arny (np. 4 dzieci) bywa szybszy niż binarny?",
+      "odpowiedzi": [
+        "niższe drzewo i lepszy cache"
+      ],
+      "bledne": [
+        "zawsze, w każdym przypadku",
+        "nigdy — binarny jest optymalny",
+        "tylko dla kluczy typu String"
+      ],
+      "wyjasnienie": "Przy wielu wstawieniach. Kompromis: płytsze przesiewanie w górę, więcej porównań w dół",
+      "trudnosc": 75
+    },
+    {
+      "id": "Lock-free kolejka (np. ConcurrentLinkedQueue) opiera się na…?→operacjach compare-and-set (CAS) zamiast blokad",
+      "tresc": "Lock-free kolejka (np. ConcurrentLinkedQueue) opiera się na…?",
+      "odpowiedzi": [
+        "operacjach compare-and-set (CAS) zamiast blokad"
+      ],
+      "bledne": [
+        "synchronized na każdym węźle",
+        "jednym globalnym zamku",
+        "kopiowaniu przy zapisie"
+      ],
+      "wyjasnienie": "brak zakleszczeń, ale możliwe ponawianie przy rywalizacji",
+      "trudnosc": 76
+    },
+    {
+      "id": "LSM-tree (np. w Cassandrze, RocksDB) — główna idea?→zapisy do pamięci i sekwencyjnie na dysk w posortowanych plikach, scalane w tle — bardzo szybkie zapisy",
+      "tresc": "LSM-tree (np. w Cassandrze, RocksDB) — główna idea?",
+      "odpowiedzi": [
+        "zapis do pamięci, potem sekwencyjnie na dysk"
+      ],
+      "bledne": [
+        "B-drzewo trzymane w pamięci RAM",
+        "losowe zapisy w miejscu na dysku",
+        "tablica mieszająca zapisana na dysku"
+      ],
+      "wyjasnienie": "Posortowane pliki scala się w tle — bardzo szybkie zapisy. Zapisy O(1) zamortyzowanie, odczyty sprawdzają kilka poziomów (pomaga filtr Blooma)",
+      "trudnosc": 78
+    },
+    {
+      "id": "Dlaczego mapa w HashMap ma pojemność potęgi dwójki, a hash jest dodatkowo „mieszany” (h ^ h >>> 16)?→indeks bierze tylko niskie bity — mieszanie wnosi wysokie bity i zmniejsza kolizje",
+      "tresc": "Dlaczego mapa w HashMap ma pojemność potęgi dwójki, a hash jest dodatkowo „mieszany” (h ^ h >>> 16)?",
+      "odpowiedzi": [
+        "indeks bierze tylko niskie bity"
+      ],
+      "bledne": [
+        "bo potęga dwójki jest szybsza do kopiowania",
+        "bo tak wymaga JVM",
+        "bo inaczej equals nie działa"
+      ],
+      "wyjasnienie": "Mieszanie wnosi wysokie bity i zmniejsza kolizje. & (n − 1) zamiast % n — szybkie, ale wrażliwe na słabe niskie bity",
+      "trudnosc": 80
+    },
+    {
+      "id": "Struktura do liczenia przybliżonej liczby unikalnych użytkowników w strumieniu miliardów zdarzeń?→HyperLogLog — kilka KB pamięci, błąd ok. 1%",
+      "tresc": "Struktura do liczenia przybliżonej liczby unikalnych użytkowników w strumieniu miliardów zdarzeń?",
+      "odpowiedzi": [
+        "HyperLogLog — kilka KB pamięci, błąd ok. 1%"
+      ],
+      "bledne": [
+        "HashSet wszystkich identyfikatorów",
+        "posortowana lista",
+        "kopiec"
+      ],
+      "wyjasnienie": "Redis PFADD i PFCOUNT",
+      "trudnosc": 82
+    },
+    {
+      "id": "Drzewo przedziałowe (segment tree) pozwala…?→zmieniać elementy i pytać o sumę albo minimum przedziału w O(log n)",
+      "tresc": "Drzewo przedziałowe (segment tree) pozwala…?",
+      "odpowiedzi": [
+        "zmiany i sumy przedziałów w O(log n)"
+      ],
+      "bledne": [
+        "sortowanie tablicy w O(n)",
+        "wyszukiwanie wzorca w tekście",
+        "łączenie zbiorów rozłącznych"
+      ],
+      "wyjasnienie": "Także minimum przedziału. Sumy prefiksowe dają zapytanie O(1), ale zmianę O(n)",
+      "trudnosc": 84
+    },
+    {
+      "id": "Co jest kosztem struktury „copy-on-write” przy częstych zapisach?→każdy zapis kopiuje całą tablicę — O(n) czasu i śmieci dla GC",
+      "tresc": "Co jest kosztem struktury „copy-on-write” przy częstych zapisach?",
+      "odpowiedzi": [
+        "każdy zapis kopiuje całą tablicę"
+      ],
+      "bledne": [
+        "odczyty są wolne",
+        "zapisy są nieatomowe",
+        "traci dane"
+      ],
+      "wyjasnienie": "O(n) czasu i śmieci dla GC. Dla częstych zapisów: ConcurrentHashMap albo kolejka współbieżna",
+      "trudnosc": 80
+    },
+    {
+      "id": "Dlaczego w systemach wysokowydajnych unika się LinkedList i drzew wskaźnikowych na rzecz tablic?→tablice dobrze współpracują z cache i prefetcherem procesora — mniej chybień w pamięci",
+      "tresc": "Dlaczego w systemach wysokowydajnych unika się LinkedList i drzew wskaźnikowych na rzecz tablic?",
+      "odpowiedzi": [
+        "tablice dobrze współpracują z cache"
+      ],
+      "bledne": [
+        "listy mają gorszą klasę O",
+        "tablice są zawsze niezmienne",
+        "GC nie obsługuje list"
+      ],
+      "wyjasnienie": "I z prefetcherem procesora — mniej chybień w pamięci. „mechanical sympathy” — ta sama złożoność, wielokrotnie lepszy czas",
+      "trudnosc": 85
+    }
+  ]
+}

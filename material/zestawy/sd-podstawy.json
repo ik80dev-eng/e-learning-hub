@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sd-podstawy",
+  "temat": "it-struktury",
+  "nazwa": "Struktury danych — podstawy: tablica, lista, stos, kolejka",
+  "kolejnosc": 150,
+  "pytania": [
+    {
+      "id": "Czym jest tablica?→ciągły blok pamięci z elementami tego samego typu, dostęp po indeksie w O(1)",
+      "tresc": "Czym jest tablica?",
+      "odpowiedzi": [
+        "ciągły blok pamięci, dostęp po indeksie O(1)"
+      ],
+      "bledne": [
+        "zbiór elementów bez kolejności",
+        "lista połączonych węzłów",
+        "drzewo uporządkowane po kluczach"
+      ],
+      "wyjasnienie": "Elementy tego samego typu. Adres = początek + indeks · rozmiar elementu — dlatego od razu",
+      "trudnosc": 12
+    },
+    {
+      "id": "Czym jest lista wiązana (linked list)?→węzły połączone wskaźnikami — każdy zna następny (i poprzedni w dwukierunkowej)",
+      "tresc": "Czym jest lista wiązana (linked list)?",
+      "odpowiedzi": [
+        "węzły połączone wskaźnikami"
+      ],
+      "bledne": [
+        "blok pamięci po kolei",
+        "tablica z indeksem",
+        "posortowany zbiór"
+      ],
+      "wyjasnienie": "Każdy zna następny (i poprzedni w dwukierunkowej). Wstawienie przy znanym węźle O(1), ale dojście do i-tego elementu — O(n)",
+      "trudnosc": 15
+    },
+    {
+      "id": "Stos (stack) działa według zasady…?→LIFO — ostatni włożony, pierwszy wyjęty",
+      "tresc": "Stos (stack) działa według zasady…?",
+      "odpowiedzi": [
+        "LIFO"
+      ],
+      "bledne": [
+        "FIFO",
+        "losowo",
+        "według priorytetu"
+      ],
+      "wyjasnienie": "Ostatni włożony, pierwszy wyjęty. Jak stos talerzy; w Javie ArrayDeque (push i pop), nie stara klasa Stack [obraz sha256:133d82adace4f2196f0d43a24d57c29d84869d9dc9a42a495c26ebbfc75a5e2f.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Kolejka (queue) działa według zasady…?→FIFO — pierwszy włożony, pierwszy wyjęty",
+      "tresc": "Kolejka (queue) działa według zasady…?",
+      "odpowiedzi": [
+        "FIFO"
+      ],
+      "bledne": [
+        "LIFO",
+        "według priorytetu",
+        "losowo"
+      ],
+      "wyjasnienie": "Pierwszy włożony, pierwszy wyjęty. Jak kolejka do kasy; w Javie ArrayDeque albo LinkedList (offer i poll) [obraz sha256:133d82adace4f2196f0d43a24d57c29d84869d9dc9a42a495c26ebbfc75a5e2f.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Do czego w praktyce służy stos?→cofanie operacji (undo), stos wywołań funkcji, sprawdzanie nawiasów, DFS",
+      "tresc": "Do czego w praktyce służy stos?",
+      "odpowiedzi": [
+        "cofanie (undo), stos wywołań, nawiasy"
+      ],
+      "bledne": [
+        "kolejka zadań do drukarki",
+        "kolejność obsługi klientów",
+        "sortowanie dużych tablic"
+      ],
+      "wyjasnienie": "Także DFS. Każde wywołanie metody w Javie odkłada ramkę na stos wątku",
+      "trudnosc": 22
+    },
+    {
+      "id": "Do czego w praktyce służy kolejka?→zadania do przetworzenia po kolei, bufor wiadomości, BFS",
+      "tresc": "Do czego w praktyce służy kolejka?",
+      "odpowiedzi": [
+        "zadania po kolei, bufor wiadomości, BFS"
+      ],
+      "bledne": [
+        "cofanie zmian w edytorze",
+        "sprawdzanie nawiasów w kodzie",
+        "zastąpienie rekurencji"
+      ],
+      "wyjasnienie": "kolejki komunikatów (Kafka, RabbitMQ) to ta sama idea na większą skalę",
+      "trudnosc": 22
+    },
+    {
+      "id": "Czym różni się tablica od ArrayList w Javie?→ArrayList to tablica, która sama rośnie, gdy brakuje miejsca",
+      "tresc": "Czym różni się tablica od ArrayList w Javie?",
+      "odpowiedzi": [
+        "ArrayList to tablica, która sama rośnie"
+      ],
+      "bledne": [
+        "ArrayList to lista wiązana",
+        "zwykła tablica jest wolniejsza",
+        "nie ma między nimi różnicy"
+      ],
+      "wyjasnienie": "pod spodem Object[] — przy braku miejsca nowa tablica 1,5× większa i kopiowanie",
+      "trudnosc": 25
+    },
+    {
+      "id": "Czym jest zbiór (Set)?→kolekcja bez powtórzeń — pyta „czy jest?”",
+      "tresc": "Czym jest zbiór (Set)?",
+      "odpowiedzi": [
+        "kolekcja bez powtórzeń"
+      ],
+      "bledne": [
+        "lista z kolejnością",
+        "kolejka z priorytetem",
+        "mapa klucz-wartość"
+      ],
+      "wyjasnienie": "Pyta „czy jest?”. HashSet — bez kolejności, LinkedHashSet — w kolejności dodania, TreeSet — posortowany",
+      "trudnosc": 28
+    },
+    {
+      "id": "Czym jest mapa (słownik)?→przypisanie wartości do unikalnych kluczy",
+      "tresc": "Czym jest mapa (słownik)?",
+      "odpowiedzi": [
+        "przypisanie wartości do unikalnych kluczy"
+      ],
+      "bledne": [
+        "lista par z powtórzeniami",
+        "zbiór wartości",
+        "posortowana tablica"
+      ],
+      "wyjasnienie": "np. PESEL → osoba, słowo → licznik wystąpień",
+      "trudnosc": 28
+    },
+    {
+      "id": "Deque (ArrayDeque) to…?→kolejka dwustronna — dodawanie i wyjmowanie z obu końców w O(1)",
+      "tresc": "Deque (ArrayDeque) to…?",
+      "odpowiedzi": [
+        "kolejka dwustronna"
+      ],
+      "bledne": [
+        "drzewo",
+        "stos tylko z jednego końca",
+        "mapa"
+      ],
+      "wyjasnienie": "Dodawanie i wyjmowanie z obu końców w O(1). Zastępuje i Stack, i Queue — jedna struktura do obu",
+      "trudnosc": 30
+    },
+    {
+      "id": "Dlaczego ArrayDeque jest zwykle lepsze niż LinkedList jako kolejka?→trzyma elementy w tablicy — mniej pamięci i lepsze wykorzystanie cache",
+      "tresc": "Dlaczego ArrayDeque jest zwykle lepsze niż LinkedList jako kolejka?",
+      "odpowiedzi": [
+        "trzyma elementy w tablicy"
+      ],
+      "bledne": [
+        "LinkedList jest O(n) dla offer",
+        "ArrayDeque jest posortowany",
+        "LinkedList nie ma poll"
+      ],
+      "wyjasnienie": "Mniej pamięci i lepsze wykorzystanie cache. Obie dają O(1) na końcach, ale węzły LinkedList to osobne obiekty na stercie",
+      "trudnosc": 32
+    },
+    {
+      "id": "Kiedy LinkedList ma realną przewagę?→rzadko — gdy często wstawiasz i usuwasz w środku, mając już iterator w tym miejscu",
+      "tresc": "Kiedy LinkedList ma realną przewagę?",
+      "odpowiedzi": [
+        "rzadko"
+      ],
+      "bledne": [
+        "zawsze przy get(i)",
+        "przy sortowaniu",
+        "przy dużych danych"
+      ],
+      "wyjasnienie": "Gdy często wstawiasz i usuwasz w środku, mając już iterator w tym miejscu. W praktyce ArrayList i ArrayDeque wygrywają prawie zawsze",
+      "trudnosc": 35
+    }
+  ]
+}

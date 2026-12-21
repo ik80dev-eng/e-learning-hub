@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "al-dp",
+  "temat": "it-algorytmy",
+  "nazwa": "Algorytmy — rekurencja, programowanie dynamiczne, zachłanne",
+  "kolejnosc": 159,
+  "pytania": [
+    {
+      "id": "Czym jest programowanie dynamiczne?→rozwiązywanie problemu z nakładających się podproblemów, każdy liczony raz i zapamiętany",
+      "tresc": "Czym jest programowanie dynamiczne?",
+      "odpowiedzi": [
+        "podproblemy liczone raz i zapamiętane"
+      ],
+      "bledne": [
+        "rekurencja bez warunku stopu",
+        "zgadywanie odpowiedzi metodą prób",
+        "sortowanie danych w trakcie wczytywania"
+      ],
+      "wyjasnienie": "Podproblemy nakładają się, więc pamiętasz ich wyniki. Fib: zamiast 2ⁿ wywołań — n obliczeń",
+      "trudnosc": 40
+    },
+    {
+      "id": "Memoizacja a tabulacja — różnica?→memoizacja: rekurencja + pamięć wyników (z góry), tabulacja: tabela wypełniana od małych przypadków (z dołu)",
+      "tresc": "Memoizacja a tabulacja — różnica?",
+      "odpowiedzi": [
+        "memoizacja"
+      ],
+      "bledne": [
+        "to to samo",
+        "tabulacja jest wolniejsza zawsze",
+        "memoizacja nie używa pamięci"
+      ],
+      "wyjasnienie": "Rekurencja + pamięć wyników (z góry), tabulacja: tabela wypełniana od małych przypadków (z dołu). Tabulacja nie grozi przepełnieniem stosu",
+      "trudnosc": 44
+    },
+    {
+      "id": "Problem plecakowy 0/1 (n przedmiotów, pojemność W) — złożoność DP?→O(n·W)",
+      "tresc": "Problem plecakowy 0/1 (n przedmiotów, pojemność W) — złożoność DP?",
+      "odpowiedzi": [
+        "O(n·W)"
+      ],
+      "bledne": [
+        "O(n log n)",
+        "O(2ⁿ) zawsze",
+        "O(n)"
+      ],
+      "wyjasnienie": "pseudowielomianowa — zależy od wartości W, nie tylko od liczby danych",
+      "trudnosc": 48
+    },
+    {
+      "id": "Algorytm zachłanny — kiedy działa?→gdy lokalnie najlepszy wybór prowadzi do globalnie najlepszego (np. wydawanie reszty w złotówkach)",
+      "tresc": "Algorytm zachłanny — kiedy działa?",
+      "odpowiedzi": [
+        "gdy lokalny wybór daje optimum"
+      ],
+      "bledne": [
+        "zawsze, dla każdego problemu",
+        "nigdy, to tylko przybliżenie",
+        "wyłącznie w problemach grafowych"
+      ],
+      "wyjasnienie": "Lokalnie najlepszy wybór prowadzi do globalnie najlepszego, np. wydawanie reszty w złotówkach. Dla monet 1, 3, 4 i reszty 6 zachłanny da 4+1+1, a najlepiej 3+3",
+      "trudnosc": 50
+    },
+    {
+      "id": "Najdłuższy wspólny podciąg (LCS) dwóch tekstów długości n i m — złożoność DP?→O(n·m)",
+      "tresc": "Najdłuższy wspólny podciąg (LCS) dwóch tekstów długości n i m — złożoność DP?",
+      "odpowiedzi": [
+        "O(n·m)"
+      ],
+      "bledne": [
+        "O(n + m)",
+        "O(2ⁿ)",
+        "O(log n)"
+      ],
+      "wyjasnienie": "używa go diff i git do pokazywania zmian",
+      "trudnosc": 52
+    },
+    {
+      "id": "Odległość edycyjna Levenshteina — do czego w praktyce?→podpowiedzi „czy chodziło Ci o…”, dopasowanie z literówkami",
+      "tresc": "Odległość edycyjna Levenshteina — do czego w praktyce?",
+      "odpowiedzi": [
+        "podpowiedzi przy literówkach"
+      ],
+      "bledne": [
+        "szyfrowanie tekstu",
+        "kompresja plików",
+        "sortowanie napisów"
+      ],
+      "wyjasnienie": "Np. „czy chodziło Ci o…”. DP O(n·m); w tej aplikacji stały identyfikator pytania używa jej do rozpoznania poprawki literówki",
+      "trudnosc": 55
+    },
+    {
+      "id": "Dlaczego rekurencja w Javie nie zastąpi pętli dla n 1 000 000?→każde wywołanie zajmuje stos — przepełnienie (StackOverflowError) — Java nie optymalizuje rekurencji ogonowej",
+      "tresc": "Dlaczego rekurencja w Javie nie zastąpi pętli dla n 1 000 000?",
+      "odpowiedzi": [
+        "każde wywołanie zajmuje stos"
+      ],
+      "bledne": [
+        "bo rekurencja jest O(n²)",
+        "bo Java nie ma rekurencji",
+        "bo pętla jest O(1)"
+      ],
+      "wyjasnienie": "Przepełnienie (StackOverflowError) — Java nie optymalizuje rekurencji ogonowej. Zamień na pętlę albo jawny stos",
+      "trudnosc": 58
+    },
+    {
+      "id": "„Dziel i zwyciężaj” — przykład i złożoność?→merge sort: podziel na pół, posortuj połowy, scal — O(n log n)",
+      "tresc": "„Dziel i zwyciężaj” — przykład i złożoność?",
+      "odpowiedzi": [
+        "merge sort — O(n log n)"
+      ],
+      "bledne": [
+        "sortowanie bąbelkowe — O(n²)",
+        "BFS na grafie — O(V + E)",
+        "haszowanie kluczy — O(1)"
+      ],
+      "wyjasnienie": "Podziel na pół, posortuj połowy, scal. Też wyszukiwanie binarne, szybkie mnożenie, FFT",
+      "trudnosc": 60
+    },
+    {
+      "id": "Backtracking (nawroty) — do czego?→przeszukiwanie wszystkich możliwości z wycofywaniem ślepych ścieżek — sudoku, permutacje, n hetmanów",
+      "tresc": "Backtracking (nawroty) — do czego?",
+      "odpowiedzi": [
+        "przeszukiwanie z wycofywaniem ślepych ścieżek"
+      ],
+      "bledne": [
+        "sortowanie dużych tablic",
+        "najkrótsze ścieżki w grafie",
+        "wyszukiwanie binarne w tablicy"
+      ],
+      "wyjasnienie": "Sudoku, permutacje, n hetmanów. Wykładniczy, ale przycinanie gałęzi bardzo pomaga",
+      "trudnosc": 62
+    },
+    {
+      "id": "Ile jest podzbiorów zbioru n elementów i ile permutacji?→2ⁿ podzbiorów i n! permutacji",
+      "tresc": "Ile jest podzbiorów zbioru n elementów i ile permutacji?",
+      "odpowiedzi": [
+        "2ⁿ podzbiorów i n! permutacji"
+      ],
+      "bledne": [
+        "n² i n",
+        "n i 2n",
+        "n log n i n²"
+      ],
+      "wyjasnienie": "dla 20 elementów: ok. milion podzbiorów i 2,4·10¹⁸ permutacji — przegląd permutacji tylko dla małych n",
+      "trudnosc": 65
+    },
+    {
+      "id": "Najdłuższy rosnący podciąg — prosty DP O(n²), a lepiej?→O(n log n) — tablica „najmniejszych końców” i wyszukiwanie binarne",
+      "tresc": "Najdłuższy rosnący podciąg — prosty DP O(n²), a lepiej?",
+      "odpowiedzi": [
+        "O(n log n)"
+      ],
+      "bledne": [
+        "O(n)",
+        "O(log n)",
+        "nie da się lepiej"
+      ],
+      "wyjasnienie": "Tablica „najmniejszych końców” i wyszukiwanie binarne. Częsty krok od rozwiązania poprawnego do wydajnego na rozmowie",
+      "trudnosc": 68
+    },
+    {
+      "id": "Jak rozpoznać, że problem nadaje się na DP?→optymalna podstruktura i nakładające się podproblemy — te same podproblemy liczone wiele razy",
+      "tresc": "Jak rozpoznać, że problem nadaje się na DP?",
+      "odpowiedzi": [
+        "podproblemy się powtarzają i składają"
+      ],
+      "bledne": [
+        "gdy dane są już posortowane rosnąco",
+        "gdy problem da się zapisać jako graf",
+        "gdy wynikiem jest pojedyncza liczba"
+      ],
+      "wyjasnienie": "Optymalna podstruktura i nakładające się podproblemy — te same liczone wiele razy. Narysuj drzewo wywołań: powtarzające się węzły = DP",
+      "trudnosc": 70
+    }
+  ]
+}

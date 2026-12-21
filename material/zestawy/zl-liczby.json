@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zl-liczby",
+  "temat": "it-zlozonosc",
+  "nazwa": "Złożoność na liczbach — ile to trwa naprawdę",
+  "kolejnosc": 146,
+  "pytania": [
+    {
+      "id": "Komputer robi ok. 10⁸–10⁹ prostych operacji na sekundę. Ile potrwa O(n²) dla n 100 000?→rzędu kilku–kilkudziesięciu sekund (10¹⁰ operacji)",
+      "tresc": "Komputer robi ok. 10⁸–10⁹ prostych operacji na sekundę. Ile potrwa O(n²) dla n 100 000?",
+      "odpowiedzi": [
+        "od kilkunastu do ok. 100 sekund"
+      ],
+      "bledne": [
+        "kilka milisekund",
+        "kilka dni",
+        "kilka mikrosekund"
+      ],
+      "wyjasnienie": "n² = 10¹⁰ operacji, czyli 10–100 s. 100 000² = 10¹⁰; przy 10⁹ op./s to ok. 10 s — za wolno na żądanie HTTP",
+      "trudnosc": 35
+    },
+    {
+      "id": "Ile potrwa O(n log n) dla n 100 000 przy 10⁸ op./s?→kilkanaście milisekund (ok. 1,7 mln operacji)",
+      "tresc": "Ile potrwa O(n log n) dla n 100 000 przy 10⁸ op./s?",
+      "odpowiedzi": [
+        "kilkanaście milisekund"
+      ],
+      "bledne": [
+        "kilka sekund",
+        "kilka minut",
+        "jedna mikrosekunda"
+      ],
+      "wyjasnienie": "n·log₂ n ≈ 100 000 · 17 ≈ 1,7 mln operacji. Log₂ 100 000 ≈ 17 → 1,7 mln operacji — prawie nic",
+      "trudnosc": 38
+    },
+    {
+      "id": "Dla jakiego n algorytm O(2ⁿ) przestaje być praktyczny?→ok. 40–50 — 2⁵⁰ to ok. 10¹⁵ operacji",
+      "tresc": "Dla jakiego n algorytm O(2ⁿ) przestaje być praktyczny?",
+      "odpowiedzi": [
+        "ok. 40–50"
+      ],
+      "bledne": [
+        "ok. miliona",
+        "ok. 1000",
+        "nigdy"
+      ],
+      "wyjasnienie": "2⁵⁰ to ok. 10¹⁵ operacji. Każde +1 do n podwaja czas: n 30 to sekunda, n 40 — kwadrans, n 50 — lata",
+      "trudnosc": 42
+    },
+    {
+      "id": "Ile kroków wyszukiwania binarnego dla 1 miliarda posortowanych elementów?→ok. 30",
+      "tresc": "Ile kroków wyszukiwania binarnego dla 1 miliarda posortowanych elementów?",
+      "odpowiedzi": [
+        "ok. 30"
+      ],
+      "bledne": [
+        "ok. 1000",
+        "ok. miliard",
+        "ok. 500 milionów"
+      ],
+      "wyjasnienie": "2³⁰ ≈ 1,07 mld — każdy krok połowi zakres",
+      "trudnosc": 40
+    },
+    {
+      "id": "Lista 10 000 użytkowników, dla każdego szukasz dublującego się e-maila pętlą w pętli. Ile porównań?→ok. 50 milionów (n²:2)",
+      "tresc": "Lista 10 000 użytkowników, dla każdego szukasz dublującego się e-maila pętlą w pętli. Ile porównań?",
+      "odpowiedzi": [
+        "ok. 50 milionów (n²:2)"
+      ],
+      "bledne": [
+        "ok. 10 000",
+        "ok. 100",
+        "ok. 14"
+      ],
+      "wyjasnienie": "z HashSet — 10 000 wstawień, ok. tysiąc razy mniej pracy",
+      "trudnosc": 45
+    },
+    {
+      "id": "Usługa ma limit 200 ms na żądanie i dostaje listę 50 000 elementów. Który algorytm się zmieści?→O(n log n) albo O(n) — O(n²) to ok. 2,5 mld operacji",
+      "tresc": "Usługa ma limit 200 ms na żądanie i dostaje listę 50 000 elementów. Który algorytm się zmieści?",
+      "odpowiedzi": [
+        "O(n log n) albo O(n)"
+      ],
+      "bledne": [
+        "każdy — 200 ms to dużo",
+        "tylko O(1)",
+        "tylko O(2ⁿ)"
+      ],
+      "wyjasnienie": "O(n²) to ok. 2,5 mld operacji. Szacowanie przed implementacją oszczędza przepisywania po teście wydajności",
+      "trudnosc": 48
+    },
+    {
+      "id": "Dlaczego podwojenie szybkości procesora mało pomaga algorytmowi O(2ⁿ)?→pozwala policzyć tylko n o 1 większe w tym samym czasie",
+      "tresc": "Dlaczego podwojenie szybkości procesora mało pomaga algorytmowi O(2ⁿ)?",
+      "odpowiedzi": [
+        "pozwala policzyć tylko n o 1 większe w tym samym czasie"
+      ],
+      "bledne": [
+        "pozwala policzyć 2× większe n",
+        "pomaga bardziej niż lepszy algorytm",
+        "O(2ⁿ) nie zależy od procesora"
+      ],
+      "wyjasnienie": "lepszy algorytm (np. programowanie dynamiczne) daje więcej niż lepszy sprzęt",
+      "trudnosc": 50
+    },
+    {
+      "id": "Ile pamięci zajmie tablica boolean[n][n] dla n 50 000?→ok. 2,5 GB (2,5·10⁹ bajtów)",
+      "tresc": "Ile pamięci zajmie tablica boolean[n][n] dla n 50 000?",
+      "odpowiedzi": [
+        "ok. 2,5 GB (2,5·10⁹ bajtów)"
+      ],
+      "bledne": [
+        "ok. 50 KB",
+        "ok. 3 MB",
+        "ok. 250 GB"
+      ],
+      "wyjasnienie": "pamięć O(n²) bywa większym problemem niż czas — na malince z 1 GB nie zmieści się nawet dla n 20 000",
+      "trudnosc": 52
+    },
+    {
+      "id": "Dwie wersje: A O(n) ze stałą 1000, B O(n²) ze stałą 1. Dla jakiego n B jest szybsza?→dla n mniejszego niż ok. 1000",
+      "tresc": "Dwie wersje: A O(n) ze stałą 1000, B O(n²) ze stałą 1. Dla jakiego n B jest szybsza?",
+      "odpowiedzi": [
+        "dla n mniejszego niż ok. 1000"
+      ],
+      "bledne": [
+        "nigdy",
+        "zawsze",
+        "dla n powyżej 1000"
+      ],
+      "wyjasnienie": "1000·n < n² dopiero od n 1000 — dlatego dla małych danych prosty algorytm bywa lepszy",
+      "trudnosc": 55
+    },
+    {
+      "id": "Dlaczego Arrays.sort dla małych fragmentów (poniżej kilkudziesięciu elementów) używa sortowania przez wstawianie O(n²)?→dla małego n niska stała i dobre wykorzystanie cache wygrywają z lepszą klasą",
+      "tresc": "Dlaczego Arrays.sort dla małych fragmentów (poniżej kilkudziesięciu elementów) używa sortowania przez wstawianie O(n²)?",
+      "odpowiedzi": [
+        "dla małego n niska stała wygrywa z lepszą klasą"
+      ],
+      "bledne": [
+        "bo O(n²) jest zawsze szybsze",
+        "bo tak było już w Javie 1.0",
+        "bo wstawianie ma złożoność O(log n)"
+      ],
+      "wyjasnienie": "Do tego dobre wykorzystanie cache. Hybrydy (TimSort, dual-pivot quicksort) łączą klasy złożoności z praktyką",
+      "trudnosc": 58
+    },
+    {
+      "id": "Tabela w bazie ma 10 mln wierszy. Zapytanie z WHERE po kolumnie bez indeksu — złożoność?→O(n) — pełny skan tabeli",
+      "tresc": "Tabela w bazie ma 10 mln wierszy. Zapytanie z WHERE po kolumnie bez indeksu — złożoność?",
+      "odpowiedzi": [
+        "O(n) — pełny skan tabeli"
+      ],
+      "bledne": [
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "wyjasnienie": "z indeksem B-drzewa: O(log n) — ok. 3–4 odczyty stron zamiast milionów",
+      "trudnosc": 60
+    },
+    {
+      "id": "Złączenie dwóch tabel po 100 000 wierszy pętlą zagnieżdżoną bez indeksów — ile porównań?→10¹⁰ — dlatego bazy używają złączeń przez haszowanie albo scalanie",
+      "tresc": "Złączenie dwóch tabel po 100 000 wierszy pętlą zagnieżdżoną bez indeksów — ile porównań?",
+      "odpowiedzi": [
+        "10¹⁰"
+      ],
+      "bledne": [
+        "200 000",
+        "100 000",
+        "log 100 000"
+      ],
+      "wyjasnienie": "Dlatego bazy używają złączeń przez haszowanie albo scalanie. Hash join: O(n + m), merge join na posortowanych: O(n + m)",
+      "trudnosc": 64
+    }
+  ]
+}

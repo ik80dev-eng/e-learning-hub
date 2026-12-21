@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "al-szukanie",
+  "temat": "it-algorytmy",
+  "nazwa": "Algorytmy — wyszukiwanie",
+  "kolejnosc": 156,
+  "pytania": [
+    {
+      "id": "Wyszukiwanie liniowe — jak działa i jaka złożoność?→sprawdza elementy po kolei — O(n)",
+      "tresc": "Wyszukiwanie liniowe — jak działa i jaka złożoność?",
+      "odpowiedzi": [
+        "sprawdza elementy po kolei — O(n)"
+      ],
+      "bledne": [
+        "dzieli na pół — O(log n)",
+        "haszuje — O(1)",
+        "sortuje — O(n log n)"
+      ],
+      "wyjasnienie": "działa na dowolnych danych, także nieposortowanych",
+      "trudnosc": 15
+    },
+    {
+      "id": "Jaki warunek musi spełniać tablica dla wyszukiwania binarnego?→musi być posortowana",
+      "tresc": "Jaki warunek musi spełniać tablica dla wyszukiwania binarnego?",
+      "odpowiedzi": [
+        "musi być posortowana"
+      ],
+      "bledne": [
+        "musi mieć parzystą długość",
+        "musi być bez duplikatów",
+        "musi być w HashMap"
+      ],
+      "wyjasnienie": "na nieposortowanej daje błędne wyniki",
+      "trudnosc": 20
+    },
+    {
+      "id": "Jak działa wyszukiwanie binarne?→porównuje ze środkiem i odrzuca połowę, w której szukanego nie ma",
+      "tresc": "Jak działa wyszukiwanie binarne?",
+      "odpowiedzi": [
+        "odrzuca połowę po porównaniu ze środkiem"
+      ],
+      "bledne": [
+        "sprawdza co drugi element tablicy",
+        "sortuje i liczy od początku tablicy",
+        "skacze co pierwiastek z n elementów"
+      ],
+      "wyjasnienie": "1 000 000 → 500 000 → 250 000 … → 1 w ok. 20 krokach [obraz sha256:23c881e8ee2ee567bd11bc017b163e604fdf547a6bf2cd32fa04d75db49f96fb.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "Co zwraca Arrays.binarySearch, gdy elementu nie ma?→liczbę ujemną: −(miejsce wstawienia) − 1",
+      "tresc": "Co zwraca Arrays.binarySearch, gdy elementu nie ma?",
+      "odpowiedzi": [
+        "liczbę ujemną"
+      ],
+      "bledne": [
+        "−1 zawsze",
+        "0",
+        "wyjątek"
+      ],
+      "wyjasnienie": "−(miejsce wstawienia) − 1. Z tego wyliczysz, gdzie wstawić element, żeby zachować porządek",
+      "trudnosc": 30
+    },
+    {
+      "id": "Dlaczego w wyszukiwaniu binarnym środek liczy się jako lo + (hi − lo):2, a nie (lo + hi):2?→(lo + hi) może przekroczyć zakres int przy dużych tablicach",
+      "tresc": "Dlaczego w wyszukiwaniu binarnym środek liczy się jako lo + (hi − lo):2, a nie (lo + hi):2?",
+      "odpowiedzi": [
+        "lo + hi może przekroczyć zakres int"
+      ],
+      "bledne": [
+        "bo tak jest szybciej",
+        "bo :2 nie działa w Javie",
+        "bo lo bywa ujemne"
+      ],
+      "wyjasnienie": "Przy dużych tablicach. Słynny błąd w JDK naprawiony po 9 latach; w Javie też (lo + hi) >>> 1",
+      "trudnosc": 35
+    },
+    {
+      "id": "Kiedy posortować dane i szukać binarnie, a kiedy użyć HashSet?→sortuj, gdy potrzebujesz też zakresów i najbliższych wartości — HashSet — gdy tylko „czy jest?”",
+      "tresc": "Kiedy posortować dane i szukać binarnie, a kiedy użyć HashSet?",
+      "odpowiedzi": [
+        "zakresy → sortuj, „czy jest?” → HashSet"
+      ],
+      "bledne": [
+        "zawsze najpierw posortuj dane",
+        "zawsze używaj HashSet do szukania",
+        "to nie ma żadnego znaczenia"
+      ],
+      "wyjasnienie": "Posortowane dane dają też najbliższe wartości. Sortowanie O(n log n) + zapytanie O(log n) wobec budowy O(n) + zapytania O(1)",
+      "trudnosc": 38
+    },
+    {
+      "id": "Wyszukiwanie binarne „po odpowiedzi” — co to?→szukasz najmniejszej wartości spełniającej warunek monotoniczny, np. minimalnej przepustowości",
+      "tresc": "Wyszukiwanie binarne „po odpowiedzi” — co to?",
+      "odpowiedzi": [
+        "szukasz najmniejszej wartości spełniającej warunek"
+      ],
+      "bledne": [
+        "szukanie w nieposortowanej tablicy",
+        "szukanie ścieżki w grafie",
+        "haszowanie możliwych odpowiedzi"
+      ],
+      "wyjasnienie": "Warunek musi być monotoniczny, np. minimalna przepustowość. Np. najmniejsza pojemność ciężarówki, żeby przewieźć paczki w k dni — O(n log zakresu)",
+      "trudnosc": 45
+    },
+    {
+      "id": "Wyszukiwanie w tablicy posortowanej, ale obróconej (np. 4 5 6 1 2 3) — czy da się w O(log n)?→tak — w każdym kroku jedna połowa jest posortowana i wiadomo, czy szukany w niej leży",
+      "tresc": "Wyszukiwanie w tablicy posortowanej, ale obróconej (np. 4 5 6 1 2 3) — czy da się w O(log n)?",
+      "odpowiedzi": [
+        "tak"
+      ],
+      "bledne": [
+        "nie — tylko liniowo",
+        "tylko po ponownym sortowaniu",
+        "tylko z HashMap"
+      ],
+      "wyjasnienie": "W każdym kroku jedna połowa jest posortowana i wiadomo, czy szukany w niej leży. Klasyczne zadanie rekrutacyjne",
+      "trudnosc": 50
+    },
+    {
+      "id": "Ile maksymalnie porównań potrzeba, by znaleźć element wśród 1024 posortowanych?→11 (log₂ 1024 = 10, plus jedno)",
+      "tresc": "Ile maksymalnie porównań potrzeba, by znaleźć element wśród 1024 posortowanych?",
+      "odpowiedzi": [
+        "11"
+      ],
+      "bledne": [
+        "1024",
+        "512",
+        "32"
+      ],
+      "wyjasnienie": "log₂ 1024 = 10, plus jedno porównanie. Każde porównanie połowi zakres",
+      "trudnosc": 40
+    },
+    {
+      "id": "Co szuka w tekście algorytm KMP albo Boyer-Moore szybciej niż naiwne porównywanie?→wzorca w tekście — O(n + m) zamiast O(n·m)",
+      "tresc": "Co szuka w tekście algorytm KMP albo Boyer-Moore szybciej niż naiwne porównywanie?",
+      "odpowiedzi": [
+        "wzorca w tekście"
+      ],
+      "bledne": [
+        "najkrótszej ścieżki",
+        "duplikatów",
+        "sumy przedziału"
+      ],
+      "wyjasnienie": "O(n + m) zamiast O(n·m). String.indexOf w JDK jest naiwny, ale zoptymalizowany intrinsics — zwykle wystarcza",
+      "trudnosc": 42
+    },
+    {
+      "id": "Interpolacyjne wyszukiwanie (zgaduj pozycję z wartości) — kiedy się opłaca?→gdy dane są równomiernie rozłożone — średnio O(log log n)",
+      "tresc": "Interpolacyjne wyszukiwanie (zgaduj pozycję z wartości) — kiedy się opłaca?",
+      "odpowiedzi": [
+        "gdy dane są równomiernie rozłożone"
+      ],
+      "bledne": [
+        "zawsze",
+        "gdy dane są losowe",
+        "gdy tablica nieposortowana"
+      ],
+      "wyjasnienie": "Średnio O(log log n). Jak szukanie w książce telefonicznej — „Kowalski” otwierasz bliżej środka niż „Adamski”",
+      "trudnosc": 55
+    },
+    {
+      "id": "Wykładnicze wyszukiwanie (exponential search) — do czego?→do posortowanych danych o nieznanej długości (np. strumień) — znajdź zakres 1, 2, 4, 8…, potem binarnie",
+      "tresc": "Wykładnicze wyszukiwanie (exponential search) — do czego?",
+      "odpowiedzi": [
+        "do danych posortowanych o nieznanej długości"
+      ],
+      "bledne": [
+        "do przeszukiwania grafów",
+        "do danych nieposortowanych",
+        "do budowania kopców"
+      ],
+      "wyjasnienie": "Np. strumień: najpierw zakres 1, 2, 4, 8…, potem binarnie. O(log i), gdzie i to pozycja szukanego",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-alg-nowe-03",
+      "tresc": "Ile porównań potrzeba, żeby na tej tablicy znaleźć 91? [obraz sha256:23c881e8ee2ee567bd11bc017b163e604fdf547a6bf2cd32fa04d75db49f96fb.svg]",
+      "odpowiedzi": [
+        "4"
+      ],
+      "bledne": [
+        "3",
+        "10",
+        "2"
+      ],
+      "wyjasnienie": "Środki: indeks 4 (16) → 7 (56) → 8 (72) → 9 (91). Cztery porównania — log₂ 10 ≈ 3,3, więc najwyżej 4.",
+      "trudnosc": 42
+    }
+  ]
+}
