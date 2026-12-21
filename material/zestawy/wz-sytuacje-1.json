@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-sytuacje-1",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce — rozpoznaj wzorzec po sytuacji (1)",
+  "kolejnosc": 124,
+  "pytania": [
+    {
+      "id": "Sklep ma płacić przez PayU, Przelewy24 albo BLIK — klient wybiera przy kasie. Wzorzec?→Strategia (z fabryką wybierającą po nazwie)",
+      "tresc": "Sklep ma płacić przez PayU, Przelewy24 albo BLIK — klient wybiera przy kasie. Wzorzec?",
+      "odpowiedzi": [
+        "Strategia (z fabryką po nazwie)"
+      ],
+      "bledne": [
+        "Obserwator (Observer)",
+        "Singleton (Singleton)",
+        "Kompozyt (Composite)"
+      ],
+      "wyjasnienie": "interfejs BramkaPlatnosci, implementacja na każdego operatora",
+      "trudnosc": 40
+    },
+    {
+      "id": "Po złożeniu zamówienia: e-mail, faktura, punkty lojalnościowe — a moduł zamówień ma o nich nie wiedzieć. Wzorzec?→Obserwator (zdarzenie domenowe ZamowienieZlozone)",
+      "tresc": "Po złożeniu zamówienia: e-mail, faktura, punkty lojalnościowe — a moduł zamówień ma o nich nie wiedzieć. Wzorzec?",
+      "odpowiedzi": [
+        "Obserwator (zdarzenie domenowe)"
+      ],
+      "bledne": [
+        "Fasada (Facade)",
+        "Budowniczy (Builder)",
+        "Adapter (Adapter)"
+      ],
+      "wyjasnienie": "Np. zdarzenie ZamowienieZlozone. Dodanie SMS-a = nowy słuchacz, bez zmian w zamówieniach",
+      "trudnosc": 42
+    },
+    {
+      "id": "Integrujesz się z zewnętrznym API kursów walut, które zwraca XML z dziwnymi nazwami pól. Wzorzec?→Adapter — tłumaczy ich model na Twój interfejs KursyWalut",
+      "tresc": "Integrujesz się z zewnętrznym API kursów walut, które zwraca XML z dziwnymi nazwami pól. Wzorzec?",
+      "odpowiedzi": [
+        "Adapter"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Strategia",
+        "Stan"
+      ],
+      "wyjasnienie": "Tłumaczy ich model na Twój interfejs KursyWalut. Podmiana dostawcy = nowy adapter, reszta kodu bez zmian",
+      "trudnosc": 44
+    },
+    {
+      "id": "Wywołania do wolnego serwisu chcesz cache’ować i ponawiać przy błędzie, nie zmieniając klienta. Wzorzec?→Dekorator (albo proxy przez AOP)",
+      "tresc": "Wywołania do wolnego serwisu chcesz cache’ować i ponawiać przy błędzie, nie zmieniając klienta. Wzorzec?",
+      "odpowiedzi": [
+        "Dekorator (albo proxy przez AOP)"
+      ],
+      "bledne": [
+        "Fasada (Facade)",
+        "Kompozyt (Composite)",
+        "Prototyp (Prototype)"
+      ],
+      "wyjasnienie": "KlientZCache(KlientZPonawianiem(PrawdziwyKlient))",
+      "trudnosc": 46
+    },
+    {
+      "id": "Raport z 15 opcjonalnymi ustawieniami (filtry, sortowanie, format). Wzorzec do zbudowania zapytania?→Builder",
+      "tresc": "Raport z 15 opcjonalnymi ustawieniami (filtry, sortowanie, format). Wzorzec do zbudowania zapytania?",
+      "odpowiedzi": [
+        "Builder"
+      ],
+      "bledne": [
+        "Singleton",
+        "Obserwator",
+        "Most"
+      ],
+      "wyjasnienie": "czytelne .zakres(…).format(PDF).build() zamiast 15 parametrów",
+      "trudnosc": 48
+    },
+    {
+      "id": "Menu z pozycjami i podmenu dowolnej głębokości, wszystkie mają wyswietl(). Wzorzec?→Kompozyt",
+      "tresc": "Menu z pozycjami i podmenu dowolnej głębokości, wszystkie mają wyswietl(). Wzorzec?",
+      "odpowiedzi": [
+        "Kompozyt"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Łańcuch odpowiedzialności",
+        "Stan"
+      ],
+      "wyjasnienie": "menu nie sprawdza instanceof — każdy element sam wie, jak się wyświetlić",
+      "trudnosc": 50
+    },
+    {
+      "id": "Walidacja wniosku: najpierw format, potem limity, potem blokady — każdy krok może zatrzymać. Wzorzec?→Łańcuch odpowiedzialności",
+      "tresc": "Walidacja wniosku: najpierw format, potem limity, potem blokady — każdy krok może zatrzymać. Wzorzec?",
+      "odpowiedzi": [
+        "Łańcuch odpowiedzialności"
+      ],
+      "bledne": [
+        "Obserwator",
+        "Kompozyt",
+        "Fasada"
+      ],
+      "wyjasnienie": "łatwo dodać krok albo zmienić kolejność",
+      "trudnosc": 52
+    },
+    {
+      "id": "Edytor tekstu z „cofnij” i „ponów” dla wielu typów operacji. Wzorzec?→Polecenie (z historią na stosie), ewentualnie Memento dla migawek",
+      "tresc": "Edytor tekstu z „cofnij” i „ponów” dla wielu typów operacji. Wzorzec?",
+      "odpowiedzi": [
+        "Polecenie (z historią na stosie)"
+      ],
+      "bledne": [
+        "Obserwator (Observer)",
+        "Strategia (Strategy)",
+        "Singleton (Singleton)"
+      ],
+      "wyjasnienie": "Ewentualnie Memento dla migawek. Command przechowuje, jak zrobić i jak cofnąć",
+      "trudnosc": 54
+    },
+    {
+      "id": "Proces wniosku: złożony → w weryfikacji → zaakceptowany albo odrzucony, w każdym stanie inne dozwolone akcje. Wzorzec?→Stan (maszyna stanów)",
+      "tresc": "Proces wniosku: złożony → w weryfikacji → zaakceptowany albo odrzucony, w każdym stanie inne dozwolone akcje. Wzorzec?",
+      "odpowiedzi": [
+        "Stan (maszyna stanów)"
+      ],
+      "bledne": [
+        "Strategia",
+        "Builder",
+        "Obserwator"
+      ],
+      "wyjasnienie": "Spring Statemachine dla rozbudowanych przypadków",
+      "trudnosc": 56
+    },
+    {
+      "id": "Generowanie PDF i DOCX: te same kroki (nagłówek, treść, stopka), różna technika zapisu. Wzorzec?→Metoda szablonowa albo Most",
+      "tresc": "Generowanie PDF i DOCX: te same kroki (nagłówek, treść, stopka), różna technika zapisu. Wzorzec?",
+      "odpowiedzi": [
+        "Metoda szablonowa albo Most"
+      ],
+      "bledne": [
+        "Singleton",
+        "Obserwator",
+        "Adapter"
+      ],
+      "wyjasnienie": "szkielet w klasie bazowej, kroki w podklasach",
+      "trudnosc": 58
+    },
+    {
+      "id": "Aplikacja mobilna ma wołać jeden endpoint, a za nim 5 mikroserwisów. Wzorzec (w skali architektury)?→Fasada — w mikroserwisach: API Gateway albo BFF",
+      "tresc": "Aplikacja mobilna ma wołać jeden endpoint, a za nim 5 mikroserwisów. Wzorzec (w skali architektury)?",
+      "odpowiedzi": [
+        "Fasada"
+      ],
+      "bledne": [
+        "Adapter",
+        "Pyłek",
+        "Prototyp"
+      ],
+      "wyjasnienie": "W mikroserwisach: API Gateway albo BFF. Backend for Frontend składa odpowiedź pod konkretnego klienta",
+      "trudnosc": 60
+    },
+    {
+      "id": "W grze tysiące drzew z tym samym modelem 3D, różnią się tylko pozycją. Wzorzec?→Pyłek",
+      "tresc": "W grze tysiące drzew z tym samym modelem 3D, różnią się tylko pozycją. Wzorzec?",
+      "odpowiedzi": [
+        "Pyłek"
+      ],
+      "bledne": [
+        "Prototyp",
+        "Singleton",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "model współdzielony, pozycja trzymana osobno",
+      "trudnosc": 62
+    }
+  ]
+}

@@ -88,7 +88,8 @@ test("[R-98] cały materiał z repozytorium (material/) przechodzi podgląd impo
   await expect(karta.locator('tr[data-zestaw="nn-podstawy"]')).toBeVisible();
   await expect(karta.locator(".uwagi.err")).toHaveCount(0);
   await expect(karta.locator(".uwagi.warnbox")).toHaveCount(0);
-  await expect(karta.locator(".tile", { hasText: "nowe obrazki" }).locator(".v")).toHaveText("12");
+  await expect(karta.locator(".tile", { hasText: "nowe obrazki" }).locator(".v"))
+    .toHaveText(String(require("fs").readdirSync(require("path").resolve(__dirname, "../../material/obrazy")).length));
   await expect(karta.locator("#paczkaZastosuj")).toBeEnabled();
 });
 

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-strukturalne",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce strukturalne — jaki problem rozwiązują",
+  "kolejnosc": 122,
+  "pytania": [
+    {
+      "id": "Problem: masz gotową bibliotekę z innym interfejsem, niż oczekuje Twój kod (np. stary klient SOAP). Wzorzec?→Adapter — tłumaczy jeden interfejs na drugi",
+      "tresc": "Problem: masz gotową bibliotekę z innym interfejsem, niż oczekuje Twój kod (np. stary klient SOAP). Wzorzec?",
+      "odpowiedzi": [
+        "Adapter"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Fasada",
+        "Proxy"
+      ],
+      "wyjasnienie": "Tłumaczy jeden interfejs na drugi. Jak przejściówka do gniazdka: prąd ten sam, wtyczka inna",
+      "trudnosc": 32
+    },
+    {
+      "id": "Problem: chcesz dodać do obiektu zachowanie (logowanie, cache, ponawianie) bez zmiany jego klasy i bez dziedziczenia. Wzorzec?→Dekorator — opakowuje obiekt tym samym interfejsem i dokłada swoje",
+      "tresc": "Problem: chcesz dodać do obiektu zachowanie (logowanie, cache, ponawianie) bez zmiany jego klasy i bez dziedziczenia. Wzorzec?",
+      "odpowiedzi": [
+        "Dekorator"
+      ],
+      "bledne": [
+        "Adapter",
+        "Singleton",
+        "Fasada"
+      ],
+      "wyjasnienie": "Opakowuje obiekt tym samym interfejsem i dokłada swoje. Dekoratory można nakładać: new BufferedInputStream(new GZIPInputStream(plik))",
+      "trudnosc": 34
+    },
+    {
+      "id": "Problem: podsystem ma 12 klas i skomplikowaną kolejność wywołań, a klienci potrzebują 2 operacji. Wzorzec?→Fasada — prosty interfejs do złożonego podsystemu",
+      "tresc": "Problem: podsystem ma 12 klas i skomplikowaną kolejność wywołań, a klienci potrzebują 2 operacji. Wzorzec?",
+      "odpowiedzi": [
+        "Fasada"
+      ],
+      "bledne": [
+        "Adapter",
+        "Kompozyt",
+        "Pyłek"
+      ],
+      "wyjasnienie": "Prosty interfejs do złożonego podsystemu. Np. ZamowienieFacade.zloz() ukrywa magazyn, płatność i wysyłkę",
+      "trudnosc": 36
+    },
+    {
+      "id": "Problem: chcesz kontrolować dostęp do obiektu — leniwe ładowanie, uprawnienia, wywołanie zdalne. Wzorzec?→Proxy (pełnomocnik) — ten sam interfejs, kontrola przed wywołaniem",
+      "tresc": "Problem: chcesz kontrolować dostęp do obiektu — leniwe ładowanie, uprawnienia, wywołanie zdalne. Wzorzec?",
+      "odpowiedzi": [
+        "Proxy (pełnomocnik)"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Adapter",
+        "Most"
+      ],
+      "wyjasnienie": "Ten sam interfejs, kontrola przed wywołaniem. @Transactional, @Cacheable, leniwe encje Hibernate — wszystko to proxy",
+      "trudnosc": 38
+    },
+    {
+      "id": "Problem: drzewo elementów (folder z plikami i podfolderami), a klient chce traktować pojedynczy element i grupę tak samo. Wzorzec?→Kompozyt",
+      "tresc": "Problem: drzewo elementów (folder z plikami i podfolderami), a klient chce traktować pojedynczy element i grupę tak samo. Wzorzec?",
+      "odpowiedzi": [
+        "Kompozyt"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Iterator",
+        "Fasada"
+      ],
+      "wyjasnienie": "rozmiar() folderu = suma rozmiar() dzieci — klient nie sprawdza typu",
+      "trudnosc": 40
+    },
+    {
+      "id": "Problem: dwie niezależne osie zmian (np. kształty × sposoby rysowania), dziedziczenie dałoby eksplozję klas. Wzorzec?→Most (Bridge) — rozdziela abstrakcję od implementacji",
+      "tresc": "Problem: dwie niezależne osie zmian (np. kształty × sposoby rysowania), dziedziczenie dałoby eksplozję klas. Wzorzec?",
+      "odpowiedzi": [
+        "Most (Bridge)"
+      ],
+      "bledne": [
+        "Adapter",
+        "Fasada",
+        "Prototyp"
+      ],
+      "wyjasnienie": "Rozdziela abstrakcję od implementacji. 3 kształty × 3 renderery = 6 klas zamiast 9",
+      "trudnosc": 44
+    },
+    {
+      "id": "Problem: milion obiektów z powtarzającymi się danymi (np. znaki w edytorze z tą samą czcionką). Wzorzec?→Pyłek (Flyweight) — współdzielenie niezmiennej części stanu",
+      "tresc": "Problem: milion obiektów z powtarzającymi się danymi (np. znaki w edytorze z tą samą czcionką). Wzorzec?",
+      "odpowiedzi": [
+        "Pyłek (Flyweight)"
+      ],
+      "bledne": [
+        "Singleton",
+        "Prototyp",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "Współdzielenie niezmiennej części stanu. Integer.valueOf dla −128…127 i String pool to pyłki",
+      "trudnosc": 46
+    },
+    {
+      "id": "Adapter a Fasada — główna różnica?→Adapter dopasowuje istniejący interfejs do oczekiwanego, Fasada upraszcza dostęp do wielu klas",
+      "tresc": "Adapter a Fasada — główna różnica?",
+      "odpowiedzi": [
+        "Adapter dopasowuje, Fasada upraszcza"
+      ],
+      "bledne": [
+        "to dwie nazwy tego samego wzorca",
+        "Fasada tłumaczy jeden interfejs",
+        "Adapter ukrywa cały podsystem"
+      ],
+      "wyjasnienie": "Adapter dopasowuje istniejący interfejs. Adapter — „inny kształt wtyczki”, fasada — „jeden przycisk zamiast dziesięciu”",
+      "trudnosc": 48
+    },
+    {
+      "id": "Dekorator a Proxy — przecież oba opakowują ten sam interfejs. Różnica?→Dekorator dokłada funkcje (często składane warstwami), Proxy kontroluje dostęp do obiektu i zwykle sam zarządza jego istnieniem",
+      "tresc": "Dekorator a Proxy — przecież oba opakowują ten sam interfejs. Różnica?",
+      "odpowiedzi": [
+        "Dekorator dokłada funkcje, Proxy kontroluje dostęp"
+      ],
+      "bledne": [
+        "nie ma między nimi żadnej różnicy",
+        "Proxy zmienia opakowany interfejs",
+        "Dekorator działa tylko w Springu"
+      ],
+      "wyjasnienie": "Dekoratory często składa się warstwami, a Proxy zwykle sam zarządza obiektem. Różnica jest w intencji, kod bywa niemal identyczny",
+      "trudnosc": 50
+    },
+    {
+      "id": "W Javie InputStream, BufferedInputStream, DataInputStream to klasyczny przykład…?→Dekoratora",
+      "tresc": "W Javie InputStream, BufferedInputStream, DataInputStream to klasyczny przykład…?",
+      "odpowiedzi": [
+        "Dekoratora"
+      ],
+      "bledne": [
+        "Adaptera",
+        "Fasady",
+        "Kompozytu"
+      ],
+      "wyjasnienie": "InputStreamReader to z kolei Adapter: strumień bajtów → strumień znaków",
+      "trudnosc": 52
+    },
+    {
+      "id": "Spring AOP i @Transactional opierają się na…?→Proxy — dynamicznym (JDK) albo generowanym przez CGLIB",
+      "tresc": "Spring AOP i @Transactional opierają się na…?",
+      "odpowiedzi": [
+        "Proxy"
+      ],
+      "bledne": [
+        "Dekoratorze ręcznym",
+        "Adapterze",
+        "Moście"
+      ],
+      "wyjasnienie": "Dynamicznym (JDK) albo generowanym przez CGLIB. Dlatego wywołanie metody z tej samej klasy omija transakcję [obraz it/spring-proxy.svg]",
+      "trudnosc": 54
+    },
+    {
+      "id": "Anti-corruption layer między Twoim modelem a starym systemem to w skali klas…?→Adapter (często z Fasadą)",
+      "tresc": "Anti-corruption layer między Twoim modelem a starym systemem to w skali klas…?",
+      "odpowiedzi": [
+        "Adapter (często z Fasadą)"
+      ],
+      "bledne": [
+        "Singleton",
+        "Obserwator",
+        "Pyłek"
+      ],
+      "wyjasnienie": "tłumaczy obce pojęcia na Twoje, żeby nie przeciekały do domeny",
+      "trudnosc": 56
+    }
+  ]
+}

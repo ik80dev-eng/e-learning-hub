@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "so-podstawy",
+  "temat": "it-solid",
+  "nazwa": "SOLID — podstawy: pięć zasad",
+  "kolejnosc": 128,
+  "pytania": [
+    {
+      "id": "Co oznacza S w SOLID?→Single Responsibility — jedna klasa, jeden powód do zmiany",
+      "tresc": "Co oznacza S w SOLID?",
+      "odpowiedzi": [
+        "Single Responsibility"
+      ],
+      "bledne": [
+        "Simple Code",
+        "Static Methods",
+        "Secure Design"
+      ],
+      "wyjasnienie": "Jedna klasa, jeden powód do zmiany. Klasa zmieniana przez dział księgowości i przez dział marketingu ma dwie odpowiedzialności",
+      "trudnosc": 12
+    },
+    {
+      "id": "Co oznacza O w SOLID?→Open–Closed — otwarte na rozszerzenie, zamknięte na modyfikację",
+      "tresc": "Co oznacza O w SOLID?",
+      "odpowiedzi": [
+        "Open–Closed"
+      ],
+      "bledne": [
+        "Object Oriented",
+        "Optional Chaining",
+        "One Class"
+      ],
+      "wyjasnienie": "Otwarte na rozszerzenie, zamknięte na modyfikację. Nowe zachowanie dodajesz nową klasą, nie edytując działającego kodu",
+      "trudnosc": 14
+    },
+    {
+      "id": "Co oznacza L w SOLID?→Liskov Substitution — podklasa musi dać się użyć wszędzie tam, gdzie klasa bazowa",
+      "tresc": "Co oznacza L w SOLID?",
+      "odpowiedzi": [
+        "Liskov Substitution"
+      ],
+      "bledne": [
+        "Loose Coupling",
+        "Layered Design",
+        "Lazy Loading"
+      ],
+      "wyjasnienie": "Podklasa musi dać się użyć wszędzie tam, gdzie klasa bazowa. Jeśli kod działa z Ptakiem, musi działać z każdym Ptakiem — także z Pingwinem",
+      "trudnosc": 16
+    },
+    {
+      "id": "Co oznacza I w SOLID?→Interface Segregation — wiele małych interfejsów zamiast jednego wielkiego",
+      "tresc": "Co oznacza I w SOLID?",
+      "odpowiedzi": [
+        "Interface Segregation"
+      ],
+      "bledne": [
+        "Inheritance Rules",
+        "Immutable Objects",
+        "Inversion of Control"
+      ],
+      "wyjasnienie": "Wiele małych interfejsów zamiast jednego wielkiego. Klient nie powinien zależeć od metod, których nie używa",
+      "trudnosc": 18
+    },
+    {
+      "id": "Co oznacza D w SOLID?→Dependency Inversion — zależ od abstrakcji, nie od konkretów",
+      "tresc": "Co oznacza D w SOLID?",
+      "odpowiedzi": [
+        "Dependency Inversion"
+      ],
+      "bledne": [
+        "Data Integrity",
+        "Dynamic Dispatch",
+        "Design Patterns"
+      ],
+      "wyjasnienie": "Zależ od abstrakcji, nie od konkretów. Serwis zależy od interfejsu Repozytorium, nie od klasy MySqlRepozytorium",
+      "trudnosc": 20
+    },
+    {
+      "id": "Po co w ogóle SOLID?→żeby kod łatwo się zmieniało i testowało — zmiana w jednym miejscu nie psuje pięciu innych",
+      "tresc": "Po co w ogóle SOLID?",
+      "odpowiedzi": [
+        "żeby kod łatwo się zmieniało i testowało"
+      ],
+      "bledne": [
+        "żeby kod był szybszy",
+        "żeby było więcej klas",
+        "bo wymaga tego Java"
+      ],
+      "wyjasnienie": "Zmiana w jednym miejscu nie psuje pięciu innych. To heurystyki, nie prawa — pomagają przy kodzie, który żyje latami",
+      "trudnosc": 22
+    },
+    {
+      "id": "Co to sprzężenie (coupling) i spójność (cohesion)?→sprzężenie — jak bardzo moduły zależą od siebie (chcemy niskie), spójność — jak bardzo elementy modułu pasują do siebie (chcemy wysoką)",
+      "tresc": "Co to sprzężenie (coupling) i spójność (cohesion)?",
+      "odpowiedzi": [
+        "sprzężenie"
+      ],
+      "bledne": [
+        "to synonimy",
+        "oba chcemy wysokie",
+        "oba chcemy niskie"
+      ],
+      "wyjasnienie": "Jak bardzo moduły zależą od siebie (chcemy niskie), spójność — jak bardzo elementy modułu pasują do siebie (chcemy wysoką). SOLID to w dużej mierze sposoby na niskie sprzężenie i wysoką spójność",
+      "trudnosc": 24
+    },
+    {
+      "id": "Zasada DRY oznacza…?→nie powtarzaj wiedzy — jedna reguła biznesowa w jednym miejscu",
+      "tresc": "Zasada DRY oznacza…?",
+      "odpowiedzi": [
+        "nie powtarzaj wiedzy"
+      ],
+      "bledne": [
+        "nie pisz testów",
+        "nie używaj pętli",
+        "pisz jak najkrótszy kod"
+      ],
+      "wyjasnienie": "Jedna reguła biznesowa w jednym miejscu. Nie chodzi o podobne linijki, tylko o tę samą wiedzę — dwie podobne funkcje mogą zmieniać się z różnych powodów",
+      "trudnosc": 26
+    },
+    {
+      "id": "Zasada KISS oznacza…?→rób najprościej, jak się da, żeby działało",
+      "tresc": "Zasada KISS oznacza…?",
+      "odpowiedzi": [
+        "rób najprościej, jak się da"
+      ],
+      "bledne": [
+        "używaj jak najwięcej wzorców",
+        "pisz jak najkrótsze nazwy",
+        "unikaj pisania testów"
+      ],
+      "wyjasnienie": "Byle działało. Proste rozwiązanie łatwiej zrozumieć, sprawdzić i zmienić",
+      "trudnosc": 26
+    },
+    {
+      "id": "Zasada YAGNI oznacza…?→nie dodawaj funkcji „na zapas”, zanim są potrzebne",
+      "tresc": "Zasada YAGNI oznacza…?",
+      "odpowiedzi": [
+        "nie dodawaj funkcji „na zapas”, zanim są potrzebne"
+      ],
+      "bledne": [
+        "pisz wszystko generycznie",
+        "przewiduj przyszłość",
+        "dodawaj interfejs do każdej klasy"
+      ],
+      "wyjasnienie": "„You Aren’t Gonna Need It” — przeciwwaga dla nadmiernego stosowania SOLID",
+      "trudnosc": 28
+    },
+    {
+      "id": "Prawo Demeter („nie rozmawiaj z obcymi”) — co przestrzega?→przed łańcuchami a.getB().getC().zrob() — obiekt powinien wołać tylko swoich bezpośrednich współpracowników",
+      "tresc": "Prawo Demeter („nie rozmawiaj z obcymi”) — co przestrzega?",
+      "odpowiedzi": [
+        "przed łańcuchami a.getB().getC().zrob()"
+      ],
+      "bledne": [
+        "przed dziedziczeniem",
+        "przed statycznymi metodami",
+        "przed wyjątkami"
+      ],
+      "wyjasnienie": "Obiekt powinien wołać tylko swoich bezpośrednich współpracowników. Zamowienie.getKlient().getAdres().getMiasto() wiąże Cię z trzema klasami",
+      "trudnosc": 30
+    },
+    {
+      "id": "Tell, don’t ask — co to znaczy?→mów obiektowi, co ma zrobić, zamiast pytać o jego stan i decydować za niego",
+      "tresc": "Tell, don’t ask — co to znaczy?",
+      "odpowiedzi": [
+        "mów obiektowi, co zrobić, nie pytaj o stan"
+      ],
+      "bledne": [
+        "zawsze używaj getterów do odczytu stanu",
+        "pytaj użytkownika o dane przed decyzją",
+        "loguj każdą decyzję obiektu w systemie"
+      ],
+      "wyjasnienie": "Nie decyduj za obiekt na podstawie jego pól. Konto.wyplac(kwota) zamiast if (konto.getSaldo() >= kwota) konto.setSaldo(…)",
+      "trudnosc": 32
+    }
+  ]
+}

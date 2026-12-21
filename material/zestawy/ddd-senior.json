@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ddd-senior",
+  "temat": "it-ddd",
+  "nazwa": "DDD — senior: kompromisy i praktyka",
+  "kolejnosc": 137,
+  "pytania": [
+    {
+      "id": "Najczęstszy błąd przy wdrażaniu DDD?→taktyczne wzorce (agregaty, repozytoria) bez strategii — bez rozmowy z ekspertami i granic kontekstów",
+      "tresc": "Najczęstszy błąd przy wdrażaniu DDD?",
+      "odpowiedzi": [
+        "wzorce taktyczne bez strategii i granic"
+      ],
+      "bledne": [
+        "za mało klas w modelu domeny",
+        "brak podziału na mikroserwisy",
+        "za mało interfejsów w kodzie"
+      ],
+      "wyjasnienie": "Agregaty i repozytoria bez rozmowy z ekspertami i bez granic kontekstów. DDD to przede wszystkim modelowanie i język, nie zestaw klas",
+      "trudnosc": 66
+    },
+    {
+      "id": "Spójność ostateczna między agregatami — co trzeba zaprojektować?→stany przejściowe widoczne dla użytkownika, ponawianie, idempotencję i kompensacje",
+      "tresc": "Spójność ostateczna między agregatami — co trzeba zaprojektować?",
+      "odpowiedzi": [
+        "stany przejściowe, ponawianie, idempotencję"
+      ],
+      "bledne": [
+        "nic, wszystko zadziała samo",
+        "zawsze blokady rozproszone",
+        "jedną dużą wspólną transakcję"
+      ],
+      "wyjasnienie": "Do tego kompensacje. „zamówienie przyjęte, czeka na potwierdzenie płatności”",
+      "trudnosc": 68
+    },
+    {
+      "id": "Polityka (policy) w DDD — co to?→reguła reagująca na zdarzenie i wywołująca polecenie („gdy płatność odrzucona → anuluj rezerwację”)",
+      "tresc": "Polityka (policy) w DDD — co to?",
+      "odpowiedzi": [
+        "reguła: gdy zdarzenie, wtedy polecenie"
+      ],
+      "bledne": [
+        "plik konfiguracyjny aplikacji",
+        "zestaw uprawnień użytkownika",
+        "reguła zapisana w bazie danych"
+      ],
+      "wyjasnienie": "Np. „gdy płatność odrzucona → anuluj rezerwację”. Na Event Stormingu: fioletowe karteczki",
+      "trudnosc": 70
+    },
+    {
+      "id": "Specyfikacja (Specification) — po co?→nazwana, składalna reguła wyboru (np. KlientVip i MaZaleglosci) — ta sama w zapytaniu i walidacji",
+      "tresc": "Specyfikacja (Specification) — po co?",
+      "odpowiedzi": [
+        "nazwana, składalna reguła wyboru obiektów"
+      ],
+      "bledne": [
+        "cache wyników zapytań do bazy",
+        "dokumentacja API dla klientów",
+        "schemat tabel w bazie danych"
+      ],
+      "wyjasnienie": "Np. KlientVip i MaZaleglosci — ta sama reguła w zapytaniu i walidacji. Spring Data JPA Specification",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jak modelować czas i historię w domenie (np. ceny zmieniające się w czasie)?→jawne pojęcia: okres obowiązywania, wersje, zdarzenia — zamiast nadpisywania wartości",
+      "tresc": "Jak modelować czas i historię w domenie (np. ceny zmieniające się w czasie)?",
+      "odpowiedzi": [
+        "jawnie: okresy obowiązywania, wersje, zdarzenia"
+      ],
+      "bledne": [
+        "nadpisywać wartość i logować zmianę",
+        "trzymać wyłącznie aktualną cenę",
+        "kopiować całą bazę codziennie"
+      ],
+      "wyjasnienie": "Zamiast nadpisywania wartości. „jaka była cena w dniu zamówienia?” musi mieć odpowiedź",
+      "trudnosc": 74
+    },
+    {
+      "id": "Context mapping w praktyce rekrutacyjnej: zespół płatności zmienia API bez uprzedzenia. Wzorzec obronny?→warstwa antykorupcyjna i testy kontraktowe (np. Pact)",
+      "tresc": "Context mapping w praktyce rekrutacyjnej: zespół płatności zmienia API bez uprzedzenia. Wzorzec obronny?",
+      "odpowiedzi": [
+        "warstwa antykorupcyjna i testy kontraktowe"
+      ],
+      "bledne": [
+        "konformista, bez żadnych testów",
+        "wspólna baza danych obu zespołów",
+        "zakaz jakichkolwiek zmian w API"
+      ],
+      "wyjasnienie": "Testy kontraktowe np. w Pact. ACL lokalizuje skutki zmian w jednym miejscu",
+      "trudnosc": 76
+    },
+    {
+      "id": "Kiedy porzucić DDD w części systemu?→w poddomenach generycznych i prostym CRUD-zie — tam zwykłe encje i gotowe narzędzia",
+      "tresc": "Kiedy porzucić DDD w części systemu?",
+      "odpowiedzi": [
+        "w poddomenach generycznych i prostym CRUD-zie"
+      ],
+      "bledne": [
+        "nigdy, raz wybrane DDD obowiązuje wszędzie",
+        "zawsze w domenie głównej (core)",
+        "gdy zespół programistów jest duży"
+      ],
+      "wyjasnienie": "Tam zwykłe encje i gotowe narzędzia. Inwestuj modelowanie tam, gdzie jest przewaga biznesowa",
+      "trudnosc": 78
+    },
+    {
+      "id": "Duży agregat z częstymi konfliktami wersji przy równoległej pracy wielu użytkowników. Co zrobić?→zmniejszyć agregat albo przeprojektować niezmiennik (np. rezerwacje jako osobne agregaty)",
+      "tresc": "Duży agregat z częstymi konfliktami wersji przy równoległej pracy wielu użytkowników. Co zrobić?",
+      "odpowiedzi": [
+        "zmniejszyć agregat albo zmienić niezmiennik"
+      ],
+      "bledne": [
+        "ponawiać zapis w nieskończoność",
+        "wyłączyć wersjonowanie encji",
+        "założyć globalną blokadę na tabelę"
+      ],
+      "wyjasnienie": "Np. rezerwacje jako osobne agregaty. Konflikty to sygnał złej granicy",
+      "trudnosc": 80
+    },
+    {
+      "id": "Modelowanie z ekspertem: ekspert mówi „zamówienie jest gotowe, gdy…”, a w kodzie jest status 3. Co zrobić?→nazwać pojęcie w kodzie tak jak ekspert (np. GotoweDoWysylki)",
+      "tresc": "Modelowanie z ekspertem: ekspert mówi „zamówienie jest gotowe, gdy…”, a w kodzie jest status 3. Co zrobić?",
+      "odpowiedzi": [
+        "nazwać pojęcie w kodzie tak jak ekspert"
+      ],
+      "bledne": [
+        "dopisać komentarz przy statusie 3",
+        "zostawić kod, bo przecież działa",
+        "zmienić słownictwo eksperta"
+      ],
+      "wyjasnienie": "Np. GotoweDoWysylki. Język wszechobecny ogranicza „tłumaczenie w głowie”",
+      "trudnosc": 82
+    },
+    {
+      "id": "Read model a agregat — dlaczego nie używać agregatów do ekranów raportowych?→agregat jest zoptymalizowany pod zmiany i niezmienniki — do odczytów lepszy osobny model (CQRS)",
+      "tresc": "Read model a agregat — dlaczego nie używać agregatów do ekranów raportowych?",
+      "odpowiedzi": [
+        "agregat służy zmianom, odczyt lepiej osobno"
+      ],
+      "bledne": [
+        "agregatów nie da się w ogóle odczytać",
+        "agregaty żyją wyłącznie w pamięci",
+        "JPA zabrania odczytu agregatów"
+      ],
+      "wyjasnienie": "Do raportów lepszy osobny model odczytu (CQRS). Złączenia przez 5 agregatów do jednej tabeli na ekranie to sygnał",
+      "trudnosc": 84
+    },
+    {
+      "id": "Event sourcing a DDD — zależność?→pasują do siebie (agregat jako sekwencja zdarzeń), ale DDD nie wymaga event sourcingu",
+      "tresc": "Event sourcing a DDD — zależność?",
+      "odpowiedzi": [
+        "pasują do siebie, ale DDD go nie wymaga"
+      ],
+      "bledne": [
+        "DDD zawsze wymaga event sourcingu",
+        "te dwa podejścia się wykluczają",
+        "to dwie nazwy tego samego"
+      ],
+      "wyjasnienie": "Agregat może być sekwencją zdarzeń. Event sourcing dodaje złożoność — tylko gdy historia jest wartością biznesową",
+      "trudnosc": 86
+    },
+    {
+      "id": "Jak ocenić, czy model domeny jest dobry?→łatwo w nim wyrazić nowe wymagania językiem eksperta i niezmienniki są trudne do złamania",
+      "tresc": "Jak ocenić, czy model domeny jest dobry?",
+      "odpowiedzi": [
+        "łatwo wyrazić w nim nowe wymagania eksperta"
+      ],
+      "bledne": [
+        "ma bardzo dużo klas",
+        "ma pokrycie testami 100%",
+        "odpowiada 1:1 tabelom bazy"
+      ],
+      "wyjasnienie": "A niezmienniki trudno złamać. Dobry model upraszcza kolejne zmiany",
+      "trudnosc": 88
+    }
+  ]
+}

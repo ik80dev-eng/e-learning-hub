@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "ddd-strategiczne",
+  "temat": "it-ddd",
+  "nazwa": "DDD strategiczne — konteksty i ich relacje",
+  "kolejnosc": 135,
+  "pytania": [
+    {
+      "id": "Mapa kontekstów (context map) pokazuje…?→konteksty ograniczone i relacje między nimi (kto od kogo zależy, jak tłumaczą modele)",
+      "tresc": "Mapa kontekstów (context map) pokazuje…?",
+      "odpowiedzi": [
+        "konteksty i relacje między nimi"
+      ],
+      "bledne": [
+        "schemat tabel w bazie danych",
+        "diagram klas jednego modułu",
+        "infrastrukturę sieci serwerów"
+      ],
+      "wyjasnienie": "Kto od kogo zależy i jak tłumaczą modele. Podstawa decyzji o zespołach i integracjach [obraz sha256:11dd43bf3ad5fbc51534c21fcbc8e1f91ffe4c78c059a8e74f42814d836c4314.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Warstwa antykorupcyjna (ACL) — po co?→tłumaczy model obcego systemu na Twój, żeby jego pojęcia nie zanieczyściły Twojej domeny",
+      "tresc": "Warstwa antykorupcyjna (ACL) — po co?",
+      "odpowiedzi": [
+        "tłumaczy obcy model na Twój"
+      ],
+      "bledne": [
+        "szyfruje dane z obcego systemu",
+        "chroni przed SQL injection",
+        "przyspiesza integrację systemów"
+      ],
+      "wyjasnienie": "Pojęcia obcego systemu nie zanieczyszczą Twojej domeny. Adapter na granicy ze starym systemem",
+      "trudnosc": 48
+    },
+    {
+      "id": "Wspólne jądro (shared kernel) — co to i ryzyko?→część modelu współdzielona przez dwa konteksty — wymaga ścisłej współpracy zespołów",
+      "tresc": "Wspólne jądro (shared kernel) — co to i ryzyko?",
+      "odpowiedzi": [
+        "część modelu współdzielona przez dwa konteksty"
+      ],
+      "bledne": [
+        "baza danych wspólna dla wszystkich",
+        "jądro systemu Linux",
+        "biblioteka Springa"
+      ],
+      "wyjasnienie": "Wymaga ścisłej współpracy zespołów. Każda zmiana uzgadniana przez obie strony",
+      "trudnosc": 50
+    },
+    {
+      "id": "Relacja klient–dostawca (customer–supplier) między kontekstami?→kontekst „dolny” zależy od „górnego” i może negocjować jego zmiany",
+      "tresc": "Relacja klient–dostawca (customer–supplier) między kontekstami?",
+      "odpowiedzi": [
+        "dolny zależy od górnego i negocjuje zmiany"
+      ],
+      "bledne": [
+        "oba konteksty są całkiem niezależne",
+        "dostawca zależy od swojego klienta",
+        "to relacja między tabelami w bazie"
+      ],
+      "wyjasnienie": "planowanie wspólnych priorytetów",
+      "trudnosc": 52
+    },
+    {
+      "id": "Konformista (conformist) — kiedy?→gdy nie masz wpływu na dostawcę (np. duży zewnętrzny system) i przyjmujesz jego model",
+      "tresc": "Konformista (conformist) — kiedy?",
+      "odpowiedzi": [
+        "gdy nie masz wpływu na dostawcę"
+      ],
+      "bledne": [
+        "gdy wszystko projektujesz sam",
+        "gdy model jest bardzo prosty",
+        "nigdy, to zawsze błąd"
+      ],
+      "wyjasnienie": "Np. duży zewnętrzny system — przyjmujesz jego model. Tańsze niż ACL, ale obcy model wchodzi do Twojego kodu",
+      "trudnosc": 54
+    },
+    {
+      "id": "Open Host Service z Published Language — co to?→publiczne, stabilne API kontekstu w ustalonym formacie dla wielu konsumentów",
+      "tresc": "Open Host Service z Published Language — co to?",
+      "odpowiedzi": [
+        "stabilne API w ustalonym formacie dla wielu"
+      ],
+      "bledne": [
+        "prywatne API dla jednego zespołu",
+        "otwarty kod źródłowy kontekstu",
+        "baza danych dostępna tylko do odczytu"
+      ],
+      "wyjasnienie": "np. udokumentowane API REST albo schemat zdarzeń",
+      "trudnosc": 56
+    },
+    {
+      "id": "Jak kontekst ograniczony ma się do mikroserwisu?→dobry kandydat na granicę serwisu, ale jeden kontekst może być w kilku serwisach i odwrotnie",
+      "tresc": "Jak kontekst ograniczony ma się do mikroserwisu?",
+      "odpowiedzi": [
+        "dobry kandydat na granicę, ale nie zawsze 1:1"
+      ],
+      "bledne": [
+        "zawsze dokładnie jeden do jednego",
+        "w ogóle nie mają ze sobą związku",
+        "mikroserwis to po prostu agregat"
+      ],
+      "wyjasnienie": "Jeden kontekst może być w kilku serwisach i odwrotnie. Zacznij od modułów w monolicie",
+      "trudnosc": 58
+    },
+    {
+      "id": "Prawo Conwaya a DDD?→struktura systemu odzwierciedla strukturę komunikacji zespołów — granice kontekstów warto zgrać z zespołami",
+      "tresc": "Prawo Conwaya a DDD?",
+      "odpowiedzi": [
+        "struktura systemu odzwierciedla strukturę komunikacji zespołów"
+      ],
+      "bledne": [
+        "system jest szybszy przy małych zespołach",
+        "każdy zespół ma swój język programowania",
+        "nie ma związku"
+      ],
+      "wyjasnienie": "Granice kontekstów warto zgrać z zespołami. „odwrócony manewr Conwaya” — ustaw zespoły pod pożądaną architekturę",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dwa konteksty potrzebują danych klienta. Lepiej wspólna tabela czy zdarzenia?→zdarzenia (albo API) i lokalna kopia potrzebnych pól — wspólna tabela wiąże schematy",
+      "tresc": "Dwa konteksty potrzebują danych klienta. Lepiej wspólna tabela czy zdarzenia?",
+      "odpowiedzi": [
+        "zdarzenia albo API i lokalna kopia pól"
+      ],
+      "bledne": [
+        "zawsze jedna wspólna tabela klientów",
+        "kopiowanie całej bazy co noc",
+        "wspólna encja JPA w obu kontekstach"
+      ],
+      "wyjasnienie": "Wspólna tabela wiąże schematy obu kontekstów. Ostateczna spójność kosztem prostoty",
+      "trudnosc": 62
+    },
+    {
+      "id": "Modularny monolit z kontekstami jako modułami — zaleta przed mikroserwisami?→granice i język bez kosztów sieci i rozproszonych transakcji — łatwiej je przesuwać",
+      "tresc": "Modularny monolit z kontekstami jako modułami — zaleta przed mikroserwisami?",
+      "odpowiedzi": [
+        "granice bez kosztów sieci i rozproszonych transakcji"
+      ],
+      "bledne": [
+        "szybciej się go pisze, bo nie ma granic",
+        "zawsze jest tańszy w chmurze",
+        "nie wymaga żadnych testów"
+      ],
+      "wyjasnienie": "Granice łatwiej też przesuwać. Spring Modulith wspiera to wprost",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jak rozpoznać złą granicę kontekstu?→ciągła rozmowa między dwoma kontekstami przy każdej zmianie i rozproszone transakcje",
+      "tresc": "Jak rozpoznać złą granicę kontekstu?",
+      "odpowiedzi": [
+        "konteksty ciągle się dogadują przy każdej zmianie"
+      ],
+      "bledne": [
+        "serwisy są napisane w różnych językach",
+        "kontekst ma bardzo dużo klas",
+        "zespoły programistów są małe"
+      ],
+      "wyjasnienie": "Do tego rozproszone transakcje między nimi. Przenieś granicę albo połącz konteksty",
+      "trudnosc": 66
+    },
+    {
+      "id": "Saga a granice kontekstów — kiedy potrzebna?→gdy proces biznesowy obejmuje kilka kontekstów i potrzebuje kompensacji zamiast jednej transakcji",
+      "tresc": "Saga a granice kontekstów — kiedy potrzebna?",
+      "odpowiedzi": [
+        "gdy proces obejmuje kilka kontekstów"
+      ],
+      "bledne": [
+        "przy każdym zapytaniu o dane",
+        "przy samych operacjach odczytu",
+        "wewnątrz jednego agregatu"
+      ],
+      "wyjasnienie": "Zamiast jednej transakcji potrzebne są kompensacje. Rezerwacja: hotel + lot + płatność, cofanie kompensacjami",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-arch-nowe-03",
+      "tresc": "Po co na tej mapie kontekstów stoi ACL między Płatnościami a Sprzedażą? [obraz sha256:11dd43bf3ad5fbc51534c21fcbc8e1f91ffe4c78c059a8e74f42814d836c4314.svg]",
+      "odpowiedzi": [
+        "żeby model operatora nie wszedł do Sprzedaży"
+      ],
+      "bledne": [
+        "żeby szyfrować numery kart klientów",
+        "żeby Sprzedaż mogła zmieniać API operatora",
+        "żeby Raporty widziały wszystkie płatności"
+      ],
+      "trudnosc": 58,
+      "wyjasnienie": "Warstwa antykorupcyjna tłumaczy statusy i pojęcia zewnętrznego operatora na język Sprzedaży. Gdy operator zmieni API, poprawiasz tylko ACL, a model Sprzedaży zostaje bez zmian."
+    }
+  ]
+}

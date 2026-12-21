@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "so-srp-ocp",
+  "temat": "it-solid",
+  "nazwa": "SOLID — SRP i OCP na przykładach",
+  "kolejnosc": 129,
+  "pytania": [
+    {
+      "id": "[obraz it/so-kod-srp.svg] Która zasada jest tu naruszona?→SRP — klasa liczy, zapisuje do bazy i wysyła e-mail",
+      "tresc": "Która zasada jest tu naruszona?",
+      "odpowiedzi": [
+        "SRP"
+      ],
+      "bledne": [
+        "OCP",
+        "LSP",
+        "ISP"
+      ],
+      "wyjasnienie": "Klasa liczy, zapisuje do bazy i wysyła e-mail. Trzy powody do zmiany: reguły faktury, schemat bazy, szablon wiadomości",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class FakturaService {\n    void wystaw(Zamowienie z) {\n        BigDecimal netto = z.suma();\n        BigDecimal vat = netto.multiply(STAWKA);\n        jdbc.update(\"INSERT INTO faktura …\", netto, vat);\n        String html = \"<h1>Faktura</h1>\" + netto;\n        smtp.send(z.email(), \"Faktura\", html);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/so-kod-srp.svg] Jak poprawić tę klasę zgodnie z SRP?→rozdzielić na kalkulator faktury, repozytorium i powiadamianie — serwis tylko je składa",
+      "tresc": "Jak poprawić tę klasę zgodnie z SRP?",
+      "odpowiedzi": [
+        "rozdzielić na kalkulator faktury, repozytorium i powiadamianie"
+      ],
+      "bledne": [
+        "dodać więcej metod prywatnych",
+        "przenieść wszystko do metody statycznej",
+        "dodać komentarze"
+      ],
+      "wyjasnienie": "Serwis tylko je składa. Każda część testowana osobno",
+      "trudnosc": 34,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class FakturaService {\n    void wystaw(Zamowienie z) {\n        BigDecimal netto = z.suma();\n        BigDecimal vat = netto.multiply(STAWKA);\n        jdbc.update(\"INSERT INTO faktura …\", netto, vat);\n        String html = \"<h1>Faktura</h1>\" + netto;\n        smtp.send(z.email(), \"Faktura\", html);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Jak rozpoznać, że klasa ma za dużo odpowiedzialności?→trudno ją nazwać bez „i” albo „Manager”, ma wiele zależności i zmienia się z wielu powodów",
+      "tresc": "Jak rozpoznać, że klasa ma za dużo odpowiedzialności?",
+      "odpowiedzi": [
+        "trudno ją nazwać i zmienia się z wielu powodów"
+      ],
+      "bledne": [
+        "ma więcej niż 10 linijek kodu",
+        "implementuje jakiś interfejs",
+        "ma napisane testy jednostkowe"
+      ],
+      "wyjasnienie": "Nazwa z „i” albo „Manager” i wiele zależności to sygnały ostrzegawcze. KlientManagerHelperUtils — sygnał ostrzegawczy",
+      "trudnosc": 36
+    },
+    {
+      "id": "[obraz it/so-kod-ocp.svg] Która zasada jest tu naruszona?→OCP — każdy nowy typ wysyłki wymaga edycji switch w działającej metodzie",
+      "tresc": "Która zasada jest tu naruszona?",
+      "odpowiedzi": [
+        "OCP"
+      ],
+      "bledne": [
+        "SRP",
+        "LSP",
+        "DIP"
+      ],
+      "wyjasnienie": "Każdy nowy typ wysyłki wymaga edycji switch w działającej metodzie. Switch po typie, który rośnie z każdą funkcją",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "BigDecimal koszt(Paczka p) {\n    switch (p.typ()) {\n        case KURIER:   return new BigDecimal(\"18\");\n        case PACZKOMAT: return new BigDecimal(\"12\");\n        case POCZTA:   return p.waga() > 5\n            ? new BigDecimal(\"20\") : new BigDecimal(\"14\");\n        // nowy przewoźnik? dopisz case…\n        default: throw new IllegalArgumentException();\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/so-kod-ocp.svg] Jak poprawić ten kod zgodnie z OCP?→interfejs Wysylka z implementacjami na każdy typ (Strategia) — nowy typ to nowa klasa",
+      "tresc": "Jak poprawić ten kod zgodnie z OCP?",
+      "odpowiedzi": [
+        "interfejs Wysylka z klasą na każdy typ"
+      ],
+      "bledne": [
+        "dodać kolejne case w switch",
+        "zamienić switch na if-else",
+        "rzucać wyjątek dla nowych typów"
+      ],
+      "wyjasnienie": "To Strategia — nowy typ to nowa klasa. Kod liczący koszt nie zmienia się przy nowym kurierze",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "BigDecimal koszt(Paczka p) {\n    switch (p.typ()) {\n        case KURIER:   return new BigDecimal(\"18\");\n        case PACZKOMAT: return new BigDecimal(\"12\");\n        case POCZTA:   return p.waga() > 5\n            ? new BigDecimal(\"20\") : new BigDecimal(\"14\");\n        // nowy przewoźnik? dopisz case…\n        default: throw new IllegalArgumentException();\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Czy OCP znaczy, że nigdy nie zmieniasz istniejącego kodu?→nie — chodzi o to, by typowe rozszerzenia nie wymagały zmian w działającym rdzeniu",
+      "tresc": "Czy OCP znaczy, że nigdy nie zmieniasz istniejącego kodu?",
+      "odpowiedzi": [
+        "nie — rozszerzenia nie powinny zmieniać rdzenia"
+      ],
+      "bledne": [
+        "tak — kod jest zamrożony na zawsze",
+        "tak — wolno tylko dziedziczyć",
+        "nie — OCP dotyczy tylko bibliotek"
+      ],
+      "wyjasnienie": "Chodzi o typowe rozszerzenia. Błędy poprawiasz normalnie",
+      "trudnosc": 42
+    },
+    {
+      "id": "Gdzie w Springu widać OCP?→auto-konfiguracja i własne beany podmieniające domyślne, filtry i słuchacze dodawane bez zmian w frameworku",
+      "tresc": "Gdzie w Springu widać OCP?",
+      "odpowiedzi": [
+        "własne beany podmieniają domyślne"
+      ],
+      "bledne": [
+        "w samej adnotacji @Transactional",
+        "w pliku application.yaml",
+        "w konfiguracji budowania Mavena"
+      ],
+      "wyjasnienie": "Autokonfiguracja ustępuje Twoim beanom; filtry i słuchacze dodajesz bez zmian w frameworku. Rozszerzasz Spring, nie edytujesz jego kodu",
+      "trudnosc": 44
+    },
+    {
+      "id": "SRP w skali mikroserwisów to…?→jeden serwis — jedna odpowiedzialność biznesowa (granica kontekstu)",
+      "tresc": "SRP w skali mikroserwisów to…?",
+      "odpowiedzi": [
+        "jeden serwis"
+      ],
+      "bledne": [
+        "jeden serwis — jedna tabela",
+        "jeden serwis — jedna metoda",
+        "jeden serwis na zespół zawsze"
+      ],
+      "wyjasnienie": "Jedna odpowiedzialność biznesowa (granica kontekstu). Zbyt drobne serwisy rodzą rozproszony monolit",
+      "trudnosc": 46
+    },
+    {
+      "id": "Klasa z 2000 linijek obsługuje zamówienia. Pierwszy bezpieczny krok refaktoryzacji?→testy charakteryzujące obecne zachowanie, potem wydzielanie spójnych części",
+      "tresc": "Klasa z 2000 linijek obsługuje zamówienia. Pierwszy bezpieczny krok refaktoryzacji?",
+      "odpowiedzi": [
+        "testy charakteryzujące, potem wydzielanie części"
+      ],
+      "bledne": [
+        "przepisać całą klasę od zera",
+        "podzielić na pliki po 200 linijek",
+        "usunąć nieużywane metody bez testów"
+      ],
+      "wyjasnienie": "Testy utrwalają obecne zachowanie. Refaktoryzacja bez testów to zgadywanie",
+      "trudnosc": 48
+    },
+    {
+      "id": "SRP a klasy „Utils” z 40 metodami statycznymi — problem?→mieszają niezwiązane odpowiedzialności i stają się wysypiskiem — niska spójność",
+      "tresc": "SRP a klasy „Utils” z 40 metodami statycznymi — problem?",
+      "odpowiedzi": [
+        "mieszają odpowiedzialności — niska spójność"
+      ],
+      "bledne": [
+        "nie ma tu żadnego problemu",
+        "metody statyczne są za wolne",
+        "Java nie pozwala na takie metody"
+      ],
+      "wyjasnienie": "Stają się wysypiskiem niezwiązanego kodu. Lepiej przenieść metody do typów, których dotyczą",
+      "trudnosc": 50
+    },
+    {
+      "id": "OCP a feature flagi z if (flaga) w 30 miejscach — co jest lepsze?→jedno miejsce decyzji i strategia wybrana przez konfigurację",
+      "tresc": "OCP a feature flagi z if (flaga) w 30 miejscach — co jest lepsze?",
+      "odpowiedzi": [
+        "jedno miejsce decyzji i strategia z konfiguracji"
+      ],
+      "bledne": [
+        "dopisać jeszcze więcej if-ów",
+        "osobna gałąź git na zawsze",
+        "kopiowanie klas dla każdej flagi"
+      ],
+      "wyjasnienie": "flagi rozsiane po kodzie trudno usunąć po wdrożeniu",
+      "trudnosc": 52
+    },
+    {
+      "id": "Kiedy SRP posunięte za daleko szkodzi?→gdy jedna zmiana biznesowa wymaga edycji 15 małych klas — rozproszona logika",
+      "tresc": "Kiedy SRP posunięte za daleko szkodzi?",
+      "odpowiedzi": [
+        "gdy jedna zmiana wymaga edycji 15 klas"
+      ],
+      "bledne": [
+        "nigdy, im mniejsze klasy, tym lepiej",
+        "gdy projekt ma dużo testów",
+        "gdy klasy są bardzo krótkie"
+      ],
+      "wyjasnienie": "Logika rozproszona po wielu miejscach. Spójność ważniejsza niż liczba klas",
+      "trudnosc": 54
+    }
+  ]
+}

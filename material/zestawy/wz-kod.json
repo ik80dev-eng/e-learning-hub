@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "wz-kod",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce — rozpoznaj wzorzec w kodzie",
+  "kolejnosc": 126,
+  "pytania": [
+    {
+      "id": "[obraz it/wz-kod-strategia.svg] Jaki wzorzec widać w tym kodzie?→Strategia",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Strategia"
+      ],
+      "bledne": [
+        "Stan",
+        "Metoda szablonowa",
+        "Fasada"
+      ],
+      "wyjasnienie": "sposób liczenia rabatu podawany z zewnątrz, wymienny bez zmiany Kasy",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface Rabat { BigDecimal licz(BigDecimal kwota); }\n\nclass Swiateczny implements Rabat {\n    public BigDecimal licz(BigDecimal k) {\n        return k.multiply(new BigDecimal(\"0.9\")); }\n}\nclass Kasa {\n    private final Rabat rabat;\n    Kasa(Rabat rabat) { this.rabat = rabat; }\n    BigDecimal doZaplaty(BigDecimal k) {\n        return rabat.licz(k); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-dekorator.svg] Jaki wzorzec widać w tym kodzie?→Dekorator",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Dekorator"
+      ],
+      "bledne": [
+        "Adapter",
+        "Proxy ochronne",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "implementuje ten sam interfejs, trzyma „wewnętrzny” obiekt i dokłada cache",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class KursyZCache implements KursyWalut {\n    private final KursyWalut wewnetrzne;\n    private final Map<String, BigDecimal> cache\n        = new HashMap<>();\n    KursyZCache(KursyWalut w) { wewnetrzne = w; }\n\n    public BigDecimal kurs(String waluta) {\n        return cache.computeIfAbsent(waluta,\n            wewnetrzne::kurs);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-adapter.svg] Jaki wzorzec widać w tym kodzie?→Adapter",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Adapter"
+      ],
+      "bledne": [
+        "Fasada",
+        "Dekorator",
+        "Most"
+      ],
+      "wyjasnienie": "Twój interfejs KursyWalut zrealizowany przez obcego klienta z innymi nazwami i typami",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class NbpKursy implements KursyWalut {\n    private final NbpSoapClient klient;\n    NbpKursy(NbpSoapClient k) { klient = k; }\n\n    public BigDecimal kurs(String waluta) {\n        var t = klient.pobierzTabeleA(LocalDate.now());\n        String s = t.pozycja(waluta).getKursSredni();\n        return new BigDecimal(s.replace(',', '.'));\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-stan.svg] Jaki wzorzec widać w tym kodzie?→Stan",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Stan"
+      ],
+      "bledne": [
+        "Strategia",
+        "Polecenie",
+        "Obserwator"
+      ],
+      "wyjasnienie": "obiekt stanu sam decyduje o następnym stanie",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface StanZamowienia {\n    StanZamowienia oplac();\n    StanZamowienia wyslij();\n}\nclass Nowe implements StanZamowienia {\n    public StanZamowienia oplac() { return new Oplacone(); }\n    public StanZamowienia wyslij() {\n        throw new IllegalStateException(\"Najpierw zapłać\"); }\n}\nclass Zamowienie {\n    private StanZamowienia stan = new Nowe();\n    void oplac() { stan = stan.oplac(); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-builder.svg] Jaki wzorzec widać w tym kodzie?→Builder",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Builder"
+      ],
+      "bledne": [
+        "Fabryka abstrakcyjna",
+        "Prototyp",
+        "Singleton"
+      ],
+      "wyjasnienie": "metody ustawiające zwracają this, build() składa i waliduje",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Raport r = Raport.nowy()\n    .tytul(\"Sprzedaż Q4\")\n    .od(LocalDate.of(2026, 10, 1))\n    .do_(LocalDate.of(2026, 12, 31))\n    .format(Format.PDF)\n    .tylkoAktywniKlienci()\n    .build();   // sprawdza, czy od <= do",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-szablon.svg] Jaki wzorzec widać w tym kodzie?→Metoda szablonowa",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Metoda szablonowa"
+      ],
+      "bledne": [
+        "Strategia",
+        "Łańcuch odpowiedzialności",
+        "Fasada"
+      ],
+      "wyjasnienie": "final metoda z krokami, podklasy nadpisują tylko wybrane kroki",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "abstract class Import {\n    public final void wykonaj(Path plik) {\n        var wiersze = czytaj(plik);\n        wiersze.forEach(this::waliduj);\n        zapisz(wiersze);\n    }\n    protected abstract List<Wiersz> czytaj(Path p);\n    protected void waliduj(Wiersz w) { /* wspólne */ }\n    protected abstract void zapisz(List<Wiersz> w);\n}\nclass ImportCsv extends Import { … }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-obserwator.svg] Jaki wzorzec widać w tym kodzie?→Obserwator",
+      "tresc": "Jaki wzorzec widać w tym kodzie?",
+      "odpowiedzi": [
+        "Obserwator"
+      ],
+      "bledne": [
+        "Mediator",
+        "Polecenie",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "lista słuchaczy powiadamianych o zdarzeniu",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Sklep {\n    private final List<Consumer<Zamowienie>> sluchacze\n        = new ArrayList<>();\n    void nasluchuj(Consumer<Zamowienie> s) {\n        sluchacze.add(s); }\n    void zloz(Zamowienie z) {\n        zapisz(z);\n        sluchacze.forEach(s -> s.accept(z));\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-singleton.svg] Co jest nie tak z tym Singletonem w aplikacji wielowątkowej?→dwa wątki mogą jednocześnie zobaczyć null i utworzyć dwa obiekty",
+      "tresc": "Co jest nie tak z tym Singletonem w aplikacji wielowątkowej?",
+      "odpowiedzi": [
+        "dwa wątki zobaczą null i utworzą dwa obiekty"
+      ],
+      "bledne": [
+        "nic, ten Singleton jest poprawny",
+        "zajmuje on za dużo pamięci",
+        "konstruktor powinien być publiczny"
+      ],
+      "wyjasnienie": "holder idiom albo enum — albo po prostu bean w Springu",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Konfiguracja {\n    private static Konfiguracja instancja;\n    private Konfiguracja() { wczytajPlik(); }\n\n    static Konfiguracja get() {\n        if (instancja == null) {\n            instancja = new Konfiguracja();\n        }\n        return instancja;\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-strategia.svg] Jak w nowoczesnej Javie skrócić ten kod bez utraty wzorca?→przekazywać lambdę albo referencję do metody zamiast osobnych klas",
+      "tresc": "Jak w nowoczesnej Javie skrócić ten kod bez utraty wzorca?",
+      "odpowiedzi": [
+        "przekazywać lambdę zamiast osobnych klas"
+      ],
+      "bledne": [
+        "usunąć interfejs i dać if-else",
+        "zrobić z Kasy singletona",
+        "zastąpić interfejs dziedziczeniem"
+      ],
+      "wyjasnienie": "Albo referencję do metody — wzorzec zostaje. Function<BigDecimal, BigDecimal> rabat",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface Rabat { BigDecimal licz(BigDecimal kwota); }\n\nclass Swiateczny implements Rabat {\n    public BigDecimal licz(BigDecimal k) {\n        return k.multiply(new BigDecimal(\"0.9\")); }\n}\nclass Kasa {\n    private final Rabat rabat;\n    Kasa(Rabat rabat) { this.rabat = rabat; }\n    BigDecimal doZaplaty(BigDecimal k) {\n        return rabat.licz(k); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-dekorator.svg] Co trzeba dopilnować w tym dekoratorze cache w aplikacji wielowątkowej?→bezpieczną mapę (ConcurrentHashMap, computeIfAbsent) i limit rozmiaru",
+      "tresc": "Co trzeba dopilnować w tym dekoratorze cache w aplikacji wielowątkowej?",
+      "odpowiedzi": [
+        "bezpieczną mapę (computeIfAbsent) i limit"
+      ],
+      "bledne": [
+        "nic, mapa sama w sobie wystarczy",
+        "zawsze synchronized na całej klasie",
+        "usunąć interfejs i użyć klasy"
+      ],
+      "wyjasnienie": "Np. ConcurrentHashMap i ograniczenie rozmiaru cache. HashMap współdzielona przez wątki może się zepsuć; bez limitu — wyciek pamięci",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class KursyZCache implements KursyWalut {\n    private final KursyWalut wewnetrzne;\n    private final Map<String, BigDecimal> cache\n        = new HashMap<>();\n    KursyZCache(KursyWalut w) { wewnetrzne = w; }\n\n    public BigDecimal kurs(String waluta) {\n        return cache.computeIfAbsent(waluta,\n            wewnetrzne::kurs);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-stan.svg] Co zyskujesz w porównaniu z switch po statusie w każdej metodzie?→każda zmiana zachowania stanu jest w jednym miejscu, a nowy stan to nowa klasa",
+      "tresc": "Co zyskujesz w porównaniu z switch po statusie w każdej metodzie?",
+      "odpowiedzi": [
+        "zachowanie stanu w jednym miejscu, nowy stan to klasa"
+      ],
+      "bledne": [
+        "kod wykonuje się wyraźnie szybciej",
+        "w projekcie jest mniej klas",
+        "nie trzeba pisać testów"
+      ],
+      "wyjasnienie": "switch rozsiany po 10 metodach — łatwo zapomnieć o jednym",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface StanZamowienia {\n    StanZamowienia oplac();\n    StanZamowienia wyslij();\n}\nclass Nowe implements StanZamowienia {\n    public StanZamowienia oplac() { return new Oplacone(); }\n    public StanZamowienia wyslij() {\n        throw new IllegalStateException(\"Najpierw zapłać\"); }\n}\nclass Zamowienie {\n    private StanZamowienia stan = new Nowe();\n    void oplac() { stan = stan.oplac(); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/wz-kod-szablon.svg] Jaka jest wada tego rozwiązania w porównaniu ze Strategią?→dziedziczenie wiąże podklasy z bazową — trudniej łączyć warianty i testować kroki osobno",
+      "tresc": "Jaka jest wada tego rozwiązania w porównaniu ze Strategią?",
+      "odpowiedzi": [
+        "dziedziczenie wiąże podklasy z bazową"
+      ],
+      "bledne": [
+        "jest wolniejsze",
+        "nie działa w Javie 17",
+        "nie da się go testować"
+      ],
+      "wyjasnienie": "Trudniej łączyć warianty i testować kroki osobno. Dlatego Spring daje szablony przyjmujące callbacki",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "abstract class Import {\n    public final void wykonaj(Path plik) {\n        var wiersze = czytaj(plik);\n        wiersze.forEach(this::waliduj);\n        zapisz(wiersze);\n    }\n    protected abstract List<Wiersz> czytaj(Path p);\n    protected void waliduj(Wiersz w) { /* wspólne */ }\n    protected abstract void zapisz(List<Wiersz> w);\n}\nclass ImportCsv extends Import { … }",
+        "kompiluj": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ddd-podstawy",
+  "temat": "it-ddd",
+  "nazwa": "DDD — podstawy: po co i główne pojęcia",
+  "kolejnosc": 133,
+  "pytania": [
+    {
+      "id": "Czym jest DDD (Domain-Driven Design)?→podejście, w którym projekt kodu odzwierciedla dziedzinę biznesową i język ekspertów",
+      "tresc": "Czym jest DDD (Domain-Driven Design)?",
+      "odpowiedzi": [
+        "kod odzwierciedla dziedzinę i język ekspertów"
+      ],
+      "bledne": [
+        "framework do aplikacji w Javie",
+        "sposób projektowania tabel bazy",
+        "metoda pisania testów jednostkowych"
+      ],
+      "wyjasnienie": "książka Erica Evansa z 2003 roku",
+      "trudnosc": 20
+    },
+    {
+      "id": "Kiedy DDD się opłaca?→przy złożonej, zmieniającej się logice biznesowej, którą warto dokładnie zamodelować",
+      "tresc": "Kiedy DDD się opłaca?",
+      "odpowiedzi": [
+        "przy złożonej, zmieniającej się logice"
+      ],
+      "bledne": [
+        "w prostej aplikacji typu CRUD",
+        "w jednorazowym skrypcie",
+        "zawsze i w każdym projekcie"
+      ],
+      "wyjasnienie": "Taką logikę warto dokładnie zamodelować. Formularz edycji adresu nie potrzebuje agregatów",
+      "trudnosc": 22
+    },
+    {
+      "id": "Czym jest język wszechobecny (ubiquitous language)?→wspólne słownictwo programistów i ekspertów, używane też w kodzie",
+      "tresc": "Czym jest język wszechobecny (ubiquitous language)?",
+      "odpowiedzi": [
+        "wspólne słownictwo ekspertów i kodu"
+      ],
+      "bledne": [
+        "język programowania używany wszędzie",
+        "angielskie nazwy w całym kodzie",
+        "dokumentacja API w jednym języku"
+      ],
+      "wyjasnienie": "Te same słowa padają w rozmowie i w nazwach klas. Jeśli księgowa mówi „korekta faktury”, klasa nie nazywa się InvoiceUpdateDto",
+      "trudnosc": 24
+    },
+    {
+      "id": "Czym jest domena?→obszar wiedzy i działalności, który system wspiera (np. ubezpieczenia, nauka)",
+      "tresc": "Czym jest domena?",
+      "odpowiedzi": [
+        "obszar wiedzy i działalności wspierany przez system"
+      ],
+      "bledne": [
+        "adres strony internetowej systemu",
+        "baza danych z tabelami aplikacji",
+        "warstwa kontrolerów w aplikacji webowej"
+      ],
+      "wyjasnienie": "Np. ubezpieczenia albo nauka. „domena” w DDD to nie DNS",
+      "trudnosc": 26
+    },
+    {
+      "id": "Poddomena kluczowa (core) a pomocnicza i generyczna — różnica?→core daje przewagę firmie — tu inwestujesz najwięcej — generyczne (np. logowanie, płatności) lepiej kupić lub użyć gotowych",
+      "tresc": "Poddomena kluczowa (core) a pomocnicza i generyczna — różnica?",
+      "odpowiedzi": [
+        "core daje przewagę firmie"
+      ],
+      "bledne": [
+        "wszystkie są równie ważne",
+        "generyczna jest najważniejsza",
+        "pomocnicza to testy"
+      ],
+      "wyjasnienie": "Tu inwestujesz najwięcej — generyczne (np. logowanie, płatności) lepiej kupić lub użyć gotowych. W aplikacji do nauki core to algorytm powtórek, generyczne — logowanie",
+      "trudnosc": 28
+    },
+    {
+      "id": "Czym jest kontekst ograniczony (bounded context)?→granica, w której model i język mają jedno, spójne znaczenie",
+      "tresc": "Czym jest kontekst ograniczony (bounded context)?",
+      "odpowiedzi": [
+        "granica, w której model ma jedno znaczenie"
+      ],
+      "bledne": [
+        "jedna klasa z logiką domeny",
+        "jedna tabela w bazie danych",
+        "jeden serwer z aplikacją"
+      ],
+      "wyjasnienie": "Także język jest w niej spójny. „Klient” w sprzedaży i w windykacji to dwa różne modele — i dobrze",
+      "trudnosc": 30
+    },
+    {
+      "id": "Dlaczego jeden wspólny model „Klient” dla całej firmy to zły pomysł?→każdy dział widzi klienta inaczej — wspólny model rośnie, staje się sprzeczny i wszyscy blokują się nawzajem",
+      "tresc": "Dlaczego jeden wspólny model „Klient” dla całej firmy to zły pomysł?",
+      "odpowiedzi": [
+        "każdy dział widzi klienta inaczej"
+      ],
+      "bledne": [
+        "bo zajmuje dużo pamięci",
+        "bo Java nie pozwala na duże klasy",
+        "bo bazy tego nie obsługują"
+      ],
+      "wyjasnienie": "Wspólny model rośnie, staje się sprzeczny i wszyscy blokują się nawzajem. Osobne modele w kontekstach + tłumaczenie na granicach",
+      "trudnosc": 32
+    },
+    {
+      "id": "Event Storming — co to?→warsztat z ekspertami: na karteczkach zdarzenia domenowe w czasie, potem polecenia, agregaty i granice",
+      "tresc": "Event Storming — co to?",
+      "odpowiedzi": [
+        "warsztat z ekspertami"
+      ],
+      "bledne": [
+        "narzędzie do testów wydajności",
+        "burza mózgów o UI",
+        "format logów"
+      ],
+      "wyjasnienie": "Na karteczkach zdarzenia domenowe w czasie, potem polecenia, agregaty i granice. Szybki sposób odkrycia domeny i kontekstów",
+      "trudnosc": 34
+    },
+    {
+      "id": "Warstwy w klasycznym DDD?→interfejs użytkownika, aplikacja (przypadki użycia), domena (reguły), infrastruktura (baza, kolejki)",
+      "tresc": "Warstwy w klasycznym DDD?",
+      "odpowiedzi": [
+        "UI, aplikacja, domena i infrastruktura"
+      ],
+      "bledne": [
+        "kontroler, DAO i baza danych",
+        "frontend, backend i arkusze CSS",
+        "model, widok i nic więcej"
+      ],
+      "wyjasnienie": "Aplikacja to przypadki użycia, domena to reguły, infrastruktura to baza i kolejki. Domena w środku nie zależy od infrastruktury [obraz sha256:5b67199021639a8767ce0f78d8d39a7f64bd21747ce4e4b75202e5b0b3906180.svg]",
+      "trudnosc": 36
+    },
+    {
+      "id": "Serwis aplikacyjny a serwis domenowy — różnica?→aplikacyjny koordynuje przypadek użycia (transakcja, repozytoria), domenowy zawiera regułę biznesową niepasującą do jednej encji",
+      "tresc": "Serwis aplikacyjny a serwis domenowy — różnica?",
+      "odpowiedzi": [
+        "aplikacyjny koordynuje, domenowy zawiera regułę"
+      ],
+      "bledne": [
+        "to synonimy oznaczające tę samą klasę",
+        "domenowy obsługuje żądania HTTP",
+        "aplikacyjny liczy wszystkie reguły"
+      ],
+      "wyjasnienie": "Aplikacyjny: transakcja i repozytoria. Domenowy: reguła, która nie pasuje do jednej encji. ZlozZamowienieHandler vs PolitykaRabatowa",
+      "trudnosc": 38
+    },
+    {
+      "id": "Model anemiczny a bogaty (rich domain model)?→anemiczny: dane bez zachowania, logika w serwisach — bogaty: obiekty pilnują swoich reguł",
+      "tresc": "Model anemiczny a bogaty (rich domain model)?",
+      "odpowiedzi": [
+        "anemiczny: same dane; bogaty: obiekty pilnują reguł"
+      ],
+      "bledne": [
+        "anemiczny działa szybciej od bogatego",
+        "bogaty po prostu ma więcej pól",
+        "to dwie nazwy tego samego modelu"
+      ],
+      "wyjasnienie": "W modelu anemicznym logika siedzi w serwisach. Konto.wyplac(kwota) z kontrolą salda wewnątrz",
+      "trudnosc": 40
+    },
+    {
+      "id": "Co oznacza „niezmiennik” (invariant) w DDD?→reguła, która musi być zawsze prawdziwa dla obiektu (np. saldo nie może spaść poniżej limitu)",
+      "tresc": "Co oznacza „niezmiennik” (invariant) w DDD?",
+      "odpowiedzi": [
+        "reguła, która zawsze musi być prawdziwa"
+      ],
+      "bledne": [
+        "stała zapisana w kodzie klasy",
+        "pole oznaczone słowem final",
+        "nazwa klasy w modelu domeny"
+      ],
+      "wyjasnienie": "Np. saldo nie spadnie poniżej limitu. Agregat pilnuje niezmienników przy każdej zmianie",
+      "trudnosc": 42
+    }
+  ]
+}

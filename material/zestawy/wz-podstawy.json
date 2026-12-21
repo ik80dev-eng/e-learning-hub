@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-podstawy",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce — podstawy: po co i jakie są rodzaje",
+  "kolejnosc": 120,
+  "pytania": [
+    {
+      "id": "Czym jest wzorzec projektowy?→sprawdzonym rozwiązaniem często powtarzającego się problemu projektowego — z nazwą, którą wszyscy rozumieją",
+      "tresc": "Czym jest wzorzec projektowy?",
+      "odpowiedzi": [
+        "sprawdzonym rozwiązaniem powtarzającego się problemu"
+      ],
+      "bledne": [
+        "gotową biblioteką do pobrania z Mavena",
+        "zasadą formatowania kodu w zespole",
+        "frameworkiem do budowy aplikacji"
+      ],
+      "wyjasnienie": "Z nazwą, którą wszyscy rozumieją. „tu użyjmy strategii” mówi zespołowi w 3 słowach, co zrobisz",
+      "trudnosc": 12
+    },
+    {
+      "id": "Na jakie trzy grupy dzieli wzorce książka „Bandy Czworga” (GoF)?→kreacyjne, strukturalne i czynnościowe",
+      "tresc": "Na jakie trzy grupy dzieli wzorce książka „Bandy Czworga” (GoF)?",
+      "odpowiedzi": [
+        "kreacyjne, strukturalne i czynnościowe"
+      ],
+      "bledne": [
+        "szybkie bezpieczne i proste",
+        "frontendowe backendowe i bazodanowe",
+        "małe średnie i duże"
+      ],
+      "wyjasnienie": "23 wzorce z 1994 roku — wiele weszło do samych języków",
+      "trudnosc": 15
+    },
+    {
+      "id": "Wzorce kreacyjne rozwiązują problem…?→jak tworzyć obiekty, żeby kod nie zależał od konkretnych klas i szczegółów budowy",
+      "tresc": "Wzorce kreacyjne rozwiązują problem…?",
+      "odpowiedzi": [
+        "jak tworzyć obiekty bez zależności od klas"
+      ],
+      "bledne": [
+        "jak łączyć obiekty w struktury",
+        "jak obiekty się komunikują",
+        "jak zapisywać obiekty do bazy"
+      ],
+      "wyjasnienie": "Kod nie zależy od konkretnych klas i szczegółów budowy. Builder, fabryki, Singleton, Prototype",
+      "trudnosc": 18
+    },
+    {
+      "id": "Wzorce strukturalne rozwiązują problem…?→jak składać klasy i obiekty w większe struktury — opakować, dopasować, uprościć",
+      "tresc": "Wzorce strukturalne rozwiązują problem…?",
+      "odpowiedzi": [
+        "jak składać klasy i obiekty w większe struktury"
+      ],
+      "bledne": [
+        "jak tworzyć obiekty",
+        "jak rozdzielać odpowiedzialność w czasie",
+        "jak testować"
+      ],
+      "wyjasnienie": "Opakować, dopasować, uprościć. Adapter, Dekorator, Fasada, Proxy, Kompozyt",
+      "trudnosc": 18
+    },
+    {
+      "id": "Wzorce czynnościowe rozwiązują problem…?→jak obiekty współpracują i dzielą się zadaniami oraz zachowaniem",
+      "tresc": "Wzorce czynnościowe rozwiązują problem…?",
+      "odpowiedzi": [
+        "jak obiekty współpracują i dzielą zadania"
+      ],
+      "bledne": [
+        "jak budować obiekty",
+        "jak opakowywać interfejsy",
+        "jak przechowywać dane"
+      ],
+      "wyjasnienie": "Strategia, Obserwator, Polecenie, Stan, Metoda szablonowa",
+      "trudnosc": 18
+    },
+    {
+      "id": "Co to „antywzorzec”?→rozwiązanie, które wygląda kusząco, ale zwykle szkodzi — np. Boski Obiekt",
+      "tresc": "Co to „antywzorzec”?",
+      "odpowiedzi": [
+        "kuszące rozwiązanie, które zwykle szkodzi"
+      ],
+      "bledne": [
+        "wzorzec przeniesiony z innego języka",
+        "wzorzec, który nie ma nazwy",
+        "wzorzec używany tylko w testach"
+      ],
+      "wyjasnienie": "Np. Boski Obiekt. Boski Obiekt (God Object) wie i robi wszystko — każda zmiana ryzykowna",
+      "trudnosc": 20
+    },
+    {
+      "id": "Główna zasada stojąca za większością wzorców GoF?→programuj do interfejsu, nie do implementacji, i przedkładaj kompozycję nad dziedziczenie",
+      "tresc": "Główna zasada stojąca za większością wzorców GoF?",
+      "odpowiedzi": [
+        "programuj do interfejsu, wybieraj kompozycję"
+      ],
+      "bledne": [
+        "zawsze dziedzicz po klasach bazowych",
+        "unikaj interfejsów, gdzie się da",
+        "wszystkie metody rób statyczne"
+      ],
+      "wyjasnienie": "Kompozycję przedkładaj nad dziedziczenie. Kompozycja pozwala podmieniać zachowanie w działaniu",
+      "trudnosc": 22
+    },
+    {
+      "id": "Dlaczego kompozycję przedkłada się nad dziedziczenie?→dziedziczenie wiąże na stałe i ujawnia szczegóły rodzica, kompozycja pozwala składać i wymieniać zachowania",
+      "tresc": "Dlaczego kompozycję przedkłada się nad dziedziczenie?",
+      "odpowiedzi": [
+        "kompozycja pozwala wymieniać zachowania"
+      ],
+      "bledne": [
+        "dziedziczenie działa wolniej w JVM",
+        "Java w ogóle nie ma dziedziczenia",
+        "kompozycja zużywa mniej pamięci"
+      ],
+      "wyjasnienie": "Dziedziczenie wiąże na stałe. Klasa ProstokątZRamkąIZaokrąglonymiRogami — eksplozja podklas",
+      "trudnosc": 25
+    },
+    {
+      "id": "Kiedy NIE używać wzorca?→gdy problem, który rozwiązuje, jeszcze nie istnieje — wzorzec „na zapas” to zbędna złożoność",
+      "tresc": "Kiedy NIE używać wzorca?",
+      "odpowiedzi": [
+        "gdy problemu, który rozwiązuje, jeszcze nie ma"
+      ],
+      "bledne": [
+        "nigdy, wzorzec zawsze pomaga",
+        "gdy kod jest napisany w Javie",
+        "gdy w projekcie są ponad 3 klasy"
+      ],
+      "wyjasnienie": "Wzorzec „na zapas” to zbędna złożoność. YAGNI: dodasz, gdy pojawi się druga implementacja albo realna potrzeba",
+      "trudnosc": 25
+    },
+    {
+      "id": "Wzorce w nowoczesnej Javie: co zastępuje lambda?→wiele prostych Strategii i Poleceń — interfejs z jedną metodą to po prostu funkcja",
+      "tresc": "Wzorce w nowoczesnej Javie: co zastępuje lambda?",
+      "odpowiedzi": [
+        "proste Strategie i Polecenia"
+      ],
+      "bledne": [
+        "Singletona z polem statycznym",
+        "Buildera z wieloma polami",
+        "Fasadę nad podsystemem"
+      ],
+      "wyjasnienie": "Comparator, Runnable, Function — strategia i polecenie bez osobnych klas",
+      "trudnosc": 28
+    },
+    {
+      "id": "Co to „wzorzec architektoniczny” w odróżnieniu od projektowego?→dotyczy całego systemu (np. warstwy, mikroserwisy, CQRS), a nie kilku klas",
+      "tresc": "Co to „wzorzec architektoniczny” w odróżnieniu od projektowego?",
+      "odpowiedzi": [
+        "dotyczy całego systemu, a nie kilku klas"
+      ],
+      "bledne": [
+        "to synonim wzorca projektowego",
+        "dotyczy tylko baz danych",
+        "jest po prostu starszy"
+      ],
+      "wyjasnienie": "Np. warstwy, mikroserwisy, CQRS. Wzorce projektowe — skala klas i obiektów",
+      "trudnosc": 30
+    },
+    {
+      "id": "Po co znać nazwy wzorców, skoro i tak piszesz kod?→wspólny język w zespole i szybkie rozpoznanie problemu oraz gotowych kompromisów",
+      "tresc": "Po co znać nazwy wzorców, skoro i tak piszesz kod?",
+      "odpowiedzi": [
+        "wspólny język i szybkie rozpoznanie problemu"
+      ],
+      "bledne": [
+        "żeby kod był dłuższy",
+        "bo wymaga tego kompilator",
+        "żeby używać ich wszędzie"
+      ],
+      "wyjasnienie": "Razem z nazwą przychodzą znane kompromisy. W przeglądzie kodu „to jest dekorator na cache” wystarcza",
+      "trudnosc": 32
+    }
+  ]
+}

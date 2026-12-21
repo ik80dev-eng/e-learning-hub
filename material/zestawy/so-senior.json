@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "so-senior",
+  "temat": "it-solid",
+  "nazwa": "SOLID — senior: architektura, testy, kompromisy",
+  "kolejnosc": 132,
+  "pytania": [
+    {
+      "id": "Architektura heksagonalna (porty i adaptery) a SOLID?→to DIP w skali aplikacji — domena definiuje porty, adaptery (baza, HTTP) je realizują",
+      "tresc": "Architektura heksagonalna (porty i adaptery) a SOLID?",
+      "odpowiedzi": [
+        "to DIP w skali aplikacji"
+      ],
+      "bledne": [
+        "to SRP dla kontrolerów",
+        "to wzorzec UI",
+        "nie ma związku"
+      ],
+      "wyjasnienie": "Domena definiuje porty, adaptery (baza, HTTP) je realizują. Domenę testujesz bez Springa i bazy",
+      "trudnosc": 60
+    },
+    {
+      "id": "Clean Architecture: reguła zależności mówi, że…?→zależności wskazują do środka — domena nie zna frameworka ani bazy",
+      "tresc": "Clean Architecture: reguła zależności mówi, że…?",
+      "odpowiedzi": [
+        "zależności wskazują do środka"
+      ],
+      "bledne": [
+        "baza zależy od UI",
+        "kontroler jest w środku",
+        "warstwy mogą zależeć dowolnie"
+      ],
+      "wyjasnienie": "Domena nie zna frameworka ani bazy. Encje domenowe bez adnotacji JPA to skrajna, ale spotykana wersja",
+      "trudnosc": 62
+    },
+    {
+      "id": "Adnotacje JPA na encjach domenowych — naruszenie czy pragmatyzm?→kompromis: łamie czystość warstw, ale oszczędza mapowania — zależnie od złożoności domeny",
+      "tresc": "Adnotacje JPA na encjach domenowych — naruszenie czy pragmatyzm?",
+      "odpowiedzi": [
+        "kompromis zależny od złożoności domeny"
+      ],
+      "bledne": [
+        "zawsze poważny błąd projektowy",
+        "zawsze najlepsze możliwe rozwiązanie",
+        "konstrukcja niedozwolona w Javie"
+      ],
+      "wyjasnienie": "Łamie czystość warstw, ale oszczędza mapowania. W prostych domenach OK, w złożonych osobny model",
+      "trudnosc": 64
+    },
+    {
+      "id": "Testy a SOLID: dlaczego DIP ułatwia testy jednostkowe?→zależności przychodzą z zewnątrz, więc w teście podajesz atrapy albo implementacje w pamięci",
+      "tresc": "Testy a SOLID: dlaczego DIP ułatwia testy jednostkowe?",
+      "odpowiedzi": [
+        "zależności przychodzą z zewnątrz, więc podasz atrapy"
+      ],
+      "bledne": [
+        "testy stają się szybsze same z siebie",
+        "w testach nie trzeba wtedy asercji",
+        "Spring sam pisze testy dla zależności"
+      ],
+      "wyjasnienie": "Albo implementacje w pamięci. Repozytorium w pamięci zamiast bazy",
+      "trudnosc": 66
+    },
+    {
+      "id": "Kiedy łamanie SOLID jest świadomą decyzją?→prototyp, skrypt jednorazowy, kod wydajnościowy, w którym warstwy kosztują",
+      "tresc": "Kiedy łamanie SOLID jest świadomą decyzją?",
+      "odpowiedzi": [
+        "prototyp, skrypt jednorazowy, kod wydajnościowy"
+      ],
+      "bledne": [
+        "nigdy, zasady obowiązują zawsze",
+        "zawsze, gdy piszesz w Javie",
+        "gdy nikt nie robi przeglądu kodu"
+      ],
+      "wyjasnienie": "Tam, gdzie warstwy więcej kosztują, niż dają. Zasady służą zmianie kodu — kod, który się nie zmieni, ich nie potrzebuje",
+      "trudnosc": 68
+    },
+    {
+      "id": "Coupling w czasie (temporal coupling) — przykład?→obiekt wymaga wywołania init() przed użyciem — łatwo zapomnieć",
+      "tresc": "Coupling w czasie (temporal coupling) — przykład?",
+      "odpowiedzi": [
+        "obiekt wymaga wywołania init() przed użyciem"
+      ],
+      "bledne": [
+        "dwa wątki naraz",
+        "dwie klasy w jednym pliku",
+        "zależność od zegara systemowego"
+      ],
+      "wyjasnienie": "Łatwo zapomnieć. Lepiej: poprawny obiekt od razu z konstruktora albo budowniczego",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co to „connascence” i dlaczego bywa lepszą miarą niż SOLID?→rodzaje i siła powiązań między fragmentami kodu — od nazwy (słaba) po kolejność i wartość (silna)",
+      "tresc": "Co to „connascence” i dlaczego bywa lepszą miarą niż SOLID?",
+      "odpowiedzi": [
+        "rodzaje i siła powiązań między fragmentami kodu"
+      ],
+      "bledne": [
+        "miara wydajności kodu w produkcji",
+        "nazwa wzorca projektowego GoF",
+        "rodzaj testu integracyjnego"
+      ],
+      "wyjasnienie": "Od słabej (nazwa) po silną (kolejność, wartość). Pomaga wybrać, które powiązania zmniejszać najpierw",
+      "trudnosc": 72
+    },
+    {
+      "id": "Modularny monolit: jak pilnować granic modułów w Javie?→moduły z jawnym API (pakiety, JPMS albo Spring Modulith) i testy architektury (ArchUnit)",
+      "tresc": "Modularny monolit: jak pilnować granic modułów w Javie?",
+      "odpowiedzi": [
+        "jawne API modułów i testy architektury"
+      ],
+      "bledne": [
+        "konwencja nazw i dobra wola",
+        "kopiowanie kodu między modułami",
+        "sam przegląd kodu i nic więcej"
+      ],
+      "wyjasnienie": "Pakiety, JPMS albo Spring Modulith, a do testów ArchUnit. ArchUnit zatrzyma build, gdy domena zależy od kontrolera",
+      "trudnosc": 74
+    },
+    {
+      "id": "Interfejs z jedną implementacją „bo DIP” — kiedy ma sens?→na granicy z infrastrukturą albo gdy realnie potrzebujesz atrapy lub drugiej implementacji",
+      "tresc": "Interfejs z jedną implementacją „bo DIP” — kiedy ma sens?",
+      "odpowiedzi": [
+        "na granicy z infrastrukturą albo do atrapy"
+      ],
+      "bledne": [
+        "zawsze, każda klasa potrzebuje interfejsu",
+        "nigdy, to zawsze zbędna abstrakcja",
+        "wyłącznie w kodzie testów"
+      ],
+      "wyjasnienie": "Albo gdy realnie potrzebna jest druga implementacja. W przeciwnym razie to dodatkowa warstwa bez wartości",
+      "trudnosc": 76
+    },
+    {
+      "id": "DRY między mikroserwisami (wspólna biblioteka modeli) — ryzyko?→sprzężenie wdrożeń — zmiana modelu wymusza aktualizację wszystkich serwisów naraz",
+      "tresc": "DRY między mikroserwisami (wspólna biblioteka modeli) — ryzyko?",
+      "odpowiedzi": [
+        "sprzężenie wdrożeń"
+      ],
+      "bledne": [
+        "brak ryzyka",
+        "wolniejsze działanie",
+        "za mało kodu"
+      ],
+      "wyjasnienie": "Zmiana modelu wymusza aktualizację wszystkich serwisów naraz. Między granicami kontekstów lepiej powtórzyć niż sprzęgać",
+      "trudnosc": 78
+    },
+    {
+      "id": "Jak przekonać zespół do refaktoryzacji w stronę SOLID w starym kodzie?→pokazać koszt: czas zmian, błędy regresji — i refaktoryzować przy okazji zmian (zasada skauta)",
+      "tresc": "Jak przekonać zespół do refaktoryzacji w stronę SOLID w starym kodzie?",
+      "odpowiedzi": [
+        "pokazać koszt: czas zmian, błędy regresji"
+      ],
+      "bledne": [
+        "zatrzymać prace na kwartał",
+        "przepisać od zera",
+        "wprowadzić zakaz commitów"
+      ],
+      "wyjasnienie": "I refaktoryzować przy okazji zmian (zasada skauta). Małe kroki z testami, mierzalny efekt",
+      "trudnosc": 80
+    },
+    {
+      "id": "Liskov w API REST i wersjonowaniu — analogia?→nowa wersja (podtyp) musi spełniać kontrakt starej — klienci nie mogą się zepsuć",
+      "tresc": "Liskov w API REST i wersjonowaniu — analogia?",
+      "odpowiedzi": [
+        "nowa wersja (podtyp) musi spełniać kontrakt starej"
+      ],
+      "bledne": [
+        "nowa wersja może zmienić znaczenie pól",
+        "każda wersja to nowy serwis",
+        "LSP nie dotyczy API"
+      ],
+      "wyjasnienie": "Klienci nie mogą się zepsuć. Dodawać pola można, usuwać i zmieniać znaczenie — nie",
+      "trudnosc": 82
+    }
+  ]
+}
