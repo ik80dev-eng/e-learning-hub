@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "dk-s-projekt",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — projektowanie i kompromisy",
+  "kolejnosc": 54,
+  "pytania": [
+    {
+      "id": "Jaki jest ważny minus obrazów alpine dla Javy?→musl zamiast glibc — możliwe różnice w działaniu bibliotek natywnych",
+      "tresc": "Jaki jest ważny minus obrazów alpine dla Javy?",
+      "odpowiedzi": [
+        "musl zamiast glibc"
+      ],
+      "bledne": [
+        "alpine nie ma Javy",
+        "alpine jest największy",
+        "alpine nie działa na ARM"
+      ],
+      "wyjasnienie": "Możliwe różnice w działaniu bibliotek natywnych. Temurin ma wersje alpine, ale biblioteki JNI bywają kłopotliwe — bezpieczny wybór: obraz -jre na Ubuntu albo distroless",
+      "trudnosc": 72
+    },
+    {
+      "id": "Kiedy lepszy jest jeden proces na kontener zamiast kilku pod supervisorem?→prawie zawsze — osobne logi, restart, healthcheck i skalowanie każdej usługi",
+      "tresc": "Kiedy lepszy jest jeden proces na kontener zamiast kilku pod supervisorem?",
+      "odpowiedzi": [
+        "prawie zawsze"
+      ],
+      "bledne": [
+        "nigdy",
+        "tylko na Windows",
+        "tylko dla baz danych"
+      ],
+      "wyjasnienie": "Osobne logi, restart, healthcheck i skalowanie każdej usługi. Wyjątek: mały init (tini) jako PID 1 do sygnałów i zombie",
+      "trudnosc": 62
+    },
+    {
+      "id": "Kiedy wystarczy compose, a kiedy myśleć o Kubernetes?→compose dla jednego hosta — Kubernetes przy wielu węzłach, samonaprawie i skalowaniu",
+      "tresc": "Kiedy wystarczy compose, a kiedy myśleć o Kubernetes?",
+      "odpowiedzi": [
+        "compose dla jednego hosta"
+      ],
+      "bledne": [
+        "Kubernetes zawsze",
+        "compose tylko na Windows",
+        "compose powyżej 100 usług"
+      ],
+      "wyjasnienie": "Kubernetes przy wielu węzłach, samonaprawie i skalowaniu. Malinka z kilkoma usługami — compose w zupełności wystarczy",
+      "trudnosc": 66
+    },
+    {
+      "id": "Konfiguracja aplikacji: wbudować w obraz czy podawać przy starcie?→jeden obraz dla wszystkich środowisk, konfiguracja przez zmienne i pliki przy starcie",
+      "tresc": "Konfiguracja aplikacji: wbudować w obraz czy podawać przy starcie?",
+      "odpowiedzi": [
+        "jeden obraz, konfiguracja przy starcie"
+      ],
+      "bledne": [
+        "osobny obraz dla każdego środowiska",
+        "konfiguracja na stałe w kodzie źródłowym",
+        "konfiguracja zapisana w nazwie tagu"
+      ],
+      "wyjasnienie": "Przez zmienne i pliki. Zasada 12-factor: build, release, run — testujesz dokładnie ten obraz, który wdrażasz",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jaka strategia tagów obrazów w CI jest dobra?→niezmienny tag wersji albo skrótu commita (ewentualnie plus ruchomy latest)",
+      "tresc": "Jaka strategia tagów obrazów w CI jest dobra?",
+      "odpowiedzi": [
+        "niezmienny tag wersji albo skrótu commita"
+      ],
+      "bledne": [
+        "wyłącznie ruchomy tag latest",
+        "tag z datą nadpisywany codziennie",
+        "obrazy bez żadnych tagów, tylko ID"
+      ],
+      "wyjasnienie": "Ewentualnie dodatkowo ruchomy latest. Wdrożenie po tagu niezmiennym = łatwy powrót do poprzedniej wersji",
+      "trudnosc": 66
+    },
+    {
+      "id": "Gdzie terminować HTTPS dla kilku usług na jednym hoście?→na jednym reverse proxy (nginx, Traefik) przed kontenerami",
+      "tresc": "Gdzie terminować HTTPS dla kilku usług na jednym hoście?",
+      "odpowiedzi": [
+        "na jednym reverse proxy przed kontenerami"
+      ],
+      "bledne": [
+        "w każdym kontenerze aplikacji osobno",
+        "w demonie Dockera na hoście",
+        "w kontenerze z bazą danych"
+      ],
+      "wyjasnienie": "Np. nginx albo Traefik. Na malince robi to nginx na hoście [obraz it/sieci-terminacja.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Baza danych w kontenerze na produkcji — co jest warunkiem koniecznym?→dane na trwałym wolumenie, kopie zapasowe i sprawdzone odtwarzanie",
+      "tresc": "Baza danych w kontenerze na produkcji — co jest warunkiem koniecznym?",
+      "odpowiedzi": [
+        "trwały wolumen, kopie i sprawdzone odtwarzanie"
+      ],
+      "bledne": [
+        "obraz bazy oznaczony tagiem latest",
+        "kontener uruchomiony w trybie privileged",
+        "sieć w trybie host dla wydajności"
+      ],
+      "wyjasnienie": "kontener jest jednorazowy, dane nie — kopia, której nie odtworzyłeś, nie istnieje",
+      "trudnosc": 62
+    },
+    {
+      "id": "Aktualizacja bez przerwy na jednym hoście z compose — co jest trudne?→compose odtwarza kontener — bez drugiej instancji za proxy będzie krótka przerwa",
+      "tresc": "Aktualizacja bez przerwy na jednym hoście z compose — co jest trudne?",
+      "odpowiedzi": [
+        "compose odtwarza kontener"
+      ],
+      "bledne": [
+        "nic — compose robi rolling update",
+        "Docker sam przełącza ruch",
+        "wystarczy restart: always"
+      ],
+      "wyjasnienie": "Bez drugiej instancji za proxy będzie krótka przerwa. Rozwiązania: dwie repliki za proxy albo wdrożenie niebiesko-zielone",
+      "trudnosc": 76
+    },
+    {
+      "id": "Budować obraz w CI czy na serwerze docelowym (malince)?→w CI — powtarzalnie, z cache i skanowaniem, a serwer tylko pobiera",
+      "tresc": "Budować obraz w CI czy na serwerze docelowym (malince)?",
+      "odpowiedzi": [
+        "w CI"
+      ],
+      "bledne": [
+        "zawsze na serwerze",
+        "na laptopie dewelopera",
+        "nie ma różnicy"
+      ],
+      "wyjasnienie": "Powtarzalnie, z cache i skanowaniem, a serwer tylko pobiera. Raspberry Pi 2 kompiluje Javę bardzo długo",
+      "trudnosc": 60
+    },
+    {
+      "id": "Czym jest kontener sidecar?→pomocniczym kontenerem obok aplikacji (np. logi, proxy) dzielącym z nią sieć albo wolumen",
+      "tresc": "Czym jest kontener sidecar?",
+      "odpowiedzi": [
+        "kontener pomocniczy obok aplikacji, np. proxy"
+      ],
+      "bledne": [
+        "kopia zapasowa działającego kontenera",
+        "drugi obraz bazowy w tym samym Dockerfile",
+        "kontener używany tylko do budowania"
+      ],
+      "wyjasnienie": "Dzieli z nią sieć albo wolumen. W compose np. network_mode: service:app",
+      "trudnosc": 74
+    },
+    {
+      "id": "Sekrety w produkcji: zmienne środowiskowe czy pliki?→pliki (secrets) — ENV wycieka do inspect, logów i procesów potomnych",
+      "tresc": "Sekrety w produkcji: zmienne środowiskowe czy pliki?",
+      "odpowiedzi": [
+        "pliki (secrets)"
+      ],
+      "bledne": [
+        "ENV są szyfrowane",
+        "pliki są wolniejsze",
+        "to bez znaczenia"
+      ],
+      "wyjasnienie": "ENV wycieka do inspect, logów i procesów potomnych. Spring Boot czyta katalog z plikami przez spring.config.import=configtree:",
+      "trudnosc": 68
+    },
+    {
+      "id": "Co jest głównym ograniczeniem liczby usług na Raspberry Pi 2 z 1 GB RAM?→pamięć — każda JVM potrzebuje kilkuset MB, więc limity i lekkie usługi",
+      "tresc": "Co jest głównym ograniczeniem liczby usług na Raspberry Pi 2 z 1 GB RAM?",
+      "odpowiedzi": [
+        "pamięć"
+      ],
+      "bledne": [
+        "liczba portów",
+        "liczba warstw",
+        "licencja Dockera"
+      ],
+      "wyjasnienie": "Każda JVM potrzebuje kilkuset MB, więc limity i lekkie usługi. Portainer, Beszel, Uptime Kuma, nginx i aplikacja Java muszą się zmieścić razem",
+      "trudnosc": 64
+    }
+  ]
+}

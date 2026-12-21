@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "dk-s-java",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — Java w kontenerze",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "Jak JVM (od Javy 10) ustala domyślny rozmiar sterty w kontenerze z limitem?→25% limitu pamięci z cgroups",
+      "tresc": "Jak JVM (od Javy 10) ustala domyślny rozmiar sterty w kontenerze z limitem?",
+      "odpowiedzi": [
+        "25% limitu pamięci z cgroups"
+      ],
+      "bledne": [
+        "25% RAM hosta",
+        "zawsze 1 GB",
+        "cały limit kontenera"
+      ],
+      "wyjasnienie": "-XX:MaxRAMPercentage zmienia ten procent",
+      "trudnosc": 58
+    },
+    {
+      "id": "Co znaczy kod wyjścia 137?→proces zabity sygnałem SIGKILL — najczęściej przez OOM killer",
+      "tresc": "Co znaczy kod wyjścia 137?",
+      "odpowiedzi": [
+        "proces zabity sygnałem SIGKILL"
+      ],
+      "bledne": [
+        "błąd kompilacji",
+        "brak pliku JAR",
+        "zły argument programu"
+      ],
+      "wyjasnienie": "Najczęściej przez OOM killer. 128 + 9 (SIGKILL) = 137; 143 to 128 + 15, czyli SIGTERM",
+      "trudnosc": 55
+    },
+    {
+      "id": "[obraz it/dks-log-oom.svg] Co mówi ten wynik docker inspect?→cały proces przekroczył limit pamięci kontenera i jądro go zabiło",
+      "tresc": "Co mówi ten wynik docker inspect?",
+      "odpowiedzi": [
+        "proces przekroczył limit pamięci i jądro go zabiło"
+      ],
+      "bledne": [
+        "aplikacja zakończyła się poprawnie z kodem zero",
+        "dysk kontenera zapełnił się i zapis się nie udał",
+        "Java rzuciła nieobsłużony wyjątek w kodzie"
+      ],
+      "wyjasnienie": "sprawdź limit, -Xmx i pamięć poza stertą",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ docker ps -a --format '{{.Status}}'\nExited (137) 3 minutes ago\n$ docker inspect -f '{{json .State}}' app\n  \"Status\": \"exited\",\n\"OOMKilled\": true,\n\"ExitCode\": 137,\n$ dmesg | tail -1\nMemory cgroup out of memory: Killed process\n 2817 (java) total-vm:2.1G, anon-rss:510M",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Java rzuca OutOfMemoryError: Java heap space, a kontener żyje. Co to znaczy?→zabrakło sterty w ustawionym -Xmx, limit kontenera nie został przekroczony",
+      "tresc": "Java rzuca OutOfMemoryError: Java heap space, a kontener żyje. Co to znaczy?",
+      "odpowiedzi": [
+        "zabrakło sterty w -Xmx, limit kontenera nie padł"
+      ],
+      "bledne": [
+        "jądro zabiło kontener po przekroczeniu limitu",
+        "cgroups są wyłączone w jądrze hosta malinki",
+        "zabrakło miejsca na dysku dla plików tymczasowych"
+      ],
+      "wyjasnienie": "inna przyczyna niż kod 137 — tu sterta (albo wyciek), tam cały proces",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co poza stertą zużywa RAM procesu Javy?→metaspace, stosy wątków, code cache, bufory direct i struktury GC",
+      "tresc": "Co poza stertą zużywa RAM procesu Javy?",
+      "odpowiedzi": [
+        "metaspace, stosy wątków, code cache, bufory direct"
+      ],
+      "bledne": [
+        "nic poza stertą nie zajmuje pamięci",
+        "wyłącznie rozpakowane pliki JAR",
+        "wyłącznie bufory logów aplikacji"
+      ],
+      "wyjasnienie": "Do tego struktury GC. Podejrzysz to przez -XX:NativeMemoryTracking=summary i jcmd PID VM.native_memory",
+      "trudnosc": 75
+    },
+    {
+      "id": "Dlaczego CMD java -jar app.jar w formie powłoki psuje docker stop?→PID 1 to sh, które nie przekazuje SIGTERM do Javy",
+      "tresc": "Dlaczego CMD java -jar app.jar w formie powłoki psuje docker stop?",
+      "odpowiedzi": [
+        "PID 1 to sh, które nie przekaże SIGTERM Javie"
+      ],
+      "bledne": [
+        "Java w kontenerze w ogóle nie obsługuje sygnałów",
+        "docker stop wysyła wtedy SIGINT zamiast SIGTERM",
+        "proces sh zużywa zbyt dużo pamięci kontenera"
+      ],
+      "wyjasnienie": "po 10 s przychodzi SIGKILL — bez czystego zamknięcia [obraz it/dks-sygnaly.svg]",
+      "trudnosc": 68
+    },
+    {
+      "id": "[obraz it/dks-sygnaly.svg] Co robi Spring Boot po SIGTERM przy server.shutdown: graceful?→przestaje przyjmować nowe żądania i kończy trwające",
+      "tresc": "[obraz it/dks-sygnaly.svg] Co robi Spring Boot po SIGTERM przy server.shutdown: graceful?",
+      "odpowiedzi": [
+        "nie przyjmuje nowych żądań i kończy trwające"
+      ],
+      "bledne": [
+        "kończy proces natychmiast, przerywając żądania",
+        "restartuje kontekst aplikacji od nowa",
+        "ignoruje sygnał i działa dalej bez zmian"
+      ],
+      "wyjasnienie": "limit czasu: spring.lifecycle.timeout-per-shutdown-phase (domyślnie 30 s) — ustaw stop_grace_period w compose dłuższy",
+      "trudnosc": 66
+    },
+    {
+      "id": "Ile procesorów zgłosi JVM w kontenerze z cpus: 1.5?→2 — limit CPU jest zaokrąglany w górę",
+      "tresc": "Ile procesorów zgłosi JVM w kontenerze z cpus: 1.5?",
+      "odpowiedzi": [
+        "2 — limit CPU jest zaokrąglany w górę"
+      ],
+      "bledne": [
+        "1",
+        "wszystkie rdzenie hosta",
+        "0"
+      ],
+      "wyjasnienie": "od tego zależą pule wątków i wybór GC — nadpiszesz -XX:ActiveProcessorCount",
+      "trudnosc": 78
+    },
+    {
+      "id": "Który GC wybierze JVM przy 1 CPU albo mniej niż ok. 1,8 GB pamięci?→Serial GC",
+      "tresc": "Który GC wybierze JVM przy 1 CPU albo mniej niż ok. 1,8 GB pamięci?",
+      "odpowiedzi": [
+        "Serial GC"
+      ],
+      "bledne": [
+        "G1 GC",
+        "ZGC",
+        "Shenandoah"
+      ],
+      "wyjasnienie": "poniżej 2 CPU lub 1792 MB JVM nie traktuje maszyny jako „serwerowej”",
+      "trudnosc": 82
+    },
+    {
+      "id": "Co dają warstwy w obrazie aplikacji Spring Boot (jarmode tools extract --layers)?→zależności w osobnej warstwie — zmiana kodu podmienia tylko małą warstwę",
+      "tresc": "Co dają warstwy w obrazie aplikacji Spring Boot (jarmode tools extract --layers)?",
+      "odpowiedzi": [
+        "zależności w osobnej warstwie"
+      ],
+      "bledne": [
+        "szybszy JIT",
+        "mniej RAM",
+        "szyfrowanie klas"
+      ],
+      "wyjasnienie": "Zmiana kodu podmienia tylko małą warstwę. Push i pull nowej wersji to wtedy kilkaset KB zamiast kilkudziesięciu MB",
+      "trudnosc": 72
+    },
+    {
+      "id": "Co daje CDS (Class Data Sharing) w obrazie z Javą?→szybszy start dzięki archiwum przygotowanych wcześniej klas",
+      "tresc": "Co daje CDS (Class Data Sharing) w obrazie z Javą?",
+      "odpowiedzi": [
+        "szybszy start dzięki archiwum gotowych klas"
+      ],
+      "bledne": [
+        "mniejszy rozmiar obrazu z Javą",
+        "ochronę bibliotek przed znanymi CVE",
+        "mniejszą liczbę wątków w puli"
+      ],
+      "wyjasnienie": "archiwum tworzy się w czasie budowania i podaje przez -XX:SharedArchiveFile",
+      "trudnosc": 80
+    },
+    {
+      "id": "Po co jlink w Dockerfile dla Javy?→buduje okrojone środowisko uruchomieniowe tylko z potrzebnymi modułami JDK",
+      "tresc": "Po co jlink w Dockerfile dla Javy?",
+      "odpowiedzi": [
+        "buduje okrojone środowisko z potrzebnych modułów JDK"
+      ],
+      "bledne": [
+        "kompiluje kod Javy do natywnego pliku wykonywalnego",
+        "łączy wszystkie pliki JAR w jeden duży plik",
+        "podpisuje cyfrowo obraz przed wysłaniem do rejestru"
+      ],
+      "wyjasnienie": "obraz może zejść z ok. 200 MB do ok. 70–100 MB; moduły podpowie jdeps",
+      "trudnosc": 74
+    }
+  ]
+}

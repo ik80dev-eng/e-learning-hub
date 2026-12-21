@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "dk-s-siec",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — sieć od środka (iptables, DNS, mosty)",
+  "kolejnosc": 47,
+  "pytania": [
+    {
+      "id": "[obraz it/dks-siec-pakiet.svg] Jak pakiet z internetu na porcie 8080 hosta trafia do kontenera?→regułą DNAT w iptables na adres kontenera za mostem docker0",
+      "tresc": "[obraz it/dks-siec-pakiet.svg] Jak pakiet z internetu na porcie 8080 hosta trafia do kontenera?",
+      "odpowiedzi": [
+        "reguła DNAT w iptables na adres kontenera"
+      ],
+      "bledne": [
+        "demon Dockera kopiuje bajty do kontenera",
+        "NAT w routerze domowym na adres kontenera",
+        "wpis w pliku hosts kierujący na kontener"
+      ],
+      "wyjasnienie": "Kontener stoi za mostem docker0. Docker-proxy obsługuje tylko część przypadków, np. połączenia z localhost",
+      "trudnosc": 70
+    },
+    {
+      "id": "Dlaczego port opublikowany przez -p omija firewall ufw na hoście?→ruch po DNAT idzie łańcuchem FORWARD, a ufw filtruje INPUT",
+      "tresc": "Dlaczego port opublikowany przez -p omija firewall ufw na hoście?",
+      "odpowiedzi": [
+        "ruch po DNAT idzie łańcuchem FORWARD, a ufw filtruje INPUT"
+      ],
+      "bledne": [
+        "ufw nie działa z IPv4",
+        "Docker wyłącza ufw",
+        "port jest w kontenerze a nie na hoście"
+      ],
+      "wyjasnienie": "publikuj na 127.0.0.1 albo dodaj reguły w łańcuchu DOCKER-USER [obraz it/dks-siec-pakiet.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Kto odpowiada na DNS w sieci tworzonej przez użytkownika (i przez compose)?→wbudowany DNS Dockera pod adresem 127.0.0.11",
+      "tresc": "Kto odpowiada na DNS w sieci tworzonej przez użytkownika (i przez compose)?",
+      "odpowiedzi": [
+        "wbudowany DNS Dockera (127.0.0.11)"
+      ],
+      "bledne": [
+        "publiczny serwer DNS 8.8.8.8",
+        "serwer DNS routera domowego",
+        "plik /etc/hosts na hoście"
+      ],
+      "wyjasnienie": "dzięki niemu działa nazwa usługi jako nazwa hosta [obraz it/docker-compose-siec.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Dlaczego na domyślnej sieci bridge kontenery nie widzą się po nazwie?→domyślny bridge nie ma wbudowanego DNS — mają go tylko sieci utworzone przez użytkownika",
+      "tresc": "Dlaczego na domyślnej sieci bridge kontenery nie widzą się po nazwie?",
+      "odpowiedzi": [
+        "domyślny bridge nie ma wbudowanego DNS"
+      ],
+      "bledne": [
+        "bo nazwy kontenerów są losowe",
+        "bo wymaga to Swarm",
+        "bo bridge blokuje DNS"
+      ],
+      "wyjasnienie": "Mają go tylko sieci utworzone przez użytkownika. Compose zawsze tworzy własną sieć, więc tam nazwy działają",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co daje --network host?→kontener używa stosu sieciowego hosta, bez izolacji i bez NAT",
+      "tresc": "Co daje --network host?",
+      "odpowiedzi": [
+        "kontener używa sieci hosta, bez izolacji i NAT"
+      ],
+      "bledne": [
+        "kontener dostaje własny publiczny adres IP",
+        "kontener widzi wyłącznie swój localhost",
+        "kontener dostaje szybszy serwer DNS"
+      ],
+      "wyjasnienie": "opcja -p jest wtedy ignorowana",
+      "trudnosc": 50
+    },
+    {
+      "id": "Do czego służy sieć macvlan?→kontener dostaje własny adres MAC i IP w sieci LAN",
+      "tresc": "Do czego służy sieć macvlan?",
+      "odpowiedzi": [
+        "kontener dostaje własny adres MAC i IP w sieci LAN"
+      ],
+      "bledne": [
+        "szyfruje ruch między kontenerami",
+        "łączy hosty w klaster",
+        "ogranicza przepustowość"
+      ],
+      "wyjasnienie": "dla routera wygląda jak osobne urządzenie",
+      "trudnosc": 68
+    },
+    {
+      "id": "Co znaczy internal: true w definicji sieci compose?→sieć bez wyjścia na zewnątrz — tylko między kontenerami",
+      "tresc": "Co znaczy internal: true w definicji sieci compose?",
+      "odpowiedzi": [
+        "sieć bez wyjścia na zewnątrz"
+      ],
+      "bledne": [
+        "sieć tylko dla roota",
+        "sieć bez DNS",
+        "sieć na loopbacku hosta"
+      ],
+      "wyjasnienie": "Tylko między kontenerami. Dobre miejsce dla bazy danych",
+      "trudnosc": 58
+    },
+    {
+      "id": "Kontener podłączony do dwóch sieci compose (front i back) ___.→ma interfejs w każdej i widzi kontenery z obu",
+      "tresc": "Kontener podłączony do dwóch sieci compose (front i back) ___.",
+      "odpowiedzi": [
+        "ma interfejs w obu i widzi kontenery z obu"
+      ],
+      "bledne": [
+        "widzi tylko kontenery z pierwszej sieci",
+        "scala obie sieci w jedną wspólną",
+        "nie wystartuje z błędem konfiguracji"
+      ],
+      "wyjasnienie": "np. app w front z proxy i w back z bazą — proxy nie widzi bazy",
+      "trudnosc": 56
+    },
+    {
+      "id": "Jak z kontenera połączyć się z usługą działającą na hoście?→przez host.docker.internal (na Linuksie z extra_hosts host-gateway)",
+      "tresc": "Jak z kontenera połączyć się z usługą działającą na hoście?",
+      "odpowiedzi": [
+        "przez host.docker.internal"
+      ],
+      "bledne": [
+        "przez adres localhost",
+        "przez adres 127.0.0.1",
+        "przez adres 0.0.0.0"
+      ],
+      "wyjasnienie": "Na Linuksie dodaj extra_hosts z host-gateway. Localhost w kontenerze to sam kontener",
+      "trudnosc": 64
+    },
+    {
+      "id": "Aplikacja w kontenerze słucha na 127.0.0.1:8080, a jest -p 8080:8080. Co widzi host?→połączenie odrzucone — aplikacja musi słuchać na 0.0.0.0",
+      "tresc": "Aplikacja w kontenerze słucha na 127.0.0.1:8080, a jest -p 8080:8080. Co widzi host?",
+      "odpowiedzi": [
+        "połączenie odrzucone"
+      ],
+      "bledne": [
+        "działa normalnie",
+        "działa tylko po IPv6",
+        "działa dopiero po restarcie"
+      ],
+      "wyjasnienie": "Aplikacja musi słuchać na 0.0.0.0. Ruch z mostu wchodzi przez eth0 kontenera, nie przez jego loopback",
+      "trudnosc": 72
+    },
+    {
+      "id": "Czemu MTU bywa problemem w Dockerze na VPN albo w chmurze?→duże pakiety nie mieszczą się w tunelu i giną — połączenia TLS wiszą",
+      "tresc": "Czemu MTU bywa problemem w Dockerze na VPN albo w chmurze?",
+      "odpowiedzi": [
+        "duże pakiety nie mieszczą się w tunelu"
+      ],
+      "bledne": [
+        "MTU zmienia numery portów w NAT",
+        "MTU wyłącza DNS w sieciach Dockera",
+        "MTU dotyczy wyłącznie ruchu IPv6"
+      ],
+      "wyjasnienie": "Giną, więc połączenia TLS wiszą. Objaw: małe zapytania działają, duże wiszą — ustaw mtu w opcjach sieci Dockera",
+      "trudnosc": 85
+    },
+    {
+      "id": "Gdzie zobaczysz reguły NAT dodane przez Dockera?→iptables -t nat -L -n (łańcuch DOCKER)",
+      "tresc": "Gdzie zobaczysz reguły NAT dodane przez Dockera?",
+      "odpowiedzi": [
+        "iptables -t nat -L -n, łańcuch DOCKER"
+      ],
+      "bledne": [
+        "docker logs demona Dockera",
+        "plik /etc/hosts na hoście",
+        "polecenie docker info"
+      ],
+      "wyjasnienie": "na systemach z nftables: nft list ruleset",
+      "trudnosc": 74
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "dk-podstawy",
+  "temat": "it-docker",
+  "nazwa": "Docker — podstawy",
+  "kolejnosc": 41,
+  "pytania": [
+    {
+      "id": "Czym jest obraz (image) w Dockerze?→szablon tylko do odczytu, z którego powstają kontenery",
+      "tresc": "Czym jest obraz (image) w Dockerze?",
+      "odpowiedzi": [
+        "szablon tylko do odczytu dla kontenerów"
+      ],
+      "bledne": [
+        "działający proces aplikacji",
+        "lekka maszyna wirtualna",
+        "plik konfiguracji sieci"
+      ],
+      "wyjasnienie": "z jednego obrazu uruchomisz wiele kontenerów — jak z jednej foremki wiele babek [obraz it/docker-obraz-kontener.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Czym jest kontener?→uruchomiona instancja obrazu",
+      "tresc": "Czym jest kontener?",
+      "odpowiedzi": [
+        "uruchomiona instancja obrazu"
+      ],
+      "bledne": [
+        "plik Dockerfile",
+        "rejestr obrazów",
+        "wolumen na dane"
+      ],
+      "wyjasnienie": "obraz to przepis, kontener to upieczone ciasto [obraz it/docker-obraz-kontener.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Którym poleceniem uruchomisz kontener z obrazu?→docker run",
+      "tresc": "Którym poleceniem uruchomisz kontener z obrazu?",
+      "odpowiedzi": [
+        "docker run"
+      ],
+      "bledne": [
+        "docker build",
+        "docker push",
+        "docker commit"
+      ],
+      "trudnosc": 22,
+      "wyjasnienie": "docker run nginx pobierze obraz (jeśli go nie ma), utworzy kontener i go uruchomi. docker build tworzy obraz, a docker push wysyła go do rejestru."
+    },
+    {
+      "id": "Którym poleceniem zbudujesz obraz z Dockerfile?→docker build",
+      "tresc": "Którym poleceniem zbudujesz obraz z Dockerfile?",
+      "odpowiedzi": [
+        "docker build"
+      ],
+      "bledne": [
+        "docker run",
+        "docker pull",
+        "docker start"
+      ],
+      "trudnosc": 24,
+      "wyjasnienie": "docker build -t nauka:1.0 . — kropka to kontekst budowania, czyli katalog z plikami dla Dockerfile."
+    },
+    {
+      "id": "Którym poleceniem zobaczysz działające kontenery?→docker ps",
+      "tresc": "Którym poleceniem zobaczysz działające kontenery?",
+      "odpowiedzi": [
+        "docker ps"
+      ],
+      "bledne": [
+        "docker images",
+        "docker logs",
+        "docker top"
+      ],
+      "trudnosc": 26,
+      "wyjasnienie": "docker ps pokazuje działające kontenery, a docker ps -a także zatrzymane. docker images to lista obrazów."
+    },
+    {
+      "id": "Plik z przepisem na zbudowanie obrazu to ___.→Dockerfile",
+      "tresc": "Plik z przepisem na zbudowanie obrazu to ___.",
+      "odpowiedzi": [
+        "Dockerfile"
+      ],
+      "bledne": [
+        "compose.yml",
+        ".dockerignore",
+        "Makefile"
+      ],
+      "trudnosc": 28,
+      "wyjasnienie": "Dockerfile to lista kroków: FROM (baza), COPY (pliki), RUN (polecenia), CMD (co uruchomić). compose.yaml opisuje już, jak uruchomić kilka kontenerów razem."
+    },
+    {
+      "id": "Co robi opcja -p 8080:80 w docker run?→przekierowuje port 8080 hosta na port 80 kontenera",
+      "tresc": "Co robi opcja -p 8080:80 w docker run?",
+      "odpowiedzi": [
+        "przekierowuje port 8080 hosta na port 80 kontenera"
+      ],
+      "bledne": [
+        "przekierowuje port 8080 kontenera na port 80 hosta",
+        "otwiera 8080 portów",
+        "ustawia priorytet procesu"
+      ],
+      "wyjasnienie": "najpierw host, potem kontener [obraz it/docker-porty.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Gdzie trzymać dane, które mają przetrwać usunięcie kontenera?→w wolumenie",
+      "tresc": "Gdzie trzymać dane, które mają przetrwać usunięcie kontenera?",
+      "odpowiedzi": [
+        "w wolumenie"
+      ],
+      "bledne": [
+        "w warstwie zapisu kontenera",
+        "w obrazie",
+        "w zmiennej środowiskowej"
+      ],
+      "wyjasnienie": "u nas baza SQLite leży w wolumenie /data [obraz it/docker-wolumen.svg]",
+      "trudnosc": 32
+    },
+    {
+      "id": "Którym poleceniem obejrzysz logi kontenera?→docker logs",
+      "tresc": "Którym poleceniem obejrzysz logi kontenera?",
+      "odpowiedzi": [
+        "docker logs"
+      ],
+      "bledne": [
+        "docker ps",
+        "docker inspect",
+        "docker events"
+      ],
+      "trudnosc": 34,
+      "wyjasnienie": "docker logs -f nazwa śledzi logi na żywo, a --tail 50 pokaże tylko ostatnie linie. Kontener powinien pisać logi na stdout."
+    },
+    {
+      "id": "Domyślny rejestr, z którego Docker pobiera obrazy, to ___.→Docker Hub",
+      "tresc": "Domyślny rejestr, z którego Docker pobiera obrazy, to ___.",
+      "odpowiedzi": [
+        "Docker Hub"
+      ],
+      "bledne": [
+        "GitHub Pages",
+        "Maven Central",
+        "npm"
+      ],
+      "trudnosc": 36,
+      "wyjasnienie": "Nazwa bez rejestru, np. nginx, to docker.io/library/nginx. Obraz aplikacji z GitHuba ma pełny adres ghcr.io/…."
+    },
+    {
+      "id": "Co robi docker compose up -d?→uruchamia usługi z pliku compose w tle",
+      "tresc": "Co robi docker compose up -d?",
+      "odpowiedzi": [
+        "uruchamia usługi z pliku compose w tle"
+      ],
+      "bledne": [
+        "buduje tylko obrazy",
+        "usuwa kontenery",
+        "aktualizuje Dockera"
+      ],
+      "wyjasnienie": "-d = detached, terminal zostaje wolny",
+      "trudnosc": 38
+    },
+    {
+      "id": "Czym kontener różni się od maszyny wirtualnej?→współdzieli jądro systemu z hostem",
+      "tresc": "Czym kontener różni się od maszyny wirtualnej?",
+      "odpowiedzi": [
+        "współdzieli jądro systemu z hostem"
+      ],
+      "bledne": [
+        "ma własne jądro systemu",
+        "zawsze działa wolniej",
+        "nie ma systemu plików"
+      ],
+      "wyjasnienie": "dlatego startuje w sekundę i zajmuje mało RAM [obraz it/docker-vs-vm.svg]",
+      "trudnosc": 40
+    }
+  ]
+}

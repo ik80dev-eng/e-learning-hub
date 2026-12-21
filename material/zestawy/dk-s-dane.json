@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "dk-s-dane",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — dane, wolumeny i uprawnienia",
+  "kolejnosc": 48,
+  "pytania": [
+    {
+      "id": "Gdzie fizycznie leży nazwany wolumen na Linuksie?→w katalogu danych Dockera na hoście",
+      "tresc": "Gdzie fizycznie leży nazwany wolumen na Linuksie?",
+      "odpowiedzi": [
+        "w katalogu danych Dockera na hoście"
+      ],
+      "bledne": [
+        "w warstwie obrazu aplikacji",
+        "w pamięci RAM kontenera",
+        "w rejestrze obrazów"
+      ],
+      "wyjasnienie": "Zwykle /var/lib/docker/volumes/nazwa/_data — sprawdzisz docker volume inspect. Od Dockera 29 obrazy na świeżej instalacji trzyma containerd (/var/lib/containerd), ale wolumeny dalej są w katalogu Dockera. [obraz it/docker-wolumen.svg]",
+      "trudnosc": 48
+    },
+    {
+      "id": "Czym różni się bind mount od nazwanego wolumenu?→bind mount to wskazany katalog hosta, wolumenem zarządza Docker",
+      "tresc": "Czym różni się bind mount od nazwanego wolumenu?",
+      "odpowiedzi": [
+        "bind mount to katalog hosta, wolumenem zarządza Docker"
+      ],
+      "bledne": [
+        "to dwie nazwy dokładnie tego samego mechanizmu",
+        "bind mount działa wyłącznie w trybie Docker Swarm",
+        "nazwany wolumen jest zawsze trzymany w pamięci RAM"
+      ],
+      "wyjasnienie": "bind mount zależy od struktury katalogów konkretnego hosta",
+      "trudnosc": 52
+    },
+    {
+      "id": "Co się dzieje z plikami katalogu z obrazu, gdy podepniesz do niego pusty nazwany wolumen?→Docker kopiuje je do wolumenu przy pierwszym użyciu",
+      "tresc": "Co się dzieje z plikami katalogu z obrazu, gdy podepniesz do niego pusty nazwany wolumen?",
+      "odpowiedzi": [
+        "Docker kopiuje je do wolumenu przy pierwszym użyciu"
+      ],
+      "bledne": [
+        "pliki znikają",
+        "kontener nie startuje",
+        "wolumen staje się tylko do odczytu"
+      ],
+      "wyjasnienie": "przy bind mount nic nie jest kopiowane — katalog hosta zasłania pliki z obrazu",
+      "trudnosc": 72
+    },
+    {
+      "id": "Kontener jako UID 10001 nie może pisać do bind mountu. Dlaczego?→katalog hosta należy do innego UID, a uprawnienia liczą się po numerze",
+      "tresc": "Kontener jako UID 10001 nie może pisać do bind mountu. Dlaczego?",
+      "odpowiedzi": [
+        "katalog ma innego właściciela, liczy się numer UID"
+      ],
+      "bledne": [
+        "Docker zawsze blokuje zapis do bind mountów",
+        "w Dockerfile brakuje instrukcji EXPOSE",
+        "SELinux zawsze blokuje zapis z kontenerów"
+      ],
+      "wyjasnienie": "nazwy użytkowników w kontenerze i na hoście nie mają znaczenia — tylko liczby UID i GID",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co robi przyrostek :Z przy bind mount na systemie z SELinux?→nadaje katalogowi etykietę SELinux, żeby kontener mógł z niego korzystać",
+      "tresc": "Co robi przyrostek :Z przy bind mount na systemie z SELinux?",
+      "odpowiedzi": [
+        "nadaje katalogowi etykietę SELinux dla kontenera"
+      ],
+      "bledne": [
+        "ustawia strefę czasową katalogu w kontenerze",
+        "włącza kompresję plików w zamontowanym katalogu",
+        "montuje katalog wyłącznie w trybie do odczytu"
+      ],
+      "wyjasnienie": ":Z — prywatnie dla jednego kontenera, :z — wspólnie dla wielu",
+      "trudnosc": 80
+    },
+    {
+      "id": "Do czego służy tmpfs w kontenerze?→katalog w RAM, który znika po zatrzymaniu",
+      "tresc": "Do czego służy tmpfs w kontenerze?",
+      "odpowiedzi": [
+        "katalog w RAM, który znika po zatrzymaniu"
+      ],
+      "bledne": [
+        "trwały wolumen na SSD",
+        "katalog tylko do odczytu",
+        "kopia zapasowa"
+      ],
+      "wyjasnienie": "np. na /tmp przy read_only: true",
+      "trudnosc": 55
+    },
+    {
+      "id": "Jak bezpiecznie skopiować bazę SQLite z działającego kontenera?→poleceniem kopii samej bazy (sqlite3 .backup) albo po zatrzymaniu zapisu",
+      "tresc": "Jak bezpiecznie skopiować bazę SQLite z działającego kontenera?",
+      "odpowiedzi": [
+        "przez sqlite3 .backup albo po zatrzymaniu zapisu"
+      ],
+      "bledne": [
+        "skopiować sam plik bazy w trakcie zapisu",
+        "zapisać kontener poleceniem docker commit",
+        "wyeksportować obraz poleceniem docker export"
+      ],
+      "wyjasnienie": "kopia pliku w środku transakcji (i bez pliku -wal) może być niespójna",
+      "trudnosc": 76
+    },
+    {
+      "id": "Co usuwa docker compose down -v?→kontenery, sieci i nazwane wolumeny projektu",
+      "tresc": "Co usuwa docker compose down -v?",
+      "odpowiedzi": [
+        "kontenery, sieci i nazwane wolumeny projektu"
+      ],
+      "bledne": [
+        "tylko kontenery, dane zostają",
+        "tylko obrazy pobrane z rejestru",
+        "cały katalog domowy użytkownika"
+      ],
+      "wyjasnienie": "bez -v dane w wolumenach zostają",
+      "trudnosc": 52
+    },
+    {
+      "id": "Czym grozi docker system prune -a --volumes?→usunie nieużywane obrazy i wolumeny — także dane usług, które są akurat zatrzymane",
+      "tresc": "Czym grozi docker system prune -a --volumes?",
+      "odpowiedzi": [
+        "usunie nieużywane obrazy i wolumeny"
+      ],
+      "bledne": [
+        "niczym — usuwa tylko logi",
+        "zrestartuje demona",
+        "usunie działające kontenery"
+      ],
+      "wyjasnienie": "Także dane usług, które są akurat zatrzymane. „nieużywany” = niepodpięty do żadnego istniejącego kontenera",
+      "trudnosc": 64
+    },
+    {
+      "id": "Dlaczego logi kontenera mogą zapełnić dysk?→sterownik json-file domyślnie nie ma limitu rozmiaru",
+      "tresc": "Dlaczego logi kontenera mogą zapełnić dysk?",
+      "odpowiedzi": [
+        "json-file domyślnie nie ma limitu rozmiaru"
+      ],
+      "bledne": [
+        "logi są trzymane w pamięci RAM",
+        "Docker kasuje logi co godzinę",
+        "logi trafiają razem z obrazem do rejestru"
+      ],
+      "wyjasnienie": "ustaw max-size i max-file w daemon.json albo w compose",
+      "trudnosc": 62
+    },
+    {
+      "id": "Gdzie trzymać hasło bazy dla usługi w compose?→w secrets — montowane jako plik w kontenerze, a nie jako ENV",
+      "tresc": "Gdzie trzymać hasło bazy dla usługi w compose?",
+      "odpowiedzi": [
+        "w secrets"
+      ],
+      "bledne": [
+        "w ENV w Dockerfile",
+        "w etykiecie obrazu",
+        "w nazwie kontenera"
+      ],
+      "wyjasnienie": "Montowane jako plik w kontenerze, a nie jako ENV. Plik pojawia się w /run/secrets/nazwa; ENV widać w docker inspect i w procesach potomnych",
+      "trudnosc": 68
+    },
+    {
+      "id": "Na Raspberry Pi z kartą SD dane Dockera lepiej trzymać ___.→na dysku SSD — karta SD zużywa się od ciągłych zapisów",
+      "tresc": "Na Raspberry Pi z kartą SD dane Dockera lepiej trzymać ___.",
+      "odpowiedzi": [
+        "na dysku SSD"
+      ],
+      "bledne": [
+        "w RAM",
+        "na karcie SD",
+        "w chmurze"
+      ],
+      "wyjasnienie": "Karta SD zużywa się od ciągłych zapisów. Na malince system i Docker są na dysku SSD podłączonym przez USB, a na karcie zostaje najwyżej rozruch.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-docker-nowe-03",
+      "tresc": "Po świeżej instalacji Dockera 29 przeniosłeś data-root na SSD, a karta SD dalej się zapełnia. Dlaczego?",
+      "odpowiedzi": [
+        "obrazy leżą w /var/lib/containerd, poza data-root"
+      ],
+      "bledne": [
+        "data-root działa dopiero po restarcie malinki",
+        "wolumeny zawsze leżą na karcie, z której był rozruch",
+        "Docker zapisuje kopię każdego obrazu w /tmp"
+      ],
+      "wyjasnienie": "Przy magazynie containerd data-root obejmuje wolumeny i dane Dockera, ale nie obrazów ani kontenerów. Trzeba też przenieść katalog containerd (root w /etc/containerd/config.toml). Ten magazyn zajmuje też więcej miejsca, bo trzyma warstwy spakowane i rozpakowane.",
+      "trudnosc": 82
+    }
+  ]
+}

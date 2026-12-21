@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "dk-s-czytaj",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — znajdź błąd w konfiguracji",
+  "kolejnosc": 53,
+  "pytania": [
+    {
+      "id": "[obraz it/dks-kod-zly-secret.svg] Co jest najpoważniejszym problemem tego Dockerfile?→hasło trafia do obrazu przez ARG i ENV",
+      "tresc": "Co jest najpoważniejszym problemem tego Dockerfile?",
+      "odpowiedzi": [
+        "hasło trafia do obrazu przez ARG i ENV"
+      ],
+      "bledne": [
+        "zła wersja Javy",
+        "brak USER to błąd składni",
+        "zła ścieżka JAR"
+      ],
+      "wyjasnienie": "każdy, kto pobierze obraz, odczyta je przez docker history albo docker inspect",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM eclipse-temurin:21-jdk\nARG DB_PASSWORD\nENV DB_PASSWORD=$DB_PASSWORD\nCOPY target/app.jar /app.jar\nEXPOSE 8080\nCMD java -jar /app.jar",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-secret.svg] Co jeszcze jest nie tak w ostatniej linii?→forma powłoki — Java nie dostanie SIGTERM",
+      "tresc": "Co jeszcze jest nie tak w ostatniej linii?",
+      "odpowiedzi": [
+        "forma powłoki — Java nie dostanie SIGTERM"
+      ],
+      "bledne": [
+        "brak -Xmx to błąd składni",
+        "CMD musi być pierwsze",
+        "w obrazie nie ma javy"
+      ],
+      "wyjasnienie": "forma JSON: CMD [\"java\",\"-jar\",\"/app.jar\"] [obraz it/dks-sygnaly.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM eclipse-temurin:21-jdk\nARG DB_PASSWORD\nENV DB_PASSWORD=$DB_PASSWORD\nCOPY target/app.jar /app.jar\nEXPOSE 8080\nCMD java -jar /app.jar",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-secret.svg] Dlaczego ten obraz jest niepotrzebnie duży?→baza z pełnym JDK zamiast samego JRE",
+      "tresc": "Dlaczego ten obraz jest niepotrzebnie duży?",
+      "odpowiedzi": [
+        "baza z pełnym JDK zamiast samego JRE"
+      ],
+      "bledne": [
+        "przez warstwę ENV",
+        "przez EXPOSE",
+        "przez brak USER"
+      ],
+      "wyjasnienie": "do uruchomienia wystarczy JRE — JDK potrzebny tylko w etapie budowania [obraz it/docker-multistage.svg]",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM eclipse-temurin:21-jdk\nARG DB_PASSWORD\nENV DB_PASSWORD=$DB_PASSWORD\nCOPY target/app.jar /app.jar\nEXPOSE 8080\nCMD java -jar /app.jar",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-apt.svg] Ile miejsca oszczędza ostatnia linia?→nic — listy pakietów zostają w warstwie z apt-get update",
+      "tresc": "Ile miejsca oszczędza ostatnia linia?",
+      "odpowiedzi": [
+        "nic"
+      ],
+      "bledne": [
+        "całe listy pakietów",
+        "połowę obrazu",
+        "tyle ile zajmuje curl"
+      ],
+      "wyjasnienie": "Listy pakietów zostają w warstwie z apt-get update. Wszystkie trzy polecenia powinny być w jednym RUN [obraz it/docker-overlayfs.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM debian:12\nRUN apt-get update\nRUN apt-get install -y curl\nRUN rm -rf /var/lib/apt/lists/*",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-apt.svg] Jaki drugi problem ma ten Dockerfile?→update i install w osobnych warstwach — cache może podać nieaktualne listy",
+      "tresc": "Jaki drugi problem ma ten Dockerfile?",
+      "odpowiedzi": [
+        "update i install w osobnych warstwach"
+      ],
+      "bledne": [
+        "debian:12 nie istnieje",
+        "curl jest zabroniony w obrazach",
+        "brak CMD to błąd składni"
+      ],
+      "wyjasnienie": "Cache może podać nieaktualne listy. Dobra praktyka: apt-get install -y --no-install-recommends",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM debian:12\nRUN apt-get update\nRUN apt-get install -y curl\nRUN rm -rf /var/lib/apt/lists/*",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-compose-db.svg] Dlaczego app nie połączy się z bazą?→localhost w kontenerze app to sam app — powinno być db",
+      "tresc": "Dlaczego app nie połączy się z bazą?",
+      "odpowiedzi": [
+        "localhost w kontenerze app to sam app"
+      ],
+      "bledne": [
+        "brak hasła w URL",
+        "zła wersja postgres",
+        "depends_on jest źle zapisane"
+      ],
+      "wyjasnienie": "Powinno być db. Nazwa usługi jest nazwą hosta w sieci compose [obraz it/docker-compose-siec.svg]",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  app:\n    image: nauka:latest\n    depends_on: [db]\n    environment:\n      DB_URL: jdbc:postgresql://localhost/nauka\n  db:\n    image: postgres:16\n    ports: [\"5432:5432\"]\n    volumes: [dbdata:/var/lib/postgresql/data]\nvolumes:\n  dbdata:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-compose-db.svg] Co jest ryzykowne w ports usługi db?→port bazy jest opublikowany na wszystkich interfejsach hosta",
+      "tresc": "Co jest ryzykowne w ports usługi db?",
+      "odpowiedzi": [
+        "port bazy jest otwarty na wszystkich interfejsach"
+      ],
+      "bledne": [
+        "wartość ports musi być zapisana jako liczba",
+        "5432 to niewłaściwy port dla PostgreSQL",
+        "w definicji portu brakuje protokołu udp"
+      ],
+      "wyjasnienie": "app łączy się siecią compose — publikowanie portu jest zbędne",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  app:\n    image: nauka:latest\n    depends_on: [db]\n    environment:\n      DB_URL: jdbc:postgresql://localhost/nauka\n  db:\n    image: postgres:16\n    ports: [\"5432:5432\"]\n    volumes: [dbdata:/var/lib/postgresql/data]\nvolumes:\n  dbdata:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-compose-db.svg] Czego brakuje, żeby app nie startowała przed gotową bazą?→healthchecku w db i depends_on z condition: service_healthy",
+      "tresc": "Czego brakuje, żeby app nie startowała przed gotową bazą?",
+      "odpowiedzi": [
+        "healthchecku w db i depends_on z warunkiem"
+      ],
+      "bledne": [
+        "polityki restart: always w usłudze",
+        "sieci w trybie host dla obu usług",
+        "większego limitu pamięci dla bazy"
+      ],
+      "wyjasnienie": "Warunek: condition: service_healthy. Krótka forma depends_on czeka tylko na start kontenera",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  app:\n    image: nauka:latest\n    depends_on: [db]\n    environment:\n      DB_URL: jdbc:postgresql://localhost/nauka\n  db:\n    image: postgres:16\n    ports: [\"5432:5432\"]\n    volumes: [dbdata:/var/lib/postgresql/data]\nvolumes:\n  dbdata:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-compose-db.svg] Co jest nie tak z image: nauka:latest?→latest nie mówi, która wersja działa — trudny powrót do poprzedniej",
+      "tresc": "Co jest nie tak z image: nauka:latest?",
+      "odpowiedzi": [
+        "latest nie mówi, która wersja działa"
+      ],
+      "bledne": [
+        "latest jest zabroniony",
+        "latest zawsze pobiera z internetu",
+        "latest działa tylko w Swarm"
+      ],
+      "wyjasnienie": "Trudny powrót do poprzedniej. Używaj tagu wersji (np. 1.35.0) albo digestu",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  app:\n    image: nauka:latest\n    depends_on: [db]\n    environment:\n      DB_URL: jdbc:postgresql://localhost/nauka\n  db:\n    image: postgres:16\n    ports: [\"5432:5432\"]\n    volumes: [dbdata:/var/lib/postgresql/data]\nvolumes:\n  dbdata:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-healthcheck.svg] Dlaczego ten kontener zawsze będzie unhealthy?→w obrazie distroless nie ma curl ani powłoki",
+      "tresc": "Dlaczego ten kontener zawsze będzie unhealthy?",
+      "odpowiedzi": [
+        "w obrazie distroless nie ma curl ani powłoki"
+      ],
+      "bledne": [
+        "port 8080 jest zły",
+        "actuator nie istnieje w Springu",
+        "ENTRYPOINT jest po HEALTHCHECK"
+      ],
+      "wyjasnienie": "sprawdzaj czymś, co jest w obrazie — np. małym programem w Javie albo HEALTHCHECK w formie JSON bez powłoki",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM gcr.io/distroless/java21-debian12\nCOPY app.jar /app.jar\nHEALTHCHECK CMD curl -f http://localhost:8080/\\\n    actuator/health || exit 1\nENTRYPOINT [\"java\",\"-jar\",\"/app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-cache-order.svg] Co trafi do kontekstu budowania bez pliku .dockerignore?→cały katalog — także .git, target i ewentualne .env",
+      "tresc": "Co trafi do kontekstu budowania bez pliku .dockerignore?",
+      "odpowiedzi": [
+        "cały katalog"
+      ],
+      "bledne": [
+        "tylko pom.xml i src",
+        "nic",
+        "tylko pliki Java"
+      ],
+      "wyjasnienie": "Także .git, target i ewentualne .env. Kontekst idzie do buildera — sekrety mogą trafić do etapu build [obraz it/kod-dockerignore.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM maven:3.9-eclipse-temurin-21 AS build\nWORKDIR /src\nCOPY . .\nRUN mvn -q package -DskipTests\n\nFROM eclipse-temurin:21-jre\nCOPY --from=build /src/target/*.jar /app.jar\nENTRYPOINT [\"java\",\"-jar\",\"/app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-zly-cache-order.svg] Jak przyspieszyć przebudowę po zmianie jednej klasy?→najpierw COPY pom.xml i pobranie zależności, potem COPY src",
+      "tresc": "Jak przyspieszyć przebudowę po zmianie jednej klasy?",
+      "odpowiedzi": [
+        "najpierw pom.xml i zależności, potem COPY src"
+      ],
+      "bledne": [
+        "dodać RUN mvn clean przed budowaniem",
+        "usunąć nazwę etapu AS build z FROM",
+        "zmienić obraz bazowy na wersję alpine"
+      ],
+      "wyjasnienie": "do tego RUN --mount=type=cache dla repozytorium Mavena [obraz it/dks-kod-cache-mount.svg]",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM maven:3.9-eclipse-temurin-21 AS build\nWORKDIR /src\nCOPY . .\nRUN mvn -q package -DskipTests\n\nFROM eclipse-temurin:21-jre\nCOPY --from=build /src/target/*.jar /app.jar\nENTRYPOINT [\"java\",\"-jar\",\"/app.jar\"]",
+        "kompiluj": false
+      }
+    }
+  ]
+}

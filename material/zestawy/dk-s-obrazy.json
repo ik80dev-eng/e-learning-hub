@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "dk-s-obrazy",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — obrazy od środka (OCI, digest, rejestr)",
+  "kolejnosc": 45,
+  "pytania": [
+    {
+      "id": "[obraz it/dks-oci-index.svg] Z czego składa się obraz w formacie OCI?→z manifestu, pliku konfiguracji i warstw (archiwów tar)",
+      "tresc": "[obraz it/dks-oci-index.svg] Z czego składa się obraz w formacie OCI?",
+      "odpowiedzi": [
+        "z manifestu, pliku konfiguracji i warstw (archiwów tar)"
+      ],
+      "bledne": [
+        "z jednego pliku ISO z systemem",
+        "z kodu źródłowego i Dockerfile",
+        "z zatrzymanego kontenera i jego pamięci"
+      ],
+      "wyjasnienie": "manifest wskazuje digestem konfigurację i każdą warstwę; konfiguracja trzyma ENV, ENTRYPOINT, USER i listę warstw",
+      "trudnosc": 55
+    },
+    {
+      "id": "Na co wskazuje tag wieloarchitekturowy, np. eclipse-temurin:21-jre?→na indeks (manifest list) z osobnym manifestem dla każdej platformy",
+      "tresc": "Na co wskazuje tag wieloarchitekturowy, np. eclipse-temurin:21-jre?",
+      "odpowiedzi": [
+        "na indeks z manifestem dla każdej platformy"
+      ],
+      "bledne": [
+        "na jeden manifest zbudowany dla amd64",
+        "na plik Dockerfile przechowywany w rejestrze",
+        "na ostatnio uruchomiony kontener z obrazu"
+      ],
+      "wyjasnienie": "Indeks to inaczej manifest list. Klient pobiera tylko manifest pasujący do hosta — na malince linux/arm/v7 [obraz it/dks-oci-index.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Dlaczego produkcyjny compose wskazuje obraz po digeście, a nie tylko po tagu?→digest zawsze oznacza te same bajty, a tag można przestawić",
+      "tresc": "Dlaczego produkcyjny compose wskazuje obraz po digeście, a nie tylko po tagu?",
+      "odpowiedzi": [
+        "digest to zawsze te same bajty, tag można przestawić"
+      ],
+      "bledne": [
+        "digest jest krótszy i łatwiej go zapamiętać",
+        "compose nie obsługuje obrazów wskazanych tagiem",
+        "digest przyspiesza pobieranie obrazu z rejestru"
+      ],
+      "wyjasnienie": "np. image: nginx:1.27@sha256:… — czytelny tag plus gwarancja treści",
+      "trudnosc": 66
+    },
+    {
+      "id": "Skrót czego to digest obrazu (sha256:…) podawany przy docker pull?→manifestu (albo indeksu) w postaci JSON",
+      "tresc": "Skrót czego to digest obrazu (sha256:…) podawany przy docker pull?",
+      "odpowiedzi": [
+        "manifestu (albo indeksu) w postaci JSON"
+      ],
+      "bledne": [
+        "pliku Dockerfile",
+        "nazwy obrazu z tagiem",
+        "ostatniej warstwy"
+      ],
+      "wyjasnienie": "zmiana dowolnej warstwy zmienia jej digest, więc i manifest, więc i digest obrazu",
+      "trudnosc": 68
+    },
+    {
+      "id": "Dlaczego jeden obraz ma inny digest w indeksie i w manifeście dla jednej platformy?→to dwa różne dokumenty JSON i każdy ma własny skrót",
+      "tresc": "Dlaczego jeden obraz ma inny digest w indeksie i w manifeście dla jednej platformy?",
+      "odpowiedzi": [
+        "to dwa różne dokumenty JSON i każdy ma własny skrót"
+      ],
+      "bledne": [
+        "Docker losuje digest przy pobraniu",
+        "rejestr kompresuje inaczej",
+        "digest zależy od daty pobrania"
+      ],
+      "wyjasnienie": "docker buildx imagetools inspect obraz pokaże indeks i manifesty platform",
+      "trudnosc": 72
+    },
+    {
+      "id": "Czym jest obraz „dangling” (<none>:<none>)?→obrazem, któremu nowsze budowanie odebrało tag",
+      "tresc": "Czym jest obraz „dangling” (<none>:<none>)?",
+      "odpowiedzi": [
+        "obraz, któremu nowsze budowanie odebrało tag"
+      ],
+      "bledne": [
+        "obraz z uszkodzonymi warstwami na dysku",
+        "obraz pobrany z rejestru bez licencji",
+        "obraz, który nie ma żadnej warstwy"
+      ],
+      "wyjasnienie": "zajmują miejsce — sprząta je docker image prune",
+      "trudnosc": 45
+    },
+    {
+      "id": "Ile miejsca zajmie drugi obraz zbudowany na tej samej bazie eclipse-temurin?→tylko swoje warstwy — wspólne warstwy są na dysku raz",
+      "tresc": "Ile miejsca zajmie drugi obraz zbudowany na tej samej bazie eclipse-temurin?",
+      "odpowiedzi": [
+        "tylko swoje warstwy — wspólne warstwy są na dysku raz"
+      ],
+      "bledne": [
+        "drugie tyle co pierwszy",
+        "dwa razy więcej bo warstwy się kopiuje",
+        "zero bo obraz to tylko link"
+      ],
+      "wyjasnienie": "warstwy są adresowane treścią (digestem) i współdzielone [obraz it/docker-warstwy.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "Co pokazuje docker history obraz?→warstwy i polecenia, które je utworzyły, z rozmiarami",
+      "tresc": "Co pokazuje docker history obraz?",
+      "odpowiedzi": [
+        "warstwy i polecenia, które je utworzyły"
+      ],
+      "bledne": [
+        "logi wszystkich kontenerów z obrazu",
+        "historię pobrań obrazu z rejestru",
+        "listę użytkowników zapisanych w obrazie"
+      ],
+      "wyjasnienie": "Razem z rozmiarami. Z --no-trunc wychodzą na jaw sekrety podane przez ARG i ENV",
+      "trudnosc": 52
+    },
+    {
+      "id": "Czym różni się docker save od docker export?→save zapisuje obraz z warstwami i metadanymi, export spłaszczony system plików kontenera",
+      "tresc": "Czym różni się docker save od docker export?",
+      "odpowiedzi": [
+        "save zapisuje obraz z warstwami, export pliki kontenera"
+      ],
+      "bledne": [
+        "to dwie nazwy tego samego polecenia w Dockerze",
+        "export zapisuje obraz razem z tagami i historią",
+        "save zapisuje tylko logi i metadane kontenera"
+      ],
+      "wyjasnienie": "export daje spłaszczony system plików. Po export i import znikają historia, ENV, ENTRYPOINT i warstwy",
+      "trudnosc": 64
+    },
+    {
+      "id": "RUN rm duzy.zip w kolejnej warstwie ___.→nie zmniejsza obrazu — plik zostaje w niższej warstwie",
+      "tresc": "RUN rm duzy.zip w kolejnej warstwie ___.",
+      "odpowiedzi": [
+        "nie zmniejsza obrazu"
+      ],
+      "bledne": [
+        "zmniejsza obraz o rozmiar pliku",
+        "kasuje warstwę z plikiem",
+        "kompresuje cały obraz"
+      ],
+      "wyjasnienie": "Plik zostaje w niższej warstwie. Usuwaj w tym samym RUN, w którym plik powstał, albo użyj multi-stage [obraz it/docker-overlayfs.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Co robi rejestr przy docker push, gdy część warstw już ma?→pomija te warstwy i przyjmuje tylko brakujące",
+      "tresc": "Co robi rejestr przy docker push, gdy część warstw już ma?",
+      "odpowiedzi": [
+        "pomija je i przyjmuje tylko brakujące"
+      ],
+      "bledne": [
+        "wysyła wszystkie warstwy od nowa",
+        "odrzuca push z błędem konfliktu",
+        "nadpisuje stare warstwy nowymi"
+      ],
+      "wyjasnienie": "w logu: „Layer already exists”",
+      "trudnosc": 48
+    },
+    {
+      "id": "Po co podpisuje się obrazy (cosign, Notation)?→żeby przed uruchomieniem sprawdzić, kto zbudował obraz i że nie został podmieniony",
+      "tresc": "Po co podpisuje się obrazy (cosign, Notation)?",
+      "odpowiedzi": [
+        "żeby sprawdzić autora i że obrazu nie podmieniono"
+      ],
+      "bledne": [
+        "żeby zaszyfrować warstwy obrazu w rejestrze",
+        "żeby przyspieszyć pobieranie obrazu na serwer",
+        "żeby ominąć limity pobrań z Docker Hub"
+      ],
+      "wyjasnienie": "podpis jest związany z digestem — tag można przestawić, podpisu nie przeniesiesz",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-docker-nowe-02",
+      "tresc": "Co zmienił Docker Engine 29 (listopad 2025) na świeżych instalacjach?",
+      "odpowiedzi": [
+        "domyślnym magazynem obrazów jest containerd"
+      ],
+      "bledne": [
+        "domyślnym builderem został znów stary builder",
+        "compose przestał obsługiwać pliki YAML",
+        "obrazy można pobierać tylko z GHCR"
+      ],
+      "wyjasnienie": "Zamiast sterownika overlay2 obrazy i warstwy trzyma containerd (snapshotter). Instalacje uaktualnione ze starszych wersji zostają przy overlay2, dopóki tego nie włączysz.",
+      "trudnosc": 70
+    }
+  ]
+}

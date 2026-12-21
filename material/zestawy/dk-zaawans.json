@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "dk-zaawans",
+  "temat": "it-docker",
+  "nazwa": "Docker — zaawansowany",
+  "kolejnosc": 43,
+  "pytania": [
+    {
+      "id": "Który mechanizm jądra Linuksa izoluje procesy, sieć i system plików kontenera?→przestrzenie nazw (namespaces)",
+      "tresc": "Który mechanizm jądra Linuksa izoluje procesy, sieć i system plików kontenera?",
+      "odpowiedzi": [
+        "przestrzenie nazw (namespaces)"
+      ],
+      "bledne": [
+        "grupy kontrolne cgroups",
+        "moduł bezpieczeństwa SELinux",
+        "menedżer usług systemd"
+      ],
+      "wyjasnienie": "kontener widzi „swój” PID 1, swoją sieć i swój system plików [obraz it/docker-namespaces-cgroups.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Który mechanizm jądra ogranicza RAM i CPU kontenera?→cgroups",
+      "tresc": "Który mechanizm jądra ogranicza RAM i CPU kontenera?",
+      "odpowiedzi": [
+        "cgroups"
+      ],
+      "bledne": [
+        "namespaces",
+        "iptables",
+        "overlayfs"
+      ],
+      "wyjasnienie": "[obraz it/docker-namespaces-cgroups.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jaki system plików składa warstwy obrazu w jeden widok?→OverlayFS",
+      "tresc": "Jaki system plików składa warstwy obrazu w jeden widok?",
+      "odpowiedzi": [
+        "OverlayFS"
+      ],
+      "bledne": [
+        "ext4",
+        "NTFS",
+        "tmpfs"
+      ],
+      "wyjasnienie": "warstwy obrazu tylko do odczytu, na górze cienka warstwa zapisu kontenera [obraz it/docker-overlayfs.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Co znaczy copy-on-write w kontenerze?→plik z warstwy obrazu jest kopiowany dopiero przy pierwszym zapisie",
+      "tresc": "Co znaczy copy-on-write w kontenerze?",
+      "odpowiedzi": [
+        "plik z obrazu kopiuje się przy pierwszym zapisie"
+      ],
+      "bledne": [
+        "każdy plik obrazu kopiuje się przy starcie",
+        "cały obraz jest kopiowany do pamięci RAM",
+        "zapis trafia od razu do warstwy obrazu"
+      ],
+      "wyjasnienie": "[obraz it/docker-overlayfs.svg]",
+      "trudnosc": 76
+    },
+    {
+      "id": "Jeden tag działa na Raspberry Pi (ARM) i na laptopie (x86) dzięki ___.→obrazowi wieloarchitekturowemu (manifest list)",
+      "tresc": "Jeden tag działa na Raspberry Pi (ARM) i na laptopie (x86) dzięki ___.",
+      "odpowiedzi": [
+        "obrazowi wieloarchitekturowemu (manifest list)"
+      ],
+      "bledne": [
+        "emulacji procesora wbudowanej w Javę",
+        "trybowi uprzywilejowanemu (--privileged)",
+        "zapisaniu kontenera przez docker commit"
+      ],
+      "wyjasnienie": "docker buildx build --platform linux/amd64,linux/arm64",
+      "trudnosc": 78
+    },
+    {
+      "id": "Dlaczego JVM w kontenerze z limitem pamięci powinna mieć -Xmx albo MaxRAMPercentage?→żeby nie zabił jej OOM killer",
+      "tresc": "Dlaczego JVM w kontenerze z limitem pamięci powinna mieć -Xmx albo MaxRAMPercentage?",
+      "odpowiedzi": [
+        "żeby nie zabił jej OOM killer"
+      ],
+      "bledne": [
+        "żeby szybciej startowała",
+        "bo Docker nie widzi Javy",
+        "żeby działał JIT"
+      ],
+      "wyjasnienie": "u nas -Xmx256m na malince z 1 GB RAM",
+      "trudnosc": 80
+    },
+    {
+      "id": "Proces z PID 1 w kontenerze powinien ___.→obsługiwać sygnały i sprzątać procesy zombie",
+      "tresc": "Proces z PID 1 w kontenerze powinien ___.",
+      "odpowiedzi": [
+        "obsługiwać sygnały i sprzątać zombie"
+      ],
+      "bledne": [
+        "mieć uprawnienia użytkownika root",
+        "być zawsze powłoką /bin/sh",
+        "zapisywać logi do pliku na dysku"
+      ],
+      "wyjasnienie": "docker stop wysyła SIGTERM do PID 1, po 10 s SIGKILL",
+      "trudnosc": 82
+    },
+    {
+      "id": "Co daje HEALTHCHECK w Dockerfile?→stan zdrowia kontenera widoczny dla Dockera i compose",
+      "tresc": "Co daje HEALTHCHECK w Dockerfile?",
+      "odpowiedzi": [
+        "stan zdrowia widoczny dla Dockera i compose"
+      ],
+      "bledne": [
+        "automatyczne łatki bezpieczeństwa obrazu",
+        "monitoring kontenera w zewnętrznej chmurze",
+        "restart kontenera co minutę na zapas"
+      ],
+      "trudnosc": 84,
+      "wyjasnienie": "Np. HEALTHCHECK CMD [\"/app/zdrowie\"]. docker ps pokaże healthy albo unhealthy, a compose może czekać na service_healthy."
+    },
+    {
+      "id": "Dlaczego sekretów nie wkłada się do obrazu przez ENV albo COPY?→zostają w warstwach i historii obrazu",
+      "tresc": "Dlaczego sekretów nie wkłada się do obrazu przez ENV albo COPY?",
+      "odpowiedzi": [
+        "zostają w warstwach i historii obrazu"
+      ],
+      "bledne": [
+        "spowalniają budowanie",
+        "Docker je szyfruje",
+        "nie działają w compose"
+      ],
+      "wyjasnienie": "u nas ADMIN_PASSWORD jest w .env poza repozytorium",
+      "trudnosc": 86
+    },
+    {
+      "id": "Czym jest digest obrazu (sha256:…)?→niezmiennym identyfikatorem treści obrazu",
+      "tresc": "Czym jest digest obrazu (sha256:…)?",
+      "odpowiedzi": [
+        "niezmiennym identyfikatorem treści obrazu"
+      ],
+      "bledne": [
+        "nazwą tagu",
+        "podpisem autora",
+        "numerem wersji Dockera"
+      ],
+      "wyjasnienie": "tag można przestawić na inny obraz, digest nie",
+      "trudnosc": 88
+    },
+    {
+      "id": "Domyślna sieć bridge oznacza, że kontener ___.→ma własną wirtualną sieć z NAT do hosta",
+      "tresc": "Domyślna sieć bridge oznacza, że kontener ___.",
+      "odpowiedzi": [
+        "ma własną wirtualną sieć z NAT do hosta"
+      ],
+      "bledne": [
+        "widzi sieć hosta bez izolacji",
+        "nie ma sieci",
+        "ma tylko IPv6"
+      ],
+      "trudnosc": 90,
+      "wyjasnienie": "Kontener dostaje adres z sieci 172.17.0.0/16 za mostem docker0, a ruch na zewnątrz wychodzi przez NAT hosta."
+    },
+    {
+      "id": "Rootless Docker to ___.→demon i kontenery działające bez uprawnień roota na hoście",
+      "tresc": "Rootless Docker to ___.",
+      "odpowiedzi": [
+        "demon i kontenery bez roota na hoście"
+      ],
+      "bledne": [
+        "obraz, w którym nie ma konta root",
+        "Docker działający bez żadnych obrazów",
+        "kontenery z systemem tylko do odczytu"
+      ],
+      "trudnosc": 92,
+      "wyjasnienie": "Nawet ucieczka z kontenera daje atakującemu tylko zwykłego użytkownika. Minus: porty poniżej 1024 i niektóre sterowniki sieci wymagają dodatkowej konfiguracji."
+    }
+  ]
+}

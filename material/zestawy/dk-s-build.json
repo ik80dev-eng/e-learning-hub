@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "dk-s-build",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — budowanie (BuildKit, buildx, wiele architektur)",
+  "kolejnosc": 46,
+  "pytania": [
+    {
+      "id": "Co daje BuildKit w porównaniu ze starym builderem?→równoległe etapy, cache montowany w RUN, sekrety i dokładniejszy cache",
+      "tresc": "Co daje BuildKit w porównaniu ze starym builderem?",
+      "odpowiedzi": [
+        "równoległe etapy, cache w RUN i sekrety"
+      ],
+      "bledne": [
+        "tylko kolorowe logi budowania",
+        "budowanie obrazu bez Dockerfile",
+        "automatyczny push do rejestru"
+      ],
+      "wyjasnienie": "Do tego dokładniejszy cache. Domyślny builder od Dockera 23",
+      "trudnosc": 55
+    },
+    {
+      "id": "[obraz it/dks-kod-cache-mount.svg] Co daje RUN --mount z typem cache?→repozytorium Mavena przetrwa między budowaniami, ale nie trafi do obrazu",
+      "tresc": "Co daje RUN --mount z typem cache?",
+      "odpowiedzi": [
+        "repozytorium Mavena zostaje między budowaniami, poza obrazem"
+      ],
+      "bledne": [
+        "zależności Mavena zostaną zapisane w warstwie obrazu",
+        "Maven będzie już zawsze działał bez dostępu do internetu",
+        "warstwa z zależnościami będzie dwa razy mniejsza"
+      ],
+      "wyjasnienie": "zmiana pom.xml nie pobiera już wszystkiego od zera",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "# syntax=docker/dockerfile:1\nFROM maven:3.9-eclipse-temurin-21 AS build\nWORKDIR /src\nCOPY pom.xml .\nRUN --mount=type=cache,target=/root/.m2 \\\n    mvn -q dependency:go-offline\nCOPY src src\nRUN --mount=type=secret,id=npm \\\n    --mount=type=cache,target=/root/.m2 \\\n    mvn -q package -DskipTests",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-kod-cache-mount.svg] Jak bezpiecznie podać token do prywatnego repozytorium na czas budowania?→RUN --mount=type=secret — sekret jest tylko w tym jednym RUN",
+      "tresc": "Jak bezpiecznie podać token do prywatnego repozytorium na czas budowania?",
+      "odpowiedzi": [
+        "RUN --mount=type=secret"
+      ],
+      "bledne": [
+        "ARG TOKEN",
+        "ENV TOKEN",
+        "COPY token.txt"
+      ],
+      "wyjasnienie": "Sekret jest tylko w tym jednym RUN. Docker build --secret id=npm,src=$HOME/.npmrc — nie zostaje w żadnej warstwie ani w historii",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "# syntax=docker/dockerfile:1\nFROM maven:3.9-eclipse-temurin-21 AS build\nWORKDIR /src\nCOPY pom.xml .\nRUN --mount=type=cache,target=/root/.m2 \\\n    mvn -q dependency:go-offline\nCOPY src src\nRUN --mount=type=secret,id=npm \\\n    --mount=type=cache,target=/root/.m2 \\\n    mvn -q package -DskipTests",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Dlaczego ARG nie nadaje się na hasło?→wartość ARG zostaje w historii obrazu",
+      "tresc": "Dlaczego ARG nie nadaje się na hasło?",
+      "odpowiedzi": [
+        "wartość ARG zostaje w historii obrazu"
+      ],
+      "bledne": [
+        "ARG jest za krótki",
+        "ARG nie działa w RUN",
+        "ARG szyfruje się słabym kluczem"
+      ],
+      "wyjasnienie": "docker history --no-trunc ją pokaże",
+      "trudnosc": 58
+    },
+    {
+      "id": "Jak na laptopie x86 zbudować obraz dla malinki (ARM)?→buildx z opcją --platform dla ARM",
+      "tresc": "Jak na laptopie x86 zbudować obraz dla malinki (ARM)?",
+      "odpowiedzi": [
+        "buildx z opcją --platform dla ARM"
+      ],
+      "bledne": [
+        "docker build --arch arm",
+        "docker run --platform host",
+        "nie da się — tylko na malince"
+      ],
+      "wyjasnienie": "docker buildx build --platform linux/arm/v7,linux/amd64 — ARM w emulacji QEMU albo na zdalnym builderze ARM",
+      "trudnosc": 62
+    },
+    {
+      "id": "Dlaczego budowanie pod ARM w emulacji QEMU jest takie wolne?→każda instrukcja procesora ARM jest tłumaczona programowo",
+      "tresc": "Dlaczego budowanie pod ARM w emulacji QEMU jest takie wolne?",
+      "odpowiedzi": [
+        "każda instrukcja ARM jest tłumaczona programowo"
+      ],
+      "bledne": [
+        "QEMU pobiera obraz bazowy dwa razy",
+        "dla ARM nie działa cache warstw",
+        "Docker wyłącza wtedy BuildKit"
+      ],
+      "wyjasnienie": "Maven w emulacji potrafi być 5–10 razy wolniejszy",
+      "trudnosc": 75
+    },
+    {
+      "id": "Co daje FROM --platform ustawione na $BUILDPLATFORM w etapie build?→etap kompilacji działa natywnie na maszynie budującej",
+      "tresc": "Co daje FROM --platform ustawione na $BUILDPLATFORM w etapie build?",
+      "odpowiedzi": [
+        "etap kompilacji działa natywnie na maszynie budującej"
+      ],
+      "bledne": [
+        "obraz końcowy będzie dla laptopa",
+        "Docker wybierze najszybszy procesor",
+        "etap zostanie pominięty"
+      ],
+      "wyjasnienie": "JAR nie zależy od architektury — kompilujesz raz szybko, a w emulacji jest tylko etap końcowy",
+      "trudnosc": 82
+    },
+    {
+      "id": "Na co patrzy cache przy instrukcji COPY?→na sumy kontrolne kopiowanych plików",
+      "tresc": "Na co patrzy cache przy instrukcji COPY?",
+      "odpowiedzi": [
+        "na sumy kontrolne kopiowanych plików"
+      ],
+      "bledne": [
+        "na datę modyfikacji katalogu",
+        "na samą nazwę pliku",
+        "na rozmiar obrazu"
+      ],
+      "wyjasnienie": "przy RUN cache patrzy tylko na tekst polecenia — dlatego RUN apt-get update bywa stary",
+      "trudnosc": 70
+    },
+    {
+      "id": "Dlaczego apt-get update i apt-get install w osobnych RUN to błąd?→update zostaje w cache, a install później bierze nieaktualne listy",
+      "tresc": "Dlaczego apt-get update i apt-get install w osobnych RUN to błąd?",
+      "odpowiedzi": [
+        "install później bierze nieaktualne listy z cache"
+      ],
+      "bledne": [
+        "dwa RUN zużywają więcej pamięci RAM",
+        "apt-get nie działa w osobnych warstwach",
+        "install wymaga osobnego użytkownika"
+      ],
+      "wyjasnienie": "RUN apt-get update && apt-get install -y … && rm -rf /var/lib/apt/lists/*",
+      "trudnosc": 60
+    },
+    {
+      "id": "Czym różni się docker build --no-cache od --pull?→--no-cache buduje warstwy od nowa, --pull pobiera świeży obraz bazowy",
+      "tresc": "Czym różni się docker build --no-cache od --pull?",
+      "odpowiedzi": [
+        "--no-cache buduje od nowa, --pull pobiera świeżą bazę"
+      ],
+      "bledne": [
+        "to dwie nazwy dokładnie tej samej opcji",
+        "--pull czyści dysk z nieużywanych obrazów",
+        "--no-cache buduje, ale nie zapisuje obrazu"
+      ],
+      "wyjasnienie": "do cotygodniowego przebudowania z łatkami użyj obu",
+      "trudnosc": 50
+    },
+    {
+      "id": "Po co w CI cache-from i cache-to z typem registry?→żeby kolejne budowania w CI używały warstw z poprzednich",
+      "tresc": "Po co w CI cache-from i cache-to z typem registry?",
+      "odpowiedzi": [
+        "żeby kolejne budowania w CI używały warstw z poprzednich"
+      ],
+      "bledne": [
+        "żeby wysłać obraz do dwóch rejestrów",
+        "żeby podpisać obraz",
+        "żeby ominąć limity Docker Hub"
+      ],
+      "wyjasnienie": "runner CI zwykle startuje z pustym dyskiem",
+      "trudnosc": 73
+    },
+    {
+      "id": "Co to SBOM dołączany przez buildx z opcją --sbom?→spis wszystkich pakietów i bibliotek w obrazie",
+      "tresc": "Co to SBOM dołączany przez buildx z opcją --sbom?",
+      "odpowiedzi": [
+        "spis wszystkich pakietów i bibliotek w obrazie"
+      ],
+      "bledne": [
+        "podpis cyfrowy autora obrazu",
+        "lista portów otwartych w obrazie",
+        "raport z testów wydajności"
+      ],
+      "wyjasnienie": "skaner sprawdzi go pod kątem CVE bez rozpakowywania obrazu",
+      "trudnosc": 66
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "dk-sredni",
+  "temat": "it-docker",
+  "nazwa": "Docker — średni",
+  "kolejnosc": 42,
+  "pytania": [
+    {
+      "id": "Która instrukcja Dockerfile dodaje do obrazu nową warstwę z plikami?→COPY",
+      "tresc": "Która instrukcja Dockerfile dodaje do obrazu nową warstwę z plikami?",
+      "odpowiedzi": [
+        "COPY"
+      ],
+      "bledne": [
+        "CMD",
+        "EXPOSE",
+        "LABEL"
+      ],
+      "wyjasnienie": "RUN, COPY i ADD dodają warstwy; CMD, EXPOSE i LABEL to tylko metadane [obraz it/docker-warstwy.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Dlaczego najpierw kopiuje się pom.xml i pobiera zależności, a dopiero potem kod?→żeby korzystać z cache warstw",
+      "tresc": "Dlaczego najpierw kopiuje się pom.xml i pobiera zależności, a dopiero potem kod?",
+      "odpowiedzi": [
+        "żeby korzystać z cache warstw"
+      ],
+      "bledne": [
+        "żeby obraz był bezpieczniejszy",
+        "bo Maven tego wymaga",
+        "żeby otworzyć mniej portów"
+      ],
+      "wyjasnienie": "zmiana kodu nie unieważnia warstwy z zależnościami, więc budowanie trwa sekundy [obraz it/docker-warstwy.svg]",
+      "trudnosc": 47
+    },
+    {
+      "id": "Czym różni się CMD od ENTRYPOINT?→CMD to domyślne polecenie łatwe do nadpisania w docker run",
+      "tresc": "Czym różni się CMD od ENTRYPOINT?",
+      "odpowiedzi": [
+        "CMD to domyślne polecenie, łatwo je nadpisać"
+      ],
+      "bledne": [
+        "CMD wykonuje się podczas budowania obrazu",
+        "ENTRYPOINT służy tylko do ustawiania zmiennych",
+        "niczym się nie różnią, to dwa synonimy"
+      ],
+      "wyjasnienie": "docker run obraz inna-komenda podmienia CMD, ENTRYPOINT zostaje",
+      "trudnosc": 49
+    },
+    {
+      "id": "Po co budowanie wieloetapowe (multi-stage)?→żeby w finalnym obrazie nie było narzędzi do budowania",
+      "tresc": "Po co budowanie wieloetapowe (multi-stage)?",
+      "odpowiedzi": [
+        "żeby w obrazie końcowym nie było narzędzi budowania"
+      ],
+      "bledne": [
+        "żeby budować obraz na kilku komputerach naraz",
+        "żeby uruchamiać kilka kontenerów z jednego pliku",
+        "żeby przyspieszyć sieć między kontenerami"
+      ],
+      "wyjasnienie": "JDK i Maven w etapie build, w finalnym tylko JRE i jar [obraz it/docker-multistage.svg]",
+      "trudnosc": 51
+    },
+    {
+      "id": "Co robi plik .dockerignore?→wyklucza pliki z kontekstu budowania",
+      "tresc": "Co robi plik .dockerignore?",
+      "odpowiedzi": [
+        "wyklucza pliki z kontekstu budowania"
+      ],
+      "bledne": [
+        "ignoruje błędy budowania",
+        "ukrywa kontenery",
+        "blokuje porty"
+      ],
+      "wyjasnienie": "np. target, node_modules, .env",
+      "trudnosc": 53
+    },
+    {
+      "id": "Jak usługi z jednego pliku compose znajdują się nawzajem w sieci?→po nazwie usługi",
+      "tresc": "Jak usługi z jednego pliku compose znajdują się nawzajem w sieci?",
+      "odpowiedzi": [
+        "po nazwie usługi"
+      ],
+      "bledne": [
+        "po adresie MAC",
+        "tylko przez localhost",
+        "przez Docker Hub"
+      ],
+      "wyjasnienie": "np. Traefik woła app:8080 [obraz it/docker-compose-siec.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "Co robi docker exec -it kontener sh?→otwiera powłokę w działającym kontenerze",
+      "tresc": "Co robi docker exec -it kontener sh?",
+      "odpowiedzi": [
+        "otwiera powłokę w działającym kontenerze"
+      ],
+      "bledne": [
+        "tworzy nowy kontener",
+        "restartuje kontener",
+        "kopiuje plik do kontenera"
+      ],
+      "trudnosc": 57,
+      "wyjasnienie": "-i trzyma otwarte wejście, -t daje terminal. W obrazie distroless nie ma sh — wtedy pomoże docker debug."
+    },
+    {
+      "id": "Polityka restartu unless-stopped oznacza ___.→restart zawsze, chyba że zatrzymano kontener ręcznie",
+      "tresc": "Polityka restartu unless-stopped oznacza ___.",
+      "odpowiedzi": [
+        "restart zawsze, chyba że zatrzymasz ręcznie"
+      ],
+      "bledne": [
+        "nigdy nie restartuj kontenera",
+        "restart tylko po błędzie aplikacji",
+        "restart co godzinę na wszelki wypadek"
+      ],
+      "trudnosc": 59,
+      "wyjasnienie": "Po restarcie hosta kontener wstanie sam, chyba że wcześniej zatrzymałeś go ręcznie (docker stop)."
+    },
+    {
+      "id": "Dlaczego aplikację w kontenerze uruchamia się jako użytkownik inny niż root?→mniejsze szkody po włamaniu",
+      "tresc": "Dlaczego aplikację w kontenerze uruchamia się jako użytkownik inny niż root?",
+      "odpowiedzi": [
+        "mniejsze szkody po włamaniu"
+      ],
+      "bledne": [
+        "szybszy start",
+        "mniejszy obraz",
+        "wymaga tego Java"
+      ],
+      "wyjasnienie": "u nas użytkownik nauka (uid 10001)",
+      "trudnosc": 61
+    },
+    {
+      "id": "Czym jest bind mount?→katalog hosta podpięty do kontenera",
+      "tresc": "Czym jest bind mount?",
+      "odpowiedzi": [
+        "katalog hosta podpięty do kontenera"
+      ],
+      "bledne": [
+        "kopia obrazu",
+        "sieć między kontenerami",
+        "wolumen w chmurze"
+      ],
+      "wyjasnienie": "-v ./dane:/data to bind mount, -v dane:/data to nazwany wolumen",
+      "trudnosc": 63
+    },
+    {
+      "id": "Co pokazuje docker image history?→warstwy obrazu i ich rozmiar",
+      "tresc": "Co pokazuje docker image history?",
+      "odpowiedzi": [
+        "warstwy obrazu i ich rozmiar"
+      ],
+      "bledne": [
+        "historię uruchomień kontenera",
+        "logi z GitHub Actions",
+        "listę tagów w rejestrze"
+      ],
+      "trudnosc": 65,
+      "wyjasnienie": "Każda linia to warstwa z poleceniem, które ją utworzyło. Pokaże też, która instrukcja najbardziej powiększa obraz."
+    },
+    {
+      "id": "Co oznacza tag latest?→tylko domyślną nazwę tagu, bez gwarancji świeżości",
+      "tresc": "Co oznacza tag latest?",
+      "odpowiedzi": [
+        "domyślną nazwę tagu, bez gwarancji świeżości"
+      ],
+      "bledne": [
+        "zawsze najnowszą wydaną wersję obrazu",
+        "wersję oznaczoną przez autora jako stabilną",
+        "wersję testową do sprawdzenia przed wydaniem"
+      ],
+      "wyjasnienie": "dlatego na malince robimy docker compose pull przed up",
+      "trudnosc": 67
+    }
+  ]
+}
