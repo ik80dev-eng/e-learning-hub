@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "1.45.0",
+      "date": "2026-12-21",
+      "title": "Cel wg trudności z nowego materiału",
+      "changes": [
+        "„Pytania wg trudności” działa w „Inżynierii oprogramowania” i dla każdego materiału wgranego paczką",
+        "W zakładce „Materiał” zestawy z paczek są opisane „z paczki”, a nie „generowany”",
+        "Po zmianie obszaru formularz celu nie zostaje w trybie trudności bez tematów"
+      ]
+    },
+    {
       "version": "1.44.0",
       "date": "2026-12-21",
       "title": "Wygodny wybór materiału w celu",

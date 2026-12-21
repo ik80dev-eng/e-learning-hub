@@ -237,7 +237,8 @@ function FormularzCelu({ tree, studentId, api, poZapisie }) {
   if (area && area.id !== s.area) setTimeout(() => zmien({ area: area.id }), 0);
   const zestawy = area ? area.topics.flatMap(t => t.sets) : [];
   // R-70: pytania wg trudności — podgląd z serwera (ile pasuje, w których tematach, przykłady)
-  const wgTrudnosci = s.wybor === "trudnosc", tematy = tematyZPytaniami(area);
+  // R-107: obszar bez tematów z pytaniami (np. po zmianie obszaru) wraca do zaznaczania zestawów — inaczej nie byłoby wyjścia z trybu
+  const tematy = tematyZPytaniami(area), wgTrudnosci = s.wybor === "trudnosc" && tematy.length > 0;
   const [podglad, setPodglad] = useState(/** @type {any} */ (null));
   useEffect(() => {
     if (!wgTrudnosci || !area) return;

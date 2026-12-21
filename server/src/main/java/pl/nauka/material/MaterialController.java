@@ -53,6 +53,7 @@ public class MaterialController {
         if (in.name() == null || in.name().isBlank()) throw bad("Brak nazwy zestawu");
         MaterialService.SetInfo existing = material.setInfo(id);
         if (existing != null && existing.generated()) throw bad("Ten zestaw jest generowany przez aplikację i nie ma tekstu do edycji");
+        if (existing != null && existing.paczka()) throw bad("Ten zestaw pochodzi z paczki materiału — zmienia się go kolejną paczką, nie w panelu");
         SetParser.Result parsed = SetParser.parse(in.text(), Boolean.TRUE.equals(in.reverse()));
         if (parsed.items().isEmpty()) throw bad("Zestaw nie ma żadnego poprawnego pytania");
         int sort = existing == null ? 1000 : 0;

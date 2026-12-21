@@ -17,7 +17,11 @@ import java.util.Map;
 @Service
 public class MaterialService {
 
-    public record SetInfo(String id, String topicId, String name, boolean reverse, boolean generated, int version, int items) {}
+    /**
+     * generated — pytania tworzy aplikacja (np. podzielność); paczka — zestaw z paczki materiału (R-96), zmienia się
+     * kolejną paczką, nie w panelu. Oba nie mają tekstu do edycji, ale tylko generowany nie ma pytań z materiału (R-107).
+     */
+    public record SetInfo(String id, String topicId, String name, boolean reverse, boolean generated, int version, int items, boolean paczka) {}
 
     public record TopicInfo(String id, String name, String app, List<SetInfo> sets) {}
 
@@ -46,10 +50,11 @@ public class MaterialService {
 
     public List<AreaInfo> tree() {
         List<SetInfo> sets = jdbc.query(
-            "SELECT s.id, s.topic_id, s.name, s.reverse, s.source_text IS NULL AS gen, s.version, "
-                + "(SELECT COUNT(*) FROM item i WHERE i.set_id = s.id) AS n FROM item_set s ORDER BY s.sort, s.id",
+            "SELECT s.id, s.topic_id, s.name, s.reverse, s.source_text IS NULL AND s.content_hash IS NULL AS gen, s.version, "
+                + "(SELECT COUNT(*) FROM item i WHERE i.set_id = s.id) AS n, s.source_text IS NULL AND s.content_hash IS NOT NULL AS pacz "
+                + "FROM item_set s ORDER BY s.sort, s.id",
             (rs, n) -> new SetInfo(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4) == 1,
-                rs.getInt(5) == 1, rs.getInt(6), rs.getInt(7)));
+                rs.getInt(5) == 1, rs.getInt(6), rs.getInt(7), rs.getInt(8) == 1));
         Map<String, List<TopicInfo>> topicsByArea = new LinkedHashMap<>();
         jdbc.query("SELECT id, area_id, name, app FROM topic ORDER BY sort, id", rs -> {
             String topicId = rs.getString(1);

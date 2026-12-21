@@ -118,3 +118,29 @@ test("[R-95] kod przy pytaniu z paczki widać w „Ćwicz” jako blok kodu", as
   await u.locator("#introNext").click();
   await expect(u.locator("#q pre.kod")).toBeVisible();   // to samo pytanie w nauce
 });
+
+test("[R-107] zestaw z paczki to nie zestaw generowany: cel wg trudności widzi jego temat i pytania", async ({ page }) => {
+  await h.zalogujRodzica(page);
+  const tz = `it-e2e-tr-${znacznik}`, zid = `e2e-tr-${znacznik}`;
+  const zestaw = JSON.stringify({ format: 1, id: zid, temat: tz, nazwa: "E2E trudność " + znacznik, pytania: [
+    { id: `${zid}-01`, tresc: "Ile to 2 + 2?", odpowiedzi: ["4"], bledne: ["3", "5", "22"], wyjasnienie: "2 + 2 = 4", trudnosc: 5 },
+    { id: `${zid}-02`, tresc: "Ile to 12 · 12?", odpowiedzi: ["144"], bledne: ["124", "142", "164"], wyjasnienie: "12 · 12 = 144", trudnosc: 60 }] });
+  const csrf = decodeURIComponent((await page.context().cookies()).find(c => c.name === "XSRF-TOKEN").value);
+  const zapis = await page.request.post("/api/material/paczka?proba=false", { headers: { "X-XSRF-TOKEN": csrf },
+    multipart: { plik: plik(h.zip({ "obszary.json": JSON.stringify({ format: 1, tematy: [{ id: tz, obszar: "it", nazwa: "E2E · Trudność " + znacznik, app: "cwicz" }] }),
+      [`zestawy/${zid}.json`]: zestaw })) } });
+  expect(zapis.ok(), await zapis.text()).toBeTruthy();
+
+  const obszary = await (await page.request.get("/api/areas")).json();
+  const z = obszary.flatMap(a => a.topics).flatMap(t => t.sets).find(s => s.id === zid);
+  expect(z.generated).toBe(false);
+  expect(z.paczka).toBe(true);
+
+  await h.nowyFormularz(page);
+  await page.selectOption("#gArea", "it");
+  await page.check("input[name=gWybor][value=trudnosc]");
+  await expect(page.locator(`#gTopics input[value="${tz}"]`)).toBeVisible();
+  // trudność 1–10 (domyślnie): pasuje pytanie z oceną 5, a nie to z 60
+  const r = await (await page.request.get(`/api/trudnosc?area=it&min=1&max=10&topics=${tz}`)).json();
+  expect(r.count).toBe(1);
+});
