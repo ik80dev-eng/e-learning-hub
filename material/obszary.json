@@ -20,6 +20,12 @@
       "app": "cwicz"
     },
     {
+      "id": "it-pqc",
+      "obszar": "it",
+      "nazwa": "Bezpieczeństwo · Kryptografia postkwantowa",
+      "app": "cwicz"
+    },
+    {
       "id": "it-jose",
       "obszar": "it",
       "nazwa": "Bezpieczeństwo · JWT, JWS, JWE i SD-JWT",

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-tls",
+  "temat": "it-pqc",
+  "nazwa": "6 · TLS i protokoły",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-pq-tls-01",
+      "tresc": "Co oznacza nazwa X25519MLKEM768?",
+      "odpowiedzi": [
+        "hybryda X25519 i ML-KEM-768"
+      ],
+      "bledne": [
+        "krzywa X25519 o 768 bitach",
+        "ML-KEM z kluczem 25519 bitów",
+        "certyfikat z dwoma podpisami"
+      ],
+      "wyjasnienie": "Klient wysyła oba klucze naraz, serwer odpowiada oboma. Wspólny sekret to połączenie obu sekretów — trzeba złamać oba algorytmy, żeby odczytać ruch. [obraz sha256:9db9e65a2e8517126a57b38074baef323a2694edb8116fb78b9a1259c3b75885.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-tls-02",
+      "tresc": "Po co hybryda, skoro ML-KEM ma być odporny na komputery kwantowe?",
+      "odpowiedzi": [
+        "na wypadek błędu w nowym algorytmie"
+      ],
+      "bledne": [
+        "bo ML-KEM nie działa w TLS 1.3",
+        "bo X25519 jest postkwantowy",
+        "żeby handshake był krótszy"
+      ],
+      "wyjasnienie": "ML-KEM jest młody. Hybryda jest bezpieczna, dopóki choć jeden składnik się trzyma: dziś chroni X25519, w przyszłości ML-KEM. Lekcja z SIKE, który padł na zwykłym laptopie.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-tls-03",
+      "tresc": "Jak w X25519MLKEM768 powstaje wspólny sekret (wg OpenSSL)?",
+      "odpowiedzi": [
+        "32 B z ML-KEM i 32 B z X25519 sklejone razem"
+      ],
+      "bledne": [
+        "XOR obu sekretów w 32 bajty",
+        "tylko sekret z ML-KEM",
+        "skrót SHA-1 z kluczy publicznych"
+      ],
+      "wyjasnienie": "Połączenie (konkatenacja) 64 bajtów trafia do harmonogramu kluczy TLS 1.3 (HKDF). Kolejność jest ustalona w specyfikacji — najpierw ML-KEM, potem X25519. [obraz sha256:9db9e65a2e8517126a57b38074baef323a2694edb8116fb78b9a1259c3b75885.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-tls-04",
+      "tresc": "Dlaczego niektóre stare firewalle zrywały połączenia z hybrydowym TLS?",
+      "odpowiedzi": [
+        "ClientHello nie mieścił się w jednym pakiecie"
+      ],
+      "bledne": [
+        "nie znały algorytmu AES-GCM",
+        "certyfikaty były za duże",
+        "serwer wysyłał zbyt mało danych"
+      ],
+      "wyjasnienie": "Z udziałem 1216 B ClientHello przekracza ok. 1500 B i dzieli się na dwa segmenty TCP. Urządzenia, które czytały tylko pierwszy pakiet, gubiły się albo zrywały połączenie.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-tls-05",
+      "tresc": "Co robi klient JDK 27 domyślnie w ClientHello?",
+      "odpowiedzi": [
+        "wysyła udziały X25519MLKEM768 i x25519"
+      ],
+      "bledne": [
+        "wysyła tylko udział x25519",
+        "wysyła tylko udział ML-KEM-1024",
+        "pyta serwer o listę grup"
+      ],
+      "wyjasnienie": "Dwa udziały: hybrydowy i klasyczny. Serwer bez PQC wybierze x25519 bez dodatkowej rundy, a nowy serwer — hybrydę.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-tls-06",
+      "tresc": "Od której wersji OpenSSL hybrydowa wymiana kluczy jest domyślna?",
+      "odpowiedzi": [
+        "od 3.5 (kwiecień 2025, LTS)"
+      ],
+      "bledne": [
+        "od 1.1.1 (2018)",
+        "od 3.0 (2021)",
+        "od 4.2 (2028)"
+      ],
+      "wyjasnienie": "OpenSSL 3.5 dodał ML-KEM, ML-DSA i SLH-DSA i domyślnie oferuje udziały X25519MLKEM768 oraz X25519. Wersja ma wsparcie LTS do kwietnia 2030.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-tls-07",
+      "tresc": "Ile połączeń HTTPS do Cloudflare było szyfrowanych postkwantowo pod koniec 2026?",
+      "odpowiedzi": [
+        "ok. 73%"
+      ],
+      "bledne": [
+        "ok. 3%",
+        "100%",
+        "ok. 25%"
+      ],
+      "wyjasnienie": "Według podsumowania roku 2026 Cloudflare Radar — wzrost z ok. 60% na początku roku. To zasługa przeglądarek, które domyślnie oferują X25519MLKEM768.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-tls-08",
+      "tresc": "Hybrydowy TLS chroni przed „zbierz teraz, odszyfruj później”. A przed podszyciem się pod serwer w przyszłości?",
+      "odpowiedzi": [
+        "nie, do tego potrzeba podpisów PQC"
+      ],
+      "bledne": [
+        "tak, w pełni",
+        "tak, ale tylko w TLS 1.2",
+        "nie, bo TLS nie ma podpisów"
+      ],
+      "wyjasnienie": "Wymiana kluczy chroni poufność. Uwierzytelnienie serwera robi podpis w certyfikacie i CertificateVerify — wciąż ECDSA lub RSA. Zagrożenie pojawi się dopiero wtedy, gdy CRQC zadziała na żywo.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-tls-09",
+      "tresc": "Serwer nie zna X25519MLKEM768, a klient wysłał tylko ten udział. Co się stanie?",
+      "odpowiedzi": [
+        "serwer poprosi o inny udział (HelloRetryRequest)"
+      ],
+      "bledne": [
+        "połączenie się zerwie na zawsze",
+        "serwer zgadnie klucz klienta",
+        "klient przejdzie na TLS 1.0"
+      ],
+      "wyjasnienie": "TLS 1.3 ma HelloRetryRequest: serwer wskazuje grupę, którą zna, a klient wysyła nowy udział. Kosztuje to jedną dodatkową rundę.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-tls-10",
+      "tresc": "Gdzie poza TLS wymienia się już klucze postkwantowo (stan 2026)?",
+      "odpowiedzi": [
+        "w SSH (sntrup761, mlkem768x25519)"
+      ],
+      "bledne": [
+        "w HTTP/1.0 bez szyfrowania",
+        "w protokole FTP",
+        "w czystym DNS po UDP"
+      ],
+      "wyjasnienie": "OpenSSH od wersji 9.0 domyślnie używa hybrydy sntrup761x25519, a od 9.9 dodał mlkem768x25519-sha256. Signal ma protokół PQXDH, iMessage — PQ3.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-tls-11",
+      "tresc": "Dlaczego podpisy postkwantowe w DNSSEC są szczególnie trudne?",
+      "odpowiedzi": [
+        "odpowiedzi DNS po UDP muszą być małe"
+      ],
+      "bledne": [
+        "DNSSEC nie używa podpisów",
+        "serwery DNS nie mają procesorów",
+        "domeny mają za długie nazwy"
+      ],
+      "wyjasnienie": "Odpowiedź z kilkoma podpisami po 2–3 kB rozsadza bezpieczny rozmiar UDP (ok. 1232 B) i wymusza TCP. Dlatego dla DNSSEC szuka się małych podpisów (FN-DSA, nowe schematy).",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-tls-12",
+      "tresc": "Co da administratorowi szybki test, czy serwer negocjuje hybrydę?",
+      "odpowiedzi": [
+        "openssl s_client -groups X25519MLKEM768"
+      ],
+      "bledne": [
+        "ping z dużym pakietem",
+        "nslookup z typem AAAA",
+        "curl z opcją --insecure"
+      ],
+      "wyjasnienie": "Z OpenSSL 3.5+: openssl s_client -connect host:443 -groups X25519MLKEM768. Jeśli połączenie się uda, serwer zna hybrydę. Przeglądarka pokaże to też w narzędziach deweloperskich (zakładka Security).",
+      "trudnosc": 45
+    }
+  ]
+}

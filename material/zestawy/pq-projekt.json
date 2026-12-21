@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-projekt",
+  "temat": "it-pqc",
+  "nazwa": "12 · Projektowanie i kompromisy",
+  "kolejnosc": 120,
+  "pytania": [
+    {
+      "id": "it-pq-projekt-01",
+      "tresc": "Nowa usługa REST na JDK 25 z TLS przez nginx (OpenSSL 3.5). Co włączasz najpierw?",
+      "odpowiedzi": [
+        "hybrydę X25519MLKEM768 na nginx"
+      ],
+      "bledne": [
+        "certyfikat SLH-DSA dla przeglądarek",
+        "własną implementację ML-KEM",
+        "TLS 1.2 dla zgodności"
+      ],
+      "wyjasnienie": "Hybryda chroni przed nagrywaniem już dziś i jest domyślna w OpenSSL 3.5. Certyfikaty PQC dla przeglądarek nie są jeszcze wspierane — tu zostaje ECDSA. [obraz sha256:9db9e65a2e8517126a57b38074baef323a2694edb8116fb78b9a1259c3b75885.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-projekt-02",
+      "tresc": "Podpisujesz firmware urządzeń, które będą działać 15 lat. Co wybierasz?",
+      "odpowiedzi": [
+        "LMS/XMSS albo ML-DSA, z planem kluczy"
+      ],
+      "bledne": [
+        "RSA-2048, bo działa wszędzie",
+        "ECDSA P-256, bo jest małe",
+        "brak podpisu, tylko CRC32"
+      ],
+      "wyjasnienie": "Urządzenie przeżyje nadejście CRQC, a klucza weryfikacji w ROM łatwo nie zmienisz. Podpisy oparte na skrótach są tu najbezpieczniejsze; stanowość nie boli przy rzadkim, kontrolowanym podpisywaniu.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-projekt-03",
+      "tresc": "Archiwum umów ma być wiarygodne 30 lat. Który podpis znacznika czasu jest najbardziej zachowawczy?",
+      "odpowiedzi": [
+        "SLH-DSA — oparty tylko na skrótach"
+      ],
+      "bledne": [
+        "ECDSA P-256 — najmniejszy",
+        "RSA-1024 — najszybszy",
+        "HMAC — klucz symetryczny"
+      ],
+      "wyjasnienie": "Rozmiar podpisu nie ma tu znaczenia, liczy się pewność na dekady. SLH-DSA zależy tylko od funkcji skrótu, najlepiej zbadanego elementu kryptografii.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-projekt-04",
+      "tresc": "Czujnik IoT ma 32 kB RAM i łącze 250 kbit/s. Co jest największym problemem PQC?",
+      "odpowiedzi": [
+        "rozmiar kluczy, podpisów i bufory"
+      ],
+      "bledne": [
+        "brak kart graficznych",
+        "za szybki procesor",
+        "zbyt długi czas pracy baterii"
+      ],
+      "wyjasnienie": "Klucz publiczny ML-KEM-768 to ponad 1 kB, podpis ML-DSA — 2–3 kB, a obliczenia potrzebują kilku–kilkunastu kB RAM. Tu wybiera się ML-KEM-512, krótkie łańcuchy albo bramę, która robi PQC za czujnik.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-projekt-05",
+      "tresc": "Dlaczego nie łączy się klucza ML-KEM i X25519 przez XOR do 32 bajtów?",
+      "odpowiedzi": [
+        "konkatenacja z KDF zachowuje oba wkłady"
+      ],
+      "bledne": [
+        "XOR jest za wolny",
+        "XOR wymaga kluczy po 64 B",
+        "XOR jest zakazany w Javie"
+      ],
+      "wyjasnienie": "Bezpieczny kombinator wrzuca oba sekrety (i dane transkrypcji) do funkcji wyprowadzania klucza. Prosty XOR bez analizy może osłabić gwarancję, że wystarczy jeden mocny składnik.",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-pq-projekt-06",
+      "tresc": "Szyfrujesz kopie zapasowe na 20 lat kluczem AES-256. Czy potrzebujesz PQC?",
+      "odpowiedzi": [
+        "tylko tam, gdzie wymieniasz lub wysyłasz klucz"
+      ],
+      "bledne": [
+        "tak, AES-256 trzeba zastąpić",
+        "nie, nigdy nie ma takiej potrzeby",
+        "tak, trzeba podwoić AES do 512"
+      ],
+      "wyjasnienie": "AES-256 wytrzyma także Grovera. Ryzyko jest w tym, jak klucz trafia do kopii: jeśli jest owinięty RSA (np. w KMS), owinięcie trzeba zmienić na ML-KEM.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-projekt-07",
+      "tresc": "Kiedy SLH-DSA zamiast ML-DSA do podpisów dokumentów?",
+      "odpowiedzi": [
+        "gdy liczy się pewność, a nie rozmiar i czas"
+      ],
+      "bledne": [
+        "zawsze, bo jest najmniejszy",
+        "nigdy, bo nie jest standardem",
+        "gdy podpisów jest miliony na sekundę"
+      ],
+      "wyjasnienie": "SLH-DSA jest wolny i duży, ale opiera się na najprostszym założeniu. Dla rzadkich, długowiecznych podpisów (korzenie, znaczniki archiwalne) to rozsądna cena.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-projekt-08",
+      "tresc": "Zespół chce czekać na FN-DSA, bo ma małe podpisy. Co doradzasz w grudniu 2026?",
+      "odpowiedzi": [
+        "testować, ale produkcyjnie zacząć od ML-DSA"
+      ],
+      "bledne": [
+        "wdrażać FN-DSA od razu",
+        "poczekać do 2035 roku",
+        "zostać przy RSA bez planu"
+      ],
+      "wyjasnienie": "FIPS 206 nie jest jeszcze finalny, a implementacje są trudne. Crypto-agility pozwoli przejść na FN-DSA później. Czekanie bez działania tylko skraca czas na migrację.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-projekt-09",
+      "tresc": "Jak zaprojektować aplikację, żeby kolejna zmiana algorytmu była tania?",
+      "odpowiedzi": [
+        "algorytm z konfiguracji, jedna warstwa kryptografii"
+      ],
+      "bledne": [
+        "nazwa algorytmu w 40 klasach",
+        "własny algorytm zamiast standardu",
+        "szyfrowanie w procedurach SQL"
+      ],
+      "wyjasnienie": "Jeden moduł z interfejsem (np. Podpisujacy, Szyfrujacy), algorytm i parametry w konfiguracji, identyfikator algorytmu zapisywany razem z danymi. Wtedy migracja to zmiana konfiguracji i ponowne zaszyfrowanie.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-projekt-10",
+      "tresc": "Dlaczego zapisuje się identyfikator algorytmu razem z zaszyfrowanymi danymi?",
+      "odpowiedzi": [
+        "żeby po zmianie algorytmu odczytać stare dane"
+      ],
+      "bledne": [
+        "żeby dane były krótsze",
+        "bo AES go wymaga",
+        "żeby ukryć algorytm przed atakującym"
+      ],
+      "wyjasnienie": "Po migracji w bazie będą rekordy w starym i nowym formacie. Znacznik (np. „v2:ML-KEM-768+AES-256-GCM”) mówi, jak rozpakować każdy rekord i które przeszyfrować.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-projekt-11",
+      "tresc": "Usługa CUZ wydaje podpisy zdalne. Jaką kolejność migracji przyjmujesz?",
+      "odpowiedzi": [
+        "znaczniki czasu, korzenie, potem podpisy klientów"
+      ],
+      "bledne": [
+        "podpisy klientów, potem nic więcej",
+        "tylko strona WWW i panel logowania",
+        "wszystko naraz w jeden weekend"
+      ],
+      "wyjasnienie": "Znaczniki archiwalne chronią już wydane podpisy, korzenie muszą trafić do list zaufania z wyprzedzeniem. Podpisy końcowe zależą od QSCD, norm ETSI i wsparcia w walidatorach — idą na końcu. [obraz sha256:bb51a4eec76a23ae1c797ab99296f8a5cb8add45898887de762bf3cc8381cd38.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-pq-projekt-12",
+      "tresc": "Ile wynosi koszt (rozmiar) podpisu kompozytowego ML-DSA-65 + ECDSA P-256 w przybliżeniu?",
+      "odpowiedzi": [
+        "ok. 3,4 kB"
+      ],
+      "bledne": [
+        "ok. 64 B",
+        "ok. 33 kB",
+        "ok. 340 B"
+      ],
+      "wyjasnienie": "3309 B (ML-DSA-65) + ok. 72 B (ECDSA w DER) + kilka bajtów struktury ≈ 3,4 kB. Część klasyczna prawie nic nie dokłada, a daje bezpieczeństwo na wypadek błędu w ML-DSA.",
+      "trudnosc": 50
+    }
+  ]
+}

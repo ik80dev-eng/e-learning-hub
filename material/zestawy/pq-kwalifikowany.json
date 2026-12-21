@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-kwalifikowany",
+  "temat": "it-pqc",
+  "nazwa": "8 · Podpis kwalifikowany i CUZ",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-pq-kwalifikowany-01",
+      "tresc": "Kim jest kwalifikowany dostawca usług zaufania (CUZ, QTSP)?",
+      "odpowiedzi": [
+        "firmą wpisaną na unijną listę zaufania"
+      ],
+      "bledne": [
+        "każdym urzędem gminy",
+        "producentem przeglądarki",
+        "dowolną firmą z certyfikatem SSL"
+      ],
+      "wyjasnienie": "Status nadaje organ nadzoru po audycie zgodności z eIDAS. Dostawca trafia na krajową listę zaufania (TSL) i na unijną listę list (LOTL). Wydaje m.in. kwalifikowane certyfikaty i znaczniki czasu.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-pq-kwalifikowany-02",
+      "tresc": "Co dodatkowo ma podpis kwalifikowany w porównaniu z zaawansowanym?",
+      "odpowiedzi": [
+        "certyfikat kwalifikowany i urządzenie QSCD"
+      ],
+      "bledne": [
+        "dłuższy klucz RSA",
+        "zawsze format PAdES",
+        "podpis kilku osób naraz"
+      ],
+      "wyjasnienie": "Kwalifikowany = zaawansowany + kwalifikowany certyfikat + kwalifikowane urządzenie do składania podpisu (QSCD). Wtedy ma skutek prawny równy podpisowi własnoręcznemu w całej UE.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-pq-kwalifikowany-03",
+      "tresc": "Dlaczego kryptografia postkwantowa jest szczególnie ważna dla podpisów kwalifikowanych?",
+      "odpowiedzi": [
+        "podpisane dokumenty mają być dowodem latami"
+      ],
+      "bledne": [
+        "bo podpisy kwalifikowane szyfrują dane",
+        "bo QSCD działa tylko z RSA",
+        "bo eIDAS zakazuje krzywych"
+      ],
+      "wyjasnienie": "Umowa czy akt notarialny ma być wiarygodny 10, 20 i więcej lat. Gdy CRQC powstanie, zwykły podpis RSA czy ECDSA da się podrobić — trzeba umieć wykazać, że podpis istniał wcześniej.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-kwalifikowany-04",
+      "tresc": "Który poziom podpisu AdES chroni ważność dowodu na lata, nawet po osłabieniu algorytmu?",
+      "odpowiedzi": [
+        "B-LTA, z archiwalnymi znacznikami czasu"
+      ],
+      "bledne": [
+        "B-B, sam podpis",
+        "B-T, ze znacznikiem czasu",
+        "B-LT, z danymi walidacji"
+      ],
+      "wyjasnienie": "B-T dodaje czas, B-LT dokłada certyfikaty i statusy unieważnień, B-LTA — archiwalny znacznik czasu nad wszystkim. Przed osłabieniem algorytmu nakłada się kolejny znacznik mocniejszym algorytmem. [obraz sha256:bb51a4eec76a23ae1c797ab99296f8a5cb8add45898887de762bf3cc8381cd38.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-kwalifikowany-05",
+      "tresc": "Jak przedłużyć wartość dowodową starego podpisu RSA, zanim powstanie CRQC?",
+      "odpowiedzi": [
+        "nałożyć archiwalny znacznik czasu PQC"
+      ],
+      "bledne": [
+        "podpisać dokument jeszcze raz RSA",
+        "wydrukować go i zeskanować",
+        "zmienić format z PAdES na XAdES"
+      ],
+      "wyjasnienie": "Nowy znacznik czasu (podpisany ML-DSA lub SLH-DSA) potwierdza, że stary podpis i dane walidacji istniały przed datą znacznika. Później nawet złamanie RSA nie podważy tego dowodu. [obraz sha256:bb51a4eec76a23ae1c797ab99296f8a5cb8add45898887de762bf3cc8381cd38.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-kwalifikowany-06",
+      "tresc": "Który dokument ETSI wskazuje dopuszczalne algorytmy dla podpisów i znaczników czasu w eIDAS?",
+      "odpowiedzi": [
+        "ETSI TS 119 312 (zestawy kryptograficzne)"
+      ],
+      "bledne": [
+        "ETSI EN 319 142 (PAdES)",
+        "ETSI TS 119 182 (JAdES)",
+        "ETSI EN 319 411 (polityki CA)"
+      ],
+      "wyjasnienie": "TS 119 312 „Cryptographic Suites” określa algorytmy i okresy ich ważności. Wersja 2.1.1 z czerwca 2026 ma już rozdział o ML-DSA i skrótach w kontekście postkwantowym.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-kwalifikowany-07",
+      "tresc": "Gdzie fizycznie powstaje podpis kwalifikowany w podpisie zdalnym (w chmurze)?",
+      "odpowiedzi": [
+        "w HSM dostawcy certyfikowanym jako QSCD"
+      ],
+      "bledne": [
+        "na telefonie podpisującego",
+        "w przeglądarce użytkownika",
+        "na serwerze aplikacji klienta"
+      ],
+      "wyjasnienie": "Klucz siedzi w module HSM u dostawcy, a użytkownik tylko go uruchamia (np. przez SAM i uwierzytelnienie dwuskładnikowe). Migracja do PQC wymaga więc HSM z certyfikowaną obsługą ML-DSA.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-kwalifikowany-08",
+      "tresc": "Który format AdES jest przeznaczony do podpisywania JSON?",
+      "odpowiedzi": [
+        "JAdES (ETSI TS 119 182)"
+      ],
+      "bledne": [
+        "PAdES (ETSI EN 319 142)",
+        "XAdES (ETSI EN 319 132)",
+        "CAdES (ETSI EN 319 122)"
+      ],
+      "wyjasnienie": "JAdES rozszerza JWS o profil AdES. PAdES jest dla PDF, XAdES dla XML, CAdES dla dowolnych danych w CMS. W każdym algorytm podpisu jest parametrem, więc dodanie ML-DSA to kwestia identyfikatorów i bibliotek.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-kwalifikowany-09",
+      "tresc": "Co robi biblioteka DSS Komisji Europejskiej?",
+      "odpowiedzi": [
+        "tworzy i weryfikuje podpisy AdES"
+      ],
+      "bledne": [
+        "wydaje certyfikaty kwalifikowane",
+        "przechowuje klucze w chmurze",
+        "szyfruje dokumenty ML-KEM"
+      ],
+      "wyjasnienie": "DSS (Digital Signature Service) to otwarta biblioteka Javy: składa PAdES/XAdES/CAdES/JAdES, rozszerza do LT i LTA, waliduje według ETSI i list zaufania. Zgodność z PQC zależy od dostawców kryptografii pod spodem.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-kwalifikowany-10",
+      "tresc": "Walidacja DSS starego podpisu zwraca „algorithm no longer considered reliable”. Co sprawdzasz najpierw?",
+      "odpowiedzi": [
+        "czy jest wcześniejszy znacznik archiwalny"
+      ],
+      "bledne": [
+        "czy dokument ma ładną czcionkę",
+        "czy klucz ma polskie znaki",
+        "czy serwer ma dużo RAM"
+      ],
+      "wyjasnienie": "Walidator ocenia algorytm na moment dowodu. Jeśli archiwalny znacznik mocnym algorytmem powstał, zanim algorytm uznano za słaby, podpis może zostać ważny. Bez niego — nie. [obraz sha256:bb51a4eec76a23ae1c797ab99296f8a5cb8add45898887de762bf3cc8381cd38.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-kwalifikowany-11",
+      "tresc": "Co do końca 2026 r. każde państwo UE ma udostępnić obywatelom według eIDAS 2?",
+      "odpowiedzi": [
+        "europejski portfel tożsamości cyfrowej (EUDI)"
+      ],
+      "bledne": [
+        "kwalifikowany certyfikat RSA dla każdego",
+        "własny komputer kwantowy",
+        "osobny podpis dla każdego urzędu"
+      ],
+      "wyjasnienie": "Portfel EUDI ma umożliwić darmowy podpis kwalifikowany do celów prywatnych. Projektowany teraz, będzie działał w epoce PQC — stąd nacisk na crypto-agility w specyfikacjach.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-kwalifikowany-12",
+      "tresc": "Twoja usługa CUZ planuje migrację. Co ma największy priorytet?",
+      "odpowiedzi": [
+        "kwalifikowane znaczniki czasu i korzenie CA"
+      ],
+      "bledne": [
+        "kolor przycisku „Podpisz”",
+        "format daty w raportach",
+        "szybkość strony z cennikiem"
+      ],
+      "wyjasnienie": "Znaczniki czasu i korzenie zabezpieczają wszystkie dokumenty na lata, więc są pierwsze. Podpisy końcowe użytkowników mogą migrować razem z dostępnością QSCD i norm.",
+      "trudnosc": 65
+    }
+  ]
+}

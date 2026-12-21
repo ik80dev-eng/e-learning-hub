@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-migracja",
+  "temat": "it-pqc",
+  "nazwa": "9 · Migracja i ryzyka",
+  "kolejnosc": 90,
+  "pytania": [
+    {
+      "id": "it-pq-migracja-01",
+      "tresc": "Jaki jest pierwszy krok migracji do PQC w organizacji?",
+      "odpowiedzi": [
+        "inwentaryzacja, gdzie i jaka jest kryptografia"
+      ],
+      "bledne": [
+        "zakup własnego komputera kwantowego",
+        "wymiana wszystkich haseł pracowników",
+        "wyłączenie TLS w całej firmie na tydzień"
+      ],
+      "wyjasnienie": "Nie zmienisz tego, czego nie widzisz: biblioteki, certyfikaty, protokoły, HSM, klucze w kodzie, urządzenia. Wynik zapisuje się jako CBOM.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-pq-migracja-02",
+      "tresc": "Co to jest CBOM?",
+      "odpowiedzi": [
+        "spis kryptografii używanej w systemie"
+      ],
+      "bledne": [
+        "kwantowy komputer w chmurze",
+        "nowy format certyfikatu",
+        "lista złamanych haseł"
+      ],
+      "wyjasnienie": "Cryptography Bill of Materials — jak SBOM, ale dla algorytmów, kluczy, certyfikatów i protokołów. Format CycloneDX od wersji 1.6 ma na to osobny typ.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-migracja-03",
+      "tresc": "Które systemy migrujesz najpierw?",
+      "odpowiedzi": [
+        "tajne długo i trudne do wymiany"
+      ],
+      "bledne": [
+        "te z najładniejszym interfejsem",
+        "te, które najmniej kosztują",
+        "te używane tylko w testach"
+      ],
+      "wyjasnienie": "Priorytet: dane tajne przez lata (zagrożenie „zbierz teraz”), korzenie zaufania, firmware w urządzeniach na dekadę. Strona z menu stołówki może poczekać.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-migracja-04",
+      "tresc": "Co według finalnego NIST IR 8547 (październik 2026) dzieje się z RSA i ECDSA po 2030?",
+      "odpowiedzi": [
+        "są wycofywane (deprecated), po 2035 zakazane"
+      ],
+      "bledne": [
+        "zostają bez zmian do 2050",
+        "są zakazane od 2026",
+        "dotyczy to tylko RSA-1024"
+      ],
+      "wyjasnienie": "Finalna wersja wycofuje po 2030 wszystkie podatne algorytmy klucza publicznego, niezależnie od długości — także P-256, RSA-3072 i Ed25519. Po 2035 są niedozwolone w standardach NIST. [obraz sha256:75b47646ffa4cf82d6f3191ba5f16c7094db3c97df5432e201e270c42730e577.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-migracja-05",
+      "tresc": "Do kiedy według mapy drogowej UE systemy wysokiego ryzyka mają przejść na PQC?",
+      "odpowiedzi": [
+        "najpóźniej do końca 2030"
+      ],
+      "bledne": [
+        "do końca 2026",
+        "do końca 2045",
+        "dopiero po powstaniu CRQC"
+      ],
+      "wyjasnienie": "Mapa z 23 czerwca 2025: plany krajowe do końca 2026, infrastruktura krytyczna i wysokie ryzyko do końca 2030, możliwie wszystko do końca 2035. [obraz sha256:75b47646ffa4cf82d6f3191ba5f16c7094db3c97df5432e201e270c42730e577.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-migracja-06",
+      "tresc": "Dlaczego migracja kryptografii trwa tak długo?",
+      "odpowiedzi": [
+        "jest wszędzie, a sprzęt wymienia się latami"
+      ],
+      "bledne": [
+        "bo algorytmy zmieniają się co miesiąc",
+        "bo PQC jest bardzo wolna",
+        "bo nikt nie zna składni Javy"
+      ],
+      "wyjasnienie": "NIST przypomina, że wcześniejsze migracje (np. z SHA-1 i 3DES) trwały 10–20 lat. Kryptografia siedzi w bibliotekach, protokołach, kartach, HSM i urządzeniach, których nie da się szybko zaktualizować.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-migracja-07",
+      "tresc": "Co oznacza tryb „hybrydowy” w planie migracji?",
+      "odpowiedzi": [
+        "klasyczny i postkwantowy algorytm razem"
+      ],
+      "bledne": [
+        "połowa serwerów na RSA, połowa na PQC",
+        "szyfrowanie tylko w dni robocze",
+        "PQC tylko w sieci wewnętrznej"
+      ],
+      "wyjasnienie": "Okres przejściowy: bezpieczeństwo nie spada, gdy nowy algorytm okaże się słaby, a jednocześnie chroni przed CRQC. Później, gdy PQC się sprawdzi, klasyczny składnik można usunąć.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-migracja-08",
+      "tresc": "Dostawca mówi: „nasz produkt jest quantum-safe, bo używa AES-256”. Co odpowiadasz?",
+      "odpowiedzi": [
+        "a jak wymieniacie klucze i podpisujecie?"
+      ],
+      "bledne": [
+        "świetnie, to wystarczy",
+        "AES-256 jest złamany przez Grovera",
+        "poproszę wersję z AES-512"
+      ],
+      "wyjasnienie": "AES-256 jest w porządku, ale klucz AES skądś się bierze. Jeśli wymiana kluczy i podpisy to RSA czy ECDH, produkt jest podatny. Pytaj o KEM, podpisy i plan aktualizacji.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-migracja-09",
+      "tresc": "Co jest głównym ryzykiem pośpiesznej migracji?",
+      "odpowiedzi": [
+        "błędy implementacji gorsze niż kwantowe zagrożenie"
+      ],
+      "bledne": [
+        "za wysoki poziom bezpieczeństwa",
+        "za mało certyfikatów",
+        "zbyt szybkie komputery klientów"
+      ],
+      "wyjasnienie": "Nowe biblioteki miały już błędy czasowe (KyberSlash). Lepiej wdrażać sprawdzone implementacje, w trybie hybrydowym, z testami zgodności — niż pisać własne.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-migracja-10",
+      "tresc": "Które dane są najbardziej zagrożone „zbierz teraz, odszyfruj później”?",
+      "odpowiedzi": [
+        "dane medyczne i tajemnice państwowe"
+      ],
+      "bledne": [
+        "kod promocyjny ważny do jutra",
+        "prognoza pogody na weekend",
+        "publiczny rozkład jazdy"
+      ],
+      "wyjasnienie": "Liczy się czas tajności. Dane zdrowotne, akta, tajemnice handlowe czy państwowe mają być tajne przez dziesięciolecia. Kod promocyjny traci wartość jutro.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-pq-migracja-11",
+      "tresc": "Co sprawdza się w umowach z dostawcami w ramach migracji?",
+      "odpowiedzi": [
+        "plan wsparcia PQC i aktualizacji kryptografii"
+      ],
+      "bledne": [
+        "kolor logo dostawcy",
+        "liczbę pracowników w biurze",
+        "datę założenia firmy"
+      ],
+      "wyjasnienie": "Do zakupów wpisuje się wymagania: obsługa ML-KEM i ML-DSA, crypto-agility, termin dostarczenia aktualizacji, zgodność z FIPS 203/204 i ETSI TS 119 312.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-migracja-12",
+      "tresc": "Ile kubitów według szacunku Gidneya z maja 2025 wystarczy do złamania RSA-2048 w niecały tydzień?",
+      "odpowiedzi": [
+        "mniej niż milion zaszumionych kubitów"
+      ],
+      "bledne": [
+        "co najmniej miliard kubitów",
+        "ok. 1000 kubitów bez korekcji",
+        "dokładnie 2048 kubitów"
+      ],
+      "wyjasnienie": "Wcześniej (2019) szacowano 20 mln kubitów na 8 godzin. Nowe sztuczki algorytmiczne obniżyły to 20-krotnie. W marcu 2026 Google podał też, że krzywe 256-bitowe padłyby przy mniej niż 500 tys. kubitów fizycznych.",
+      "trudnosc": 50
+    }
+  ]
+}

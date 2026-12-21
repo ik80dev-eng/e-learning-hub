@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-ataki",
+  "temat": "it-pqc",
+  "nazwa": "10 · Ataki i lekcje",
+  "kolejnosc": 100,
+  "pytania": [
+    {
+      "id": "it-pq-ataki-01",
+      "tresc": "Co spotkało kandydata SIKE w 2022 roku?",
+      "odpowiedzi": [
+        "złamano go w godzinę na jednym rdzeniu"
+      ],
+      "bledne": [
+        "został ustandaryzowany jako FIPS 203",
+        "okazał się najszybszy z kandydatów",
+        "przegrał tylko przez zbyt duże klucze"
+      ],
+      "wyjasnienie": "Castryck i Decru odzyskali klucz SIKE na zwykłym komputerze klasycznym — bez żadnego komputera kwantowego. To najlepszy argument za trybem hybrydowym.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-ataki-02",
+      "tresc": "Co pokazało złamanie podpisu Rainbow (2022)?",
+      "odpowiedzi": [
+        "kandydat w finale może paść na laptopie"
+      ],
+      "bledne": [
+        "że kraty są niebezpieczne",
+        "że RSA jest postkwantowe",
+        "że podpisy są niepotrzebne"
+      ],
+      "wyjasnienie": "Beullens złamał parametry poziomu 1 Rainbow w ok. weekend na laptopie. Rainbow był finalistą konkursu NIST — nowe matematyki potrzebują lat analizy.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-ataki-03",
+      "tresc": "Czym był KyberSlash (2023–2024)?",
+      "odpowiedzi": [
+        "wyciek czasu z dzielenia w implementacjach"
+      ],
+      "bledne": [
+        "złamaniem matematyki Kybera",
+        "atakiem na komputer kwantowy",
+        "błędem w standardzie TLS"
+      ],
+      "wyjasnienie": "Niektóre implementacje dzieliły przez stałą instrukcją o czasie zależnym od danych. Pomiar czasu zdradzał bity klucza. Algorytm był w porządku — zawiodła implementacja.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-ataki-04",
+      "tresc": "Co to jest atak kanałem bocznym?",
+      "odpowiedzi": [
+        "odczyt sekretu z czasu, prądu lub promieniowania"
+      ],
+      "bledne": [
+        "wejście przez okno do serwerowni",
+        "podsłuch niezaszyfrowanej sieci Wi-Fi",
+        "zgadywanie hasła zapisanego na kartce"
+      ],
+      "wyjasnienie": "Zamiast łamać matematykę, atakujący mierzy, jak urządzenie liczy. Implementacje PQC muszą działać w stałym czasie i bez rozgałęzień zależnych od sekretu.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-ataki-05",
+      "tresc": "Na czym polega atak przez wstrzyknięcie błędu (fault attack) na podpis?",
+      "odpowiedzi": [
+        "zakłócenie sprzętu daje zdradliwy podpis"
+      ],
+      "bledne": [
+        "wstrzyknięcie SQL do bazy kluczy",
+        "wysłanie podpisu z błędem ortograficznym",
+        "podmiana certyfikatu w przeglądarce"
+      ],
+      "wyjasnienie": "Skok napięcia albo laser w chwili liczenia może dać błędny podpis, z którego da się wyliczyć klucz. Obrona: sprawdzenie podpisu przed wysłaniem, losowość (hedged) i ochrona sprzętowa.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-ataki-06",
+      "tresc": "Po co w ML-KEM jest „odrzucenie niejawne”, skoro algorytm i tak jest bezpieczny?",
+      "odpowiedzi": [
+        "zamyka ataki z wybranym szyfrogramem"
+      ],
+      "bledne": [
+        "przyspiesza dekapsulację o połowę",
+        "zmniejsza rozmiar klucza",
+        "pozwala pominąć sprawdzenie"
+      ],
+      "wyjasnienie": "Transformacja Fujisaki–Okamoto ponownie szyfruje wynik i porównuje. Przy niezgodności zwraca pseudolosowy sekret. Atakujący nie dostaje żadnej wyroczni.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-pq-ataki-07",
+      "tresc": "Dlaczego porównanie szyfrogramów w FO musi być w stałym czasie?",
+      "odpowiedzi": [
+        "czas porównania nie może zdradzać różnicy"
+      ],
+      "bledne": [
+        "żeby oszczędzać baterię",
+        "bo tak jest krócej w kodzie",
+        "żeby wynik był zawsze równy"
+      ],
+      "wyjasnienie": "Zwykłe Arrays.equals kończy się na pierwszej różnicy — czas mówi, ile bajtów się zgadzało. W Javie używa się MessageDigest.isEqual, które porównuje wszystko.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-pq-ataki-08",
+      "tresc": "Co jest bezpieczniejsze: własna implementacja ML-KEM czy sprawdzona biblioteka?",
+      "odpowiedzi": [
+        "sprawdzona biblioteka z walidacją FIPS"
+      ],
+      "bledne": [
+        "własna, bo nikt nie zna kodu",
+        "obie są tak samo dobre",
+        "własna, bo jest szybsza"
+      ],
+      "wyjasnienie": "Ukryty kod nie jest bezpieczniejszy. Dojrzałe biblioteki (JDK, OpenSSL 3.5, BoringSSL, Bouncy Castle) przeszły audyty, testy wektorami ACVP i analizy kanałów bocznych.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-pq-ataki-09",
+      "tresc": "Jaką lekcję dała historia SHA-1 dla migracji do PQC?",
+      "odpowiedzi": [
+        "zaczynaj, zanim pojawi się praktyczny atak"
+      ],
+      "bledne": [
+        "słabe algorytmy znikają same",
+        "kolizje nie mają znaczenia",
+        "migracja trwa kilka tygodni"
+      ],
+      "wyjasnienie": "Słabości SHA-1 znano od 2005, praktyczną kolizję (SHAttered) pokazano w 2017, a wycofywanie trwało ponad dekadę. Z PQC nie warto czekać na pierwszy CRQC.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-ataki-10",
+      "tresc": "Czy QKD (kwantowa dystrybucja kluczy) zastępuje kryptografię postkwantową?",
+      "odpowiedzi": [
+        "nie, ma ograniczenia i nie daje podpisów"
+      ],
+      "bledne": [
+        "tak, całkowicie i wszędzie",
+        "tak, ale tylko w Wi-Fi",
+        "nie, bo jest zabroniona w UE"
+      ],
+      "wyjasnienie": "QKD wymaga specjalnego łącza (światłowód, satelita), ma ograniczony zasięg i nie uwierzytelnia sama. Agencje (np. NSA, ANSSI, BSI) zalecają PQC jako podstawę, a QKD najwyżej jako dodatek.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-ataki-11",
+      "tresc": "Czy można dziś „zamówić” złamanie RSA na komputerze kwantowym w chmurze?",
+      "odpowiedzi": [
+        "nie, dzisiejsze maszyny są dużo za małe"
+      ],
+      "bledne": [
+        "tak, kosztuje ok. 100 zł",
+        "tak, ale tylko RSA-4096",
+        "tak, od 2020 roku"
+      ],
+      "wyjasnienie": "Dostępne maszyny mają setki–tysiące zaszumionych kubitów bez pełnej korekcji błędów. Do RSA-2048 potrzeba według najnowszych szacunków ok. miliona dobrej jakości kubitów fizycznych.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-pq-ataki-12",
+      "tresc": "Dlaczego nie warto przejść od razu na najkrótsze, najszybsze parametry PQC?",
+      "odpowiedzi": [
+        "zostaw zapas na przyszłe ataki"
+      ],
+      "bledne": [
+        "bo krótkie klucze są zakazane",
+        "bo wolne algorytmy są pewniejsze",
+        "bo krótkie nie działają w Javie"
+      ],
+      "wyjasnienie": "Analiza nowych algorytmów trwa. Ataki zwykle się poprawiają, nie słabną. Dlatego domyślnie wybiera się poziom 3 (ML-KEM-768, ML-DSA-65), a nie absolutne minimum.",
+      "trudnosc": 45
+    }
+  ]
+}

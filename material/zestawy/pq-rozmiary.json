@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-rozmiary",
+  "temat": "it-pqc",
+  "nazwa": "4 · Rozmiary i wydajność",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-pq-rozmiary-01",
+      "tresc": "Ile razy większy jest klucz publiczny ML-KEM-768 od X25519?",
+      "odpowiedzi": [
+        "ok. 37 razy"
+      ],
+      "bledne": [
+        "ok. 2 razy",
+        "ok. 370 razy",
+        "jest mniejszy"
+      ],
+      "wyjasnienie": "1184 B / 32 B = 37. Dlatego TLS łączy oba w jeden udział X25519MLKEM768 o rozmiarze 1184 + 32 = 1216 B. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-rozmiary-02",
+      "tresc": "Ile bajtów ma udział klucza X25519MLKEM768 wysyłany przez klienta TLS?",
+      "odpowiedzi": [
+        "1216"
+      ],
+      "bledne": [
+        "32",
+        "1184",
+        "2432"
+      ],
+      "wyjasnienie": "Klucz publiczny ML-KEM-768 (1184 B) plus klucz X25519 (32 B). Serwer odsyła szyfrogram ML-KEM (1088 B) plus swój klucz X25519 (32 B) = 1120 B.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-rozmiary-03",
+      "tresc": "Podpis ML-DSA-44 ma 2420 B, a ECDSA P-256 ok. 64 B. Ile razy więcej?",
+      "odpowiedzi": [
+        "ok. 38 razy"
+      ],
+      "bledne": [
+        "ok. 4 razy",
+        "ok. 380 razy",
+        "tyle samo"
+      ],
+      "wyjasnienie": "2420 / 64 ≈ 38. Każdy certyfikat w łańcuchu niesie jeden podpis i jeden klucz, więc różnica się mnoży.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-rozmiary-04",
+      "tresc": "Łańcuch TLS: liść + pośredni, każdy z kluczem ML-DSA-44 i podpisem ML-DSA-44, plus CertificateVerify. Ile mniej więcej bajtów samej kryptografii?",
+      "odpowiedzi": [
+        "ok. 10 kB"
+      ],
+      "bledne": [
+        "ok. 1 kB",
+        "ok. 100 kB",
+        "ok. 300 B"
+      ],
+      "wyjasnienie": "Liść: 1312 + 2420 = 3732 B, pośredni: tyle samo, CertificateVerify: 2420 B. Razem ok. 9,9 kB. Z ECDSA P-256 to ok. 0,4 kB. [obraz sha256:72c8c3ce1a72a8f96a0ffcd76e24bc52f94eb9facdbb2321ec41cc511760d9c7.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-rozmiary-05",
+      "tresc": "Dlaczego ok. 10 kB podpisów w handshake’u może dodać całą rundę sieciową?",
+      "odpowiedzi": [
+        "przekracza początkowe okno TCP"
+      ],
+      "bledne": [
+        "przekracza limit rozmiaru certyfikatu",
+        "wymaga drugiego połączenia TLS",
+        "zmusza do użycia HTTP/1.0"
+      ],
+      "wyjasnienie": "Serwer na starcie wyśle bez potwierdzenia ok. 10 segmentów TCP (ok. 14 kB). Większy łańcuch z danymi i znacznikami SCT czeka na potwierdzenie — o jedno RTT dłużej.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-pq-rozmiary-06",
+      "tresc": "Co jest zwykle szybsze: ML-KEM czy ECDH na krzywej P-256?",
+      "odpowiedzi": [
+        "ML-KEM, operacje są bardzo szybkie"
+      ],
+      "bledne": [
+        "ECDH, ML-KEM jest 100× wolniejszy",
+        "są dokładnie tak samo szybkie",
+        "ML-KEM działa tylko na GPU"
+      ],
+      "wyjasnienie": "ML-KEM to mnożenie małych wielomianów (z NTT) — w dobrych bibliotekach dziesiątki mikrosekund. Problemem jest rozmiar danych, nie czas procesora.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-rozmiary-07",
+      "tresc": "Która operacja SLH-DSA-SHA2-128s jest najwolniejsza?",
+      "odpowiedzi": [
+        "podpisywanie"
+      ],
+      "bledne": [
+        "weryfikacja",
+        "liczenie skrótu klucza",
+        "odczyt klucza publicznego"
+      ],
+      "wyjasnienie": "Podpis buduje wiele drzew skrótów — w testach setki milisekund i więcej. Weryfikacja to tylko kilka tysięcy skrótów, więc jest szybka.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-rozmiary-08",
+      "tresc": "Gdzie duży podpis postkwantowy boli najbardziej?",
+      "odpowiedzi": [
+        "w małych urządzeniach i krótkich pakietach"
+      ],
+      "bledne": [
+        "w kopii zapasowej serwera",
+        "w pliku PDF z umową",
+        "w archiwum na taśmie"
+      ],
+      "wyjasnienie": "Karty, czujniki IoT, DNSSEC (UDP), łącza radiowe — tam liczy się każdy bajt i pamięć RAM. W PDF-ie kilka kilobajtów więcej nie robi różnicy.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-rozmiary-09",
+      "tresc": "Ile bajtów ma klucz prywatny ML-DSA-65 w pełnej postaci (zmierzone)?",
+      "odpowiedzi": [
+        "4032"
+      ],
+      "bledne": [
+        "32",
+        "1952",
+        "3309"
+      ],
+      "wyjasnienie": "Pełny klucz prywatny ML-DSA-65 ma 4032 B, ale RFC 9881 dopuszcza zapis jako 32-bajtowe ziarno. 1952 B to klucz publiczny, 3309 B — podpis.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-rozmiary-10",
+      "tresc": "Który zestaw daje najmniejszą sumę: klucz publiczny + podpis?",
+      "odpowiedzi": [
+        "FN-DSA-512 (ok. 1,6 kB)"
+      ],
+      "bledne": [
+        "ML-DSA-44 (ok. 3,7 kB)",
+        "SLH-DSA-128s (ok. 7,9 kB)",
+        "ML-DSA-87 (ok. 7,2 kB)"
+      ],
+      "wyjasnienie": "FN-DSA-512: 897 + ok. 666 B. ML-DSA-44: 1312 + 2420 = 3732 B. SLH-DSA-128s: 32 + 7856 = 7888 B. Dlatego FN-DSA jest kuszący dla certyfikatów, gdy standard będzie gotowy. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-rozmiary-11",
+      "tresc": "Serwer obsługuje 5000 nowych połączeń TLS na sekundę. Klient wysyła dodatkowe ok. 1,2 kB udziału ML-KEM. Ile to dodatkowego ruchu przychodzącego na sekundę?",
+      "odpowiedzi": [
+        "ok. 6 MB"
+      ],
+      "bledne": [
+        "ok. 6 kB",
+        "ok. 600 MB",
+        "ok. 60 GB"
+      ],
+      "wyjasnienie": "5000 × 1,2 kB = 6000 kB ≈ 6 MB/s. Odczuwalne przy dużej skali, ale zwykle małe w porównaniu z samymi danymi.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-rozmiary-12",
+      "tresc": "Jak rzetelnie porównać szybkość ML-DSA i ECDSA w Javie?",
+      "odpowiedzi": [
+        "benchmarkiem JMH po rozgrzaniu JVM"
+      ],
+      "bledne": [
+        "jednym pomiarem System.currentTimeMillis",
+        "pierwszym wywołaniem po starcie",
+        "czasem kompilacji klasy"
+      ],
+      "wyjasnienie": "JIT optymalizuje kod dopiero po wielu wywołaniach. JMH robi rozgrzewkę, powtórzenia i liczy rozrzut. Pojedynczy pomiar z zimnej JVM mierzy głównie ładowanie klas.",
+      "trudnosc": 45
+    }
+  ]
+}

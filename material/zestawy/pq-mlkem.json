@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-mlkem",
+  "temat": "it-pqc",
+  "nazwa": "2 · ML-KEM: wymiana kluczy",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-pq-mlkem-01",
+      "tresc": "Czym KEM różni się od wymiany Diffie-Hellmana?",
+      "odpowiedzi": [
+        "jedna strona „pakuje” losowy klucz dla drugiej"
+      ],
+      "bledne": [
+        "obie strony wysyłają ten sam klucz",
+        "KEM nie używa klucza publicznego",
+        "KEM działa tylko w jedną stronę"
+      ],
+      "wyjasnienie": "W DH obie strony mieszają swoje części. W KEM: Alicja daje klucz publiczny, Bob losuje sekret, pakuje go (encaps) i odsyła szyfrogram, Alicja go rozpakowuje (decaps). Wynik ten sam: wspólny sekret. [obraz sha256:1bc49fe4c49b0da63e25e7662838945fd30b9b14d00f67671ee19718f759612a.svg]",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-pq-mlkem-02",
+      "tresc": "Ile bajtów ma wspólny sekret z ML-KEM (każdy wariant)?",
+      "odpowiedzi": [
+        "32"
+      ],
+      "bledne": [
+        "16",
+        "64",
+        "1088"
+      ],
+      "wyjasnienie": "Wszystkie trzy warianty dają 32-bajtowy (256-bitowy) sekret. Z niego wyprowadza się klucze AES. 1088 B to szyfrogram ML-KEM-768.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-pq-mlkem-03",
+      "tresc": "Ile bajtów ma klucz publiczny ML-KEM-768 (sprawdzone na implementacji FIPS 203)?",
+      "odpowiedzi": [
+        "1184"
+      ],
+      "bledne": [
+        "32",
+        "256",
+        "4096"
+      ],
+      "wyjasnienie": "ML-KEM-512: 800 B, ML-KEM-768: 1184 B, ML-KEM-1024: 1568 B. Dla porównania klucz publiczny X25519 ma 32 B — prawie 40 razy mniej. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-mlkem-04",
+      "tresc": "Który wariant ML-KEM jest domyślnym wyborem w TLS i w zaleceniach NIST?",
+      "odpowiedzi": [
+        "ML-KEM-768"
+      ],
+      "bledne": [
+        "ML-KEM-512",
+        "ML-KEM-1024",
+        "ML-KEM-256"
+      ],
+      "wyjasnienie": "ML-KEM-768 (kategoria 3) to kompromis rozmiaru i zapasu. Używa go X25519MLKEM768 w przeglądarkach, OpenSSL 3.5 i JDK 27. ML-KEM-1024 wybiera się dla najwyższych wymagań (np. CNSA 2.0).",
+      "trudnosc": 28
+    },
+    {
+      "id": "it-pq-mlkem-05",
+      "tresc": "Na czym intuicyjnie polega „uczenie z błędami” (LWE)?",
+      "odpowiedzi": [
+        "do równań dodaje się mały szum"
+      ],
+      "bledne": [
+        "szyfr uczy się na błędach użytkownika",
+        "klucz zmienia się po każdym błędzie",
+        "błędy usuwa się przed szyfrowaniem"
+      ],
+      "wyjasnienie": "Bez szumu układ równań b = A·s rozwiąże uczeń metodą eliminacji. Z małym szumem e (b = A·s + e) problem staje się trudny — także dla komputera kwantowego. [obraz sha256:ebe3d2be2a2257cec10bc06b8d8ea6e8823f161ae96ec40777cc743d3f454177.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-mlkem-06",
+      "tresc": "Liczymy modulo 13: sekret s = (3, 5), wiersz a = (2, 7). Ile wynosi a·s mod 13, jeszcze bez szumu? [obraz sha256:ebe3d2be2a2257cec10bc06b8d8ea6e8823f161ae96ec40777cc743d3f454177.svg]",
+      "odpowiedzi": [
+        "2"
+      ],
+      "bledne": [
+        "41",
+        "3",
+        "0"
+      ],
+      "wyjasnienie": "2·3 + 7·5 = 6 + 35 = 41, a 41 mod 13 = 41 − 39 = 2. Po dodaniu szumu e = 1 publikujemy b = 3.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-pq-mlkem-07",
+      "tresc": "Dlaczego bez szumu sekret z przykładu LWE dałoby się łatwo odzyskać?",
+      "odpowiedzi": [
+        "to zwykły układ równań liniowych"
+      ],
+      "bledne": [
+        "bo moduł 13 jest za duży",
+        "bo sekret ma tylko dwie liczby",
+        "bo mnożenie jest przemienne"
+      ],
+      "wyjasnienie": "Dwa równania bez szumu = układ, który rozwiążesz eliminacją Gaussa jak w szkole. Szum sprawia, że równania są „prawie prawdziwe” — i wtedy przy setkach wymiarów nikt nie zna szybkiej metody. [obraz sha256:ebe3d2be2a2257cec10bc06b8d8ea6e8823f161ae96ec40777cc743d3f454177.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-mlkem-08",
+      "tresc": "Co dzieje się w ML-KEM, gdy ktoś zmieni choć jeden bajt szyfrogramu?",
+      "odpowiedzi": [
+        "decaps zwraca inny, losowo wyglądający sekret"
+      ],
+      "bledne": [
+        "decaps rzuca wyjątek z opisem błędu",
+        "decaps zwraca ten sam sekret",
+        "algorytm sam naprawia ten bajt"
+      ],
+      "wyjasnienie": "To odrzucenie niejawne (implicit rejection). Sprawdziłem: po zmianie 1 bitu sekret jest inny, ale dalej ma 32 B i nie ma błędu. Atakujący nie dostaje podpowiedzi, a pomyłka wyjdzie dopiero przy deszyfrowaniu AEAD.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-mlkem-09",
+      "tresc": "Po co odrzucenie niejawne zamiast komunikatu „zły szyfrogram”?",
+      "odpowiedzi": [
+        "żeby błędy nie zdradzały informacji o kluczu"
+      ],
+      "bledne": [
+        "żeby było szybciej",
+        "bo FIPS zakazuje wyjątków",
+        "żeby oszczędzić pamięć"
+      ],
+      "wyjasnienie": "Komunikat o błędzie działałby jak wyrocznia: atakujący zmienia szyfrogram i patrzy na reakcję. Takie wyrocznie łamały już RSA z PKCS#1 v1.5 (atak Bleichenbachera).",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-mlkem-10",
+      "tresc": "Ile bajtów ma szyfrogram ML-KEM-768?",
+      "odpowiedzi": [
+        "1088"
+      ],
+      "bledne": [
+        "32",
+        "1184",
+        "2400"
+      ],
+      "wyjasnienie": "Klucz publiczny 1184 B, szyfrogram 1088 B, klucz prywatny w formacie FIPS 203 2400 B, wspólny sekret 32 B — wszystko zmierzone na implementacji zgodnej z FIPS 203. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-mlkem-11",
+      "tresc": "Klucz prywatny ML-KEM można zapisać jako 64-bajtowe ziarno (seed). Co to daje?",
+      "odpowiedzi": [
+        "pełny klucz odtworzy się z ziarna"
+      ],
+      "bledne": [
+        "ziarno szyfruje dane szybciej",
+        "ziarno działa bez klucza publicznego",
+        "ziarno jest kluczem dla AES-512"
+      ],
+      "wyjasnienie": "Ziarno d‖z (2 × 32 B) deterministycznie odtwarza klucz 2400 B. Mniej miejsca w HSM i jeden format. OpenSSL 3.5 domyślnie przechowuje ziarno; przy imporcie między narzędziami trzeba pilnować formatu.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-mlkem-12",
+      "tresc": "Czy ML-KEM może zastąpić RSA-OAEP do zaszyfrowania pliku dla odbiorcy?",
+      "odpowiedzi": [
+        "tak, jako KEM w schemacie z AES"
+      ],
+      "bledne": [
+        "nie, ML-KEM nie szyfruje niczego",
+        "tak, szyfruje bezpośrednio cały plik",
+        "tylko dla plików do 32 bajtów"
+      ],
+      "wyjasnienie": "Wzór KEM + DEM: ML-KEM daje 32-bajtowy sekret, z niego klucz AES-GCM, a ten szyfruje plik. Tak działa np. HPKE i nowe propozycje dla CMS i OpenPGP.",
+      "trudnosc": 40
+    }
+  ]
+}
