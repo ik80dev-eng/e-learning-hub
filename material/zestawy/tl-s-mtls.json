@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "tl-s-mtls",
+  "temat": "it-tls",
+  "nazwa": "TLS senior — tylko certyfikat serwera a mTLS",
+  "kolejnosc": 82,
+  "pytania": [
+    {
+      "id": "Czym w uzgadnianiu różni się mTLS od uwierzytelnienia tylko serwera?→serwer wysyła CertificateRequest, a klient odsyła Certificate i CertificateVerify",
+      "tresc": "Czym w uzgadnianiu różni się mTLS od uwierzytelnienia tylko serwera?",
+      "odpowiedzi": [
+        "serwer prosi o certyfikat klienta"
+      ],
+      "bledne": [
+        "klient wysyła hasło w ClientHello",
+        "serwer wysyła dwa certyfikaty",
+        "nie różni się niczym"
+      ],
+      "wyjasnienie": "CertificateRequest od serwera; klient odsyła Certificate i podpis CertificateVerify. bez CertificateRequest klient nie wyśle certyfikatu, nawet jeśli go ma [obraz it/tlss-mtls.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "[obraz it/log-mtls-request.svg] Co mówi sekcja „Acceptable client certificate CA names”?→serwer chce certyfikatu klienta wystawionego przez Firma Client CA",
+      "tresc": "Co mówi sekcja „Acceptable client certificate CA names”?",
+      "odpowiedzi": [
+        "serwer chce certyfikatu klienta od tego CA"
+      ],
+      "bledne": [
+        "serwer ma certyfikat od tego CA",
+        "klient zaufał właśnie temu CA",
+        "to lista odwołanych certyfikatów"
+      ],
+      "wyjasnienie": "Tu: Firma Client CA. klient wybiera certyfikat pasujący do tej listy [obraz it/tlss-mtls.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "---\nAcceptable client certificate CA names\nC = PL, O = Firma, CN = Firma Client CA\nRequested Signature Algorithms:\n  ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256\nShared Requested Signature Algorithms:\n  ECDSA+SHA256:RSA-PSS+SHA256:RSA+SHA256\n---\nSSL handshake has read 2843 bytes and written 412 bytes\nVerification: OK\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-mtls-brak-116.svg] Dlaczego błąd pojawia się dopiero po wysłaniu GET, skoro „Verify return code: 0”?→w TLS 1.3 klient kończy uzgadnianie przed oceną swojego certyfikatu — alert 116 przychodzi przy odczycie",
+      "tresc": "Dlaczego błąd pojawia się dopiero po wysłaniu GET, skoro „Verify return code: 0”?",
+      "odpowiedzi": [
+        "w TLS 1.3 alert przychodzi później"
+      ],
+      "bledne": [
+        "serwer zrestartował się w trakcie",
+        "żądanie GET było niepoprawne",
+        "certyfikat serwera właśnie wygasł"
+      ],
+      "wyjasnienie": "Klient kończy uzgadnianie przed oceną swojego certyfikatu — alert 116 przychodzi dopiero przy odczycie. mylące: klient myśli, że połączył się dobrze [obraz it/tlss-mtls.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.partner.example:443\n…\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 0 (ok)\n---\nGET /zamowienia HTTP/1.1\n40C7D1:error:0A00045C:SSL routines:\n  ssl3_read_bytes:tlsv13 alert certificate required:\n  SSL alert number 116",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-mtls-tls12.svg] Jak ten sam brak certyfikatu klienta wygląda w TLS 1.2?→alert 40 handshake_failure jeszcze w trakcie uzgadniania",
+      "tresc": "Jak ten sam brak certyfikatu klienta wygląda w TLS 1.2?",
+      "odpowiedzi": [
+        "alert 40 handshake_failure w uzgadnianiu"
+      ],
+      "bledne": [
+        "alert 116 po wysłaniu żądania",
+        "odpowiedź HTTP 401 Unauthorized",
+        "wszystko działa bez błędu"
+      ],
+      "wyjasnienie": "w 1.2 klient wysyła pusty Certificate i serwer od razu przerywa [obraz it/tlss-alerty.svg]",
+      "trudnosc": 65,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.partner.example:443 \\\n    -tls1_2\nSSL_connect:SSLv3/TLS read server certificate request\nSSL_connect:SSLv3/TLS write client certificate\nSSL_connect:SSLv3/TLS write client key exchange\n40D7A1:error:0A000410:SSL routines:\n  ssl3_read_bytes:sslv3 alert handshake failure:\n  SSL alert number 40",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-mtls-ok.svg] Które linie potwierdzają, że klient pokazał certyfikat i udowodnił klucz?→write client certificate oraz write certificate verify",
+      "tresc": "Które linie potwierdzają, że klient pokazał certyfikat i udowodnił klucz?",
+      "odpowiedzi": [
+        "write client certificate oraz write certificate verify"
+      ],
+      "bledne": [
+        "read server certificate request oraz write finished",
+        "verify return code 0",
+        "read server hello"
+      ],
+      "wyjasnienie": "CertificateVerify to podpis kluczem prywatnym klienta [obraz it/tlss-mtls.svg]",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.partner.example:443 \\\n    -cert klient.pem -key klient.key \\\n    -CAfile partner-root.pem\n…\nSSL_connect:SSLv3/TLS read server certificate request\nSSL_connect:SSLv3/TLS write client certificate\nSSL_connect:SSLv3/TLS write certificate verify\nSSL_connect:SSLv3/TLS write finished\n---\nVerify return code: 0 (ok)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-mtls-unknown-ca.svg] Co oznacza alert 48 unknown_ca po wysłaniu certyfikatu klienta?→serwer nie ufa CA, które wystawiło certyfikat klienta",
+      "tresc": "Co oznacza alert 48 unknown_ca po wysłaniu certyfikatu klienta?",
+      "odpowiedzi": [
+        "serwer nie ufa CA, które wystawiło certyfikat klienta"
+      ],
+      "bledne": [
+        "klient nie ufa certyfikatowi serwera",
+        "certyfikat klienta już wygasł",
+        "strony nie mają wspólnej wersji TLS"
+      ],
+      "wyjasnienie": "np. certyfikat testowy na produkcji — sprawdź wystawcę: openssl x509 -issuer [obraz it/tlss-alerty.svg]",
+      "trudnosc": 67,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.partner.example:443 \\\n    -cert testowy.pem -key testowy.key\nSSL_connect:SSLv3/TLS write client certificate\nSSL_connect:SSLv3/TLS write certificate verify\nSSL_connect:SSLv3/TLS write finished\n40A7F1:error:0A000418:SSL routines:\n  ssl3_read_bytes:tlsv1 alert unknown ca:\n  SSL alert number 48",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-mtls-wygasl.svg] Co jest przyczyną i czyja to strona?→certyfikat KLIENTA wygasł 10 grudnia — serwer odesłał alert 45",
+      "tresc": "Co jest przyczyną i czyja to strona?",
+      "odpowiedzi": [
+        "certyfikat KLIENTA wygasł 10 grudnia"
+      ],
+      "bledne": [
+        "serwer ma wygasły certyfikat",
+        "CA jest nieznane",
+        "zegar serwera się spóźnia"
+      ],
+      "wyjasnienie": "Serwer odesłał alert 45. notAfter z openssl x509 potwierdza diagnozę [obraz it/tlss-alerty.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "SSL_connect:SSLv3/TLS write client certificate\nSSL_connect:SSLv3/TLS write finished\n40B7C1:error:0A000415:SSL routines:\n  ssl3_read_bytes:sslv3 alert certificate expired:\n  SSL alert number 45\n$ openssl x509 -in klient.pem -noout -enddate\nnotAfter=Dec 10 23:59:59 2026 GMT",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-nginx-mtls.svg] Dlaczego klient dostaje HTTP 400 zamiast przerwanego uzgadniania?→nginx z ssl_verify_client on kończy TLS i zwraca stronę 400 „No required SSL certificate was sent”",
+      "tresc": "Dlaczego klient dostaje HTTP 400 zamiast przerwanego uzgadniania?",
+      "odpowiedzi": [
+        "nginx kończy TLS i zwraca stronę 400"
+      ],
+      "bledne": [
+        "to błąd w kodzie aplikacji",
+        "nginx nie obsługuje mTLS",
+        "klient wysłał zły adres strony"
+      ],
+      "wyjasnienie": "Komunikat „No required SSL certificate was sent”. w logu error.log poziom info — trzeba wiedzieć, gdzie szukać [obraz it/tlss-gdzie-pada.svg]",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[info] 812#812: *1937 client sent no required SSL\n  certificate while reading client request headers,\n  client: 198.51.100.4, server: api.partner.example\n[info] 812#812: *1942 client SSL certificate verify\n  error: (10:certificate has expired) while reading\n  client request headers, client: 198.51.100.9\n198.51.100.4 - - \"GET /zamowienia HTTP/1.1\" 400 246\n198.51.100.9 - - \"GET /zamowienia HTTP/1.1\" 400 238",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-nginx-mtls.svg] Co rozróżnia dwa wpisy w error.log?→pierwszy klient nie wysłał certyfikatu, drugi wysłał wygasły",
+      "tresc": "Co rozróżnia dwa wpisy w error.log?",
+      "odpowiedzi": [
+        "pierwszy klient nie wysłał certyfikatu, drugi wysłał wygasły"
+      ],
+      "bledne": [
+        "pierwszy ma zły adres a drugi zły port",
+        "oba to ten sam błąd",
+        "pierwszy to atak DDoS"
+      ],
+      "wyjasnienie": "access.log pokazuje tylko 400 — przyczyna jest w error.log",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[info] 812#812: *1937 client sent no required SSL\n  certificate while reading client request headers,\n  client: 198.51.100.4, server: api.partner.example\n[info] 812#812: *1942 client SSL certificate verify\n  error: (10:certificate has expired) while reading\n  client request headers, client: 198.51.100.9\n198.51.100.4 - - \"GET /zamowienia HTTP/1.1\" 400 246\n198.51.100.9 - - \"GET /zamowienia HTTP/1.1\" 400 238",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-nginx-optional.svg] Do czego służy ssl_verify_client optional?→połączenie przechodzi i bez certyfikatu — aplikacja decyduje po $ssl_client_verify",
+      "tresc": "Do czego służy ssl_verify_client optional?",
+      "odpowiedzi": [
+        "połączenie przechodzi i bez certyfikatu"
+      ],
+      "bledne": [
+        "wyłącza TLS",
+        "wymaga certyfikatu zawsze",
+        "sprawdza tylko certyfikat serwera"
+      ],
+      "wyjasnienie": "Aplikacja decyduje po $ssl_client_verify. np. część ścieżek tylko dla partnerów — reszta publiczna",
+      "trudnosc": 74,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "# nginx.conf\nssl_verify_client optional;\nproxy_set_header X-Client-Verify $ssl_client_verify;\nproxy_set_header X-Client-DN $ssl_client_s_dn;\n# logi aplikacji (nagłówki od proxy):\nX-Client-Verify: SUCCESS   X-Client-DN: CN=sklep-42\nX-Client-Verify: NONE\nX-Client-Verify: FAILED:unable to verify the first\n  certificate",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-nginx-optional.svg] Jakie zabezpieczenie jest konieczne, gdy aplikacja ufa nagłówkowi X-Client-Verify?→proxy musi nadpisywać ten nagłówek i aplikacja ma być osiągalna tylko przez proxy",
+      "tresc": "Jakie zabezpieczenie jest konieczne, gdy aplikacja ufa nagłówkowi X-Client-Verify?",
+      "odpowiedzi": [
+        "proxy nadpisuje nagłówek, a aplikacja jest tylko za proxy"
+      ],
+      "bledne": [
+        "nagłówek trzeba zaszyfrować AES",
+        "wystarczy samo połączenie HTTPS",
+        "nagłówek jest bezpieczny sam z siebie"
+      ],
+      "wyjasnienie": "inaczej klient wyśle „X-Client-Verify: SUCCESS” sam [obraz it/tlss-mtls-proxy.svg]",
+      "trudnosc": 76,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "# nginx.conf\nssl_verify_client optional;\nproxy_set_header X-Client-Verify $ssl_client_verify;\nproxy_set_header X-Client-DN $ssl_client_s_dn;\n# logi aplikacji (nagłówki od proxy):\nX-Client-Verify: SUCCESS   X-Client-DN: CN=sklep-42\nX-Client-Verify: NONE\nX-Client-Verify: FAILED:unable to verify the first\n  certificate",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Kiedy wybrać mTLS, a kiedy uwierzytelnienie tylko serwera z tokenem?→mTLS dla maszyn i partnerów, certyfikat serwera z tokenem lub hasłem dla ludzi w przeglądarce",
+      "tresc": "Kiedy wybrać mTLS, a kiedy uwierzytelnienie tylko serwera z tokenem?",
+      "odpowiedzi": [
+        "mTLS dla maszyn i partnerów, token dla ludzi"
+      ],
+      "bledne": [
+        "mTLS zawsze i wszędzie",
+        "nigdy nie używać mTLS",
+        "mTLS tylko dla stron publicznych"
+      ],
+      "wyjasnienie": "certyfikaty w przeglądarkach ludzi są trudne do wdrożenia i odnawiania [obraz it/tlss-tylko-serwer.svg]",
+      "trudnosc": 78
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "id": "sn-konfig",
+  "temat": "it-sieci",
+  "nazwa": "Sieci — przykłady konfiguracji",
+  "kolejnosc": 58,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-nginx-reverse.svg] Gdzie kończy się HTTPS w tej konfiguracji?→na nginx — do app idzie zwykłe HTTP",
+      "tresc": "Gdzie kończy się HTTPS w tej konfiguracji?",
+      "odpowiedzi": [
+        "na nginx"
+      ],
+      "bledne": [
+        "w aplikacji",
+        "w przeglądarce",
+        "nigdzie"
+      ],
+      "wyjasnienie": "Do app idzie zwykłe HTTP. proxy_pass http — po terminacji ruch do aplikacji jest nieszyfrowany [obraz it/sieci-terminacja.svg]",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n  listen 443 ssl;\n  server_name nauka.example;\n  ssl_certificate     /certs/fullchain.pem;\n  ssl_certificate_key /certs/privkey.pem;\n  location / {\n    proxy_pass http://app:8080;\n    proxy_set_header X-Forwarded-For\n        $proxy_add_x_forwarded_for;\n    proxy_set_header X-Forwarded-Proto $scheme;\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-nginx-reverse.svg] Po co tu proxy_set_header X-Forwarded-Proto?→żeby aplikacja wiedziała, że klient użył HTTPS",
+      "tresc": "Po co tu proxy_set_header X-Forwarded-Proto?",
+      "odpowiedzi": [
+        "żeby aplikacja wiedziała, że klient użył HTTPS"
+      ],
+      "bledne": [
+        "żeby włączyć HTTPS w aplikacji",
+        "żeby ukryć adres klienta",
+        "żeby przyspieszyć ruch"
+      ],
+      "wyjasnienie": "bez tego aplikacja budowałaby linki i przekierowania z http",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n  listen 443 ssl;\n  server_name nauka.example;\n  ssl_certificate     /certs/fullchain.pem;\n  ssl_certificate_key /certs/privkey.pem;\n  location / {\n    proxy_pass http://app:8080;\n    proxy_set_header X-Forwarded-For\n        $proxy_add_x_forwarded_for;\n    proxy_set_header X-Forwarded-Proto $scheme;\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-nginx-mtls.svg] Co włączają dwie ostatnie linijki?→mTLS — klient musi mieć certyfikat wystawiony przez to CA",
+      "tresc": "Co włączają dwie ostatnie linijki?",
+      "odpowiedzi": [
+        "mTLS"
+      ],
+      "bledne": [
+        "HTTPS dla klientów bez certyfikatu",
+        "sprawdzanie DNS",
+        "WAF"
+      ],
+      "wyjasnienie": "Klient musi mieć certyfikat wystawiony przez to CA. bez certyfikatu klienta nginx zakończy połączenie błędem [obraz it/sieci-mtls.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n  listen 443 ssl;\n  ssl_certificate        /certs/serwer.pem;\n  ssl_certificate_key    /certs/serwer.key;\n  ssl_client_certificate /certs/ca-klientow.pem;\n  ssl_verify_client      on;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-traefik-labels.svg] Skąd Traefik weźmie certyfikat dla tej usługi?→z Let's Encrypt przez resolver le",
+      "tresc": "Skąd Traefik weźmie certyfikat dla tej usługi?",
+      "odpowiedzi": [
+        "z Let's Encrypt przez resolver le"
+      ],
+      "bledne": [
+        "z pliku w obrazie aplikacji",
+        "z przeglądarki",
+        "z rekordu DNS"
+      ],
+      "wyjasnienie": "resolver le jest zdefiniowany w ustawieniach samego Traefika",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "  app:\n    image: nauka\n    labels:\n      traefik.http.routers.app.rule:\n        Host(`nauka.example`)\n      traefik.http.routers.app.entrypoints:\n        websecure\n      traefik.http.routers.app.tls.certresolver:\n        le",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dns-strefa.svg] Na jaki adres prowadzi www.example.pl?→203.0.113.10 (przez CNAME na nauka)",
+      "tresc": "Na jaki adres prowadzi www.example.pl?",
+      "odpowiedzi": [
+        "203.0.113.10 (przez CNAME na nauka)"
+      ],
+      "bledne": [
+        "nie ma adresu",
+        "na adres serwera poczty",
+        "127.0.0.1"
+      ],
+      "wyjasnienie": "CNAME to alias — resolver pyta dalej o nauka.example.pl [obraz it/sieci-dns.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "$TTL 300\nnauka   IN  A      203.0.113.10\nwww     IN  CNAME  nauka\n@       IN  MX 10  poczta",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dns-strefa.svg] Przez ile sekund resolvery mogą trzymać te rekordy w cache?→300",
+      "tresc": "Przez ile sekund resolvery mogą trzymać te rekordy w cache?",
+      "odpowiedzi": [
+        "300"
+      ],
+      "bledne": [
+        "10",
+        "3600",
+        "86400"
+      ],
+      "wyjasnienie": "$TTL 300 = 5 minut",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "$TTL 300\nnauka   IN  A      203.0.113.10\nwww     IN  CNAME  nauka\n@       IN  MX 10  poczta",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-curl-mtls.svg] Co robi to polecenie curl?→łączy się przez mTLS — przedstawia własny certyfikat klienta",
+      "tresc": "Co robi to polecenie curl?",
+      "odpowiedzi": [
+        "łączy się przez mTLS z certyfikatem klienta"
+      ],
+      "bledne": [
+        "łączy się przez HTTPS bez sprawdzania",
+        "łączy się przez serwer proxy",
+        "sprawdza rekordy DNS domeny"
+      ],
+      "wyjasnienie": "--cacert ca.pem = komu ufać po stronie serwera [obraz it/sieci-mtls.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "curl --cert klient.pem --key klient.key \\\n     --cacert ca.pem \\\n     https://api.example/zamowienia",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-keepalived.svg] Co stanie się z adresem 10.0.0.100, gdy ta maszyna padnie?→przejmie go maszyna w stanie BACKUP",
+      "tresc": "Co stanie się z adresem 10.0.0.100, gdy ta maszyna padnie?",
+      "odpowiedzi": [
+        "przejmie go maszyna w stanie BACKUP"
+      ],
+      "bledne": [
+        "zniknie na zawsze",
+        "DNS wskaże nowy adres",
+        "klienci dostaną błąd certyfikatu"
+      ],
+      "wyjasnienie": "[obraz it/sieci-vip.svg]",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "vrrp_instance VI_1 {\n  state MASTER\n  interface eth0\n  priority 150\n  virtual_ipaddress {\n    10.0.0.100\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-modsecurity.svg] Co zrobi WAF przy tej konfiguracji, gdy wykryje atak?→tylko zapisze go w logach",
+      "tresc": "Co zrobi WAF przy tej konfiguracji, gdy wykryje atak?",
+      "odpowiedzi": [
+        "tylko zapisze go w logach"
+      ],
+      "bledne": [
+        "zablokuje żądanie",
+        "wyłączy się",
+        "zaszyfruje żądanie"
+      ],
+      "wyjasnienie": "blokowanie włącza SecRuleEngine On [obraz it/sieci-waf.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "SecRuleEngine DetectionOnly\nInclude /etc/modsecurity/crs/crs-setup.conf\nInclude /etc/modsecurity/crs/rules/*.conf",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-forward.svg] Po co to ustawienie w Springu za reverse proxy?→żeby aplikacja brała schemat, host i IP klienta z nagłówków X-Forwarded",
+      "tresc": "Po co to ustawienie w Springu za reverse proxy?",
+      "odpowiedzi": [
+        "żeby aplikacja ufała nagłówkom X-Forwarded"
+      ],
+      "bledne": [
+        "żeby przekazywać żądania dalej",
+        "żeby włączyć HTTPS w aplikacji",
+        "żeby wyłączyć ochronę CSRF"
+      ],
+      "wyjasnienie": "Bierze z nich schemat, host i IP klienta. ufaj im tylko, gdy przed aplikacją zawsze stoi Twoje proxy",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "properties",
+        "tekst": "server.forward-headers-strategy=framework",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-nginx-hsts.svg] Co ta konfiguracja robi z wejściem przez http?→przekierowuje na HTTPS, a przeglądarka zapamiętuje HTTPS na rok",
+      "tresc": "Co ta konfiguracja robi z wejściem przez http?",
+      "odpowiedzi": [
+        "przekierowuje na HTTPS i zapamiętuje to"
+      ],
+      "bledne": [
+        "blokuje całą stronę przez http",
+        "szyfruje zwykły ruch HTTP",
+        "usuwa ciasteczka ze strony"
+      ],
+      "wyjasnienie": "max-age=31536000 sekund = 365 dni",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n  listen 80;\n  return 301 https://$host$request_uri;\n}\nserver {\n  listen 443 ssl;\n  add_header Strict-Transport-Security\n    \"max-age=31536000\" always;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openssl-sni.svg] Po co -servername w tym poleceniu?→wysyła SNI, żeby serwer wybrał właściwy certyfikat",
+      "tresc": "Po co -servername w tym poleceniu?",
+      "odpowiedzi": [
+        "wysyła SNI, by serwer wybrał certyfikat"
+      ],
+      "bledne": [
+        "ustawia nazwę klienta",
+        "zmienia odpowiedź DNS",
+        "włącza mTLS"
+      ],
+      "wyjasnienie": "bez SNI serwer z wieloma domenami pokaże certyfikat domyślny",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl s_client -connect 203.0.113.10:443 \\\n    -servername nauka.example",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-sieci-nowe-01",
+      "tresc": "Jak żądanie z przeglądarki dociera do aplikacji przy tej konfiguracji nginx na malince?",
+      "odpowiedzi": [
+        "zwykłym HTTP na 127.0.0.1:8090"
+      ],
+      "bledne": [
+        "przez HTTPS na porcie 8443",
+        "bezpośrednio z internetu na 8090",
+        "przez Traefika w kontenerze"
+      ],
+      "wyjasnienie": "nginx kończy HTTPS (certyfikat dla nauka-seb.duckdns.org) i przekazuje żądanie lokalnie po HTTP. Aplikacja słucha tylko na 127.0.0.1, więc z sieci nie da się jej ominąć — a nagłówki X-Forwarded-* mówią jej, jak klient naprawdę się połączył.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n    listen 443 ssl;\n    server_name nauka-seb.duckdns.org;\n    ssl_certificate     /etc/letsencrypt/live/nauka-seb.duckdns.org/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/nauka-seb.duckdns.org/privkey.pem;\n\n    location / {\n        proxy_pass http://127.0.0.1:8090;\n        proxy_set_header Host $host;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto https;\n    }\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "tl-s-incydenty",
+  "temat": "it-tls",
+  "nazwa": "TLS senior — incydenty: od objawu do przyczyny",
+  "kolejnosc": 84,
+  "pytania": [
+    {
+      "id": "Strona działa w przeglądarce, a integracja w Javie rzuca PKIX path building failed. Co sprawdzić najpierw?→czy serwer wysyła pełny łańcuch (openssl s_client -showcerts)",
+      "tresc": "Strona działa w przeglądarce, a integracja w Javie rzuca PKIX path building failed. Co sprawdzić najpierw?",
+      "odpowiedzi": [
+        "czy serwer wysyła pełny łańcuch"
+      ],
+      "bledne": [
+        "wersję przeglądarki użytkownika",
+        "hasło do bazy danych aplikacji",
+        "czy serwer w ogóle odpowiada"
+      ],
+      "wyjasnienie": "Sprawdzisz to: openssl s_client -showcerts. przeglądarka uzupełnia pośredni sama, Java nie [obraz it/log-ossl-bez-posredniego.svg]",
+      "trudnosc": 64
+    },
+    {
+      "id": "Po odnowieniu certyfikatu przestała działać tylko aplikacja mobilna, przeglądarki działają. Najbardziej prawdopodobna przyczyna?→aplikacja ma przypięty (pinning) stary klucz publiczny",
+      "tresc": "Po odnowieniu certyfikatu przestała działać tylko aplikacja mobilna, przeglądarki działają. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "aplikacja ma przypięty stary klucz"
+      ],
+      "bledne": [
+        "Let's Encrypt jest zablokowany",
+        "serwer wyłączył TLS 1.3",
+        "zegar w telefonie się spóźnia"
+      ],
+      "wyjasnienie": "Pinning starego klucza publicznego. dlatego pinuje się zapasowy klucz albo klucz CA, nie liścia",
+      "trudnosc": 66
+    },
+    {
+      "id": "Partner zgłasza alert 48 unknown_ca po Twojej zmianie CA dla certyfikatów klientów. Co poszło nie tak?→serwer partnera ma w zaufanych tylko stare CA klientów — nowego CA nie dodano przed zmianą",
+      "tresc": "Partner zgłasza alert 48 unknown_ca po Twojej zmianie CA dla certyfikatów klientów. Co poszło nie tak?",
+      "odpowiedzi": [
+        "partner nie dodał nowego CA przed zmianą"
+      ],
+      "bledne": [
+        "Twój serwer ma zły certyfikat",
+        "wygasło hasło do magazynu kluczy",
+        "partner ma za starą wersję TLS"
+      ],
+      "wyjasnienie": "Serwer partnera ufa tylko staremu CA klientów. rotacja CA: najpierw dodać nowe CA po obu stronach, potem wymieniać certyfikaty [obraz it/log-mtls-unknown-ca.svg]",
+      "trudnosc": 68
+    },
+    {
+      "id": "Monitoring pokazuje falę błędów „certificate required” u klientów API od północy. Co sprawdzić najpierw?→czy wygasły certyfikaty klientów albo czy nowa konfiguracja zaczęła wymagać mTLS",
+      "tresc": "Monitoring pokazuje falę błędów „certificate required” u klientów API od północy. Co sprawdzić najpierw?",
+      "odpowiedzi": [
+        "ważność certyfikatów klientów i nowe wymaganie mTLS"
+      ],
+      "bledne": [
+        "czy serwer DNS w ogóle odpowiada",
+        "czy dysk serwera się nie zapełnił",
+        "czy baza danych przyjmuje połączenia"
+      ],
+      "wyjasnienie": "alert 116 = serwer żąda certyfikatu, a klient go nie wysyła [obraz it/log-mtls-brak-116.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Za load balancerem z terminacją TLS aplikacja ma sprawdzać certyfikat klienta. Jak to zrobić poprawnie?→LB weryfikuje mTLS i przekazuje dane certyfikatu w nadpisywanym nagłówku albo PROXY protocol v2",
+      "tresc": "Za load balancerem z terminacją TLS aplikacja ma sprawdzać certyfikat klienta. Jak to zrobić poprawnie?",
+      "odpowiedzi": [
+        "LB sprawdza mTLS i przekazuje dane certyfikatu"
+      ],
+      "bledne": [
+        "aplikacja sama czyta certyfikat z TCP",
+        "zawsze wyłączyć terminację TLS na LB",
+        "klient wysyła certyfikat w treści JSON"
+      ],
+      "wyjasnienie": "W nadpisywanym nagłówku albo przez PROXY protocol v2. za terminacją aplikacja nie widzi TLS klienta [obraz it/tlss-mtls-proxy.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Klient zgłasza błąd nazwy, a openssl s_client mówi „Verify return code: 0 (ok)”. Dlaczego te wyniki się różnią?→s_client domyślnie nie sprawdza nazwy hosta — trzeba dodać -verify_hostname",
+      "tresc": "Klient zgłasza błąd nazwy, a openssl s_client mówi „Verify return code: 0 (ok)”. Dlaczego te wyniki się różnią?",
+      "odpowiedzi": [
+        "s_client domyślnie nie sprawdza nazwy hosta"
+      ],
+      "bledne": [
+        "klient ma wirusa",
+        "openssl jest zepsuty",
+        "serwer zmienia certyfikat losowo"
+      ],
+      "wyjasnienie": "Trzeba dodać -verify_hostname. curl i przeglądarki sprawdzają nazwę zawsze [obraz it/log-ossl-nazwa.svg]",
+      "trudnosc": 73
+    },
+    {
+      "id": "Nowe urządzenie IoT nie łączy się z serwerem, a reszta floty działa. W logu verify error 9. Co jest przyczyną?→urządzenie nie ma ustawionego czasu (NTP) — certyfikat wydaje się jeszcze nieważny",
+      "tresc": "Nowe urządzenie IoT nie łączy się z serwerem, a reszta floty działa. W logu verify error 9. Co jest przyczyną?",
+      "odpowiedzi": [
+        "urządzenie nie ma ustawionego czasu (NTP)"
+      ],
+      "bledne": [
+        "serwer wygasł",
+        "flota ma inny certyfikat",
+        "CA odwołało certyfikat"
+      ],
+      "wyjasnienie": "Certyfikat wydaje się jeszcze nieważny. często po resecie RTC [obraz it/log-ossl-zegar.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Po migracji na nowy load balancer stare skrypty pobierające dane dostają zły certyfikat. Przyczyna?→skrypty nie wysyłają SNI, a nowy LB bez SNI pokazuje certyfikat domyślny",
+      "tresc": "Po migracji na nowy load balancer stare skrypty pobierające dane dostają zły certyfikat. Przyczyna?",
+      "odpowiedzi": [
+        "skrypty nie wysyłają SNI"
+      ],
+      "bledne": [
+        "nowy LB w ogóle nie obsługuje TLS",
+        "skrypty mają złe hasło do API",
+        "certyfikat wygasł w czasie migracji"
+      ],
+      "wyjasnienie": "Nowy LB bez SNI pokazuje certyfikat domyślny. stary LB miał jedną domenę na IP — nowy obsługuje wiele [obraz it/log-ossl-bez-sni.svg]",
+      "trudnosc": 76
+    },
+    {
+      "id": "Klient raportuje „wrong version number” po zmianie konfiguracji reverse proxy. Gdzie szukać?→proxy przekazuje TLS na port, gdzie aplikacja mówi zwykłym HTTP (albo odwrotnie)",
+      "tresc": "Klient raportuje „wrong version number” po zmianie konfiguracji reverse proxy. Gdzie szukać?",
+      "odpowiedzi": [
+        "w niezgodności TLS i HTTP na proxy"
+      ],
+      "bledne": [
+        "w certyfikacie serwera",
+        "w bazie danych aplikacji",
+        "w rekordach DNS domeny"
+      ],
+      "wyjasnienie": "Proxy mówi TLS na port, gdzie aplikacja mówi zwykłym HTTP (albo odwrotnie). wrong version number = po drugiej stronie nie ma TLS [obraz it/log-ossl-zly-port.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Raz na kilka minut pojedyncze żądania kończą się unexpected eof, ponowienie działa. Co jest najprawdopodobniej winne?→różnica idle timeoutów: LB zamyka bezczynne połączenia wcześniej niż pula klienta",
+      "tresc": "Raz na kilka minut pojedyncze żądania kończą się unexpected eof, ponowienie działa. Co jest najprawdopodobniej winne?",
+      "odpowiedzi": [
+        "różnica idle timeoutów"
+      ],
+      "bledne": [
+        "wygasły certyfikat",
+        "atak MITM",
+        "błąd w szyfrze AES"
+      ],
+      "wyjasnienie": "LB zamyka bezczynne połączenia wcześniej niż pula klienta. lekarstwo: krótszy czas życia połączeń w puli i ponowienia dla idempotentnych żądań [obraz it/log-curl-eof.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Audyt wymaga, by nagrany ruch nie dał się odszyfrować po kradzieży klucza serwera. Co sprawdzić w konfiguracji?→tylko (EC)DHE — bez wymiany RSA — i rotowane albo wyłączone bilety sesji",
+      "tresc": "Audyt wymaga, by nagrany ruch nie dał się odszyfrować po kradzieży klucza serwera. Co sprawdzić w konfiguracji?",
+      "odpowiedzi": [
+        "tylko (EC)DHE"
+      ],
+      "bledne": [
+        "długość klucza RSA 4096",
+        "HSTS",
+        "ważność certyfikatu"
+      ],
+      "wyjasnienie": "Bez wymiany RSA — i rotowane albo wyłączone bilety sesji. forward secrecy psują statyczny RSA i długo żyjące klucze biletów [obraz it/tls-pfs.svg]",
+      "trudnosc": 82
+    },
+    {
+      "id": "Masz tylko pcap z serwera i klucz prywatny certyfikatu. Czy odszyfrujesz ruch TLS 1.3?→nie — klucze sesji powstały z ECDHE, potrzebny jest SSLKEYLOGFILE z klienta lub serwera",
+      "tresc": "Masz tylko pcap z serwera i klucz prywatny certyfikatu. Czy odszyfrujesz ruch TLS 1.3?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — klucz prywatny wystarczy zawsze",
+        "tak — po podaniu hasła",
+        "tylko dla HTTP/2"
+      ],
+      "wyjasnienie": "Klucze sesji powstały z ECDHE, potrzebny jest SSLKEYLOGFILE z klienta lub serwera. odszyfrowanie samym kluczem serwera działało tylko przy wymianie RSA w TLS 1.2 [obraz it/kod-tls-keylog.svg]",
+      "trudnosc": 84
+    }
+  ]
+}

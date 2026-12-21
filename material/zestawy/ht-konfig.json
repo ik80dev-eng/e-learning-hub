@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "ht-konfig",
+  "temat": "it-http",
+  "nazwa": "HTTP — przykłady żądań i odpowiedzi",
+  "kolejnosc": 62,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-http-get.svg] Co zwróci serwer, gdy ten token wygasł?→401 z nagłówkiem WWW-Authenticate",
+      "tresc": "Co zwróci serwer, gdy ten token wygasł?",
+      "odpowiedzi": [
+        "401 z WWW-Authenticate"
+      ],
+      "bledne": [
+        "403 Forbidden",
+        "404 Not Found",
+        "500 Internal Server Error"
+      ],
+      "wyjasnienie": "u nas: Bearer error=\"invalid_token\" — sprawdź w panelu → Tokeny",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "GET /api/goals/7 HTTP/1.1\nHost: nauka.example\nAccept: application/json\nAuthorization: Bearer eyJhbGciOiJFUzI1NiIs…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-get.svg] Jaki format odpowiedzi zamawia klient w tym żądaniu?→JSON",
+      "tresc": "Jaki format odpowiedzi zamawia klient w tym żądaniu?",
+      "odpowiedzi": [
+        "JSON"
+      ],
+      "bledne": [
+        "XML",
+        "HTML",
+        "dowolny"
+      ],
+      "wyjasnienie": "Accept — czego klient oczekuje; Content-Type — co jest w ciele",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "GET /api/goals/7 HTTP/1.1\nHost: nauka.example\nAccept: application/json\nAuthorization: Bearer eyJhbGciOiJFUzI1NiIs…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-201.svg] Co mówi nagłówek Location w tej odpowiedzi?→gdzie jest nowo utworzony zasób",
+      "tresc": "Co mówi nagłówek Location w tej odpowiedzi?",
+      "odpowiedzi": [
+        "gdzie jest nowo utworzony zasób"
+      ],
+      "bledne": [
+        "dokąd zawsze przekierować",
+        "adres serwera",
+        "język odpowiedzi"
+      ],
+      "trudnosc": 50,
+      "wyjasnienie": "Np. Location: /api/goals/42 przy 201 Created — klient wie, pod jakim adresem jest nowy zasób, bez sklejania go sam.",
+      "kod": {
+        "jezyk": "http",
+        "tekst": "HTTP/1.1 201 Created\nLocation: /api/goals/8\nContent-Type: application/json\n\n{ \"id\": 8, \"name\": \"Docker od podstaw\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-setcookie.svg] Kiedy przeglądarka odeśle to ciasteczko?→tylko przez HTTPS do tej domeny — i bez dostępu dla JavaScript",
+      "tresc": "Kiedy przeglądarka odeśle to ciasteczko?",
+      "odpowiedzi": [
+        "tylko przez HTTPS do tej domeny"
+      ],
+      "bledne": [
+        "zawsze do każdej domeny",
+        "tylko przy POST",
+        "nigdy"
+      ],
+      "wyjasnienie": "I bez dostępu dla JavaScript. [obraz it/http-ciasteczka.svg]",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "HTTP/1.1 200 OK\nSet-Cookie: SESSION=abc123; Path=/;\n  Secure; HttpOnly; SameSite=Lax",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-304.svg] Co zrobi przeglądarka po tej odpowiedzi?→użyje swojej kopii z cache",
+      "tresc": "Co zrobi przeglądarka po tej odpowiedzi?",
+      "odpowiedzi": [
+        "użyje swojej kopii z cache"
+      ],
+      "bledne": [
+        "pobierze plik od nowa",
+        "pokaże błąd",
+        "wyczyści cache"
+      ],
+      "wyjasnienie": "[obraz it/http-cache.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "GET /app.js HTTP/1.1\nIf-None-Match: \"a1b2\"\n\nHTTP/1.1 304 Not Modified\nETag: \"a1b2\"",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-cors.svg] Czy przeglądarka wyśle teraz PUT ze strony inna.example?→tak — serwer na to pozwolił",
+      "tresc": "Czy przeglądarka wyśle teraz PUT ze strony inna.example?",
+      "odpowiedzi": [
+        "tak — serwer na to pozwolił"
+      ],
+      "bledne": [
+        "nie — CORS zawsze blokuje PUT",
+        "tylko z ciasteczkami",
+        "tylko przez HTTP/2"
+      ],
+      "wyjasnienie": "[obraz it/http-cors.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "OPTIONS /api/goals/7 HTTP/1.1\nOrigin: https://inna.example\nAccess-Control-Request-Method: PUT\n\nHTTP/1.1 204 No Content\nAccess-Control-Allow-Origin: https://inna.example\nAccess-Control-Allow-Methods: GET, PUT",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-csp.svg] Czy zadziała skrypt wstrzyknięty prosto w HTML (inline)?→nie — inline jest zablokowany bez 'unsafe-inline'",
+      "tresc": "Czy zadziała skrypt wstrzyknięty prosto w HTML (inline)?",
+      "odpowiedzi": [
+        "nie — inline jest zablokowany bez 'unsafe-inline'"
+      ],
+      "bledne": [
+        "tak — bo jest z tej samej strony",
+        "tylko w Firefoksie",
+        "tylko po HTTPS"
+      ],
+      "wyjasnienie": "frame-ancestors 'none' dodatkowo blokuje osadzanie w ramce",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "Content-Security-Policy:\n  default-src 'self';\n  script-src 'self' cdn.example;\n  frame-ancestors 'none'",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-curl-i.svg] Co pokazuje opcja -i w curl?→nagłówki odpowiedzi",
+      "tresc": "Co pokazuje opcja -i w curl?",
+      "odpowiedzi": [
+        "nagłówki odpowiedzi"
+      ],
+      "bledne": [
+        "ignoruje certyfikat",
+        "wysyła POST",
+        "włącza HTTP/2"
+      ],
+      "wyjasnienie": "-v pokazuje też nagłówki żądania i przebieg TLS",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ curl -i https://nauka.example/api/info\nHTTP/2 200\ncontent-type: application/json\nstrict-transport-security: max-age=31536000",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-301.svg] Czym grozi pomyłkowe 301 na produkcji?→przeglądarki je zapamiętają i trudno je cofnąć",
+      "tresc": "Czym grozi pomyłkowe 301 na produkcji?",
+      "odpowiedzi": [
+        "przeglądarki je zapamiętają i trudno je cofnąć"
+      ],
+      "bledne": [
+        "niczym — 301 jest tymczasowe",
+        "serwer przestanie działać",
+        "zniknie certyfikat"
+      ],
+      "wyjasnienie": "przy testach używaj 302",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "HTTP/1.1 301 Moved Permanently\nLocation: https://nauka.example/",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-429.svg] Co powinien zrobić dobry klient po tej odpowiedzi?→poczekać 30 sekund i spróbować ponownie",
+      "tresc": "Co powinien zrobić dobry klient po tej odpowiedzi?",
+      "odpowiedzi": [
+        "poczekać 30 sekund i spróbować ponownie"
+      ],
+      "bledne": [
+        "od razu ponawiać w pętli",
+        "zmienić metodę na GET",
+        "usunąć ciasteczka"
+      ],
+      "wyjasnienie": "najlepiej z rosnącymi odstępami (exponential backoff)",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-cors.svg] Co robi ta adnotacja?→dodaje nagłówki CORS, dzięki którym strona z inna.example przeczyta odpowiedź",
+      "tresc": "Co robi ta adnotacja?",
+      "odpowiedzi": [
+        "dodaje nagłówki CORS dla inna.example"
+      ],
+      "bledne": [
+        "blokuje inne domeny po stronie serwera",
+        "wyłącza ochronę CSRF w Springu",
+        "przekierowuje żądania na inna.example"
+      ],
+      "wyjasnienie": "Dzięki nim strona z inna.example przeczyta odpowiedź. samo żądanie i tak dociera do serwera — CORS chroni czytanie odpowiedzi w przeglądarce",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@CrossOrigin(origins = \"https://inna.example\")\n@GetMapping(\"/api/info\")\npublic Info info() { return info; }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-http-206.svg] Co oznacza odpowiedź 206?→wysłano tylko część zasobu (zakres bajtów)",
+      "tresc": "Co oznacza odpowiedź 206?",
+      "odpowiedzi": [
+        "wysłano tylko część zasobu (zakres bajtów)"
+      ],
+      "bledne": [
+        "błąd w nagłówku Range żądania",
+        "zasób przeniesiono pod inny adres",
+        "odpowiedź celowo nie ma treści"
+      ],
+      "wyjasnienie": "tak przewija się wideo bez pobierania całości",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "GET /film.mp4 HTTP/1.1\nRange: bytes=0-1023\n\nHTTP/1.1 206 Partial Content\nContent-Range: bytes 0-1023/50000",
+        "kompiluj": false
+      }
+    }
+  ]
+}

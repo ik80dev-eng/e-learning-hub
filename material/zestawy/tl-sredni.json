@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "tl-sredni",
+  "temat": "it-tls",
+  "nazwa": "TLS — średni",
+  "kolejnosc": 75,
+  "pytania": [
+    {
+      "id": "Ile podróży tam i z powrotem (RTT) potrzebuje TLS 1.3 przed wysłaniem danych?→jedną",
+      "tresc": "Ile podróży tam i z powrotem (RTT) potrzebuje TLS 1.3 przed wysłaniem danych?",
+      "odpowiedzi": [
+        "jedną"
+      ],
+      "bledne": [
+        "dwie",
+        "trzy",
+        "zero zawsze"
+      ],
+      "wyjasnienie": "TLS 1.2 potrzebował dwóch [obraz it/tls-handshake13.svg]",
+      "trudnosc": 42
+    },
+    {
+      "id": "Co wysyła klient w ClientHello TLS 1.3, żeby zaoszczędzić jedną podróż?→swój udział klucza (key_share)",
+      "tresc": "Co wysyła klient w ClientHello TLS 1.3, żeby zaoszczędzić jedną podróż?",
+      "odpowiedzi": [
+        "swój udział klucza (key_share)"
+      ],
+      "bledne": [
+        "certyfikat klienta zawsze",
+        "hasło użytkownika",
+        "gotowy klucz sesji"
+      ],
+      "wyjasnienie": "klient zgaduje grupę (np. X25519) i od razu wysyła swój klucz publiczny ECDHE",
+      "trudnosc": 44
+    },
+    {
+      "id": "Czym jest ECDHE?→jednorazową wymianą kluczy Diffiego–Hellmana na krzywych eliptycznych",
+      "tresc": "Czym jest ECDHE?",
+      "odpowiedzi": [
+        "jednorazową wymianą klucza DH na krzywych"
+      ],
+      "bledne": [
+        "szyfrem symetrycznym na krzywych",
+        "funkcją skrótu na krzywych",
+        "formatem certyfikatu EC"
+      ],
+      "wyjasnienie": "E na końcu = ephemeral, klucze tylko na to połączenie [obraz it/tls-ecdhe.svg]",
+      "trudnosc": 46
+    },
+    {
+      "id": "Co daje utajnianie z wyprzedzeniem (forward secrecy)?→kradzież klucza serwera nie pozwala odszyfrować nagranych wcześniej połączeń",
+      "tresc": "Co daje utajnianie z wyprzedzeniem (forward secrecy)?",
+      "odpowiedzi": [
+        "nagrany ruch zostaje tajny po kradzieży klucza"
+      ],
+      "bledne": [
+        "serwer odpowiada szybciej klientom",
+        "certyfikat serwera nigdy nie wygasa",
+        "klient nie musi sprawdzać nazwy"
+      ],
+      "wyjasnienie": "klucz certyfikatu tylko podpisuje, sekret sesji powstaje z jednorazowych kluczy [obraz it/tls-pfs.svg]",
+      "trudnosc": 48
+    },
+    {
+      "id": "Do czego w TLS 1.3 służy klucz prywatny z certyfikatu serwera?→do podpisania uzgadniania (CertificateVerify)",
+      "tresc": "Do czego w TLS 1.3 służy klucz prywatny z certyfikatu serwera?",
+      "odpowiedzi": [
+        "do podpisania uzgadniania (CertificateVerify)"
+      ],
+      "bledne": [
+        "do szyfrowania danych aplikacji",
+        "do wyliczenia skrótu hasła",
+        "do szyfrowania klucza sesji RSA"
+      ],
+      "wyjasnienie": "podpis dowodzi, że serwer ma klucz pasujący do certyfikatu",
+      "trudnosc": 50
+    },
+    {
+      "id": "Jak nazywa się zestaw TLS_AES_128_GCM_SHA256?→zestaw szyfrów (cipher suite) TLS 1.3",
+      "tresc": "Jak nazywa się zestaw TLS_AES_128_GCM_SHA256?",
+      "odpowiedzi": [
+        "zestaw szyfrów (cipher suite) TLS 1.3"
+      ],
+      "bledne": [
+        "nazwą certyfikatu serwera",
+        "nazwą krzywej eliptycznej",
+        "numerem wersji protokołu"
+      ],
+      "wyjasnienie": "w 1.3 zestaw to tylko szyfr AEAD i skrót — wymiana klucza i podpis ustalane osobno",
+      "trudnosc": 52
+    },
+    {
+      "id": "Co oznacza AEAD?→szyfrowanie razem ze sprawdzaniem integralności",
+      "tresc": "Co oznacza AEAD?",
+      "odpowiedzi": [
+        "szyfrowanie ze sprawdzaniem integralności"
+      ],
+      "bledne": [
+        "szyfrowanie bez użycia klucza",
+        "podpis certyfikatu serwera",
+        "kompresję danych przed wysłaniem"
+      ],
+      "wyjasnienie": "Authenticated Encryption with Associated Data — np. AES-GCM, ChaCha20-Poly1305",
+      "trudnosc": 54
+    },
+    {
+      "id": "Do czego służy rozszerzenie SNI?→klient mówi, z jaką domeną chce się połączyć — serwer wybiera certyfikat",
+      "tresc": "Do czego służy rozszerzenie SNI?",
+      "odpowiedzi": [
+        "klient podaje nazwę domeny serwera"
+      ],
+      "bledne": [
+        "szyfruje adres strony WWW",
+        "przyspiesza zapytania DNS",
+        "wyłącza stare szyfry"
+      ],
+      "wyjasnienie": "Serwer wybiera po niej certyfikat. dzięki SNI wiele domen może mieć jeden adres IP [obraz it/tls-sni-ech.svg]",
+      "trudnosc": 56
+    },
+    {
+      "id": "Co sprawdza klient w polu SAN certyfikatu?→czy nazwa, z którą się łączy, jest na liście nazw certyfikatu",
+      "tresc": "Co sprawdza klient w polu SAN certyfikatu?",
+      "odpowiedzi": [
+        "czy nazwa serwera jest na liście certyfikatu"
+      ],
+      "bledne": [
+        "czy certyfikat był płatny",
+        "wersję TLS serwera",
+        "adres e-mail właściciela"
+      ],
+      "wyjasnienie": "pole CN jest już ignorowane przez przeglądarki [obraz it/tls-mtls-sprawdzanie.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Dlaczego serwer musi wysłać certyfikat pośredni razem ze swoim?→klient ma tylko certyfikaty główne i musi zbudować łańcuch",
+      "tresc": "Dlaczego serwer musi wysłać certyfikat pośredni razem ze swoim?",
+      "odpowiedzi": [
+        "klient ma tylko rooty i musi zbudować łańcuch"
+      ],
+      "bledne": [
+        "pośredni zawiera klucz prywatny",
+        "bez niego nie będzie szyfrowania",
+        "przeglądarki nie znają roota"
+      ],
+      "wyjasnienie": "brak pośredniego = działa w Chrome (dociąga), a pada w Javie i curl [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "Co to jest mTLS?→TLS, w którym także klient pokazuje certyfikat",
+      "tresc": "Co to jest mTLS?",
+      "odpowiedzi": [
+        "TLS z certyfikatem także po stronie klienta"
+      ],
+      "bledne": [
+        "TLS całkowicie bez certyfikatów",
+        "TLS tylko w sieci lokalnej",
+        "szybsza odmiana protokołu TLS"
+      ],
+      "wyjasnienie": "używane w komunikacji serwis–serwis i w API dla partnerów [obraz it/sieci-mtls.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Co robi nagłówek HSTS?→każe przeglądarce łączyć się z domeną tylko przez HTTPS",
+      "tresc": "Co robi nagłówek HSTS?",
+      "odpowiedzi": [
+        "przeglądarka łączy się z domeną tylko przez HTTPS"
+      ],
+      "bledne": [
+        "szyfruje wszystkie ciasteczka strony",
+        "wyłącza JavaScript na stronie",
+        "przyspiesza uzgadnianie TLS"
+      ],
+      "wyjasnienie": "chroni przed zdjęciem szyfrowania (SSL stripping) przy wpisaniu adresu bez https [obraz it/kod-tls-hsts.svg]",
+      "trudnosc": 64
+    }
+  ]
+}

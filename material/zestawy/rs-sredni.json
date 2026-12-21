@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "rs-sredni",
+  "temat": "it-rest",
+  "nazwa": "REST — średni",
+  "kolejnosc": 64,
+  "pytania": [
+    {
+      "id": "Jak zwykle robi się stronicowanie listy?→parametrami w adresie: numer strony i rozmiar albo kursor",
+      "tresc": "Jak zwykle robi się stronicowanie listy?",
+      "odpowiedzi": [
+        "parametrami w adresie"
+      ],
+      "bledne": [
+        "osobnym adresem dla każdej strony",
+        "ciałem w żądaniu GET",
+        "zwracaniem zawsze całej listy"
+      ],
+      "wyjasnienie": "Numer strony i rozmiar albo kursor. np. GET /api/goals?page=2&size=20 [obraz it/rest-paginacja.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Co daje stronicowanie kursorem zamiast numeru strony?→nie gubi i nie powtarza elementów, gdy lista się zmienia",
+      "tresc": "Co daje stronicowanie kursorem zamiast numeru strony?",
+      "odpowiedzi": [
+        "nie gubi i nie powtarza elementów"
+      ],
+      "bledne": [
+        "pozwala skoczyć na dowolną stronę",
+        "nie wymaga żadnego sortowania",
+        "jest zawsze szybsze w każdym SQL"
+      ],
+      "wyjasnienie": "Nawet gdy lista się zmienia między stronami. za to nie da się od razu przejść na stronę 50 [obraz it/rest-paginacja.svg]",
+      "trudnosc": 47
+    },
+    {
+      "id": "Jak w REST wyrazić filtrowanie i sortowanie listy?→parametrami w adresie (query string)",
+      "tresc": "Jak w REST wyrazić filtrowanie i sortowanie listy?",
+      "odpowiedzi": [
+        "parametrami w adresie (query string)"
+      ],
+      "bledne": [
+        "ciałem w żądaniu GET",
+        "osobną metodą FILTER",
+        "nagłówkiem Content-Type"
+      ],
+      "wyjasnienie": "np. ?status=aktywny&sort=name",
+      "trudnosc": 49
+    },
+    {
+      "id": "Czym jest Problem Details (RFC 9457)?→standardowym formatem błędu w JSON z polami type, title, status i detail",
+      "tresc": "Czym jest Problem Details (RFC 9457)?",
+      "odpowiedzi": [
+        "standardowym formatem błędu w JSON"
+      ],
+      "bledne": [
+        "kodem statusu 500",
+        "biblioteką do logów",
+        "formatem stronicowania"
+      ],
+      "wyjasnienie": "Pola type, title, status i detail. typ treści application/problem+json — w Springu ProblemDetail [obraz it/rest-problem.svg]",
+      "trudnosc": 51
+    },
+    {
+      "id": "Co oznacza, że PUT jest idempotentny?→powtórzenie tego samego PUT daje ten sam stan zasobu",
+      "tresc": "Co oznacza, że PUT jest idempotentny?",
+      "odpowiedzi": [
+        "powtórzenie daje ten sam stan zasobu"
+      ],
+      "bledne": [
+        "PUT działa tylko raz",
+        "PUT nie zmienia danych",
+        "PUT zawsze tworzy nowy zasób"
+      ],
+      "wyjasnienie": "dlatego PUT można bezpiecznie ponowić [obraz it/rest-idempotency.svg]",
+      "trudnosc": 53
+    },
+    {
+      "id": "Jak bezpiecznie ponowić POST (np. płatność) po zerwanym połączeniu?→wysłać ten sam klucz w nagłówku Idempotency-Key",
+      "tresc": "Jak bezpiecznie ponowić POST (np. płatność) po zerwanym połączeniu?",
+      "odpowiedzi": [
+        "wysłać ten sam klucz w nagłówku Idempotency-Key"
+      ],
+      "bledne": [
+        "zmienić POST na GET",
+        "wysłać żądanie dwa razy szybciej",
+        "dodać losowy parametr"
+      ],
+      "wyjasnienie": "serwer pamięta klucz i zwraca wynik pierwszego wykonania [obraz it/rest-idempotency.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "Do czego służy nagłówek If-Match przy PUT?→do blokady optymistycznej — zapis tylko wtedy, gdy ETag się zgadza",
+      "tresc": "Do czego służy nagłówek If-Match przy PUT?",
+      "odpowiedzi": [
+        "do blokady optymistycznej"
+      ],
+      "bledne": [
+        "do wyboru formatu odpowiedzi",
+        "do kompresji ciała",
+        "do logowania"
+      ],
+      "wyjasnienie": "Zapis tylko wtedy, gdy ETag się zgadza. gdy ETag jest inny, serwer zwraca 412 [obraz it/rest-optimistic.svg]",
+      "trudnosc": 57
+    },
+    {
+      "id": "Co oznacza kod 412 Precondition Failed?→warunek z If-Match nie jest spełniony — ktoś zmienił zasób w międzyczasie",
+      "tresc": "Co oznacza kod 412 Precondition Failed?",
+      "odpowiedzi": [
+        "warunek If-Match nie jest spełniony"
+      ],
+      "bledne": [
+        "brak uprawnień do zasobu",
+        "niepoprawny format JSON",
+        "za dużo żądań od klienta"
+      ],
+      "wyjasnienie": "Ktoś zmienił zasób w międzyczasie. klient pobiera zasób od nowa i nanosi zmiany jeszcze raz [obraz it/rest-optimistic.svg]",
+      "trudnosc": 59
+    },
+    {
+      "id": "Jak zamodelować czynność spoza CRUD (np. zatwierdzenie zamówienia)?→jako podzasób albo zmianę stanu zasobu",
+      "tresc": "Jak zamodelować czynność spoza CRUD (np. zatwierdzenie zamówienia)?",
+      "odpowiedzi": [
+        "jako podzasób albo zmianę stanu zasobu"
+      ],
+      "bledne": [
+        "jako GET z czasownikiem w adresie",
+        "jako nową metodę HTTP APPROVE",
+        "nie da się tego zrobić w REST"
+      ],
+      "wyjasnienie": "np. POST /orders/7/approval albo PATCH z nowym statusem",
+      "trudnosc": 61
+    },
+    {
+      "id": "Po co wersjonuje się API?→żeby wprowadzać zmiany łamiące bez psucia starych klientów",
+      "tresc": "Po co wersjonuje się API?",
+      "odpowiedzi": [
+        "żeby zmiany łamiące nie psuły starych klientów"
+      ],
+      "bledne": [
+        "żeby API działało szybciej",
+        "żeby zmienić wersję Javy",
+        "żeby mieć historię zmian w git"
+      ],
+      "wyjasnienie": "np. /v1/ i /v2/ w ścieżce albo wersja w nagłówku [obraz it/rest-wersje.svg]",
+      "trudnosc": 63
+    },
+    {
+      "id": "Która zmiana w API łamie zgodność wstecz?→usunięcie albo zmiana nazwy pola w odpowiedzi",
+      "tresc": "Która zmiana w API łamie zgodność wstecz?",
+      "odpowiedzi": [
+        "usunięcie albo zmiana nazwy pola w odpowiedzi"
+      ],
+      "bledne": [
+        "dodanie nowego pola w odpowiedzi",
+        "dodanie nowego endpointu",
+        "dodanie opcjonalnego parametru"
+      ],
+      "wyjasnienie": "klient powinien ignorować nieznane pola [obraz it/rest-wersje.svg]",
+      "trudnosc": 65
+    },
+    {
+      "id": "Do czego służy OpenAPI?→do opisu API w pliku YAML albo JSON, z którego powstaje dokumentacja i klienty",
+      "tresc": "Do czego służy OpenAPI?",
+      "odpowiedzi": [
+        "do opisu API, z którego powstaje dokumentacja"
+      ],
+      "bledne": [
+        "do szyfrowania odpowiedzi API",
+        "do logowania przez Google",
+        "do stronicowania długich list"
+      ],
+      "wyjasnienie": "Plik YAML albo JSON — z niego też generuje się klienty. u nas: /api/docs (Swagger UI)",
+      "trudnosc": 67
+    }
+  ]
+}

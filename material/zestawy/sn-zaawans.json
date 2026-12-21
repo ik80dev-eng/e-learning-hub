@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sn-zaawans",
+  "temat": "it-sieci",
+  "nazwa": "Sieci — zaawansowany",
+  "kolejnosc": 57,
+  "pytania": [
+    {
+      "id": "Co oznacza re-encryption za proxy?→proxy kończy TLS klienta i otwiera nowe TLS do aplikacji",
+      "tresc": "Co oznacza re-encryption za proxy?",
+      "odpowiedzi": [
+        "proxy kończy TLS klienta i otwiera nowe TLS do aplikacji"
+      ],
+      "bledne": [
+        "proxy przepuszcza TLS bez odszyfrowania",
+        "klient szyfruje dwa razy",
+        "aplikacja nie potrzebuje certyfikatu"
+      ],
+      "wyjasnienie": "ruch jest szyfrowany do końca, a proxy dalej widzi treść [obraz it/sieci-terminacja.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co oznacza TLS passthrough na proxy?→proxy nie odszyfrowuje, tylko kieruje ruch po SNI",
+      "tresc": "Co oznacza TLS passthrough na proxy?",
+      "odpowiedzi": [
+        "proxy kieruje ruch po SNI bez odszyfrowania"
+      ],
+      "bledne": [
+        "proxy kończy TLS klienta",
+        "proxy zamienia ruch na HTTP",
+        "proxy wymusza mTLS"
+      ],
+      "wyjasnienie": "wtedy proxy nie widzi ścieżek ani nagłówków — WAF na nim nie zadziała [obraz it/sieci-terminacja.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jak aplikacja sprawdzi certyfikat klienta (mTLS), gdy TLS kończy się na proxy?→z nagłówka, który dokłada proxy (np. certyfikat albo jego odcisk)",
+      "tresc": "Jak aplikacja sprawdzi certyfikat klienta (mTLS), gdy TLS kończy się na proxy?",
+      "odpowiedzi": [
+        "z nagłówka dodanego przez proxy"
+      ],
+      "bledne": [
+        "sama z połączenia TLS",
+        "w ogóle się tego nie da",
+        "przez zapytanie do DNS"
+      ],
+      "wyjasnienie": "Np. z certyfikatem albo jego odciskiem. proxy musi usuwać taki nagłówek przychodzący od klienta, żeby nikt go nie podrobił [obraz it/sieci-mtls.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Dlaczego X-Forwarded-For wolno ufać tylko od znanego proxy?→klient może sam dopisać ten nagłówek",
+      "tresc": "Dlaczego X-Forwarded-For wolno ufać tylko od znanego proxy?",
+      "odpowiedzi": [
+        "klient może sam dopisać ten nagłówek"
+      ],
+      "bledne": [
+        "nagłówek jest szyfrowany",
+        "proxy go usuwa",
+        "przeglądarki go nie wysyłają"
+      ],
+      "trudnosc": 76,
+      "wyjasnienie": "Każdy klient może wysłać X-Forwarded-For: 10.0.0.1. Wiarygodny jest tylko wpis dopisany przez Twoje proxy — resztę trzeba odrzucić."
+    },
+    {
+      "id": "Czym jest anycast?→jeden adres IP ogłaszany z wielu miejsc — ruch trafia do najbliższego",
+      "tresc": "Czym jest anycast?",
+      "odpowiedzi": [
+        "jeden adres IP ogłaszany z wielu miejsc"
+      ],
+      "bledne": [
+        "adresem wysyłanym do wszystkich naraz",
+        "adresem prywatnym",
+        "adresem tylko dla IPv6"
+      ],
+      "wyjasnienie": "Ruch trafia do najbliższego. tak działają publiczne DNS i sieci CDN",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co robi DNSSEC?→podpisuje odpowiedzi DNS, żeby nie dało się ich podrobić",
+      "tresc": "Co robi DNSSEC?",
+      "odpowiedzi": [
+        "podpisuje odpowiedzi DNS"
+      ],
+      "bledne": [
+        "szyfruje zapytania DNS",
+        "przyspiesza DNS",
+        "ukrywa nazwy domen"
+      ],
+      "trudnosc": 80,
+      "wyjasnienie": "Podpis pozwala resolverowi sprawdzić, że odpowiedź pochodzi od właściciela strefy i nie została podrobiona. Nie szyfruje — od tego jest DoH/DoT."
+    },
+    {
+      "id": "Przed czym chroni DNS over HTTPS (DoH)?→przed podsłuchem i zmianą zapytań DNS po drodze",
+      "tresc": "Przed czym chroni DNS over HTTPS (DoH)?",
+      "odpowiedzi": [
+        "przed podsłuchem i zmianą zapytań DNS po drodze"
+      ],
+      "bledne": [
+        "przed podrobionymi danymi u źródła",
+        "przed DDoS na serwer",
+        "przed wygaśnięciem certyfikatu"
+      ],
+      "wyjasnienie": "DoH szyfruje drogę, DNSSEC potwierdza autentyczność danych",
+      "trudnosc": 82
+    },
+    {
+      "id": "Co robi nagłówek HSTS?→każe przeglądarce łączyć się z domeną tylko przez HTTPS",
+      "tresc": "Co robi nagłówek HSTS?",
+      "odpowiedzi": [
+        "wymusza łączenie się tylko przez HTTPS"
+      ],
+      "bledne": [
+        "zapamiętuje hasła do strony",
+        "blokuje ciasteczka śledzące",
+        "wyłącza JavaScript na stronie"
+      ],
+      "trudnosc": 84,
+      "wyjasnienie": "Strict-Transport-Security: max-age=… — przeglądarka sama zamienia http:// na https:// i nie pozwala ominąć błędu certyfikatu. Chroni przed SSL stripping."
+    },
+    {
+      "id": "Jaka jest wada długiego TTL przy przenoszeniu serwisu na nowy adres?→klienci długo pamiętają stary adres",
+      "tresc": "Jaka jest wada długiego TTL przy przenoszeniu serwisu na nowy adres?",
+      "odpowiedzi": [
+        "klienci długo pamiętają stary adres"
+      ],
+      "bledne": [
+        "DNS działa wolniej",
+        "domena drożeje",
+        "certyfikat wygasa"
+      ],
+      "wyjasnienie": "dlatego przed migracją skraca się TTL [obraz it/sieci-dns.svg]",
+      "trudnosc": 86
+    },
+    {
+      "id": "Czym jest OCSP stapling?→serwer dołącza do TLS świeże potwierdzenie, że certyfikat nie jest odwołany",
+      "tresc": "Czym jest OCSP stapling?",
+      "odpowiedzi": [
+        "serwer dołącza świeży status certyfikatu"
+      ],
+      "bledne": [
+        "przypinanie certyfikatu w aplikacji",
+        "skracanie certyfikatu do 90 dni",
+        "podpisywanie odpowiedzi DNS"
+      ],
+      "trudnosc": 88,
+      "wyjasnienie": "Odpowiedź OCSP z CA, że certyfikat nie jest odwołany, dołączona do uzgadniania TLS. Let's Encrypt wyłączył OCSP w 2025 i publikuje tylko listy CRL."
+    },
+    {
+      "id": "Na czym opierają się reguły OWASP Core Rule Set dla WAF?→na wzorcach znanych ataków i punktacji anomalii",
+      "tresc": "Na czym opierają się reguły OWASP Core Rule Set dla WAF?",
+      "odpowiedzi": [
+        "na wzorcach znanych ataków i punktacji anomalii"
+      ],
+      "bledne": [
+        "na uczeniu się ruchu użytkownika",
+        "na liście dozwolonych IP",
+        "na certyfikatach klientów"
+      ],
+      "wyjasnienie": "każde podejrzenie dodaje punkty, po przekroczeniu progu żądanie jest blokowane [obraz it/sieci-waf.svg]",
+      "trudnosc": 90
+    },
+    {
+      "id": "Do czego służy health check w load balancerze?→do wyłączania z ruchu niesprawnych serwerów",
+      "tresc": "Do czego służy health check w load balancerze?",
+      "odpowiedzi": [
+        "do wyłączania z ruchu niesprawnych serwerów"
+      ],
+      "bledne": [
+        "do sprawdzania certyfikatów klientów",
+        "do mierzenia szybkości DNS",
+        "do logowania żądań"
+      ],
+      "trudnosc": 92,
+      "wyjasnienie": "LB co kilka sekund pyta np. GET /actuator/health. Serwer, który nie odpowiada OK, przestaje dostawać ruch, dopóki nie wróci."
+    }
+  ]
+}

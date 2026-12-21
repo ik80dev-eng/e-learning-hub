@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ht-sredni",
+  "temat": "it-http",
+  "nazwa": "HTTP — średni",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "Czym różni się PUT od PATCH?→PUT zastępuje cały zasób, a PATCH zmienia jego część",
+      "tresc": "Czym różni się PUT od PATCH?",
+      "odpowiedzi": [
+        "PUT zastępuje cały zasób, PATCH tylko część"
+      ],
+      "bledne": [
+        "PUT tworzy zasób, a PATCH go usuwa",
+        "PATCH jest zawsze szybszy od PUT",
+        "niczym się nie różnią w praktyce"
+      ],
+      "trudnosc": 45,
+      "wyjasnienie": "PUT wysyła pełną nową wersję (brak pola = pole usunięte), PATCH tylko zmiany, np. JSON Merge Patch."
+    },
+    {
+      "id": "Która z tych metod jest idempotentna?→PUT",
+      "tresc": "Która z tych metod jest idempotentna?",
+      "odpowiedzi": [
+        "PUT"
+      ],
+      "bledne": [
+        "POST",
+        "CONNECT",
+        "każda metoda"
+      ],
+      "wyjasnienie": "idempotentna = wysłana kilka razy daje ten sam efekt; GET, PUT i DELETE tak, POST nie",
+      "trudnosc": 47
+    },
+    {
+      "id": "Czym różni się 401 od 403?→przy 401 serwer nie wie, kim jesteś, a przy 403 wie, ale nie wolno",
+      "tresc": "Czym różni się 401 od 403?",
+      "odpowiedzi": [
+        "przy 401 serwer nie wie, kim jesteś, a przy 403 wie, ale nie wolno"
+      ],
+      "bledne": [
+        "401 oznacza brak strony a 403 błąd serwera",
+        "401 oznacza za dużo żądań a 403 konflikt",
+        "niczym się nie różnią"
+      ],
+      "wyjasnienie": "przy 401 serwer dodaje WWW-Authenticate",
+      "trudnosc": 49
+    },
+    {
+      "id": "Co oznacza kod 409 Conflict?→żądanie koliduje z obecnym stanem zasobu",
+      "tresc": "Co oznacza kod 409 Conflict?",
+      "odpowiedzi": [
+        "żądanie koliduje z obecnym stanem zasobu"
+      ],
+      "bledne": [
+        "brak zasobu",
+        "brak uprawnień",
+        "przekroczony limit żądań"
+      ],
+      "wyjasnienie": "u nas: nie da się usunąć zestawu z aktywnego celu",
+      "trudnosc": 51
+    },
+    {
+      "id": "Co oznacza kod 429?→za dużo żądań (przekroczony limit)",
+      "tresc": "Co oznacza kod 429?",
+      "odpowiedzi": [
+        "za dużo żądań (przekroczony limit)"
+      ],
+      "bledne": [
+        "brak autoryzacji",
+        "konflikt",
+        "zasób usunięty"
+      ],
+      "wyjasnienie": "zwykle razem z Retry-After",
+      "trudnosc": 53
+    },
+    {
+      "id": "Czym różni się przekierowanie 301 od 302?→301 jest stałe i przeglądarki je zapamiętują, 302 jest tymczasowe",
+      "tresc": "Czym różni się przekierowanie 301 od 302?",
+      "odpowiedzi": [
+        "301 jest stałe i zapamiętywane, 302 tymczasowe"
+      ],
+      "bledne": [
+        "301 jest dla API, a 302 dla przeglądarek",
+        "301 zawsze zmienia metodę na POST",
+        "niczym się nie różnią w praktyce"
+      ],
+      "wyjasnienie": "307 i 308 to wersje, które nie zmieniają metody",
+      "trudnosc": 55
+    },
+    {
+      "id": "Do czego służy nagłówek Authorization?→przesyła dane uwierzytelniające (np. token Bearer)",
+      "tresc": "Do czego służy nagłówek Authorization?",
+      "odpowiedzi": [
+        "przesyła dane uwierzytelniające"
+      ],
+      "bledne": [
+        "zawiera uprawnienia serwera",
+        "ustawia ciasteczko sesji",
+        "wskazuje język odpowiedzi"
+      ],
+      "trudnosc": 57,
+      "wyjasnienie": "Np. Authorization: Bearer <token> albo Basic <login:hasło w Base64>. Odpowiedź 401 mówi w WWW-Authenticate, jakiego schematu serwer oczekuje."
+    },
+    {
+      "id": "Do czego służy nagłówek Accept?→mówi, jaki format odpowiedzi klient przyjmie",
+      "tresc": "Do czego służy nagłówek Accept?",
+      "odpowiedzi": [
+        "mówi, jaki format odpowiedzi klient przyjmie"
+      ],
+      "bledne": [
+        "opisuje format ciała żądania",
+        "akceptuje ciasteczka",
+        "akceptuje certyfikat"
+      ],
+      "wyjasnienie": "format ciała żądania opisuje Content-Type",
+      "trudnosc": 59
+    },
+    {
+      "id": "Co robi Cache-Control: no-store?→zakazuje zapisywania odpowiedzi w jakimkolwiek cache",
+      "tresc": "Co robi Cache-Control: no-store?",
+      "odpowiedzi": [
+        "zakazuje zapisu odpowiedzi w cache"
+      ],
+      "bledne": [
+        "pozwala trzymać w cache godzinę",
+        "czyści cały cache przeglądarki",
+        "wyłącza połączenie HTTPS"
+      ],
+      "wyjasnienie": "no-cache znaczy co innego — wolno trzymać, ale trzeba sprawdzić u serwera",
+      "trudnosc": 61
+    },
+    {
+      "id": "Do czego służą ETag i If-None-Match?→do sprawdzenia, czy zasób się zmienił (odpowiedź 304)",
+      "tresc": "Do czego służą ETag i If-None-Match?",
+      "odpowiedzi": [
+        "do sprawdzenia, czy zasób się zmienił"
+      ],
+      "bledne": [
+        "do podpisania odpowiedzi serwera",
+        "do śledzenia użytkownika między stronami",
+        "do kompresji ciała odpowiedzi"
+      ],
+      "wyjasnienie": "Gdy się nie zmienił — odpowiedź 304. 304 Not Modified nie ma ciała — klient bierze swoją kopię [obraz it/http-cache.svg]",
+      "trudnosc": 63
+    },
+    {
+      "id": "Co oznacza atrybut ciasteczka HttpOnly?→JavaScript nie odczyta ciasteczka",
+      "tresc": "Co oznacza atrybut ciasteczka HttpOnly?",
+      "odpowiedzi": [
+        "JavaScript nie odczyta ciasteczka"
+      ],
+      "bledne": [
+        "ciasteczko idzie tylko przez HTTP bez S",
+        "ciasteczko znika po zamknięciu karty",
+        "ciasteczko widzi tylko proxy"
+      ],
+      "wyjasnienie": "chroni sesję przed kradzieżą przez XSS [obraz it/http-ciasteczka.svg]",
+      "trudnosc": 65
+    },
+    {
+      "id": "Przed czym chroni atrybut ciasteczka SameSite o wartości Lax?→przed wysyłaniem ciasteczka w żądaniach POST z obcych stron (CSRF)",
+      "tresc": "Przed czym chroni atrybut ciasteczka SameSite o wartości Lax?",
+      "odpowiedzi": [
+        "przed ciasteczkiem w POST z obcych stron (CSRF)"
+      ],
+      "bledne": [
+        "przed podsłuchem w sieci Wi-Fi",
+        "przed kradzieżą przez XSS na stronie",
+        "przed wygaśnięciem ciasteczka"
+      ],
+      "wyjasnienie": "przy zwykłym kliknięciu w link ciasteczko dalej idzie [obraz it/http-ciasteczka.svg]",
+      "trudnosc": 67
+    }
+  ]
+}

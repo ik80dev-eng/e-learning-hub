@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "tl-s-ossl-ok",
+  "temat": "it-tls",
+  "nazwa": "TLS senior — udane połączenie w logach OpenSSL",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "[obraz it/log-ossl-state-ok.svg] Która linia oznacza, że serwer udowodnił posiadanie klucza prywatnego?→read server certificate verify",
+      "tresc": "Która linia oznacza, że serwer udowodnił posiadanie klucza prywatnego?",
+      "odpowiedzi": [
+        "read server certificate verify"
+      ],
+      "bledne": [
+        "read server hello",
+        "read server certificate",
+        "write finished"
+      ],
+      "wyjasnienie": "sam certyfikat jest publiczny — dowodem jest podpis CertificateVerify [obraz it/tlss-tylko-serwer.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.example:443 -state\nCONNECTED(00000003)\nSSL_connect:before SSL initialization\nSSL_connect:SSLv3/TLS write client hello\nSSL_connect:SSLv3/TLS read server hello\nSSL_connect:TLSv1.3 read encrypted extensions\ndepth=2 C = US, O = ISRG, CN = ISRG Root X1\nverify return:1\ndepth=1 C = US, O = Let's Encrypt, CN = R11\nverify return:1\ndepth=0 CN = api.example\nverify return:1\nSSL_connect:SSLv3/TLS read server certificate\nSSL_connect:TLSv1.3 read server certificate verify\nSSL_connect:SSLv3/TLS read finished\nSSL_connect:SSLv3/TLS write change cipher spec\nSSL_connect:SSLv3/TLS write finished",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-state-ok.svg] Czy w tym połączeniu serwer prosił o certyfikat klienta?→nie — brak „read server certificate request” i „write client certificate”",
+      "tresc": "Czy w tym połączeniu serwer prosił o certyfikat klienta?",
+      "odpowiedzi": [
+        "nie — brak linii o certyfikacie klienta"
+      ],
+      "bledne": [
+        "tak — każde TLS 1.3 tego wymaga",
+        "tak — dowodzi tego verify return:1",
+        "nie da się tego odczytać z logu"
+      ],
+      "wyjasnienie": "Nie ma „read server certificate request” ani „write client certificate”. przy mTLS te dwie linie pojawiają się między certyfikatem serwera a Finished [obraz it/log-mtls-ok.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.example:443 -state\nCONNECTED(00000003)\nSSL_connect:before SSL initialization\nSSL_connect:SSLv3/TLS write client hello\nSSL_connect:SSLv3/TLS read server hello\nSSL_connect:TLSv1.3 read encrypted extensions\ndepth=2 C = US, O = ISRG, CN = ISRG Root X1\nverify return:1\ndepth=1 C = US, O = Let's Encrypt, CN = R11\nverify return:1\ndepth=0 CN = api.example\nverify return:1\nSSL_connect:SSLv3/TLS read server certificate\nSSL_connect:TLSv1.3 read server certificate verify\nSSL_connect:SSLv3/TLS read finished\nSSL_connect:SSLv3/TLS write change cipher spec\nSSL_connect:SSLv3/TLS write finished",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-podsumowanie.svg] Co oznacza linia „Negotiated TLS1.3 group: X25519MLKEM768”?→uzgodniono hybrydową wymianę klucza odporną na komputery kwantowe",
+      "tresc": "Co oznacza linia „Negotiated TLS1.3 group: X25519MLKEM768”?",
+      "odpowiedzi": [
+        "hybrydową, postkwantową wymianę klucza"
+      ],
+      "bledne": [
+        "postkwantowy certyfikat serwera",
+        "szyfrowanie danych algorytmem ML-KEM",
+        "połączenie w wersji TLS 1.4"
+      ],
+      "wyjasnienie": "grupa = wymiana klucza; podpis certyfikatu nadal ECDSA [obraz it/tls-hybryda-pq.svg]",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Certificate chain\n 0 s:CN = api.example\n   i:C = US, O = Let's Encrypt, CN = R11\n   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256\n 1 s:C = US, O = Let's Encrypt, CN = R11\n   i:C = US, O = ISRG, CN = ISRG Root X1\n---\nPeer signature type: ECDSA\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nServer public key is 256 bit\nALPN protocol: h2\nEarly data was not sent\nVerify return code: 0 (ok)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-podsumowanie.svg] Jaki klucz ma certyfikat serwera, a czym podpisało go CA?→klucz EC 256 bitów, podpis CA: RSA-SHA256",
+      "tresc": "Jaki klucz ma certyfikat serwera, a czym podpisało go CA?",
+      "odpowiedzi": [
+        "klucz EC 256 bitów, podpis CA"
+      ],
+      "bledne": [
+        "klucz RSA 2048, podpis CA: ECDSA",
+        "klucz EC 256, podpis CA: ECDSA",
+        "klucz ML-DSA, podpis CA: RSA"
+      ],
+      "wyjasnienie": "RSA-SHA256. „a:PKEY” to klucz certyfikatu, „sigalg” — algorytm podpisu wystawcy (R11 to CA z kluczem RSA)",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Certificate chain\n 0 s:CN = api.example\n   i:C = US, O = Let's Encrypt, CN = R11\n   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256\n 1 s:C = US, O = Let's Encrypt, CN = R11\n   i:C = US, O = ISRG, CN = ISRG Root X1\n---\nPeer signature type: ECDSA\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nServer public key is 256 bit\nALPN protocol: h2\nEarly data was not sent\nVerify return code: 0 (ok)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-podsumowanie.svg] Co oznacza „ALPN protocol: h2”?→w uzgadnianiu TLS ustalono, że dalej rozmowa idzie przez HTTP w wersji 2",
+      "tresc": "Co oznacza „ALPN protocol: h2”?",
+      "odpowiedzi": [
+        "dalej rozmowa idzie przez HTTP/2"
+      ],
+      "bledne": [
+        "serwer wymusza HTTP/1.1",
+        "to numer wersji certyfikatu",
+        "klient wyłączył HTTP/2"
+      ],
+      "wyjasnienie": "Ustalono to w uzgadnianiu TLS (ALPN). bez ALPN klient musiałby zgadywać albo robić upgrade",
+      "trudnosc": 63,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Certificate chain\n 0 s:CN = api.example\n   i:C = US, O = Let's Encrypt, CN = R11\n   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256\n 1 s:C = US, O = Let's Encrypt, CN = R11\n   i:C = US, O = ISRG, CN = ISRG Root X1\n---\nPeer signature type: ECDSA\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nServer public key is 256 bit\nALPN protocol: h2\nEarly data was not sent\nVerify return code: 0 (ok)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-podsumowanie.svg] Czego dowodzi „Verify return code: 0 (ok)”?→łańcuch do zaufanego roota i daty są w porządku — nazwy s_client domyślnie nie sprawdza",
+      "tresc": "Czego dowodzi „Verify return code: 0 (ok)”?",
+      "odpowiedzi": [
+        "łańcuch do zaufanego roota i daty są w porządku"
+      ],
+      "bledne": [
+        "że wszystko jest bezpieczne",
+        "że nazwa domeny się zgadza zawsze",
+        "że serwer nie ma luk"
+      ],
+      "wyjasnienie": "Nazwy s_client domyślnie nie sprawdza. s_client domyślnie nie sprawdza nazwy — curl i przeglądarki sprawdzają [obraz it/log-ossl-nazwa.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Certificate chain\n 0 s:CN = api.example\n   i:C = US, O = Let's Encrypt, CN = R11\n   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256\n 1 s:C = US, O = Let's Encrypt, CN = R11\n   i:C = US, O = ISRG, CN = ISRG Root X1\n---\nPeer signature type: ECDSA\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nServer public key is 256 bit\nALPN protocol: h2\nEarly data was not sent\nVerify return code: 0 (ok)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-podsumowanie.svg] Dlaczego w łańcuchu są tylko pozycje 0 i 1, bez roota?→serwer wysyła swój i pośredni — root musi już być w magazynie zaufanych klienta",
+      "tresc": "Dlaczego w łańcuchu są tylko pozycje 0 i 1, bez roota?",
+      "odpowiedzi": [
+        "serwer wysyła swój i pośredni"
+      ],
+      "bledne": [
+        "serwer zapomniał o roocie",
+        "root jest wbudowany w certyfikat",
+        "łańcuch jest niepoprawny"
+      ],
+      "wyjasnienie": "Root musi już być w magazynie zaufanych klienta. wysyłanie roota nic nie daje — klient i tak ufa tylko własnej kopii",
+      "trudnosc": 65,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Certificate chain\n 0 s:CN = api.example\n   i:C = US, O = Let's Encrypt, CN = R11\n   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256\n 1 s:C = US, O = Let's Encrypt, CN = R11\n   i:C = US, O = ISRG, CN = ISRG Root X1\n---\nPeer signature type: ECDSA\nNegotiated TLS1.3 group: X25519MLKEM768\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nServer public key is 256 bit\nALPN protocol: h2\nEarly data was not sent\nVerify return code: 0 (ok)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-msg.svg] Co oznaczają bajty „16 03 01 02 00” w nagłówku rekordu?→typ 0x16 (handshake), wersja zgodności 0x0301, długość 0x0200 bajtów",
+      "tresc": "Co oznaczają bajty „16 03 01 02 00” w nagłówku rekordu?",
+      "odpowiedzi": [
+        "typ 0x16, wersja 0x0301, długość 0x0200"
+      ],
+      "bledne": [
+        "numer sesji i numer portu",
+        "szyfr AES i długość klucza",
+        "alert numer 16 i jego treść"
+      ],
+      "wyjasnienie": "0x16 = handshake, 0x0301 = wersja dla zgodności, 0x0200 = 512 bajtów. 0x17 to application_data, 0x15 alert, 0x14 change_cipher_spec",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": ">>> TLS 1.0, RecordHeader [length 0005]\n    16 03 01 02 00\n>>> TLS 1.3, Handshake [length 01fc], ClientHello\n<<< TLS 1.2, RecordHeader [length 0005]\n    16 03 03 00 7a\n<<< TLS 1.3, Handshake [length 0076], ServerHello\n<<< TLS 1.2, RecordHeader [length 0005]\n    17 03 03 00 1b\n<<< TLS 1.3, Handshake [length 000a],\n    EncryptedExtensions",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-msg.svg] Dlaczego EncryptedExtensions jest w rekordzie typu 0x17?→w TLS 1.3 zaszyfrowane wiadomości uzgadniania udają dane aplikacji — prawdziwy typ jest w środku",
+      "tresc": "Dlaczego EncryptedExtensions jest w rekordzie typu 0x17?",
+      "odpowiedzi": [
+        "w TLS 1.3 zaszyfrowane uzgadnianie udaje dane"
+      ],
+      "bledne": [
+        "to błąd w konfiguracji serwera",
+        "EncryptedExtensions to dane HTTP",
+        "klient włączył kompresję rekordów"
+      ],
+      "wyjasnienie": "Prawdziwy typ wiadomości jest w środku rekordu. dlatego bez kluczy w podsłuchu widać tylko Application Data",
+      "trudnosc": 67,
+      "kod": {
+        "jezyk": "log",
+        "tekst": ">>> TLS 1.0, RecordHeader [length 0005]\n    16 03 01 02 00\n>>> TLS 1.3, Handshake [length 01fc], ClientHello\n<<< TLS 1.2, RecordHeader [length 0005]\n    16 03 03 00 7a\n<<< TLS 1.3, Handshake [length 0076], ServerHello\n<<< TLS 1.2, RecordHeader [length 0005]\n    17 03 03 00 1b\n<<< TLS 1.3, Handshake [length 000a],\n    EncryptedExtensions",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-wznowienie.svg] Co pokazuje „Reused” w drugim połączeniu?→sesję wznowiono z biletu (PSK) — bez pełnej wymiany certyfikatu",
+      "tresc": "Co pokazuje „Reused” w drugim połączeniu?",
+      "odpowiedzi": [
+        "sesję wznowiono z biletu (PSK)"
+      ],
+      "bledne": [
+        "że połączenie się nie udało",
+        "że certyfikat jest stary",
+        "że użyto TLS 1.2"
+      ],
+      "wyjasnienie": "Bez pełnej wymiany certyfikatu. wznowienie skraca uzgadnianie; bilet trzeba chronić jak klucz [obraz it/tls-wznowienie.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.example:443 \\\n    -sess_out /tmp/s.pem < /dev/null\nNew, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256\n$ openssl s_client -connect api.example:443 \\\n    -sess_in /tmp/s.pem < /dev/null\nReused, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-stapling.svg] Co oznacza ta sekcja OCSP?→serwer dołączył świeżą odpowiedź OCSP z CA: certyfikat nieodwołany",
+      "tresc": "Co oznacza ta sekcja OCSP?",
+      "odpowiedzi": [
+        "serwer dołączył świeżą odpowiedź OCSP z CA"
+      ],
+      "bledne": [
+        "klient sam zapytał CA",
+        "certyfikat jest odwołany",
+        "OCSP jest wyłączony"
+      ],
+      "wyjasnienie": "Certyfikat nieodwołany. Let's Encrypt wyłączył OCSP w sierpniu 2025 i publikuje tylko CRL — u niego stapling nic nie dołączy; inne CA wciąż mogą. bez staplingu s_client pisze „OCSP response: no response sent”",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "OCSP response:\n======================================\nOCSP Response Data:\n    OCSP Response Status: successful (0x0)\n    Cert Status: good\n    This Update: Dec 11 18:00:00 2026 GMT\n    Next Update: Dec 18 17:59:58 2026 GMT\n# bez staplingu: \"OCSP response: no response sent\"",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-bez-sni.svg] Dlaczego bez SNI serwer pokazał inny certyfikat?→jeden adres IP obsługuje wiele domen — bez SNI serwer daje certyfikat domyślny",
+      "tresc": "Dlaczego bez SNI serwer pokazał inny certyfikat?",
+      "odpowiedzi": [
+        "jeden adres IP obsługuje wiele domen"
+      ],
+      "bledne": [
+        "certyfikat sklepu wygasł",
+        "serwer jest zepsuty",
+        "-noservername wyłącza szyfrowanie"
+      ],
+      "wyjasnienie": "Bez SNI serwer daje certyfikat domyślny. stare klienty i skrypty bez SNI dostają zły certyfikat [obraz it/tls-sni-ech.svg]",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect 203.0.113.10:443 \\\n    -noservername\ndepth=0 CN = domyslny.hosting.example\nverify return:1\n---\n 0 s:CN = domyslny.hosting.example\n---\n$ openssl s_client -connect 203.0.113.10:443 \\\n    -servername sklep.example\ndepth=0 CN = sklep.example\nverify return:1",
+        "kompiluj": false
+      }
+    }
+  ]
+}

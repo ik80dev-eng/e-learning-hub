@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "tl-s-java-curl",
+  "temat": "it-tls",
+  "nazwa": "TLS senior — logi Javy i curl",
+  "kolejnosc": 83,
+  "pytania": [
+    {
+      "id": "[obraz it/log-java-pkix.svg] Co oznacza „PKIX path building failed”?→Java nie zbudowała łańcucha do żadnego roota ze swojego truststore",
+      "tresc": "Co oznacza „PKIX path building failed”?",
+      "odpowiedzi": [
+        "Java nie zbudowała łańcucha do zaufanego roota"
+      ],
+      "bledne": [
+        "serwer odrzucił certyfikat klienta",
+        "certyfikat serwera na pewno wygasł",
+        "port serwera jest zamknięty"
+      ],
+      "wyjasnienie": "dwie typowe przyczyny: brak pośredniego na serwerze albo prywatne CA spoza cacerts [obraz it/tlss-weryfikacja.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl.SSLHandshakeException:\n  PKIX path building failed:\n  sun.security.provider.certpath\n  .SunCertPathBuilderException: unable to find\n  valid certification path to requested target\n at sun.security.ssl.Alert.createSSLException\n at sun.security.ssl.TransportContext.fatal\n at sun.security.ssl.CertificateMessage\n …",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-pkix.svg] Jaka jest DOBRA naprawa dla prywatnego CA partnera?→dodać root partnera do osobnego truststore aplikacji (keytool -importcert)",
+      "tresc": "Jaka jest DOBRA naprawa dla prywatnego CA partnera?",
+      "odpowiedzi": [
+        "dodać root partnera do truststore aplikacji"
+      ],
+      "bledne": [
+        "wyłączyć sprawdzanie certyfikatów",
+        "przełączyć połączenie na zwykły HTTP",
+        "wkleić certyfikat do kodu jako tekst"
+      ],
+      "wyjasnienie": "Osobny truststore aplikacji, np. keytool -importcert. TrustManager „ufaj wszystkim” wyłącza całe bezpieczeństwo TLS [obraz it/kod-tls-zly-trust.svg]",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl.SSLHandshakeException:\n  PKIX path building failed:\n  sun.security.provider.certpath\n  .SunCertPathBuilderException: unable to find\n  valid certification path to requested target\n at sun.security.ssl.Alert.createSSLException\n at sun.security.ssl.TransportContext.fatal\n at sun.security.ssl.CertificateMessage\n …",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-debug.svg] Na którym etapie padło połączenie według logu debug?→przy przetwarzaniu certyfikatu serwera — po ServerHello, przed Finished",
+      "tresc": "Na którym etapie padło połączenie według logu debug?",
+      "odpowiedzi": [
+        "przy przetwarzaniu certyfikatu serwera"
+      ],
+      "bledne": [
+        "przed ClientHello",
+        "po Finished",
+        "przy wysyłaniu danych"
+      ],
+      "wyjasnienie": "Po ServerHello, przed Finished. debug pokazuje kolejność komunikatów — szukaj ostatniego „Consuming …” przed ERROR [obraz it/tlss-tylko-serwer.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl|DEBUG|01|main|ClientHello.java:641|\n  Produced ClientHello handshake message\njavax.net.ssl|DEBUG|01|main|ServerHello.java:888|\n  Consuming ServerHello handshake message\njavax.net.ssl|DEBUG|01|main|CertificateMessage.java:\n  Consuming server Certificate handshake message\njavax.net.ssl|ERROR|01|main|TransportContext.java:\n  Fatal (CERTIFICATE_UNKNOWN): PKIX path building\n  failed",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-debug.svg] Jaką właściwością włącza się ten log?→-Djavax.net.debug=ssl:handshake (albo all)",
+      "tresc": "Jaką właściwością włącza się ten log?",
+      "odpowiedzi": [
+        "-Djavax.net.debug=ssl:handshake (albo all)"
+      ],
+      "bledne": [
+        "-Dssl.debug=true",
+        "logging.level.root=DEBUG",
+        "-verbose:ssl"
+      ],
+      "wyjasnienie": "pełne „all” pokazuje też bajty — ogromne logi",
+      "trudnosc": 63,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl|DEBUG|01|main|ClientHello.java:641|\n  Produced ClientHello handshake message\njavax.net.ssl|DEBUG|01|main|ServerHello.java:888|\n  Consuming ServerHello handshake message\njavax.net.ssl|DEBUG|01|main|CertificateMessage.java:\n  Consuming server Certificate handshake message\njavax.net.ssl|ERROR|01|main|TransportContext.java:\n  Fatal (CERTIFICATE_UNKNOWN): PKIX path building\n  failed",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-san.svg] Co jest przyczyną tego wyjątku?→połączenie po IP, a certyfikat nie ma tego adresu IP w SAN",
+      "tresc": "Co jest przyczyną tego wyjątku?",
+      "odpowiedzi": [
+        "połączenie po IP, którego nie ma w SAN"
+      ],
+      "bledne": [
+        "brak certyfikatu pośredniego",
+        "certyfikat serwera wygasł",
+        "zła wersja Javy na serwerze"
+      ],
+      "wyjasnienie": "Java jest bardziej rygorystyczna niż niektóre narzędzia [obraz it/log-ossl-nazwa.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl.SSLHandshakeException:\n  No subject alternative names matching IP address\n  10.0.0.5 found\n at sun.security.util.HostnameChecker.matchIP\n at sun.security.ssl.X509TrustManagerImpl\n   .checkIdentity",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-protokol.svg] Dlaczego Java 17 nie łączy się ze starym serwerem?→serwer zna tylko TLS 1.0 lub 1.1, a są wyłączone w jdk.tls.disabledAlgorithms",
+      "tresc": "Dlaczego Java 17 nie łączy się ze starym serwerem?",
+      "odpowiedzi": [
+        "serwer zna tylko TLS 1.0/1.1, a Java je wyłącza"
+      ],
+      "bledne": [
+        "na serwerze nie ma dostępu do internetu",
+        "serwer ma za nowy certyfikat dla Javy",
+        "Java 17 w ogóle nie obsługuje TLS"
+      ],
+      "wyjasnienie": "Wyłączone w jdk.tls.disabledAlgorithms. prawidłowo: zaktualizować serwer, a nie włączać starych wersji w Javie",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl.SSLHandshakeException: No appropriate\n  protocol (protocol is disabled or cipher suites\n  are inappropriate)\n# java.security:\njdk.tls.disabledAlgorithms=SSLv3, TLSv1, TLSv1.1,\n  RC4, DES, MD5withRSA, 3DES_EDE_CBC, …",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-mtls.svg] Dlaczego klient Javy nie wysłał certyfikatu, choć serwer prosił?→w keystore nie ma klucza i certyfikatu pasującego do listy CA i algorytmów z CertificateRequest",
+      "tresc": "Dlaczego klient Javy nie wysłał certyfikatu, choć serwer prosił?",
+      "odpowiedzi": [
+        "w keystore nie ma pasującego klucza i certyfikatu"
+      ],
+      "bledne": [
+        "serwer wcale nie prosił o certyfikat",
+        "certyfikat serwera jest niepoprawny",
+        "Java w ogóle nie obsługuje mTLS"
+      ],
+      "wyjasnienie": "Pasującego do listy CA i algorytmów z CertificateRequest. sprawdź keystore (keytool -list) i wystawcę certyfikatu klienta [obraz it/tlss-mtls.svg]",
+      "trudnosc": 67,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl|DEBUG|…|CertificateRequest.java:\n  Consuming CertificateRequest handshake message\njavax.net.ssl|WARNING|…|CertificateRequest.java:\n  No available client private key\njavax.net.ssl|DEBUG|…|CertificateMessage.java:\n  No X.509 certificate for client authentication,\n  use empty Certificate message instead\njavax.net.ssl.SSLHandshakeException:\n  Received fatal alert: certificate_required",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-java-mtls.svg] Jaki alert zakończył połączenie i co oznacza?→certificate_required (116) — serwer TLS 1.3 wymaga certyfikatu klienta",
+      "tresc": "Jaki alert zakończył połączenie i co oznacza?",
+      "odpowiedzi": [
+        "certificate_required (116)"
+      ],
+      "bledne": [
+        "handshake_failure",
+        "unknown_ca",
+        "close_notify"
+      ],
+      "wyjasnienie": "Serwer TLS 1.3 wymaga certyfikatu klienta. „use empty Certificate message” w debugu poprzedza ten alert [obraz it/tlss-alerty.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "javax.net.ssl|DEBUG|…|CertificateRequest.java:\n  Consuming CertificateRequest handshake message\njavax.net.ssl|WARNING|…|CertificateRequest.java:\n  No available client private key\njavax.net.ssl|DEBUG|…|CertificateMessage.java:\n  No X.509 certificate for client authentication,\n  use empty Certificate message instead\njavax.net.ssl.SSLHandshakeException:\n  Received fatal alert: certificate_required",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-curl-60.svg] Dlaczego drugie polecenie działa?→--cacert wskazuje root, który podpisał łańcuch partnera",
+      "tresc": "Dlaczego drugie polecenie działa?",
+      "odpowiedzi": [
+        "--cacert wskazuje root, który podpisał łańcuch partnera"
+      ],
+      "bledne": [
+        "--cacert wyłącza sprawdzanie",
+        "partner naprawił serwer w tym czasie",
+        "curl przełączył się na HTTP"
+      ],
+      "wyjasnienie": "to samo w Javie: truststore z tym rootem",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ curl https://api.partner.example/status\ncurl: (60) SSL certificate problem: unable to get\n  local issuer certificate\nMore details here: https://curl.se/docs/\n  sslcerts.html\n$ curl --cacert partner-root.pem \\\n    https://api.partner.example/status\n{\"status\":\"ok\"}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-curl-mtls.svg] Które linie curl pokazują, że serwer zażądał certyfikatu?→TLS handshake, Request CERT (13)",
+      "tresc": "Które linie curl pokazują, że serwer zażądał certyfikatu?",
+      "odpowiedzi": [
+        "TLS handshake, Request CERT (13)"
+      ],
+      "bledne": [
+        "Certificate (11) IN",
+        "CERT verify (15)",
+        "SSL connection using TLSv1.3"
+      ],
+      "wyjasnienie": "liczby w nawiasach to typy wiadomości uzgadniania [obraz it/tlss-mtls.svg]",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "* TLSv1.3 (IN), TLS handshake, Request CERT (13):\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n* TLSv1.3 (OUT), TLS handshake, Certificate (11):\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384\n> GET /zamowienia HTTP/1.1\n* OpenSSL SSL_read: error:0A00045C:SSL routines::\n  tlsv13 alert certificate required, errno 0",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-curl-mtls.svg] Co poprawić w poleceniu curl?→dodać --cert i --key z certyfikatem klienta",
+      "tresc": "Co poprawić w poleceniu curl?",
+      "odpowiedzi": [
+        "dodać --cert i --key klienta"
+      ],
+      "bledne": [
+        "dodać -k i pominąć sprawdzanie",
+        "zmienić adres na zwykły HTTP",
+        "wymusić --tlsv1.2 zamiast 1.3"
+      ],
+      "wyjasnienie": "klient wysłał pusty Certificate (OUT, Certificate 11), stąd alert 116",
+      "trudnosc": 74,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "* TLSv1.3 (IN), TLS handshake, Request CERT (13):\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n* TLSv1.3 (OUT), TLS handshake, Certificate (11):\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384\n> GET /zamowienia HTTP/1.1\n* OpenSSL SSL_read: error:0A00045C:SSL routines::\n  tlsv13 alert certificate required, errno 0",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-curl-eof.svg] Co najpewniej przerywa połączenie po 6 minutach bezczynności?→load balancer lub firewall zamyka bezczynne połączenie bez close_notify, a klient używa go ponownie",
+      "tresc": "Co najpewniej przerywa połączenie po 6 minutach bezczynności?",
+      "odpowiedzi": [
+        "LB zamyka bezczynne połączenie, a klient go używa"
+      ],
+      "bledne": [
+        "certyfikat serwera wygasa co 6 minut",
+        "serwer co chwilę zmienia klucz sesji",
+        "trwa atak na szyfrowanie TLS"
+      ],
+      "wyjasnienie": "Load balancer albo firewall zamyka je bez close_notify. poprawka: krótszy idle timeout w puli klienta niż na LB albo keepalive",
+      "trudnosc": 76,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "* Connection #0 to host api.example left intact\n… (po 6 minutach bezczynności, to samo połączenie)\n* Re-using existing connection with host api.example\n> POST /zamowienia HTTP/1.1\n* OpenSSL SSL_read: error:0A000126:SSL routines::\n  unexpected eof while reading, errno 0\ncurl: (56) Failure when receiving data from the peer",
+        "kompiluj": false
+      }
+    }
+  ]
+}

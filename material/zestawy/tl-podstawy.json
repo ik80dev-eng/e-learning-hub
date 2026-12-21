@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "tl-podstawy",
+  "temat": "it-tls",
+  "nazwa": "TLS — podstawy",
+  "kolejnosc": 74,
+  "pytania": [
+    {
+      "id": "Do czego służy TLS?→do szyfrowania i uwierzytelniania połączenia między dwiema stronami",
+      "tresc": "Do czego służy TLS?",
+      "odpowiedzi": [
+        "do szyfrowania i uwierzytelniania połączenia"
+      ],
+      "bledne": [
+        "do kompresji stron WWW",
+        "do przydzielania adresów IP",
+        "do wyszukiwania nazw domen"
+      ],
+      "wyjasnienie": "jak zamknięta koperta z pieczęcią — nikt nie przeczyta, nie zmieni i wiesz, od kogo jest [obraz it/tls-cele.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Co znaczy kłódka w pasku adresu przeglądarki?→połączenie z tą domeną jest szyfrowane TLS i certyfikat się zgadza",
+      "tresc": "Co znaczy kłódka w pasku adresu przeglądarki?",
+      "odpowiedzi": [
+        "połączenie jest szyfrowane, a certyfikat się zgadza"
+      ],
+      "bledne": [
+        "strona jest bezpieczna i uczciwa",
+        "na stronie na pewno nie ma wirusów",
+        "bank sprawdził właściciela tej strony"
+      ],
+      "wyjasnienie": "Od 2023 Chrome pokazuje w tym miejscu ikonę ustawień zamiast kłódki — właśnie dlatego, że ludzie brali kłódkę za znak uczciwości. kłódka nie mówi, że właściciel jest uczciwy — oszust też dostanie certyfikat dla swojej domeny",
+      "trudnosc": 20
+    },
+    {
+      "id": "Jaki protokół powstaje, gdy HTTP jedzie wewnątrz TLS?→HTTPS",
+      "tresc": "Jaki protokół powstaje, gdy HTTP jedzie wewnątrz TLS?",
+      "odpowiedzi": [
+        "HTTPS"
+      ],
+      "bledne": [
+        "HTTP/2",
+        "SFTP",
+        "SSH"
+      ],
+      "wyjasnienie": "S = Secure, zwykle port 443 [obraz it/tls-warstwy.svg]",
+      "trudnosc": 22
+    },
+    {
+      "id": "Na jakim porcie zwykle działa HTTPS?→443",
+      "tresc": "Na jakim porcie zwykle działa HTTPS?",
+      "odpowiedzi": [
+        "443"
+      ],
+      "bledne": [
+        "80",
+        "22",
+        "8080"
+      ],
+      "wyjasnienie": "80 to zwykły HTTP bez szyfrowania",
+      "trudnosc": 24
+    },
+    {
+      "id": "Jak nazywał się poprzednik TLS?→SSL",
+      "tresc": "Jak nazywał się poprzednik TLS?",
+      "odpowiedzi": [
+        "SSL"
+      ],
+      "bledne": [
+        "SSH",
+        "IPsec",
+        "PGP"
+      ],
+      "wyjasnienie": "SSL 2.0 i 3.0 są złamane — dziś mówimy „SSL”, a myślimy TLS",
+      "trudnosc": 26
+    },
+    {
+      "id": "Którą wersję TLS powinien dziś obsługiwać serwer jako podstawową?→TLS 1.3",
+      "tresc": "Którą wersję TLS powinien dziś obsługiwać serwer jako podstawową?",
+      "odpowiedzi": [
+        "TLS 1.3"
+      ],
+      "bledne": [
+        "SSL 3.0",
+        "TLS 1.0",
+        "TLS 1.1"
+      ],
+      "wyjasnienie": "1.2 jeszcze dopuszczalny, 1.0 i 1.1 wycofane w 2021 roku [obraz it/tls-12-vs-13.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Co zawiera certyfikat serwera?→nazwę domeny, klucz publiczny i podpis urzędu certyfikacji",
+      "tresc": "Co zawiera certyfikat serwera?",
+      "odpowiedzi": [
+        "domenę, klucz publiczny i podpis CA"
+      ],
+      "bledne": [
+        "klucz prywatny serwera i hasło",
+        "hasło administratora serwera",
+        "listę użytkowników strony"
+      ],
+      "wyjasnienie": "klucz prywatny nigdy nie opuszcza serwera",
+      "trudnosc": 30
+    },
+    {
+      "id": "Kto podpisuje certyfikaty stron, którym ufa przeglądarka?→urząd certyfikacji (CA)",
+      "tresc": "Kto podpisuje certyfikaty stron, którym ufa przeglądarka?",
+      "odpowiedzi": [
+        "urząd certyfikacji (CA)"
+      ],
+      "bledne": [
+        "właściciel przeglądarki",
+        "dostawca internetu",
+        "sam serwer zawsze"
+      ],
+      "wyjasnienie": "Np. Let's Encrypt (darmowe, krótko ważne certyfikaty). Od 15.03.2026 publiczny certyfikat TLS może być ważny najwyżej 200 dni, od 2027 — 100, od 2029 — 47. Bez automatycznego odnawiania (ACME) się nie obejdzie. [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 32
+    },
+    {
+      "id": "Jak nazywa się początkowa wymiana wiadomości w TLS?→uzgadnianie (handshake)",
+      "tresc": "Jak nazywa się początkowa wymiana wiadomości w TLS?",
+      "odpowiedzi": [
+        "uzgadnianie (handshake)"
+      ],
+      "bledne": [
+        "szyfrogram",
+        "rekord danych",
+        "ping"
+      ],
+      "wyjasnienie": "strony ustalają wersję, szyfry, klucze i sprawdzają certyfikat [obraz it/tls-handshake13.svg]",
+      "trudnosc": 34
+    },
+    {
+      "id": "Jakim szyfrem są szyfrowane dane po uzgodnieniu połączenia?→symetrycznym, np. AES-GCM",
+      "tresc": "Jakim szyfrem są szyfrowane dane po uzgodnieniu połączenia?",
+      "odpowiedzi": [
+        "symetrycznym, np. AES-GCM"
+      ],
+      "bledne": [
+        "asymetrycznym RSA dla każdego bajtu",
+        "funkcją skrótu SHA-256",
+        "żadnym — tylko podpisem"
+      ],
+      "wyjasnienie": "kryptografia asymetryczna tylko do uzgodnienia klucza i podpisu — jest za wolna na dane",
+      "trudnosc": 36
+    },
+    {
+      "id": "Co zrobi przeglądarka, gdy certyfikat wygasł?→pokaże ostrzeżenie i przerwie połączenie",
+      "tresc": "Co zrobi przeglądarka, gdy certyfikat wygasł?",
+      "odpowiedzi": [
+        "pokaże ostrzeżenie i przerwie połączenie"
+      ],
+      "bledne": [
+        "połączy się bez szyfrowania",
+        "przedłuży certyfikat sama",
+        "nic — data nie ma znaczenia"
+      ],
+      "wyjasnienie": "dlatego certyfikaty odnawia się automatycznie (ACME)",
+      "trudnosc": 38
+    },
+    {
+      "id": "Przed czym TLS nie chroni?→przed złośliwym kodem na samej stronie lub w komputerze",
+      "tresc": "Przed czym TLS nie chroni?",
+      "odpowiedzi": [
+        "przed złośliwym kodem na stronie albo w komputerze"
+      ],
+      "bledne": [
+        "przed podsłuchem w kawiarnianym Wi-Fi",
+        "przed podmianą treści po drodze",
+        "przed podszyciem się pod serwer"
+      ],
+      "wyjasnienie": "TLS chroni drogę, nie końce rury",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-tls-nowe-01",
+      "tresc": "Jak długo może być ważny publiczny certyfikat TLS wystawiony po 15 marca 2026?",
+      "odpowiedzi": [
+        "najwyżej 200 dni"
+      ],
+      "bledne": [
+        "najwyżej 398 dni",
+        "najwyżej 5 lat",
+        "bez żadnego limitu"
+      ],
+      "wyjasnienie": "Tak postanowiło CA/Browser Forum (głosowanie SC-081): od 15.03.2026 — 200 dni, od 15.03.2027 — 100 dni, od 15.03.2029 — 47 dni. Ręczne odnawianie przestaje mieć sens — potrzebne jest ACME.",
+      "trudnosc": 30
+    }
+  ]
+}
