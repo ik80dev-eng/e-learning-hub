@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "sm-zaawans",
+  "temat": "it-spring-moduly",
+  "nazwa": "Spring moduły — zaawansowany",
+  "kolejnosc": 87,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-sm-self.svg] Dlaczego @Transactional na zapisz() tu nie działa?→wywołanie przez this omija proxy — adnotacja nie zostaje zauważona",
+      "tresc": "Dlaczego @Transactional na zapisz() tu nie działa?",
+      "odpowiedzi": [
+        "wywołanie przez this omija proxy"
+      ],
+      "bledne": [
+        "metoda jest publiczna",
+        "brakuje @Repository",
+        "lista jest pusta"
+      ],
+      "wyjasnienie": "Adnotacja nie zostaje zauważona. przenieś do innego beana albo daj @Transactional na metodę zewnętrzną [obraz it/spring-proxy.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Service\nclass CelService {\n  public void zapiszWszystkie(List<Cel> l) {\n    l.forEach(this::zapisz);\n  }\n  @Transactional\n  public void zapisz(Cel c) { repo.save(c); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-aspekt.svg] Co robi rada @Around w aspekcie?→owija wywołanie metody i decyduje, kiedy wywołać proceed()",
+      "tresc": "Co robi rada @Around w aspekcie?",
+      "odpowiedzi": [
+        "owija metodę i sama woła proceed()"
+      ],
+      "bledne": [
+        "działa tylko po rzuceniu błędu",
+        "zastępuje konstruktor beana",
+        "zmienia nazwę wywoływanej metody"
+      ],
+      "wyjasnienie": "Spring AOP działa na proxy — tylko dla beanów i metod publicznych [obraz it/spring-proxy.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Aspect @Component\nclass CzasAspect {\n  @Around(\"@annotation(Mierz)\")\n  Object mierz(ProceedingJoinPoint p)\n      throws Throwable {\n    long t = System.nanoTime();\n    try { return p.proceed(); }\n    finally {\n      log.info(\"{} ns\", System.nanoTime() - t);\n    }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Kiedy Spring tworzy proxy przez CGLIB zamiast proxy JDK?→gdy bean nie ma interfejsu albo wymuszono proxy klas",
+      "tresc": "Kiedy Spring tworzy proxy przez CGLIB zamiast proxy JDK?",
+      "odpowiedzi": [
+        "gdy bean nie ma interfejsu lub to wymuszono"
+      ],
+      "bledne": [
+        "zawsze dla beanów z interfejsem",
+        "tylko w testach integracyjnych",
+        "nigdy — Spring używa tylko JDK"
+      ],
+      "wyjasnienie": "Boot domyślnie proxyTargetClass=true — CGLIB, klasa nie może być final",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co się stanie z transakcją REQUIRED, gdy wewnętrzna metoda rzuci RuntimeException, a zewnętrzna go złapie?→cała transakcja i tak zostanie wycofana (rollback-only)",
+      "tresc": "Co się stanie z transakcją REQUIRED, gdy wewnętrzna metoda rzuci RuntimeException, a zewnętrzna go złapie?",
+      "odpowiedzi": [
+        "cała transakcja zostanie wycofana"
+      ],
+      "bledne": [
+        "zapisze się wszystko",
+        "wycofa się tylko metoda wewnętrzna",
+        "Spring ponowi wewnętrzną metodę"
+      ],
+      "wyjasnienie": "Transakcja jest oznaczona rollback-only. UnexpectedRollbackException przy commit — klasyczna niespodzianka [obraz it/sm-propagacja.svg]",
+      "trudnosc": 68
+    },
+    {
+      "id": "Kiedy użyć propagacji REQUIRES_NEW?→gdy zapis ma zostać nawet przy wycofaniu głównej transakcji, np. dziennik",
+      "tresc": "Kiedy użyć propagacji REQUIRES_NEW?",
+      "odpowiedzi": [
+        "gdy zapis ma zostać mimo wycofania głównej"
+      ],
+      "bledne": [
+        "zawsze, bo jest szybsza",
+        "do zapytań tylko do odczytu",
+        "gdy aplikacja nie ma bazy"
+      ],
+      "wyjasnienie": "Np. dziennik zdarzeń. zawiesza bieżącą transakcję i bierze drugie połączenie z puli [obraz it/sm-propagacja.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Czym jest problem N+1?→jedno zapytanie o listę i osobne zapytanie dla każdego elementu",
+      "tresc": "Czym jest problem N+1?",
+      "odpowiedzi": [
+        "zapytanie o listę i osobne dla każdego elementu"
+      ],
+      "bledne": [
+        "błąd numeracji stron w wynikach",
+        "jedna dodatkowa kolumna w zapytaniu",
+        "przekroczony limit połączeń z bazą"
+      ],
+      "wyjasnienie": "leczenie: JOIN FETCH, @EntityGraph, @BatchSize [obraz it/sm-n-plus-1.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "[obraz it/kod-sm-nplus1.svg] Ile zapytań wykona ta metoda dla 100 celów?→101",
+      "tresc": "Ile zapytań wykona ta metoda dla 100 celów?",
+      "odpowiedzi": [
+        "101"
+      ],
+      "bledne": [
+        "1",
+        "2",
+        "100"
+      ],
+      "wyjasnienie": "1 o cele i po jednym o pytania każdego celu [obraz it/sm-n-plus-1.svg]",
+      "trudnosc": 74,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional(readOnly = true)\nint ilePytan() {\n  int n = 0;\n  for (Cel c : cele.findAll())      // 1 zapytanie\n    n += c.getPytania().size();     // + 1 na cel\n  return n;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co robi dirty checking w JPA?→przy flush porównuje stan zarządzanych encji z kopią i zapisuje zmienione",
+      "tresc": "Co robi dirty checking w JPA?",
+      "odpowiedzi": [
+        "przy flush zapisuje zmienione encje"
+      ],
+      "bledne": [
+        "blokuje dostęp do brudnych danych",
+        "czyści cache po stronie bazy",
+        "sprawdza poprawność składni SQL"
+      ],
+      "wyjasnienie": "Porównuje stan zarządzanych encji z kopią. dlatego setter na encji w transakcji wystarczy — bez save() [obraz it/sm-jpa-stany.svg]",
+      "trudnosc": 76
+    },
+    {
+      "id": "Po co pole @Version w encji?→do blokady optymistycznej — wykrywa równoległą zmianę tego samego wiersza",
+      "tresc": "Po co pole @Version w encji?",
+      "odpowiedzi": [
+        "do blokady optymistycznej"
+      ],
+      "bledne": [
+        "do numeracji wersji aplikacji",
+        "do historii zmian",
+        "do migracji bazy"
+      ],
+      "wyjasnienie": "Wykrywa równoległą zmianę tego samego wiersza. konflikt → OptimisticLockException, a w REST kod 409 albo 412 [obraz it/kod-sm-entity.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co to jest LazyInitializationException?→próba wczytania leniwej relacji po zamknięciu sesji (poza transakcją)",
+      "tresc": "Co to jest LazyInitializationException?",
+      "odpowiedzi": [
+        "wczytanie leniwej relacji poza sesją"
+      ],
+      "bledne": [
+        "błąd kompilacji klasy encji",
+        "brak indeksu na kolumnie w bazie",
+        "zbyt wolny serwer bazy danych"
+      ],
+      "wyjasnienie": "Sesja JPA jest już zamknięta (poza transakcją). open-in-view maskuje problem — lepiej pobrać dane w serwisie [obraz it/sm-jpa-stany.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Gdzie Spring Security trzyma zalogowanego użytkownika podczas żądania?→w SecurityContext z SecurityContextHolder (domyślnie w wątku)",
+      "tresc": "Gdzie Spring Security trzyma zalogowanego użytkownika podczas żądania?",
+      "odpowiedzi": [
+        "w SecurityContext (SecurityContextHolder)"
+      ],
+      "bledne": [
+        "w zmiennej globalnej aplikacji",
+        "w bazie przy każdym żądaniu",
+        "w adresie URL żądania"
+      ],
+      "wyjasnienie": "Domyślnie w ThreadLocal wątku żądania. przy wątkach asynchronicznych kontekst trzeba przekazać [obraz it/sm-security-auth.svg]",
+      "trudnosc": 82
+    },
+    {
+      "id": "[obraz it/kod-sm-preauth.svg] Co sprawdza @PreAuthorize w tym przykładzie?→czy uczeń w adresie to ten sam, który jest zalogowany",
+      "tresc": "Co sprawdza @PreAuthorize w tym przykładzie?",
+      "odpowiedzi": [
+        "czy uczeń w adresie to ten sam, który jest zalogowany"
+      ],
+      "bledne": [
+        "czy adres URL żądania jest poprawny",
+        "czy użytkownik ma rolę ADMIN",
+        "czy ciało JSON żądania jest poprawne"
+      ],
+      "wyjasnienie": "zabezpieczenie na poziomie metody — chroni przed BOLA [obraz it/kod-rest-bola.svg]",
+      "trudnosc": 84,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@EnableMethodSecurity   // raz, w konfiguracji\n...\n@PreAuthorize(\"#uczenId == authentication.name\")\n@GetMapping(\"/uczniowie/{uczenId}/cele\")\nList<Cel> cele(@PathVariable String uczenId) {…}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-spring-boot4-01",
+      "tresc": "Która metoda obsłuży GET /api/cele z nagłówkiem X-API-Version: 2 (Spring Boot 4)?",
+      "odpowiedzi": [
+        "lista2()"
+      ],
+      "bledne": [
+        "lista1()",
+        "obie po kolei",
+        "żadna — błąd 404"
+      ],
+      "wyjasnienie": "Spring Framework 7 ma wbudowane wersjonowanie API: wersję czyta z nagłówka, ścieżki, parametru albo typu treści, a atrybut version wybiera metodę. Wcześniej trzeba było to robić ręcznie (np. /v1/, /v2/ w ścieżce).",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "# application.properties\nspring.mvc.apiversion.use-header=X-API-Version\n\n@RestController\nclass Cele {\n    @GetMapping(path = \"/api/cele\", version = \"1\")\n    List<CelV1> lista1() { … }\n\n    @GetMapping(path = \"/api/cele\", version = \"2\")\n    List<CelV2> lista2() { … }\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

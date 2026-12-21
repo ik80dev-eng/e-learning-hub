@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "sp-s-czytaj",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — znajdź błąd w kodzie",
+  "kolejnosc": 67,
+  "pytania": [
+    {
+      "id": "[obraz it/sps-kod-checked.svg] Jak poprawić tę metodę, żeby błąd odczytu pliku wycofał zapis?→@Transactional(rollbackFor = Exception.class) albo czytać plik przed transakcją",
+      "tresc": "Jak poprawić tę metodę, żeby błąd odczytu pliku wycofał zapis?",
+      "odpowiedzi": [
+        "rollbackFor albo odczyt przed transakcją"
+      ],
+      "bledne": [
+        "dodać readOnly = true na metodzie",
+        "łapać IOException i tylko logować",
+        "dodać @Async na tej metodzie"
+      ],
+      "wyjasnienie": "Np. @Transactional(rollbackFor = Exception.class). najlepiej: najpierw przeczytać plik, potem krótka transakcja",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional\npublic void importuj(Path plik) throws IOException {\n    zestawy.save(new Zestaw(plik.getFileName()));\n    var tekst = Files.readString(plik); // IOException\n    pytania.saveAll(parser.czytaj(tekst));\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-async-self.svg] Czy wysyłka podsumowania pójdzie w tle?→nie — wywołanie z tej samej klasy omija proxy, więc działa synchronicznie",
+      "tresc": "Czy wysyłka podsumowania pójdzie w tle?",
+      "odpowiedzi": [
+        "nie — wywołanie z tej klasy omija proxy"
+      ],
+      "bledne": [
+        "tak — @Async działa zawsze",
+        "tak — ale tylko na Linuksie",
+        "nie — @Async zabronione w @Service"
+      ],
+      "wyjasnienie": "Działa więc synchronicznie. przenieś metodę do osobnego beana [obraz it/spring-proxy.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Service\npublic class Raporty {\n    public void zamknijRunde(long id) {\n        zapiszWynik(id);\n        wyslijPodsumowanie(id); // wolne: e-mail\n    }\n    @Async\n    public void wyslijPodsumowanie(long id) { … }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-cache-private.svg] Czy plik będzie czytany tylko raz?→nie — @Cacheable na metodzie prywatnej jest ignorowane",
+      "tresc": "Czy plik będzie czytany tylko raz?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — cache działa wszędzie",
+        "tak — po pierwszym starcie",
+        "nie — bo brak klucza"
+      ],
+      "wyjasnienie": "@Cacheable na metodzie prywatnej jest ignorowane. proxy widzi tylko publiczne wywołania z zewnątrz",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Service\npublic class Slownik {\n    public String rozwin(String skrot) {\n        return wczytaj().get(skrot);\n    }\n    @Cacheable(\"skroty\")\n    private Map<String, String> wczytaj() {\n        return czytajPlik(); // 300 ms\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-value-static.svg] Ile będzie wynosić ttl w działającej aplikacji?→null — Spring nie wstrzykuje wartości do pól statycznych",
+      "tresc": "Ile będzie wynosić ttl w działającej aplikacji?",
+      "odpowiedzi": [
+        "null"
+      ],
+      "bledne": [
+        "15 minut",
+        "0",
+        "wartość z application.yaml"
+      ],
+      "wyjasnienie": "Spring nie wstrzykuje wartości do pól statycznych. wygasa() rzuci NullPointerException",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Component\npublic class Tokeny {\n    @Value(\"${nauka.jwt.ttl:15m}\")\n    private static Duration ttl;\n\n    public Instant wygasa() {\n        return Instant.now().plus(ttl);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-encja.svg] Co wycieknie z tego endpointu?→skrót hasła ucznia — pole hasloHash trafi do JSON",
+      "tresc": "Co wycieknie z tego endpointu?",
+      "odpowiedzi": [
+        "skrót hasła ucznia"
+      ],
+      "bledne": [
+        "nic — Spring ukrywa hasła",
+        "tylko login",
+        "tylko id"
+      ],
+      "wyjasnienie": "Pole hasloHash trafi do JSON. plus rekurencja Uczen–Cel albo LazyInitializationException [obraz it/sps-log-rekurencja.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Entity class Uczen {\n    @Id Long id; String login; String hasloHash;\n    @OneToMany(mappedBy = \"uczen\") List<Cel> cele;\n}\n@Entity class Cel { @ManyToOne Uczen uczen; … }\n\n@GetMapping(\"/api/uczniowie/{id}\")\npublic Uczen pobierz(@PathVariable long id) {\n    return uczniowie.findById(id).orElseThrow();\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-encja.svg] Jaka jest najlepsza poprawka tego endpointu?→zwracać rekord DTO z polami potrzebnymi klientowi",
+      "tresc": "Jaka jest najlepsza poprawka tego endpointu?",
+      "odpowiedzi": [
+        "zwracać rekord DTO z polami potrzebnymi klientowi"
+      ],
+      "bledne": [
+        "dodać @JsonIgnore na wszystkich polach",
+        "zmienić FetchType na EAGER",
+        "wyłączyć Jacksona"
+      ],
+      "wyjasnienie": "kontrakt API niezależny od schematu bazy",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Entity class Uczen {\n    @Id Long id; String login; String hasloHash;\n    @OneToMany(mappedBy = \"uczen\") List<Cel> cele;\n}\n@Entity class Cel { @ManyToOne Uczen uczen; … }\n\n@GetMapping(\"/api/uczniowie/{id}\")\npublic Uczen pobierz(@PathVariable long id) {\n    return uczniowie.findById(id).orElseThrow();\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-prototype.svg] Ile obiektów LicznikProb dostanie RundaService przez cały czas działania?→jeden — wstrzyknięty raz przy tworzeniu singletona",
+      "tresc": "Ile obiektów LicznikProb dostanie RundaService przez cały czas działania?",
+      "odpowiedzi": [
+        "jeden"
+      ],
+      "bledne": [
+        "nowy przy każdym wywołaniu",
+        "nowy przy każdym żądaniu",
+        "żadnego"
+      ],
+      "wyjasnienie": "Wstrzyknięty raz przy tworzeniu singletona. nowy obiekt za każdym razem: ObjectProvider.getObject()",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Component\n@Scope(\"prototype\")\nclass LicznikProb { int proby; }\n\n@Service\nclass RundaService {\n    private final LicznikProb licznik;\n    RundaService(LicznikProb licznik) {\n        this.licznik = licznik;\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-prototype.svg] Czym grozi taki licznik przy wielu uczniach naraz?→wszyscy dzielą jeden licznik — wyniki się mieszają",
+      "tresc": "Czym grozi taki licznik przy wielu uczniach naraz?",
+      "odpowiedzi": [
+        "wszyscy dzielą jeden licznik"
+      ],
+      "bledne": [
+        "każdy ma swój licznik",
+        "licznik się zeruje",
+        "Spring zablokuje dostęp"
+      ],
+      "wyjasnienie": "Wyniki się mieszają. stan rundy trzymaj w bazie albo w obiekcie tworzonym na żądanie",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Component\n@Scope(\"prototype\")\nclass LicznikProb { int proby; }\n\n@Service\nclass RundaService {\n    private final LicznikProb licznik;\n    RundaService(LicznikProb licznik) {\n        this.licznik = licznik;\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-tx-http.svg] Co się stanie z zapisanym wynikiem, gdy wysyłka powiadomienia rzuci wyjątek?→zostanie wycofany razem z całą transakcją",
+      "tresc": "Co się stanie z zapisanym wynikiem, gdy wysyłka powiadomienia rzuci wyjątek?",
+      "odpowiedzi": [
+        "zostanie wycofany"
+      ],
+      "bledne": [
+        "zostanie zapisany",
+        "zapisze się połowa",
+        "Spring ponowi wysyłkę"
+      ],
+      "wyjasnienie": "Razem z całą transakcją. powiadomienie przez @TransactionalEventListener po commicie albo outbox",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional\npublic void zapiszWynik(Wynik w) {\n    wyniki.save(w);\n    statystyki.przelicz(w.uczenId());\n    // wywołanie HTTP, czasem do 20 s:\n    powiadomienia.wyslij(w);\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-checked.svg] Co jeszcze jest ryzykowne w tej metodzie przy dużym pliku?→czytanie pliku trzyma transakcję i połączenie z bazą",
+      "tresc": "Co jeszcze jest ryzykowne w tej metodzie przy dużym pliku?",
+      "odpowiedzi": [
+        "czytanie pliku trzyma połączenie z bazą"
+      ],
+      "bledne": [
+        "Files.readString nie istnieje w Javie",
+        "saveAll jest zabronione w Spring Data",
+        "Path nie działa w aplikacjach Springa"
+      ],
+      "wyjasnienie": "Transakcja trwa przez cały odczyt. przy wątkach wirtualnych pula połączeń szybko się wyczerpie",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional\npublic void importuj(Path plik) throws IOException {\n    zestawy.save(new Zestaw(plik.getFileName()));\n    var tekst = Files.readString(plik); // IOException\n    pytania.saveAll(parser.czytaj(tekst));\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-async-self.svg] Jak najprościej poprawić tę klasę, żeby wysyłka szła w tle po zapisie?→wysyłka w osobnym beanie z @Async i @EnableAsync w konfiguracji",
+      "tresc": "Jak najprościej poprawić tę klasę, żeby wysyłka szła w tle po zapisie?",
+      "odpowiedzi": [
+        "wysyłka w osobnym beanie z @Async"
+      ],
+      "bledne": [
+        "dodać synchronized na metodzie",
+        "dodać @Transactional na klasie",
+        "zmienić public na private"
+      ],
+      "wyjasnienie": "Plus @EnableAsync w konfiguracji. a jeśli zależy od zapisu — zdarzenie po commicie",
+      "trudnosc": 74,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Service\npublic class Raporty {\n    public void zamknijRunde(long id) {\n        zapiszWynik(id);\n        wyslijPodsumowanie(id); // wolne: e-mail\n    }\n    @Async\n    public void wyslijPodsumowanie(long id) { … }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-scheduled.svg] Co poprawić w tych zadaniach na malince?→większa pula harmonogramu (albo wątki wirtualne) i blokada przed nakładaniem kopii",
+      "tresc": "Co poprawić w tych zadaniach na malince?",
+      "odpowiedzi": [
+        "większa pula harmonogramu i blokada nakładania"
+      ],
+      "bledne": [
+        "zmienić cron na co sekundę",
+        "usunąć adnotację @Scheduled",
+        "dodać @Transactional na klasie"
+      ],
+      "wyjasnienie": "Albo wątki wirtualne. przy kilku instancjach — ShedLock, żeby kopia szła raz",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Scheduled(fixedRate = 60_000)\nvoid kopiaBazy() {\n    // trwa ok. 5 minut na malince\n}\n\n@Scheduled(cron = \"0 0 * * * *\")\nvoid raportGodzinny() { … }",
+        "kompiluj": false
+      }
+    }
+  ]
+}

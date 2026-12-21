@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "sp-s-wspolbieznosc",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — wydajność i współbieżność",
+  "kolejnosc": 65,
+  "pytania": [
+    {
+      "id": "[obraz it/sps-kod-scheduled.svg] Co stanie się z raportGodzinny, gdy kopia bazy trwa 5 minut?→poczeka — domyślnie jest jeden wątek harmonogramu",
+      "tresc": "Co stanie się z raportGodzinny, gdy kopia bazy trwa 5 minut?",
+      "odpowiedzi": [
+        "poczeka"
+      ],
+      "bledne": [
+        "wystartuje równolegle",
+        "zostanie pominięty na zawsze",
+        "przerwie kopię"
+      ],
+      "wyjasnienie": "Domyślnie jest jeden wątek harmonogramu. spring.task.scheduling.pool.size albo wątki wirtualne",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Scheduled(fixedRate = 60_000)\nvoid kopiaBazy() {\n    // trwa ok. 5 minut na malince\n}\n\n@Scheduled(cron = \"0 0 * * * *\")\nvoid raportGodzinny() { … }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-scheduled.svg] Czy kopie przy fixedRate co minutę nałożą się na siebie przy jednym wątku?→nie — kolejne uruchomienie czeka na koniec poprzedniego i rusza od razu",
+      "tresc": "Czy kopie przy fixedRate co minutę nałożą się na siebie przy jednym wątku?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — co minutę nowa równolegle",
+        "kopia zostanie przerwana",
+        "Spring rzuci wyjątek"
+      ],
+      "wyjasnienie": "Kolejne uruchomienie czeka na koniec poprzedniego i rusza od razu. fixedDelay liczy przerwę od końca poprzedniego wykonania",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Scheduled(fixedRate = 60_000)\nvoid kopiaBazy() {\n    // trwa ok. 5 minut na malince\n}\n\n@Scheduled(cron = \"0 0 * * * *\")\nvoid raportGodzinny() { … }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co się stanie z wyjątkiem rzuconym w metodzie @Async zwracającej void?→trafi tylko do AsyncUncaughtExceptionHandler — domyślnie do logu",
+      "tresc": "Co się stanie z wyjątkiem rzuconym w metodzie @Async zwracającej void?",
+      "odpowiedzi": [
+        "trafi do AsyncUncaughtExceptionHandler"
+      ],
+      "bledne": [
+        "wróci do metody wywołującej",
+        "zatrzyma całą aplikację",
+        "zostanie automatycznie ponowiony"
+      ],
+      "wyjasnienie": "zwracaj CompletableFuture, jeśli wynik ma znaczenie",
+      "trudnosc": 74
+    },
+    {
+      "id": "Jaki jest problem z @Cacheable bez skonfigurowanego dostawcy cache?→domyślna mapa w pamięci nie ma limitu ani czasu wygaśnięcia",
+      "tresc": "Jaki jest problem z @Cacheable bez skonfigurowanego dostawcy cache?",
+      "odpowiedzi": [
+        "domyślna mapa nie ma limitu ani wygaśnięcia"
+      ],
+      "bledne": [
+        "dane trafiają na dysk",
+        "cache jest wyłączony",
+        "każdy wątek ma swój cache"
+      ],
+      "wyjasnienie": "Caffeine z maximumSize i expireAfterWrite",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co to jest przypięcie (pinning) wątku wirtualnego w Javie 21?→wątek wirtualny blokuje swój wątek nośny, np. w bloku synchronized",
+      "tresc": "Co to jest przypięcie (pinning) wątku wirtualnego w Javie 21?",
+      "odpowiedzi": [
+        "wątek wirtualny blokuje wątek nośny"
+      ],
+      "bledne": [
+        "przypisanie wątku do rdzenia",
+        "zamrożenie wątku przez GC",
+        "błąd kompilacji kodu"
+      ],
+      "wyjasnienie": "Np. w bloku synchronized. w Javie 21–23 lepiej ReentrantLock; Java 24 (JEP 491) usuwa problem dla synchronized",
+      "trudnosc": 80
+    },
+    {
+      "id": "Co jest wąskim gardłem po włączeniu wątków wirtualnych przy pracy z bazą?→pula połączeń — tysiące wątków czeka na 10 połączeń",
+      "tresc": "Co jest wąskim gardłem po włączeniu wątków wirtualnych przy pracy z bazą?",
+      "odpowiedzi": [
+        "pula połączeń"
+      ],
+      "bledne": [
+        "liczba rdzeni",
+        "wielkość sterty",
+        "port HTTP"
+      ],
+      "wyjasnienie": "Tysiące wątków czeka na 10 połączeń. wątki wirtualne nie dodają połączeń do bazy [obraz it/sps-log-hikari.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "[obraz it/sps-kod-tx-http.svg] Co jest głównym problemem wydajności tej metody?→połączenie z bazą jest zajęte przez cały czas wywołania HTTP",
+      "tresc": "Co jest głównym problemem wydajności tej metody?",
+      "odpowiedzi": [
+        "połączenie z bazą jest zajęte przez cały HTTP"
+      ],
+      "bledne": [
+        "metoda save jest wolna",
+        "statystyki liczą się dwa razy",
+        "brakuje readOnly na metodzie"
+      ],
+      "wyjasnienie": "wywołania zewnętrzne poza transakcją",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional\npublic void zapiszWynik(Wynik w) {\n    wyniki.save(w);\n    statystyki.przelicz(w.uczenId());\n    // wywołanie HTTP, czasem do 20 s:\n    powiadomienia.wyslij(w);\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Dlaczego ObjectMapper tworzy się raz, a nie przy każdym żądaniu?→jest bezpieczny wątkowo, a utworzenie i rozgrzanie go kosztuje",
+      "tresc": "Dlaczego ObjectMapper tworzy się raz, a nie przy każdym żądaniu?",
+      "odpowiedzi": [
+        "jest bezpieczny wątkowo i drogi w tworzeniu"
+      ],
+      "bledne": [
+        "bo jest singletonem w Javie",
+        "bo inaczej JSON będzie błędny",
+        "bo Spring zabrania używać new"
+      ],
+      "wyjasnienie": "wstrzyknij ten z Boota — ma ustawienia aplikacji",
+      "trudnosc": 64
+    },
+    {
+      "id": "Czym grozi klient HTTP (RestClient) bez ustawionych limitów czasu?→jedna wolna usługa zablokuje wątki i zawiesi Twoją aplikację",
+      "tresc": "Czym grozi klient HTTP (RestClient) bez ustawionych limitów czasu?",
+      "odpowiedzi": [
+        "wolna usługa zablokuje wszystkie wątki"
+      ],
+      "bledne": [
+        "żądania staną się szybsze",
+        "klient HTTP nie wystartuje",
+        "pojawią się błędy certyfikatu TLS"
+      ],
+      "wyjasnienie": "ustaw connect i read timeout — i ewentualnie circuit breaker",
+      "trudnosc": 72
+    },
+    {
+      "id": "Co daje spring.threads.virtual.enabled w Boot 3.2+?→Tomcat, @Async i harmonogram działają na wątkach wirtualnych",
+      "tresc": "Co daje spring.threads.virtual.enabled w Boot 3.2+?",
+      "odpowiedzi": [
+        "serwer i zadania działają na wątkach wirtualnych"
+      ],
+      "bledne": [
+        "Java kompiluje się szybciej",
+        "sterta zajmuje mniej pamięci RAM",
+        "pula połączeń z bazą jest wyłączona"
+      ],
+      "wyjasnienie": "Tomcat, @Async i harmonogram. blokujący kod w stylu MVC skaluje się bez WebFlux",
+      "trudnosc": 66
+    },
+    {
+      "id": "Dlaczego ThreadLocal z dużymi obiektami szkodzi przy wątkach wirtualnych?→wątków są tysiące, więc kopii obiektów w pamięci też",
+      "tresc": "Dlaczego ThreadLocal z dużymi obiektami szkodzi przy wątkach wirtualnych?",
+      "odpowiedzi": [
+        "wątków są tysiące, więc kopii obiektów w pamięci też"
+      ],
+      "bledne": [
+        "ThreadLocal nie działa w Javie 21",
+        "jest wolniejszy od pola",
+        "Spring go blokuje"
+      ],
+      "wyjasnienie": "alternatywa: ScopedValue",
+      "trudnosc": 76
+    },
+    {
+      "id": "Jak Spring Boot skraca start aplikacji na słabym sprzęcie?→CDS albo AOT, mniej auto-konfiguracji i leniwa inicjalizacja",
+      "tresc": "Jak Spring Boot skraca start aplikacji na słabym sprzęcie?",
+      "odpowiedzi": [
+        "CDS albo AOT i mniej autokonfiguracji"
+      ],
+      "bledne": [
+        "większy limit pamięci -Xmx",
+        "więcej wątków w puli Tomcata",
+        "wyłączenie odśmiecania pamięci"
+      ],
+      "wyjasnienie": "na malince start z minuty może spaść o połowę",
+      "trudnosc": 62
+    }
+  ]
+}

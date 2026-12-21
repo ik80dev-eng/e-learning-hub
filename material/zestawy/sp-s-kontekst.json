@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sp-s-kontekst",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — kontener i cykl życia beanów",
+  "kolejnosc": 59,
+  "pytania": [
+    {
+      "id": "Na którym etapie cyklu życia beana powstaje proxy dla @Transactional?→w BeanPostProcessor po inicjalizacji (po @PostConstruct)",
+      "tresc": "Na którym etapie cyklu życia beana powstaje proxy dla @Transactional?",
+      "odpowiedzi": [
+        "w BeanPostProcessor po @PostConstruct"
+      ],
+      "bledne": [
+        "w konstruktorze beana",
+        "przy kompilacji klasy",
+        "przy pierwszym żądaniu HTTP"
+      ],
+      "wyjasnienie": "dlatego w @PostConstruct wywołujesz jeszcze obiekt bez proxy — transakcji tam nie ma [obraz it/sm-cykl-beana.svg]",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co wykona się wcześniej: CommandLineRunner czy zdarzenie ApplicationReadyEvent?→CommandLineRunner — ApplicationReadyEvent przychodzi po runnerach",
+      "tresc": "Co wykona się wcześniej: CommandLineRunner czy zdarzenie ApplicationReadyEvent?",
+      "odpowiedzi": [
+        "CommandLineRunner"
+      ],
+      "bledne": [
+        "ApplicationReadyEvent",
+        "oba naraz w osobnych wątkach",
+        "kolejność jest losowa"
+      ],
+      "wyjasnienie": "ApplicationReadyEvent przychodzi po runnerach. ApplicationReadyEvent = aplikacja gotowa do obsługi żądań",
+      "trudnosc": 58
+    },
+    {
+      "id": "Jak domyślnie działa metoda z @EventListener?→synchronicznie — w tym samym wątku i tej samej transakcji co publikujący",
+      "tresc": "Jak domyślnie działa metoda z @EventListener?",
+      "odpowiedzi": [
+        "synchronicznie"
+      ],
+      "bledne": [
+        "zawsze w osobnym wątku",
+        "dopiero po commicie",
+        "tylko przy starcie aplikacji"
+      ],
+      "wyjasnienie": "W tym samym wątku i tej samej transakcji co publikujący. asynchronicznie dopiero z @Async",
+      "trudnosc": 55
+    },
+    {
+      "id": "Po co wstrzykiwać ObjectProvider<T> zamiast samego T?→żeby pobrać beana leniwie albo opcjonalnie, gdy może go nie być",
+      "tresc": "Po co wstrzykiwać ObjectProvider<T> zamiast samego T?",
+      "odpowiedzi": [
+        "żeby pobrać beana leniwie albo opcjonalnie"
+      ],
+      "bledne": [
+        "żeby dostać kopię beana",
+        "żeby ominąć proxy beana",
+        "żeby przyspieszyć start"
+      ],
+      "wyjasnienie": "getIfAvailable(), getIfUnique(), stream()",
+      "trudnosc": 68
+    },
+    {
+      "id": "Co się stanie, gdy dwie konfiguracje zdefiniują beana o tej samej nazwie w Spring Boot?→start się nie uda — nadpisywanie definicji jest domyślnie wyłączone",
+      "tresc": "Co się stanie, gdy dwie konfiguracje zdefiniują beana o tej samej nazwie w Spring Boot?",
+      "odpowiedzi": [
+        "start się nie uda"
+      ],
+      "bledne": [
+        "wygra ten zdefiniowany później",
+        "wygra ten zdefiniowany wcześniej",
+        "powstaną oba z numerem"
+      ],
+      "wyjasnienie": "Nadpisywanie definicji jest domyślnie wyłączone. spring.main.allow-bean-definition-overriding domyślnie false",
+      "trudnosc": 72
+    },
+    {
+      "id": "Co ma pierwszeństwo przy wstrzykiwaniu: @Qualifier czy @Primary?→@Qualifier w miejscu wstrzyknięcia",
+      "tresc": "Co ma pierwszeństwo przy wstrzykiwaniu: @Qualifier czy @Primary?",
+      "odpowiedzi": [
+        "@Qualifier w miejscu wstrzyknięcia"
+      ],
+      "bledne": [
+        "@Primary",
+        "ten zdefiniowany wcześniej",
+        "zawsze błąd startu"
+      ],
+      "wyjasnienie": "@Primary to tylko wybór domyślny [obraz it/sps-log-unique.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "Czy Spring wywoła @PreDestroy dla beana o zasięgu prototype?→nie — po wydaniu obiektu kontener o nim zapomina",
+      "tresc": "Czy Spring wywoła @PreDestroy dla beana o zasięgu prototype?",
+      "odpowiedzi": [
+        "nie — po wydaniu obiektu kontener o nim zapomina"
+      ],
+      "bledne": [
+        "tak — przy zamknięciu kontekstu",
+        "tak — po każdym żądaniu",
+        "tylko w testach"
+      ],
+      "wyjasnienie": "sprzątanie zasobów prototypu należy do Ciebie",
+      "trudnosc": 74
+    },
+    {
+      "id": "Jak wstrzyknąć beana o zasięgu request do singletona?→przez proxy zasięgu (proxyMode) albo ObjectProvider — wtedy każde żądanie dostaje swój obiekt",
+      "tresc": "Jak wstrzyknąć beana o zasięgu request do singletona?",
+      "odpowiedzi": [
+        "przez proxy zasięgu albo ObjectProvider"
+      ],
+      "bledne": [
+        "zwykłym konstruktorem",
+        "polem statycznym",
+        "nie da się tego zrobić"
+      ],
+      "wyjasnienie": "Wtedy każde żądanie dostaje swój obiekt. bez proxy start się nie uda: brak aktywnego żądania przy tworzeniu singletona",
+      "trudnosc": 76
+    },
+    {
+      "id": "Co daje spring.main.lazy-initialization: true?→szybszy start, ale błędy konfiguracji wyjdą dopiero przy pierwszym użyciu beana",
+      "tresc": "Co daje spring.main.lazy-initialization: true?",
+      "odpowiedzi": [
+        "szybszy start, błędy dopiero przy użyciu"
+      ],
+      "bledne": [
+        "zawsze mniejsze zużycie CPU",
+        "wyłączenie autokonfiguracji",
+        "szybsze obsługiwanie żądań"
+      ],
+      "wyjasnienie": "dobre na środowisko deweloperskie, ryzykowne na produkcji",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jak zobaczyć, które auto-konfiguracje się włączyły i dlaczego?→uruchomić z --debug (raport warunków) albo actuator conditions",
+      "tresc": "Jak zobaczyć, które auto-konfiguracje się włączyły i dlaczego?",
+      "odpowiedzi": [
+        "--debug albo actuator conditions"
+      ],
+      "bledne": [
+        "z poziomem logów ERROR",
+        "przez polecenie docker logs",
+        "przez polecenie jar tf"
+      ],
+      "wyjasnienie": "raport pokazuje „positive matches” i „negative matches” z powodami",
+      "trudnosc": 62
+    },
+    {
+      "id": "Kiedy użyć SmartLifecycle zamiast @PostConstruct?→gdy komponent ma startować i zatrzymywać się w określonej kolejności faz razem z kontekstem",
+      "tresc": "Kiedy użyć SmartLifecycle zamiast @PostConstruct?",
+      "odpowiedzi": [
+        "gdy start i stop mają ustaloną kolejność faz"
+      ],
+      "bledne": [
+        "zawsze zamiast konstruktora",
+        "do walidacji pól beana",
+        "do tworzenia proxy beana"
+      ],
+      "wyjasnienie": "np. konsument kolejki startuje po wszystkich beanach, a zatrzymuje się pierwszy",
+      "trudnosc": 78
+    },
+    {
+      "id": "Dlaczego wstrzykiwanie przez konstruktor jest lepsze od @Autowired na polu?→zależności są final, widoczne i obiekt da się utworzyć w teście bez Springa",
+      "tresc": "Dlaczego wstrzykiwanie przez konstruktor jest lepsze od @Autowired na polu?",
+      "odpowiedzi": [
+        "zależności final i test bez Springa"
+      ],
+      "bledne": [
+        "jest szybsze w działaniu",
+        "zużywa mniej pamięci RAM",
+        "działa bez kontenera na produkcji"
+      ],
+      "wyjasnienie": "Zależności są też jawnie widoczne. przy jednym konstruktorze @Autowired nie jest potrzebne",
+      "trudnosc": 70
+    }
+  ]
+}

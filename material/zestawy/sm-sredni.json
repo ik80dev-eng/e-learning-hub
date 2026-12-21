@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "sm-sredni",
+  "temat": "it-spring-moduly",
+  "nazwa": "Spring moduły — średni",
+  "kolejnosc": 86,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-sm-config.svg] Co robi metoda z adnotacją @Bean?→zwraca obiekt, który kontener zarejestruje jako beana",
+      "tresc": "Co robi metoda z adnotacją @Bean?",
+      "odpowiedzi": [
+        "zwraca obiekt, który kontener zarejestruje jako beana"
+      ],
+      "bledne": [
+        "wywołuje się przy każdym żądaniu HTTP",
+        "tworzy tabelę w bazie",
+        "uruchamia test"
+      ],
+      "wyjasnienie": "zwykle dla klas z bibliotek, których nie oznaczysz @Component",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Configuration\npublic class AppConfig {\n  @Bean\n  Clock zegar() {\n    return Clock.systemDefaultZone();\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Po co adnotacja @PostConstruct?→żeby wykonać inicjalizację po wstrzyknięciu zależności",
+      "tresc": "Po co adnotacja @PostConstruct?",
+      "odpowiedzi": [
+        "żeby wykonać inicjalizację po wstrzyknięciu zależności"
+      ],
+      "bledne": [
+        "żeby utworzyć obiekt zamiast konstruktora",
+        "żeby zamknąć połączenia",
+        "żeby oznaczyć test"
+      ],
+      "wyjasnienie": "uwaga: proxy transakcji jeszcze wtedy nie działa [obraz it/sm-cykl-beana.svg]",
+      "trudnosc": 44
+    },
+    {
+      "id": "Jak Boot decyduje, którą automatyczną konfigurację włączyć?→sprawdza warunki @Conditional, np. czy klasa jest na classpath i czy nie ma Twojego beana",
+      "tresc": "Jak Boot decyduje, którą automatyczną konfigurację włączyć?",
+      "odpowiedzi": [
+        "sprawdza warunki @Conditional"
+      ],
+      "bledne": [
+        "losuje konfiguracje przy starcie",
+        "zawsze włącza wszystkie naraz",
+        "czyta komentarze w kodzie"
+      ],
+      "wyjasnienie": "Np. czy klasa jest na classpath i czy nie ma Twojego beana. @ConditionalOnMissingBean — Twój bean ma pierwszeństwo [obraz it/sm-autokonfig.svg]",
+      "trudnosc": 46
+    },
+    {
+      "id": "[obraz it/kod-sm-properties.svg] Co daje @ConfigurationProperties?→wiąże grupę ustawień z pliku w obiekt z typami",
+      "tresc": "Co daje @ConfigurationProperties?",
+      "odpowiedzi": [
+        "wiąże grupę ustawień z pliku w obiekt z typami"
+      ],
+      "bledne": [
+        "szyfruje ustawienia w pliku",
+        "generuje dokumentację API",
+        "zmienia aktywny profil"
+      ],
+      "wyjasnienie": "Duration z „30m”, walidacja i podpowiedzi w IDE",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@ConfigurationProperties(\"nauka\")\npublic record NaukaProps(\n    @DefaultValue(\"8\") int runda,\n    Duration sesja) { }\n// application.yml:\n// nauka.runda: 10\n// nauka.sesja: 30m",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co robi DispatcherServlet?→przyjmuje każde żądanie i kieruje je do właściwego kontrolera",
+      "tresc": "Co robi DispatcherServlet?",
+      "odpowiedzi": [
+        "kieruje każde żądanie do kontrolera"
+      ],
+      "bledne": [
+        "szyfruje wszystkie odpowiedzi",
+        "łączy aplikację z bazą danych",
+        "loguje użytkownika w systemie"
+      ],
+      "wyjasnienie": "front controller — jedno wejście do całego MVC [obraz it/sm-mvc.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "Czym różni się @Controller od @RestController?→@RestController zwraca dane (JSON) zamiast nazwy widoku",
+      "tresc": "Czym różni się @Controller od @RestController?",
+      "odpowiedzi": [
+        "@RestController zwraca dane, nie widok"
+      ],
+      "bledne": [
+        "@RestController działa tylko z XML",
+        "@Controller jest zawsze szybszy",
+        "niczym się nie różnią"
+      ],
+      "wyjasnienie": "Zwykle JSON. @RestController = @Controller + @ResponseBody",
+      "trudnosc": 52
+    },
+    {
+      "id": "[obraz it/kod-sm-advice.svg] Do czego służy @RestControllerAdvice?→do wspólnej obsługi wyjątków ze wszystkich kontrolerów",
+      "tresc": "Do czego służy @RestControllerAdvice?",
+      "odpowiedzi": [
+        "do wspólnej obsługi wyjątków"
+      ],
+      "bledne": [
+        "do dodawania reklam do odpowiedzi",
+        "do walidacji pól formularza",
+        "do logowania wszystkich żądań"
+      ],
+      "wyjasnienie": "Ze wszystkich kontrolerów. zwraca ProblemDetail — standardowy format błędu RFC 9457 [obraz it/rest-problem.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@RestControllerAdvice\nclass Bledy {\n  @ExceptionHandler(BrakCelu.class)\n  ProblemDetail brak(BrakCelu e) {\n    var p = ProblemDetail.forStatus(404);\n    p.setTitle(\"Nie ma takiego celu\");\n    return p;\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-repo.svg] Jak Spring Data tworzy zapytanie z nazwy findByUczenIdAndStatus?→rozkłada nazwę metody na warunki WHERE",
+      "tresc": "Jak Spring Data tworzy zapytanie z nazwy findByUczenIdAndStatus?",
+      "odpowiedzi": [
+        "rozkłada nazwę metody na warunki WHERE"
+      ],
+      "bledne": [
+        "szuka pliku SQL o tej nazwie",
+        "wysyła nazwę do bazy",
+        "wymaga adnotacji @Query zawsze"
+      ],
+      "wyjasnienie": "zapytania pochodne — działają dla prostych warunków",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface CelRepository\n    extends JpaRepository<Cel, Long> {\n  List<Cel> findByUczenIdAndStatus(\n      long uczenId, Status s);\n\n  @EntityGraph(attributePaths = \"pytania\")\n  Optional<Cel> findWithPytaniaById(long id);\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co znaczy FetchType.LAZY przy relacji?→powiązane dane wczytują się dopiero przy pierwszym użyciu",
+      "tresc": "Co znaczy FetchType.LAZY przy relacji?",
+      "odpowiedzi": [
+        "dane wczytują się przy pierwszym użyciu"
+      ],
+      "bledne": [
+        "dane nigdy się nie wczytują",
+        "wczytuje wszystko od razu",
+        "zapis jest odroczony do commit"
+      ],
+      "wyjasnienie": "@OneToMany domyślnie LAZY, @ManyToOne — EAGER [obraz it/kod-sm-entity.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Po co @Transactional na metodzie serwisu?→żeby wszystkie zapisy w metodzie udały się razem albo wcale",
+      "tresc": "Po co @Transactional na metodzie serwisu?",
+      "odpowiedzi": [
+        "żeby zapisy udały się razem albo wcale"
+      ],
+      "bledne": [
+        "żeby metoda działała szybciej",
+        "żeby wyłączyć połączenie z bazą",
+        "żeby metoda była asynchroniczna"
+      ],
+      "wyjasnienie": "przy RuntimeException — wycofanie [obraz it/sm-propagacja.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "Jak w Spring Security 6 konfiguruje się zabezpieczenia?→beanem SecurityFilterChain z HttpSecurity",
+      "tresc": "Jak w Spring Security 6 konfiguruje się zabezpieczenia?",
+      "odpowiedzi": [
+        "beanem SecurityFilterChain z HttpSecurity"
+      ],
+      "bledne": [
+        "dziedziczeniem po WebSecurityConfigurerAdapter",
+        "w pliku web.xml",
+        "adnotacją @Secure na klasie"
+      ],
+      "wyjasnienie": "WebSecurityConfigurerAdapter usunięto w Security 6 [obraz it/kod-sm-security.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/kod-sm-test.svg] Co ładuje @WebMvcTest?→tylko warstwę webową: kontrolery, filtry i konwertery",
+      "tresc": "Co ładuje @WebMvcTest?",
+      "odpowiedzi": [
+        "tylko warstwę webową"
+      ],
+      "bledne": [
+        "cały kontekst z bazą",
+        "tylko repozytoria",
+        "nic — to zwykły JUnit"
+      ],
+      "wyjasnienie": "Kontrolery, filtry i konwertery. serwisy podstawia się atrapą @MockitoBean [obraz it/sm-kontekst-testy.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@WebMvcTest(CelController.class)\nclass CelControllerTest {\n  @Autowired MockMvc mvc;\n  @MockitoBean CelService cele;\n\n  @Test void brak() throws Exception {\n    mvc.perform(get(\"/api/cele/7\"))\n       .andExpect(status().isNotFound());\n  }\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

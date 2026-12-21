@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "sp-s-konfig",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — konfiguracja i profile",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "[obraz it/sps-zrodla-ustawien.svg] Ustawiasz server.port w application.yaml, SERVER_PORT w compose i --server.port przy starcie. Co wygra?→argument --server.port",
+      "tresc": "[obraz it/sps-zrodla-ustawien.svg] Ustawiasz server.port w application.yaml, SERVER_PORT w compose i --server.port przy starcie. Co wygra?",
+      "odpowiedzi": [
+        "argument --server.port"
+      ],
+      "bledne": [
+        "zmienna SERVER_PORT",
+        "plik application.yaml",
+        "wartość domyślna 8080"
+      ],
+      "wyjasnienie": "argumenty wiersza poleceń są wysoko w kolejności źródeł",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/sps-zrodla-ustawien.svg] Co wygra: application.yaml położony obok JAR-a czy application-prod.yaml w JAR-ze (profil prod aktywny)?→application.yaml obok JAR-a",
+      "tresc": "[obraz it/sps-zrodla-ustawien.svg] Co wygra: application.yaml położony obok JAR-a czy application-prod.yaml w JAR-ze (profil prod aktywny)?",
+      "odpowiedzi": [
+        "application.yaml obok JAR-a"
+      ],
+      "bledne": [
+        "application-prod.yaml w JAR-ze",
+        "ten wczytany później alfabetycznie",
+        "start się nie uda"
+      ],
+      "wyjasnienie": "najpierw liczy się położenie (poza JAR), dopiero potem profil",
+      "trudnosc": 70
+    },
+    {
+      "id": "Jak w zmiennej środowiskowej zapisać spring.datasource.url?→SPRING_DATASOURCE_URL",
+      "tresc": "Jak w zmiennej środowiskowej zapisać spring.datasource.url?",
+      "odpowiedzi": [
+        "SPRING_DATASOURCE_URL"
+      ],
+      "bledne": [
+        "spring.datasource.url",
+        "SPRING-DATASOURCE-URL",
+        "springDatasourceUrl"
+      ],
+      "wyjasnienie": "luźne wiązanie: kropki na _ i wielkie litery",
+      "trudnosc": 55
+    },
+    {
+      "id": "[obraz it/sps-kod-yaml.svg] Co włączy uruchomienie z profilem prod?→profile prod, postgres i logi-json oraz port 8443",
+      "tresc": "Co włączy uruchomienie z profilem prod?",
+      "odpowiedzi": [
+        "profile prod, postgres, logi-json i port 8443"
+      ],
+      "bledne": [
+        "tylko profil prod",
+        "tylko profil postgres",
+        "port 8080 i profil default"
+      ],
+      "wyjasnienie": "grupa profili rozwija jeden profil w kilka",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "spring:\n  profiles:\n    group:\n      prod: [postgres, logi-json]\n  config:\n    import: optional:configtree:/run/secrets/\n---\nspring:\n  config:\n    activate:\n      on-profile: prod\nserver:\n  port: 8443",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-kod-yaml.svg] Co robi import optional:configtree?→czyta pliki z katalogu sekretów jako ustawienia — nazwa pliku to klucz",
+      "tresc": "Co robi import optional:configtree?",
+      "odpowiedzi": [
+        "czyta pliki z katalogu sekretów jako ustawienia"
+      ],
+      "bledne": [
+        "importuje drzewo klas",
+        "ładuje plik YAML z internetu",
+        "szyfruje sekrety"
+      ],
+      "wyjasnienie": "Nazwa pliku to klucz. optional: — brak katalogu nie blokuje startu",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "spring:\n  profiles:\n    group:\n      prod: [postgres, logi-json]\n  config:\n    import: optional:configtree:/run/secrets/\n---\nspring:\n  config:\n    activate:\n      on-profile: prod\nserver:\n  port: 8443",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co daje @Validated na klasie z @ConfigurationProperties?→błędna wartość ustawienia zatrzyma start aplikacji z czytelnym opisem",
+      "tresc": "Co daje @Validated na klasie z @ConfigurationProperties?",
+      "odpowiedzi": [
+        "zła wartość zatrzyma start z opisem błędu"
+      ],
+      "bledne": [
+        "walidację żądań HTTP",
+        "szyfrowanie wartości",
+        "przeładowanie bez restartu"
+      ],
+      "wyjasnienie": "lepiej nie wystartować, niż działać z ujemną liczbą powtórek",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jak Spring Boot rozumie wartość 30s dla pola typu Duration?→jako 30 sekund",
+      "tresc": "Jak Spring Boot rozumie wartość 30s dla pola typu Duration?",
+      "odpowiedzi": [
+        "jako 30 sekund"
+      ],
+      "bledne": [
+        "jako 30 milisekund",
+        "jako błąd",
+        "jako 30 minut"
+      ],
+      "wyjasnienie": "bez jednostki domyślnie milisekundy — zmienisz to przez @DurationUnit",
+      "trudnosc": 58
+    },
+    {
+      "id": "Kiedy wybrać @ConfigurationProperties zamiast @Value?→gdy ustawień jest kilka i tworzą grupę — typy, walidacja i podpowiedzi w IDE",
+      "tresc": "Kiedy wybrać @ConfigurationProperties zamiast @Value?",
+      "odpowiedzi": [
+        "gdy ustawień jest kilka i tworzą grupę"
+      ],
+      "bledne": [
+        "nigdy — @Value jest nowsze",
+        "tylko dla jednej wartości",
+        "tylko w testach"
+      ],
+      "wyjasnienie": "Typy, walidacja i podpowiedzi w IDE. @Value zostaw do pojedynczych wartości",
+      "trudnosc": 60
+    },
+    {
+      "id": "Co pokaże actuator env z wartością hasła w Boot 3?→gwiazdki — wartości są domyślnie ukryte",
+      "tresc": "Co pokaże actuator env z wartością hasła w Boot 3?",
+      "odpowiedzi": [
+        "gwiazdki — wartości są domyślnie ukryte"
+      ],
+      "bledne": [
+        "hasło jawnym tekstem",
+        "nic — endpoint nie istnieje",
+        "skrót SHA-256 hasła"
+      ],
+      "wyjasnienie": "management.endpoint.env.show-values domyślnie NEVER",
+      "trudnosc": 68
+    },
+    {
+      "id": "Dlaczego application.yaml z hasłem do bazy nie powinien trafić do JAR-a?→JAR i obraz rozchodzą się dalej — hasło wycieknie razem z nimi",
+      "tresc": "Dlaczego application.yaml z hasłem do bazy nie powinien trafić do JAR-a?",
+      "odpowiedzi": [
+        "JAR i obraz rozchodzą się dalej"
+      ],
+      "bledne": [
+        "JAR nie czyta plików YAML",
+        "YAML spowalnia start",
+        "Spring tego zabrania"
+      ],
+      "wyjasnienie": "Hasło wycieknie razem z nimi. hasło przez zmienną albo plik sekretu przy starcie",
+      "trudnosc": 74
+    },
+    {
+      "id": "Do czego służą grupy loggerów (logging.group)?→jednym ustawieniem zmieniasz poziom logów kilku pakietów naraz",
+      "tresc": "Do czego służą grupy loggerów (logging.group)?",
+      "odpowiedzi": [
+        "zmieniasz poziom logów kilku pakietów naraz"
+      ],
+      "bledne": [
+        "grupują pliki logów na dysku",
+        "wysyłają logi do grupy osób",
+        "łączą logi z kilku aplikacji"
+      ],
+      "wyjasnienie": "wbudowane grupy: web i sql",
+      "trudnosc": 56
+    },
+    {
+      "id": "Co włącza logging.structured.format.console w Boot 3.4?→logi w JSON (np. ECS albo Logstash) gotowe do zbierania",
+      "tresc": "Co włącza logging.structured.format.console w Boot 3.4?",
+      "odpowiedzi": [
+        "logi w formacie JSON"
+      ],
+      "bledne": [
+        "kolorowe logi w konsoli",
+        "logi w formacie XML",
+        "zapis logów do bazy"
+      ],
+      "wyjasnienie": "Np. ECS albo Logstash — gotowe do zbierania. jedno ustawienie zamiast własnego encodera Logbacka",
+      "trudnosc": 70
+    }
+  ]
+}

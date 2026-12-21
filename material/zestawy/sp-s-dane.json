@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "sp-s-dane",
+  "temat": "it-spring",
+  "nazwa": "Spring senior — dane i transakcje",
+  "kolejnosc": 62,
+  "pytania": [
+    {
+      "id": "[obraz it/sps-kod-checked.svg] Czy zapis zestawu zostanie wycofany, gdy readString rzuci IOException?→nie — domyślnie wycofanie tylko dla RuntimeException i Error",
+      "tresc": "Czy zapis zestawu zostanie wycofany, gdy readString rzuci IOException?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — każdy wyjątek wycofuje",
+        "tak — ale tylko w testach",
+        "transakcja zawiśnie"
+      ],
+      "wyjasnienie": "Domyślnie wycofanie tylko dla RuntimeException i Error. rollbackFor = Exception.class albo opakuj w wyjątek niekontrolowany",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional\npublic void importuj(Path plik) throws IOException {\n    zestawy.save(new Zestaw(plik.getFileName()));\n    var tekst = Files.readString(plik); // IOException\n    pytania.saveAll(parser.czytaj(tekst));\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Co daje @Transactional z readOnly ustawionym na true?→podpowiedź dla Hibernate i bazy — bez sprawdzania zmian i flush",
+      "tresc": "Co daje @Transactional z readOnly ustawionym na true?",
+      "odpowiedzi": [
+        "podpowiedź dla Hibernate i bazy"
+      ],
+      "bledne": [
+        "blokadę zapisu w całej bazie",
+        "szybsze zapytania SQL zawsze",
+        "transakcję bez połączenia"
+      ],
+      "wyjasnienie": "Bez sprawdzania zmian i flush. przy odczytach mniej pracy i pamięci",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jaki poziom izolacji ma @Transactional bez parametrów na PostgreSQL?→domyślny bazy — READ COMMITTED",
+      "tresc": "Jaki poziom izolacji ma @Transactional bez parametrów na PostgreSQL?",
+      "odpowiedzi": [
+        "domyślny bazy — READ COMMITTED"
+      ],
+      "bledne": [
+        "SERIALIZABLE",
+        "READ UNCOMMITTED",
+        "REPEATABLE READ"
+      ],
+      "wyjasnienie": "Isolation.DEFAULT = ustawienie bazy danych",
+      "trudnosc": 70
+    },
+    {
+      "id": "Kiedy wywoła się metoda z @TransactionalEventListener?→domyślnie po zatwierdzeniu transakcji (AFTER_COMMIT)",
+      "tresc": "Kiedy wywoła się metoda z @TransactionalEventListener?",
+      "odpowiedzi": [
+        "po zatwierdzeniu transakcji (AFTER_COMMIT)"
+      ],
+      "bledne": [
+        "od razu przy publikacji zdarzenia",
+        "zawsze tuż przed commitem",
+        "przy starcie aplikacji"
+      ],
+      "wyjasnienie": "e-mail wysłany tylko wtedy, gdy zapis naprawdę się udał",
+      "trudnosc": 78
+    },
+    {
+      "id": "Po co TransactionTemplate, skoro jest @Transactional?→gdy transakcja ma objąć tylko fragment metody albo potrzebujesz sterowania w kodzie",
+      "tresc": "Po co TransactionTemplate, skoro jest @Transactional?",
+      "odpowiedzi": [
+        "gdy transakcja ma objąć fragment metody"
+      ],
+      "bledne": [
+        "jest zawsze szybszy od adnotacji",
+        "działa całkowicie bez bazy",
+        "zastępuje całe JPA w aplikacji"
+      ],
+      "wyjasnienie": "Albo gdy potrzebujesz sterowania w kodzie. brak proxy = brak problemu wywołania z tej samej klasy",
+      "trudnosc": 68
+    },
+    {
+      "id": "Dlaczego przy @GeneratedValue IDENTITY Hibernate nie robi zapisu wsadowego (batch insert)?→musi wysłać każdy INSERT od razu, żeby poznać nadane id",
+      "tresc": "Dlaczego przy @GeneratedValue IDENTITY Hibernate nie robi zapisu wsadowego (batch insert)?",
+      "odpowiedzi": [
+        "musi znać id od razu po każdym INSERT"
+      ],
+      "bledne": [
+        "batch jest zabroniony w Springu",
+        "IDENTITY szyfruje identyfikatory",
+        "baza w ogóle nie umie wsadów"
+      ],
+      "wyjasnienie": "SEQUENCE z pooled pozwala na batch (hibernate.jdbc.batch_size)",
+      "trudnosc": 80
+    },
+    {
+      "id": "Co zrobi Flyway, gdy zmienisz treść migracji V3, która już się wykonała?→przerwie start — suma kontrolna nie zgadza się z historią",
+      "tresc": "Co zrobi Flyway, gdy zmienisz treść migracji V3, która już się wykonała?",
+      "odpowiedzi": [
+        "przerwie start"
+      ],
+      "bledne": [
+        "wykona ją jeszcze raz",
+        "zignoruje zmianę",
+        "usunie tabelę"
+      ],
+      "wyjasnienie": "Suma kontrolna nie zgadza się z historią. zmiany schematu tylko nowymi migracjami (V4…)",
+      "trudnosc": 62
+    },
+    {
+      "id": "[obraz it/sps-log-optimistic.svg] Co oznacza ten wyjątek?→blokada optymistyczna: rekord zmienił ktoś inny po odczycie — wersja się nie zgadza",
+      "tresc": "Co oznacza ten wyjątek?",
+      "odpowiedzi": [
+        "ktoś zmienił rekord po odczycie (wersja)"
+      ],
+      "bledne": [
+        "baza danych jest wyłączona",
+        "w bazie wystąpił deadlock",
+        "brak uprawnień do tabeli"
+      ],
+      "wyjasnienie": "To blokada optymistyczna. odpowiedz 409 albo pobierz świeże dane i ponów [obraz it/rest-optimistic.svg]",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "ObjectOptimisticLockingFailureException:\n  Row was updated or deleted by another\n  transaction (or unsaved-value mapping was\n  incorrect) : [pl.nauka.Cel#42]\nrodzic zapisał cel w panelu na laptopie,\nchwilę wcześniej na telefonie",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/sps-log-rollback-only.svg] Skąd ten wyjątek, skoro kod złapał błąd zapisu statystyk?→wewnętrzna metoda z REQUIRED oznaczyła wspólną transakcję jako rollback-only",
+      "tresc": "Skąd ten wyjątek, skoro kod złapał błąd zapisu statystyk?",
+      "odpowiedzi": [
+        "wewnętrzna metoda oznaczyła rollback-only"
+      ],
+      "bledne": [
+        "baza zgubiła połączenie",
+        "Jackson nie umie zapisać JSON",
+        "aplikacji zabrakło pamięci"
+      ],
+      "wyjasnienie": "REQUIRED = wspólna transakcja. złapanie wyjątku nie cofa oznaczenia — użyj REQUIRES_NEW albo nie łap [obraz it/sm-propagacja.svg]",
+      "trudnosc": 82,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "WARN  ImportService : Nie zapisano statystyk,\n      import idzie dalej\nERROR o.a.c.c.C.[dispatcherServlet] :\n  Servlet.service() threw exception\norg.springframework.transaction.\n  UnexpectedRollbackException: Transaction\n  silently rolled back because it has been\n  marked as rollback-only",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Ile połączeń z bazą ma domyślnie pula HikariCP w Spring Boot?→10",
+      "tresc": "Ile połączeń z bazą ma domyślnie pula HikariCP w Spring Boot?",
+      "odpowiedzi": [
+        "10"
+      ],
+      "bledne": [
+        "1",
+        "100",
+        "bez limitu"
+      ],
+      "wyjasnienie": "maximum-pool-size; większa pula nie zawsze jest szybsza — baza ma ograniczoną liczbę rdzeni i dysków",
+      "trudnosc": 64
+    },
+    {
+      "id": "Czym jest wzorzec transactional outbox?→zdarzenie zapisujesz w tabeli w tej samej transakcji co dane, a osobny proces je wysyła",
+      "tresc": "Czym jest wzorzec transactional outbox?",
+      "odpowiedzi": [
+        "zdarzenie w tabeli w tej samej transakcji"
+      ],
+      "bledne": [
+        "kopia zapasowa całej bazy",
+        "kolejka zdarzeń w pamięci",
+        "tabela z logami błędów"
+      ],
+      "wyjasnienie": "Osobny proces potem je wysyła. nie zgubisz zdarzenia ani nie wyślesz go dla wycofanego zapisu",
+      "trudnosc": 76
+    },
+    {
+      "id": "Czym różni się Page od Slice w Spring Data?→Page wykonuje dodatkowe zapytanie COUNT, Slice wie tylko, czy jest następna strona",
+      "tresc": "Czym różni się Page od Slice w Spring Data?",
+      "odpowiedzi": [
+        "Page liczy COUNT, Slice nie"
+      ],
+      "bledne": [
+        "Slice jest zawsze wolniejszy",
+        "Page nie zawiera treści",
+        "to synonimy w Spring Data"
+      ],
+      "wyjasnienie": "Slice wie tylko, czy jest następna strona. przy wielkich tabelach COUNT bywa drogi [obraz it/rest-paginacja.svg]",
+      "trudnosc": 58
+    }
+  ]
+}

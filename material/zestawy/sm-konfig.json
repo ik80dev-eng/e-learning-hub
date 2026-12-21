@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "sm-konfig",
+  "temat": "it-spring-moduly",
+  "nazwa": "Spring moduły — przykłady w kodzie",
+  "kolejnosc": 89,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-sm-config.svg] Ile obiektów Clock powstanie, jeśli wstrzykniesz go w 5 klasach?→jeden — bean jest singletonem",
+      "tresc": "Ile obiektów Clock powstanie, jeśli wstrzykniesz go w 5 klasach?",
+      "odpowiedzi": [
+        "jeden — bean jest singletonem"
+      ],
+      "bledne": [
+        "pięć",
+        "zero",
+        "jeden na wątek"
+      ],
+      "wyjasnienie": "klasa @Configuration jest proxy — wywołania @Bean zwracają tego samego beana [obraz it/sm-zakresy.svg]",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Configuration\npublic class AppConfig {\n  @Bean\n  Clock zegar() {\n    return Clock.systemDefaultZone();\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-autoconfig.svg] Co się stanie, gdy aplikacja sama zdefiniuje beana Clock?→autokonfiguracja go nie utworzy — wygrywa bean aplikacji",
+      "tresc": "Co się stanie, gdy aplikacja sama zdefiniuje beana Clock?",
+      "odpowiedzi": [
+        "autokonfiguracja go nie utworzy"
+      ],
+      "bledne": [
+        "powstaną dwa i start się nie uda",
+        "aplikacyjny zostanie pominięty",
+        "Spring wybierze losowo"
+      ],
+      "wyjasnienie": "Wygrywa bean aplikacji. to sedno @ConditionalOnMissingBean [obraz it/sm-autokonfig.svg]",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@AutoConfiguration\n@ConditionalOnClass(Clock.class)\npublic class ZegarAutoConfiguration {\n  @Bean\n  @ConditionalOnMissingBean\n  Clock zegar() { return Clock.systemUTC(); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-properties.svg] Ile wyniesie runda, gdy w pliku nie ma nauka.runda?→8",
+      "tresc": "Ile wyniesie runda, gdy w pliku nie ma nauka.runda?",
+      "odpowiedzi": [
+        "8"
+      ],
+      "bledne": [
+        "0",
+        "10",
+        "start się nie uda"
+      ],
+      "wyjasnienie": "@DefaultValue dla rekordów, Duration czyta „30m”",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@ConfigurationProperties(\"nauka\")\npublic record NaukaProps(\n    @DefaultValue(\"8\") int runda,\n    Duration sesja) { }\n// application.yml:\n// nauka.runda: 10\n// nauka.sesja: 30m",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-aspekt.svg] Co jest potrzebne, żeby ten aspekt mierzył metodę?→metoda w beanie Springa wywołana z zewnątrz i oznaczona @Mierz",
+      "tresc": "Co jest potrzebne, żeby ten aspekt mierzył metodę?",
+      "odpowiedzi": [
+        "bean Springa, wywołanie z zewnątrz, @Mierz"
+      ],
+      "bledne": [
+        "wystarczy dowolna klasa z @Mierz",
+        "metoda prywatna z adnotacją @Mierz",
+        "wywołanie metody przez this w klasie"
+      ],
+      "wyjasnienie": "AOP na proxy — te same ograniczenia co @Transactional [obraz it/spring-proxy.svg]",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Aspect @Component\nclass CzasAspect {\n  @Around(\"@annotation(Mierz)\")\n  Object mierz(ProceedingJoinPoint p)\n      throws Throwable {\n    long t = System.nanoTime();\n    try { return p.proceed(); }\n    finally {\n      log.info(\"{} ns\", System.nanoTime() - t);\n    }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-advice.svg] Jaki kod HTTP dostanie klient, gdy serwis rzuci BrakCelu?→404 z treścią ProblemDetail",
+      "tresc": "Jaki kod HTTP dostanie klient, gdy serwis rzuci BrakCelu?",
+      "odpowiedzi": [
+        "404 z treścią ProblemDetail"
+      ],
+      "bledne": [
+        "500 ze śladem stosu",
+        "200 z pustą treścią",
+        "400 bez treści"
+      ],
+      "wyjasnienie": "application/problem+json z polem title [obraz it/rest-problem.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@RestControllerAdvice\nclass Bledy {\n  @ExceptionHandler(BrakCelu.class)\n  ProblemDetail brak(BrakCelu e) {\n    var p = ProblemDetail.forStatus(404);\n    p.setTitle(\"Nie ma takiego celu\");\n    return p;\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-entity.svg] Kto jest właścicielem relacji Cel–Pytanie w bazie?→Pytanie — to ono ma kolumnę klucza obcego (mappedBy po stronie Celu)",
+      "tresc": "Kto jest właścicielem relacji Cel–Pytanie w bazie?",
+      "odpowiedzi": [
+        "Pytanie"
+      ],
+      "bledne": [
+        "Cel — ma listę",
+        "obie strony po równo",
+        "tabela pośrednia"
+      ],
+      "wyjasnienie": "To ono ma kolumnę klucza obcego (mappedBy po stronie Celu). zmiana tylko listy w Celu nie zapisze relacji",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Entity\nclass Cel {\n  @Id @GeneratedValue Long id;\n  String nazwa;\n  @OneToMany(mappedBy = \"cel\")\n  List<Pytanie> pytania = new ArrayList<>();\n  @Version long wersja;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-repo.svg] Po co @EntityGraph na drugiej metodzie?→pobiera cel razem z pytaniami w jednym zapytaniu",
+      "tresc": "Po co @EntityGraph na drugiej metodzie?",
+      "odpowiedzi": [
+        "pobiera cel razem z pytaniami w jednym zapytaniu"
+      ],
+      "bledne": [
+        "sortuje pytania według trudności",
+        "rysuje wykres zapytań w logach",
+        "blokuje wiersz celu do końca transakcji"
+      ],
+      "wyjasnienie": "lek na N+1 i LazyInitializationException [obraz it/sm-n-plus-1.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface CelRepository\n    extends JpaRepository<Cel, Long> {\n  List<Cel> findByUczenIdAndStatus(\n      long uczenId, Status s);\n\n  @EntityGraph(attributePaths = \"pytania\")\n  Optional<Cel> findWithPytaniaById(long id);\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-nplus1.svg] Co jest najprostszą poprawką tej metody?→jedno zapytanie liczące pytania w bazie (COUNT z JOIN)",
+      "tresc": "Co jest najprostszą poprawką tej metody?",
+      "odpowiedzi": [
+        "jedno zapytanie COUNT z JOIN w bazie"
+      ],
+      "bledne": [
+        "wyłączyć transakcję w tej metodzie",
+        "dodać @Cacheable na pętlę po celach",
+        "zmienić readOnly z true na false"
+      ],
+      "wyjasnienie": "liczy baza, nie Java — 1 zapytanie zamiast 101",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Transactional(readOnly = true)\nint ilePytan() {\n  int n = 0;\n  for (Cel c : cele.findAll())      // 1 zapytanie\n    n += c.getPytania().size();     // + 1 na cel\n  return n;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-self.svg] Jak poprawić ten serwis najprościej?→dać @Transactional na zapiszWszystkie — wtedy całość w jednej transakcji",
+      "tresc": "Jak poprawić ten serwis najprościej?",
+      "odpowiedzi": [
+        "dać @Transactional na zapiszWszystkie"
+      ],
+      "bledne": [
+        "zrobić zapisz() prywatną",
+        "dodać @Async",
+        "usunąć @Service"
+      ],
+      "wyjasnienie": "Wtedy całość w jednej transakcji. self-invocation omija proxy [obraz it/spring-proxy.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Service\nclass CelService {\n  public void zapiszWszystkie(List<Cel> l) {\n    l.forEach(this::zapisz);\n  }\n  @Transactional\n  public void zapisz(Cel c) { repo.save(c); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-security.svg] Kto może pobrać /api/zestawy/1 metodą GET?→każdy, także niezalogowany",
+      "tresc": "Kto może pobrać /api/zestawy/1 metodą GET?",
+      "odpowiedzi": [
+        "każdy, także niezalogowany"
+      ],
+      "bledne": [
+        "tylko ADMIN",
+        "nikt",
+        "tylko z ważnym JWT"
+      ],
+      "wyjasnienie": "permitAll dla GET; reszta /api/** wymaga roli ADMIN z tokenu [obraz it/spring-lancuchy.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@Bean\nSecurityFilterChain api(HttpSecurity http)\n    throws Exception {\n  return http.securityMatcher(\"/api/**\")\n    .authorizeHttpRequests(a -> a\n      .requestMatchers(GET, \"/api/zestawy/**\")\n        .permitAll()\n      .anyRequest().hasRole(\"ADMIN\"))\n    .oauth2ResourceServer(o -> o.jwt(Customizer\n        .withDefaults()))\n    .build();\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-preauth.svg] Co jest potrzebne, żeby @PreAuthorize w ogóle działało?→@EnableMethodSecurity w konfiguracji",
+      "tresc": "Co jest potrzebne, żeby @PreAuthorize w ogóle działało?",
+      "odpowiedzi": [
+        "@EnableMethodSecurity w konfiguracji"
+      ],
+      "bledne": [
+        "@EnableWebMvc",
+        "@EnableJpaRepositories",
+        "nic — działa zawsze"
+      ],
+      "wyjasnienie": "bez niego adnotacja jest cicho ignorowana",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@EnableMethodSecurity   // raz, w konfiguracji\n...\n@PreAuthorize(\"#uczenId == authentication.name\")\n@GetMapping(\"/uczniowie/{uczenId}/cele\")\nList<Cel> cele(@PathVariable String uczenId) {…}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-sm-test.svg] Czy ten test łączy się z bazą danych?→nie — serwis jest atrapą, ładowana jest tylko warstwa web",
+      "tresc": "Czy ten test łączy się z bazą danych?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — @WebMvcTest ładuje bazę",
+        "tak — przez MockMvc",
+        "tylko z profilem test"
+      ],
+      "wyjasnienie": "Serwis jest atrapą, ładowana jest tylko warstwa web. dlatego jest szybki [obraz it/sm-kontekst-testy.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@WebMvcTest(CelController.class)\nclass CelControllerTest {\n  @Autowired MockMvc mvc;\n  @MockitoBean CelService cele;\n\n  @Test void brak() throws Exception {\n    mvc.perform(get(\"/api/cele/7\"))\n       .andExpect(status().isNotFound());\n  }\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

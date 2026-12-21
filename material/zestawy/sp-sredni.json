@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sp-sredni",
+  "temat": "it-spring",
+  "nazwa": "Spring — średni",
+  "kolejnosc": 45,
+  "pytania": [
+    {
+      "id": "Co robi @Transactional na metodzie serwisu?→wykonuje ją w jednej transakcji bazy",
+      "tresc": "Co robi @Transactional na metodzie serwisu?",
+      "odpowiedzi": [
+        "wykonuje ją w jednej transakcji bazy"
+      ],
+      "bledne": [
+        "uruchamia ją w osobnym wątku",
+        "zapamiętuje wynik",
+        "mierzy czas"
+      ],
+      "wyjasnienie": "wyjątek → wycofanie wszystkich zmian [obraz it/spring-proxy.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Dlaczego @Transactional nie działa przy wywołaniu metody z tej samej klasy?→bo wywołanie omija proxy Springa",
+      "tresc": "Dlaczego @Transactional nie działa przy wywołaniu metody z tej samej klasy?",
+      "odpowiedzi": [
+        "bo wywołanie omija proxy Springa"
+      ],
+      "bledne": [
+        "bo transakcje działają tylko w testach",
+        "bo metoda musi być statyczna",
+        "bo trzeba restartu"
+      ],
+      "wyjasnienie": "this.metoda() nie przechodzi przez proxy [obraz it/spring-proxy.svg]",
+      "trudnosc": 47
+    },
+    {
+      "id": "Do czego służy JdbcTemplate?→do zapytań SQL bez ręcznego otwierania i zamykania połączeń",
+      "tresc": "Do czego służy JdbcTemplate?",
+      "odpowiedzi": [
+        "do SQL bez ręcznej obsługi połączeń"
+      ],
+      "bledne": [
+        "do mapowania encji jak Hibernate",
+        "do migracji schematu bazy",
+        "do tworzenia tabel z klas"
+      ],
+      "wyjasnienie": "tak działa nasz serwer z SQLite",
+      "trudnosc": 49
+    },
+    {
+      "id": "Czym jest auto-konfiguracja Spring Boot?→beanami tworzonymi automatycznie zależnie od classpath i ustawień",
+      "tresc": "Czym jest auto-konfiguracja Spring Boot?",
+      "odpowiedzi": [
+        "beanami tworzonymi zależnie od classpath"
+      ],
+      "bledne": [
+        "kodem generowanym przez Mavena",
+        "konfiguracją przez Dockera",
+        "ustawieniami pobieranymi z sieci"
+      ],
+      "trudnosc": 51,
+      "wyjasnienie": "I od Twoich ustawień."
+    },
+    {
+      "id": "Co robi @ConditionalOnMissingBean?→tworzy bean tylko wtedy, gdy nie zdefiniowano własnego",
+      "tresc": "Co robi @ConditionalOnMissingBean?",
+      "odpowiedzi": [
+        "tworzy bean, gdy nie ma własnego"
+      ],
+      "bledne": [
+        "usuwa nieużywane beany",
+        "sprawdza, czy klasa istnieje",
+        "wyłącza całą aplikację"
+      ],
+      "trudnosc": 53,
+      "wyjasnienie": "Autokonfiguracja tworzy domyślny bean, chyba że już zdefiniowałeś własny tego typu — Twój zawsze wygrywa."
+    },
+    {
+      "id": "Profil Springa (np. test albo prod) pozwala ___.→włączać różne ustawienia i beany w różnych środowiskach",
+      "tresc": "Profil Springa (np. test albo prod) pozwala ___.",
+      "odpowiedzi": [
+        "różne ustawienia w różnych środowiskach"
+      ],
+      "bledne": [
+        "szybciej uruchamiać testy",
+        "mierzyć wydajność kodu",
+        "obsługiwać wielu użytkowników"
+      ],
+      "trudnosc": 55,
+      "wyjasnienie": "I różne beany."
+    },
+    {
+      "id": "Co sprawdza test z @SpringBootTest i MockMvc?→warstwę web z całym kontekstem aplikacji, bez prawdziwego serwera HTTP",
+      "tresc": "Co sprawdza test z @SpringBootTest i MockMvc?",
+      "odpowiedzi": [
+        "warstwę web z kontekstem, bez serwera HTTP"
+      ],
+      "bledne": [
+        "jedną klasę bez Springa",
+        "przeglądarkę z interfejsem",
+        "produkcyjną bazę danych"
+      ],
+      "wyjasnienie": "tak są zrobione testy w server/src/test",
+      "trudnosc": 57
+    },
+    {
+      "id": "Do czego służy ResponseStatusException?→do zwrócenia konkretnego kodu HTTP z komunikatem",
+      "tresc": "Do czego służy ResponseStatusException?",
+      "odpowiedzi": [
+        "do zwrócenia kodu HTTP z komunikatem"
+      ],
+      "bledne": [
+        "do logowania błędów",
+        "do ponawiania żądań",
+        "do zmiany portu"
+      ],
+      "trudnosc": 59,
+      "wyjasnienie": "throw new ResponseStatusException(HttpStatus.NOT_FOUND, \"Nie ma celu 7\") — Spring zamieni to na odpowiedź 404 (w Spring 6 jako ProblemDetail)."
+    },
+    {
+      "id": "Rekord Javy (record) w kontrolerze najczęściej służy jako ___.→DTO do JSON",
+      "tresc": "Rekord Javy (record) w kontrolerze najczęściej służy jako ___.",
+      "odpowiedzi": [
+        "DTO do JSON"
+      ],
+      "bledne": [
+        "encja bazy",
+        "bean singleton",
+        "wątek"
+      ],
+      "trudnosc": 61,
+      "wyjasnienie": "Rekord daje niezmienny obiekt z konstruktorem i getterami w jednej linii — idealny na dane żądania i odpowiedzi, oddzielone od encji."
+    },
+    {
+      "id": "Domyślny zasięg (scope) beana to ___.→singleton",
+      "tresc": "Domyślny zasięg (scope) beana to ___.",
+      "odpowiedzi": [
+        "singleton"
+      ],
+      "bledne": [
+        "prototype",
+        "request",
+        "session"
+      ],
+      "trudnosc": 63,
+      "wyjasnienie": "Jeden obiekt na cały kontekst aplikacji. Dlatego singleton nie powinien trzymać stanu konkretnego użytkownika ani żądania."
+    },
+    {
+      "id": "Co zrobić, gdy pasuje kilka beanów tego samego typu?→wskazać @Primary albo @Qualifier",
+      "tresc": "Co zrobić, gdy pasuje kilka beanów tego samego typu?",
+      "odpowiedzi": [
+        "wskazać @Primary albo @Qualifier"
+      ],
+      "bledne": [
+        "zostawić — Spring weźmie losowy",
+        "zostawić — Spring weźmie pierwszy alfabetycznie",
+        "utworzyć nowy kontekst"
+      ],
+      "trudnosc": 65,
+      "wyjasnienie": "@Primary ustala domyślnego, a @Qualifier(\"nazwa\") w miejscu wstrzyknięcia wskazuje konkretnego — @Qualifier wygrywa."
+    },
+    {
+      "id": "Co robi Jackson w Spring Boot?→zamienia obiekty Javy na JSON i z powrotem",
+      "tresc": "Co robi Jackson w Spring Boot?",
+      "odpowiedzi": [
+        "zamienia obiekty na JSON i z powrotem"
+      ],
+      "bledne": [
+        "łączy się z bazą danych",
+        "szyfruje hasła użytkowników",
+        "obsługuje porty serwera"
+      ],
+      "trudnosc": 67,
+      "wyjasnienie": "Jackson serializuje obiekty zwracane z kontrolera do JSON i deserializuje @RequestBody. Spring Boot 4 używa domyślnie Jacksona 3."
+    }
+  ]
+}
