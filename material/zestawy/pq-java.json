@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "pq-java",
+  "temat": "it-pqc",
+  "nazwa": "5 · Java i kod",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-pq-java-01",
+      "tresc": "Od której wersji JDK są w standardzie ML-KEM i ML-DSA?",
+      "odpowiedzi": [
+        "od JDK 24 (marzec 2025)"
+      ],
+      "bledne": [
+        "od JDK 17 (wrzesień 2021)",
+        "od JDK 21 (wrzesień 2023)",
+        "dopiero od JDK 27"
+      ],
+      "wyjasnienie": "JEP 496 (ML-KEM) i JEP 497 (ML-DSA) weszły w JDK 24. Pierwsze LTS z nimi to JDK 25 (wrzesień 2025). API KEM (JEP 452) jest od JDK 21, ale bez algorytmu postkwantowego.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-java-02",
+      "tresc": "Co robi ten kod i co zawierają kNadawcy oraz kOdbiorcy?",
+      "odpowiedzi": [
+        "dwa równe 32-bajtowe sekrety"
+      ],
+      "bledne": [
+        "dwa różne klucze AES-128",
+        "szyfrogram i klucz prywatny",
+        "podpis i klucz publiczny"
+      ],
+      "wyjasnienie": "Nadawca wykonuje encapsulate (dostaje sekret i szyfrogram), odbiorca decapsulate szyfrogramu swoim kluczem prywatnym. Oba obiekty SecretKey mają te same 32 bajty. [obraz sha256:1bc49fe4c49b0da63e25e7662838945fd30b9b14d00f67671ee19718f759612a.svg]",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"ML-KEM-768\");\nKeyPair kp = g.generateKeyPair();\n\nKEM kem = KEM.getInstance(\"ML-KEM\");\nKEM.Encapsulated e = kem.newEncapsulator(kp.getPublic()).encapsulate();\nSecretKey kNadawcy = e.key();\nbyte[] szyfrogram = e.encapsulation();\n\nSecretKey kOdbiorcy = kem.newDecapsulator(kp.getPrivate())\n                         .decapsulate(szyfrogram);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-03",
+      "tresc": "Co trzeba wysłać przez sieć w przykładzie z ML-KEM?",
+      "odpowiedzi": [
+        "tylko tablicę szyfrogram"
+      ],
+      "bledne": [
+        "obiekt kNadawcy",
+        "klucz prywatny odbiorcy",
+        "całą parę kluczy kp"
+      ],
+      "wyjasnienie": "Klucz publiczny odbiorca udostępnił wcześniej, sekret nigdy nie idzie przez sieć. Wysyła się tylko szyfrogram (1088 B dla ML-KEM-768).",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"ML-KEM-768\");\nKeyPair kp = g.generateKeyPair();\n\nKEM kem = KEM.getInstance(\"ML-KEM\");\nKEM.Encapsulated e = kem.newEncapsulator(kp.getPublic()).encapsulate();\nSecretKey kNadawcy = e.key();\nbyte[] szyfrogram = e.encapsulation();\n\nSecretKey kOdbiorcy = kem.newDecapsulator(kp.getPrivate())\n                         .decapsulate(szyfrogram);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-04",
+      "tresc": "Ten kod rzuca NoSuchAlgorithmException. Dlaczego?",
+      "odpowiedzi": [
+        "ML-KEM to KEM, a nie Cipher"
+      ],
+      "bledne": [
+        "brakuje paddingu OAEP w nazwie",
+        "klucz ML-KEM-768 jest za krótki",
+        "trzeba użyć trybu DECRYPT_MODE"
+      ],
+      "wyjasnienie": "ML-KEM nie szyfruje dowolnych danych. W JDK jest dostępny przez KEM.getInstance i KeyPairGenerator, a dane szyfruje się potem AES-GCM kluczem z encapsulate.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyPair kp = KeyPairGenerator.getInstance(\"ML-KEM-768\").generateKeyPair();\nCipher c = Cipher.getInstance(\"ML-KEM\");\nc.init(Cipher.ENCRYPT_MODE, kp.getPublic());\nbyte[] wynik = c.doFinal(\"tajne dane\".getBytes());",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-05",
+      "tresc": "Gdzie jest błąd w tym kodzie?",
+      "odpowiedzi": [
+        "dwa encapsulate dają różne sekrety"
+      ],
+      "bledne": [
+        "AES-GCM nie przyjmie klucza z KEM",
+        "trzeba wywołać decapsulate najpierw",
+        "Encapsulator działa tylko raz"
+      ],
+      "wyjasnienie": "Każde encapsulate() losuje nowy sekret i nowy szyfrogram. Odbiorca rozpakuje szyfrogram z drugiego wywołania i dostanie inny klucz niż użyty do AES. Trzeba raz zapisać wynik encapsulate() i wziąć z niego oba pola.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KEM.Encapsulator enc = kem.newEncapsulator(publicznyOdbiorcy);\nSecretKey kluczDoAes = enc.encapsulate().key();\nbyte[] doWyslania = enc.encapsulate().encapsulation();\nwyslij(doWyslania, aesGcm(kluczDoAes, dane));",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-06",
+      "tresc": "Jaką długość ma tablica podpis w przykładzie z ML-DSA-65?",
+      "odpowiedzi": [
+        "3309 bajtów"
+      ],
+      "bledne": [
+        "64 bajty",
+        "256 bajtów",
+        "1952 bajty"
+      ],
+      "wyjasnienie": "Podpis ML-DSA-65 ma stałą długość 3309 B. 1952 B to klucz publiczny ML-DSA-65.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"ML-DSA-65\");\nKeyPair kp = g.generateKeyPair();\n\nSignature s = Signature.getInstance(\"ML-DSA\");\ns.initSign(kp.getPrivate());\ns.update(umowa);\nbyte[] podpis = s.sign();\n\ns.initVerify(kp.getPublic());\ns.update(umowa);\nboolean ok = s.verify(podpis);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-07",
+      "tresc": "Co pokaże ok w przykładzie, jeśli przed weryfikacją zmienisz jeden bajt umowy?",
+      "odpowiedzi": [
+        "false"
+      ],
+      "bledne": [
+        "true",
+        "wyjątek SignatureException",
+        "null"
+      ],
+      "wyjasnienie": "Weryfikacja zwraca false przy niepasującym podpisie — tak samo zachowuje się implementacja FIPS 204, na której to sprawdziłem. Wyjątek pojawia się przy błędach formatu, np. złej długości podpisu.",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"ML-DSA-65\");\nKeyPair kp = g.generateKeyPair();\n\nSignature s = Signature.getInstance(\"ML-DSA\");\ns.initSign(kp.getPrivate());\ns.update(umowa);\nbyte[] podpis = s.sign();\n\ns.initVerify(kp.getPublic());\ns.update(umowa);\nboolean ok = s.verify(podpis);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-08",
+      "tresc": "Aplikacja pada z tym błędem. Najprostsza naprawa?",
+      "odpowiedzi": [
+        "uruchomić ją na JDK 25 LTS"
+      ],
+      "bledne": [
+        "dodać flagę -Xmx2g",
+        "zmienić nazwę na „Dilithium3”",
+        "wyłączyć Security Manager"
+      ],
+      "wyjasnienie": "JDK 21 nie ma ML-DSA. JDK 25 LTS ma ML-DSA i ML-KEM w dostawcy SUN. Gdy nie da się zmienić JDK, pomoże Bouncy Castle.",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java -version\nopenjdk version \"21.0.5\" 2024-10-15 LTS\n$ java -jar podpisywarka.jar\nException in thread \"main\" java.security.NoSuchAlgorithmException:\n    ML-DSA-65 KeyPairGenerator not available\n    at java.base/java.security.KeyPairGenerator.getInstance(...)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-09",
+      "tresc": "Do czego służy ten kod z Bouncy Castle?",
+      "odpowiedzi": [
+        "da ML-DSA na starszym JDK"
+      ],
+      "bledne": [
+        "szyfruje dane algorytmem ML-KEM",
+        "podpisuje dane kluczem RSA",
+        "tworzy certyfikat X.509"
+      ],
+      "wyjasnienie": "Bouncy Castle (od wersji 1.79) ma ML-DSA, ML-KEM i SLH-DSA pod nazwami z FIPS. Działa także na JDK 8–21. Dostawcę podaje się jako „BC”.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Security.addProvider(new BouncyCastleProvider());\nKeyPairGenerator g = KeyPairGenerator.getInstance(\"ML-DSA\", \"BC\");\ng.initialize(MLDSAParameterSpec.ml_dsa_65);\nKeyPair kp = g.generateKeyPair();",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-10",
+      "tresc": "Co ustawia ta właściwość systemowa (JDK 27)?",
+      "odpowiedzi": [
+        "kolejność grup wymiany kluczy w TLS"
+      ],
+      "bledne": [
+        "listę zaufanych certyfikatów CA",
+        "wersję protokołu TLS na 1.2",
+        "algorytm podpisu certyfikatu"
+      ],
+      "wyjasnienie": "jdk.tls.namedGroups ustala, które grupy klient oferuje i w jakiej kolejności. W JDK 27 X25519MLKEM768 jest domyślnie pierwsza; właściwością można ją wyłączyć albo wymusić.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "java -Djdk.tls.namedGroups=\"X25519MLKEM768,x25519,secp256r1\" \\\n     -jar klient.jar",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-java-11",
+      "tresc": "Jak sprawdzić, że Twoja implementacja ML-KEM jest zgodna z FIPS 203?",
+      "odpowiedzi": [
+        "na oficjalnych wektorach testowych ACVP"
+      ],
+      "bledne": [
+        "czy szyfrogram ma 1088 bajtów",
+        "czy wynik wygląda na losowy",
+        "czy kod się kompiluje bez ostrzeżeń"
+      ],
+      "wyjasnienie": "Wektory z NIST ACVP podają ziarno, klucze, szyfrogramy i sekrety. Deterministyczne key_derive i encaps z ustalonym m muszą dać identyczne bajty. Sama długość nic nie dowodzi.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-java-12",
+      "tresc": "Gdzie trzymać 32-bajtowy sekret z decapsulate w aplikacji Javy?",
+      "odpowiedzi": [
+        "tylko w pamięci, do wyprowadzenia klucza"
+      ],
+      "bledne": [
+        "w logach na poziomie DEBUG",
+        "w bazie jako kopia zapasowa",
+        "w nagłówku odpowiedzi HTTP"
+      ],
+      "wyjasnienie": "Sekret służy do wyprowadzenia kluczy (HKDF) i nie powinien nigdzie trafić. W logach albo bazie przestałby być tajny, a cała odporność postkwantowa poszłaby na marne.",
+      "trudnosc": 30
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-podpisy",
+  "temat": "it-pqc",
+  "nazwa": "3 · Podpisy: ML-DSA, SLH-DSA, FN-DSA, LMS",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-pq-podpisy-01",
+      "tresc": "Na czym opiera się bezpieczeństwo SLH-DSA (dawniej SPHINCS+)?",
+      "odpowiedzi": [
+        "tylko na funkcjach skrótu"
+      ],
+      "bledne": [
+        "na kratach modułowych",
+        "na krzywych eliptycznych",
+        "na rozkładzie na czynniki"
+      ],
+      "wyjasnienie": "SLH-DSA buduje podpis z drzew skrótów (SHA-2 albo SHAKE). To najbardziej konserwatywny wybór: gdyby kraty padły, SLH-DSA zostaje.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-podpisy-02",
+      "tresc": "Jaka jest główna wada SLH-DSA w porównaniu z ML-DSA?",
+      "odpowiedzi": [
+        "duże podpisy i wolne podpisywanie"
+      ],
+      "bledne": [
+        "klucz publiczny ma kilka megabajtów",
+        "nie da się go użyć w X.509",
+        "wymaga pamiętania stanu"
+      ],
+      "wyjasnienie": "SLH-DSA-SHA2-128s: klucz publiczny 32 B, ale podpis 7856 B i podpisywanie setki razy wolniejsze niż ML-DSA. Wariant „f” podpisuje szybciej, ale podpis ma 17 088 B. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-podpisy-03",
+      "tresc": "Ile bajtów ma podpis ML-DSA-65?",
+      "odpowiedzi": [
+        "3309"
+      ],
+      "bledne": [
+        "64",
+        "256",
+        "17088"
+      ],
+      "wyjasnienie": "ML-DSA-44: 2420 B, ML-DSA-65: 3309 B, ML-DSA-87: 4627 B (zmierzone). ECDSA P-256 to ok. 64–72 B, RSA-2048 — 256 B. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "it-pq-podpisy-04",
+      "tresc": "Czym jest FN-DSA i jaki ma status (grudzień 2026)?",
+      "odpowiedzi": [
+        "Falcon — w projekcie FIPS 206"
+      ],
+      "bledne": [
+        "SPHINCS+ — w FIPS 205",
+        "Dilithium — w FIPS 204",
+        "Kyber — w FIPS 203"
+      ],
+      "wyjasnienie": "FN-DSA (Falcon) ma najmniejsze podpisy kratowe (FN-DSA-512: klucz 897 B, podpis ok. 666 B), ale trudną implementację z liczbami zmiennoprzecinkowymi. Projekt FIPS 206 trafił do zatwierdzenia w sierpniu 2025; do finalnej wersji nie używa się go produkcyjnie.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-podpisy-05",
+      "tresc": "Dlaczego FN-DSA jest trudny do bezpiecznej implementacji?",
+      "odpowiedzi": [
+        "losowanie gaussowskie na liczbach zmiennoprzecinkowych"
+      ],
+      "bledne": [
+        "wymaga kluczy po 10 MB",
+        "działa tylko na kartach graficznych",
+        "nie ma wersji dla Javy"
+      ],
+      "wyjasnienie": "Podpisywanie losuje z rozkładu Gaussa przy użyciu arytmetyki float. Różnice w czasie albo w zaokrągleniach mogą zdradzać klucz przez kanały boczne. Weryfikacja jest prosta i szybka.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-podpisy-06",
+      "tresc": "Co odróżnia LMS i XMSS od pozostałych podpisów postkwantowych?",
+      "odpowiedzi": [
+        "są stanowe — trzeba pamiętać licznik"
+      ],
+      "bledne": [
+        "są oparte na krzywych",
+        "mają podpisy po 32 bajty",
+        "nie potrzebują klucza prywatnego"
+      ],
+      "wyjasnienie": "Każdy podpis zużywa jednorazowy klucz-liść drzewa. Licznik musi tylko rosnąć. Użycie tego samego liścia dwa razy (np. po przywróceniu kopii HSM) pozwala podrobić podpis.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-podpisy-07",
+      "tresc": "Drzewo LMS ma wysokość H = 10. Ile podpisów złożysz jednym kluczem?",
+      "odpowiedzi": [
+        "1024"
+      ],
+      "bledne": [
+        "10",
+        "100",
+        "bez ograniczeń"
+      ],
+      "wyjasnienie": "2¹⁰ = 1024 liście, czyli 1024 jednorazowe klucze. H = 20 daje ok. milion podpisów, ale dłuższe generowanie klucza. Po wyczerpaniu liści potrzebny jest nowy klucz.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-podpisy-08",
+      "tresc": "Do czego najczęściej poleca się stanowe podpisy LMS/XMSS?",
+      "odpowiedzi": [
+        "do podpisywania firmware’u i aktualizacji"
+      ],
+      "bledne": [
+        "do podpisów w każdym żądaniu HTTP",
+        "do szyfrowania dysków",
+        "do podpisów w czacie"
+      ],
+      "wyjasnienie": "Podpisów jest mało, robi je jeden kontrolowany system (często HSM), a weryfikacja w urządzeniu jest prosta. NIST SP 800-208 i CNSA 2.0 dopuszczają je właśnie do firmware’u.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-podpisy-09",
+      "tresc": "Firma przywróciła HSM z kopii sprzed tygodnia i dalej podpisuje kluczem LMS. Co grozi?",
+      "odpowiedzi": [
+        "ponowne użycie liści i podrobienie podpisu"
+      ],
+      "bledne": [
+        "HSM się zablokuje na stałe",
+        "podpisy będą dłuższe",
+        "nic, LMS jest bezstanowy"
+      ],
+      "wyjasnienie": "Kopia ma stary licznik, więc HSM znów użyje liści już zużytych. Dwa podpisy jednym jednorazowym kluczem ujawniają dość, by podrobić kolejne. Klucze stanowe wyklucza się z kopii albo blokuje zakres liczników.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-podpisy-10",
+      "tresc": "Co oznacza, że podpis ML-DSA jest domyślnie „hedged”?",
+      "odpowiedzi": [
+        "do podpisu dokłada się świeżą losowość"
+      ],
+      "bledne": [
+        "podpis ma zabezpieczenie hasłem",
+        "podpis jest zawsze identyczny",
+        "podpis zawiera skrót klucza"
+      ],
+      "wyjasnienie": "FIPS 204 domyślnie miesza do podpisu 32 losowe bajty. Utrudnia to ataki na błędy sprzętowe i kanały boczne. Wariant deterministyczny też istnieje, np. do testów.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-podpisy-11",
+      "tresc": "Czym różni się HashML-DSA od zwykłego ML-DSA?",
+      "odpowiedzi": [
+        "podpisuje skrót wiadomości, a nie ją samą"
+      ],
+      "bledne": [
+        "używa innego klucza publicznego",
+        "jest szybszy o rząd wielkości",
+        "działa tylko z SHA-1"
+      ],
+      "wyjasnienie": "Zwykły ML-DSA czyta całą wiadomość. HashML-DSA podpisuje skrót (np. SHA-512) z identyfikatorem funkcji — wygodne dla dużych plików i HSM. Podpisy obu wariantów są niezgodne ze sobą.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-podpisy-12",
+      "tresc": "Który podpis postkwantowy ma najmniejszy klucz publiczny?",
+      "odpowiedzi": [
+        "SLH-DSA (32 B)"
+      ],
+      "bledne": [
+        "ML-DSA-87 (2592 B)",
+        "ML-DSA-44 (1312 B)",
+        "FN-DSA-512 (897 B)"
+      ],
+      "wyjasnienie": "SLH-DSA-128 ma klucz publiczny tylko 32 B (dwie wartości po 16 B), ale za to ogromny podpis. ML-DSA ma średnie klucze i podpisy, FN-DSA — najmniejszą sumę klucza i podpisu. [obraz sha256:a94b354f35058876f8623f40e2d14931d96d49edbbe178a478c98689b6b49449.svg]",
+      "trudnosc": 40
+    }
+  ]
+}

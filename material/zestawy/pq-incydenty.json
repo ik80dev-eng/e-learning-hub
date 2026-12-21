@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "pq-incydenty",
+  "temat": "it-pqc",
+  "nazwa": "11 · Incydenty z logami",
+  "kolejnosc": 110,
+  "pytania": [
+    {
+      "id": "it-pq-incydenty-01",
+      "tresc": "Po włączeniu PQC w przeglądarkach część klientów ma timeouty. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "urządzenie pośrednie gubi dzielony ClientHello"
+      ],
+      "bledne": [
+        "certyfikat serwera właśnie wygasł",
+        "klienci mają źle ustawiony zegar",
+        "serwerowi zabrakło pamięci RAM"
+      ],
+      "wyjasnienie": "Przeglądarka z hybrydą wysyła ClientHello w dwóch segmentach, stary curl — w jednym. Pierwszy krok: aktualizacja firmware’u firewalla albo wyjątek w inspekcji TLS.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "2026-11-03 09:12:44 client=10.0.4.17 ua=Chrome/142\n  TLS handshake timeout after 30s (ClientHello 1721 bytes, 2 TCP segments)\n2026-11-03 09:12:45 client=10.0.4.18 ua=curl/8.5 (OpenSSL 3.0)\n  TLS 1.3 OK group=x25519 (ClientHello 517 bytes, 1 TCP segment)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-02",
+      "tresc": "Import klucza ML-KEM kończy się tym błędem. Co się stało?",
+      "odpowiedzi": [
+        "plik ma 64-bajtowe ziarno, a nie pełny klucz"
+      ],
+      "bledne": [
+        "klucz jest uszkodzony na dysku",
+        "to klucz innego algorytmu",
+        "JDK nie obsługuje ML-KEM"
+      ],
+      "wyjasnienie": "64 B to ziarno d‖z, z którego odtwarza się klucz 2400 B. Jedno narzędzie zapisało ziarno, drugie oczekuje pełnego klucza. Trzeba przekonwertować format albo użyć importu z ziarna.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java ImportKey ml-kem-768.der\nException: java.security.spec.InvalidKeySpecException:\n  Invalid ML-KEM-768 private key length: expected 2400, got 64",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-03",
+      "tresc": "HSM odmawia podpisu firmware’u. Co robisz?",
+      "odpowiedzi": [
+        "nowy klucz LMS i plan wymiany"
+      ],
+      "bledne": [
+        "reset licznika liści do zera",
+        "podpis starym kluczem jeszcze raz",
+        "wyłączenie sprawdzania podpisu"
+      ],
+      "wyjasnienie": "Klucz stanowy wyczerpał 1024 jednorazowe liście. Zresetowanie licznika = ponowne użycie liści = możliwość podrobienia podpisu. Potrzebny nowy klucz, a urządzenia muszą znać nowy klucz publiczny.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "hsm-signer[2214]: signing firmware v4.2.1 with key fw-lms-2023\nhsm-signer[2214]: ERROR LMS key fw-lms-2023 exhausted:\n  leaf index 1024 of 1024 used, no signatures left",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-04",
+      "tresc": "Dekapsulacja przechodzi, a AES-GCM zgłasza Tag mismatch. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "zły klucz prywatny albo inny szyfrogram"
+      ],
+      "bledne": [
+        "błąd w bibliotece AES",
+        "za długi tekst jawny",
+        "zły format daty w nagłówku"
+      ],
+      "wyjasnienie": "ML-KEM przy niepasującym kluczu lub szyfrogramie nie zgłasza błędu, tylko zwraca inny sekret (odrzucenie niejawne). Błąd wychodzi dopiero przy AES-GCM. Sprawdź identyfikator klucza i parę szyfrogram–dane.",
+      "trudnosc": 65,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "KEM decapsulate: OK (32 bytes)\nHKDF expand: OK\nAES-GCM decrypt: javax.crypto.AEADBadTagException: Tag mismatch",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-05",
+      "tresc": "Podpis z biblioteki A nie przechodzi weryfikacji w bibliotece B. Dlaczego?",
+      "odpowiedzi": [
+        "HashML-DSA i ML-DSA to różne podpisy"
+      ],
+      "bledne": [
+        "klucz wygasł w trakcie",
+        "SHA-512 jest złamane",
+        "biblioteka B ma błąd"
+      ],
+      "wyjasnienie": "Wersja z pre-hashem podpisuje skrót z identyfikatorem funkcji, wersja pure — całą wiadomość. Obie strony muszą użyć tego samego wariantu (i tego samego kontekstu, jeśli jest).",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Podpisano: HashML-DSA-65 with SHA-512 (biblioteka A)\nWeryfikacja: ML-DSA-65 (biblioteka B, tryb pure)\nWynik: INVALID_SIGNATURE",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-06",
+      "tresc": "HSM zwraca CKR_MECHANISM_INVALID przy generowaniu klucza ML-DSA. Pierwszy krok?",
+      "odpowiedzi": [
+        "sprawdzić wsparcie PQC w nowszym firmware HSM"
+      ],
+      "bledne": [
+        "zmienić slot na inny numer",
+        "podać dłuższy PIN",
+        "użyć klucza RSA zamiast tego"
+      ],
+      "wyjasnienie": "Firmware z 2022 r. nie zna mechanizmów ML-DSA. Producent musi dostarczyć wersję z obsługą (i najlepiej certyfikacją). Na czas przejścia testuje się w oprogramowaniu poza produkcją.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "PKCS#11 C_GenerateKeyPair(mech=CKM_ML_DSA_KEY_PAIR_GEN)\n  -> CKR_MECHANISM_INVALID (0x00000070)\nHSM firmware: 7.2.0 (2022-05)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-07",
+      "tresc": "openssl verify nie zna algorytmu podpisu. Co jest przyczyną?",
+      "odpowiedzi": [
+        "OpenSSL 3.0 nie obsługuje ML-DSA"
+      ],
+      "bledne": [
+        "certyfikat jest fałszywy",
+        "korzeń jest przeterminowany",
+        "plik PEM ma złe końce linii"
+      ],
+      "wyjasnienie": "OID 2.16.840.1.101.3.4.3.18 to id-ml-dsa-65. OpenSSL zna ML-DSA od wersji 3.5. Weryfikację trzeba zrobić nowszą wersją albo z odpowiednim dostawcą.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "openssl verify -CAfile root.pem leaf.pem\nerror 7 at 0 depth lookup: certificate signature failure\n  unknown signature algorithm 2.16.840.1.101.3.4.3.18\nOpenSSL 3.0.13 30 Jan 2024",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pq-incydenty-08",
+      "tresc": "Po zmianie certyfikatu na ML-DSA strona otwiera się wolniej tylko na telefonach w sieci komórkowej. Co mierzysz?",
+      "odpowiedzi": [
+        "rozmiar handshake’u i liczbę rund"
+      ],
+      "bledne": [
+        "zużycie CPU na telefonie",
+        "liczbę obrazków na stronie",
+        "czas zapytania DNS"
+      ],
+      "wyjasnienie": "Większy łańcuch przekracza początkowe okno TCP i dokłada rundę — przy dużym RTT w sieci komórkowej różnica jest najbardziej widoczna. Pomaga krótszy łańcuch, kompresja certyfikatów albo mniejsze podpisy.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-incydenty-09",
+      "tresc": "Audyt znalazł w kodzie: KeyPairGenerator.getInstance(\"RSA\") wpisane w 40 miejscach. Co to mówi?",
+      "odpowiedzi": [
+        "brak crypto-agility — migracja będzie droga"
+      ],
+      "bledne": [
+        "kod jest już postkwantowy",
+        "RSA jest wymagane przez Javę",
+        "trzeba dodać jeszcze 40 miejsc"
+      ],
+      "wyjasnienie": "Algorytm powinien być w jednym miejscu konfiguracji. Teraz każde z 40 miejsc trzeba znaleźć, zmienić i przetestować. Najpierw refaktoryzacja do jednej fabryki, potem zmiana algorytmu.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-pq-incydenty-10",
+      "tresc": "Monitoring pokazuje, że 20% klientów API negocjuje tylko x25519. Co to oznacza?",
+      "odpowiedzi": [
+        "ci klienci są jeszcze podatni na nagrywanie"
+      ],
+      "bledne": [
+        "serwer ma błąd w konfiguracji",
+        "to zawsze ataki botów",
+        "tak ma być na zawsze"
+      ],
+      "wyjasnienie": "To zwykle stare biblioteki (np. OpenSSL 3.0, starsze JDK). Ich ruch można nagrać i kiedyś odszyfrować. Trzeba znaleźć tych klientów i zaplanować aktualizacje.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-incydenty-11",
+      "tresc": "Po aktualizacji biblioteki podpisy ML-DSA mają inną długość niż przed nią. Co sprawdzasz?",
+      "odpowiedzi": [
+        "czy to ten sam poziom (44/65/87)"
+      ],
+      "bledne": [
+        "czy zegar serwera się przesunął",
+        "czy plik ma BOM",
+        "czy dysk nie jest pełny"
+      ],
+      "wyjasnienie": "Każdy poziom ML-DSA ma stałą długość podpisu: 2420, 3309 albo 4627 B. Inna długość oznacza inny poziom albo inne kodowanie — zmiana konfiguracji, nie przypadek.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-incydenty-12",
+      "tresc": "Walidator nie zna podpisu kompozytowego ML-DSA + ECDSA. Co zrobi zgodny walidator X.509?",
+      "odpowiedzi": [
+        "odrzuci podpis jako nieznany algorytm"
+      ],
+      "bledne": [
+        "sprawdzi tylko część ECDSA",
+        "przyjmie podpis bez sprawdzania",
+        "zamieni go na RSA"
+      ],
+      "wyjasnienie": "Podpis kompozytowy ma własny OID. Walidator, który go nie zna, nie może „wyciągnąć” połowy — to celowe, żeby nie dało się obejść składnika postkwantowego.",
+      "trudnosc": 75
+    }
+  ]
+}

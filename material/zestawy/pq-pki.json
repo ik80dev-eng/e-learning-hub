@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-pki",
+  "temat": "it-pqc",
+  "nazwa": "7 · PKI i certyfikaty",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-pq-pki-01",
+      "tresc": "Który dokument IETF opisuje ML-DSA w certyfikatach X.509?",
+      "odpowiedzi": [
+        "RFC 9881 (październik 2025)"
+      ],
+      "bledne": [
+        "RFC 5280 (2008)",
+        "RFC 8446 (2018)",
+        "RFC 2459 (1999)"
+      ],
+      "wyjasnienie": "RFC 9881 definiuje identyfikatory id-ml-dsa-44/65/87, kodowanie klucza i podpisu oraz klucz prywatny jako 32-bajtowe ziarno. RFC 5280 to ogólny profil X.509, RFC 8446 — TLS 1.3.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pq-pki-02",
+      "tresc": "Czym jest certyfikat kompozytowy (composite)?",
+      "odpowiedzi": [
+        "jeden klucz i podpis z dwóch algorytmów"
+      ],
+      "bledne": [
+        "dwa certyfikaty w jednym pliku PEM",
+        "certyfikat z dwoma właścicielami",
+        "certyfikat ważny w dwóch krajach"
+      ],
+      "wyjasnienie": "Np. ML-DSA-65 + ECDSA P-256 jako jeden algorytm z własnym OID. Podpis jest ważny tylko wtedy, gdy oba składniki się zgadzają. Weryfikator nie może „zgubić” jednego z nich. [obraz sha256:72c8c3ce1a72a8f96a0ffcd76e24bc52f94eb9facdbb2321ec41cc511760d9c7.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pq-pki-03",
+      "tresc": "Czym różni się podejście „dwa osobne łańcuchy” od certyfikatu kompozytowego?",
+      "odpowiedzi": [
+        "serwer ma dwa certyfikaty i wybiera jeden"
+      ],
+      "bledne": [
+        "dwa łańcuchy są zawsze szybsze",
+        "kompozyt nie działa w X.509",
+        "nie ma żadnej różnicy"
+      ],
+      "wyjasnienie": "Klient, który zna PQC, dostaje łańcuch ML-DSA, a stary — ECDSA. Prostsze we wdrożeniu, ale stary klient wciąż jest podatny i trzeba utrzymać dwa komplety kluczy.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-pki-04",
+      "tresc": "Dlaczego korzenie CA warto migrować wcześnie, choć ważą tylko kilka certyfikatów?",
+      "odpowiedzi": [
+        "żyją kilkanaście lat i są w urządzeniach"
+      ],
+      "bledne": [
+        "bo podpisują ruch TLS na żywo",
+        "bo mają najkrótsze klucze",
+        "bo przeglądarki je ukrywają"
+      ],
+      "wyjasnienie": "Korzeń trafia do magazynów zaufania, systemów i firmware’u na lata. Jeśli dziś wydasz korzeń RSA na 20 lat, będzie żył w epoce CRQC. Nowy korzeń trzeba rozprowadzić z dużym wyprzedzeniem.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-pki-05",
+      "tresc": "Jak zmieni się rozmiar listy CRL z 10 000 wpisów po przejściu z RSA na ML-DSA-44?",
+      "odpowiedzi": [
+        "prawie wcale — podpis jest jeden"
+      ],
+      "bledne": [
+        "wzrośnie 10 000 razy",
+        "zmaleje do zera",
+        "wzrośnie 38 razy"
+      ],
+      "wyjasnienie": "CRL to lista numerów seryjnych z jednym podpisem na końcu. Rośnie tylko ten podpis: z 256 B do 2420 B. Przy 10 000 wpisów (setki kB) to drobny procent.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-pki-06",
+      "tresc": "Odpowiedź OCSP podpisuje responder. Co zmienia ML-DSA w każdej odpowiedzi?",
+      "odpowiedzi": [
+        "każda odpowiedź rośnie o kilka kB"
+      ],
+      "bledne": [
+        "odpowiedzi stają się niepodpisane",
+        "responder nie jest już potrzebny",
+        "OCSP przestaje działać w HTTP"
+      ],
+      "wyjasnienie": "Każda odpowiedź OCSP ma własny podpis, a często też certyfikat respondera. Dlatego część branży (np. Let’s Encrypt) przeszła z OCSP na CRL, co przy PQC też pomaga.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-pki-07",
+      "tresc": "Dlaczego w certyfikatach TLS dużo mówi się o podpisach znaczników SCT?",
+      "odpowiedzi": [
+        "każdy SCT to dodatkowy podpis do zmniejszenia"
+      ],
+      "bledne": [
+        "SCT zastępuje klucz publiczny",
+        "SCT szyfruje treść certyfikatu",
+        "SCT jest tylko w certyfikatach CA"
+      ],
+      "wyjasnienie": "Certificate Transparency wymaga zwykle 2–3 znaczników SCT od logów, a każdy ma podpis. Z ML-DSA to kolejne kilobajty — stąd prace nad Merkle Tree Certificates i mniejszymi podpisami.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-pq-pki-08",
+      "tresc": "Czym jest crypto-agility w PKI?",
+      "odpowiedzi": [
+        "łatwa wymiana algorytmów bez przebudowy"
+      ],
+      "bledne": [
+        "podpisywanie dwa razy szybciej",
+        "losowy wybór algorytmu",
+        "certyfikaty bez daty ważności"
+      ],
+      "wyjasnienie": "Algorytm i parametry są konfiguracją, nie stałą w kodzie. Systemy potrafią przyjąć nowe OID, większe klucze i dłuższe podpisy. Brak tej cechy to największy koszt każdej migracji.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-pki-09",
+      "tresc": "Klucz prywatny ML-DSA w PKCS#8 wg RFC 9881 może mieć 32 bajty. Co to za bajty?",
+      "odpowiedzi": [
+        "ziarno, z którego odtwarza się klucz"
+      ],
+      "bledne": [
+        "skrót klucza publicznego",
+        "numer seryjny certyfikatu",
+        "pierwsze bajty podpisu"
+      ],
+      "wyjasnienie": "Ziarno ξ = 32 B deterministycznie odtwarza parę kluczy (pełny klucz prywatny ML-DSA-65 ma 4032 B). Mniej miejsca w HSM i jedna forma zapisu.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-pki-10",
+      "tresc": "Co jest pierwszym krokiem CA przed wydawaniem certyfikatów ML-DSA klientom?",
+      "odpowiedzi": [
+        "nowa hierarchia z korzeniem PQC"
+      ],
+      "bledne": [
+        "podpisanie ML-DSA starym korzeniem RSA",
+        "przedłużenie starych certyfikatów",
+        "wyłączenie listy CRL"
+      ],
+      "wyjasnienie": "Certyfikat ML-DSA podpisany korzeniem RSA dalej zależy od RSA. Potrzebny jest korzeń i pośredni z podpisem postkwantowym, rozprowadzony w magazynach zaufania. [obraz sha256:72c8c3ce1a72a8f96a0ffcd76e24bc52f94eb9facdbb2321ec41cc511760d9c7.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pq-pki-11",
+      "tresc": "Dlaczego sam certyfikat ML-DSA nie chroni przed CRQC, jeśli łańcuch kończy się na korzeniu RSA?",
+      "odpowiedzi": [
+        "atakujący podrobi podpis korzenia RSA"
+      ],
+      "bledne": [
+        "ML-DSA nie działa bez RSA",
+        "korzeń RSA szyfruje ruch TLS",
+        "przeglądarka odrzuci taki łańcuch"
+      ],
+      "wyjasnienie": "Łańcuch jest tak silny jak najsłabsze ogniwo. Z CRQC da się policzyć klucz prywatny korzenia RSA i wystawić dowolny fałszywy certyfikat pośredni.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-pq-pki-12",
+      "tresc": "Gdzie PKI z ML-DSA będzie miała najwięcej kłopotu z rozmiarem?",
+      "odpowiedzi": [
+        "w kartach inteligentnych i HSM"
+      ],
+      "bledne": [
+        "w plikach PDF",
+        "w bazie danych CA",
+        "w kopii zapasowej na dysku"
+      ],
+      "wyjasnienie": "Karty mają mało pamięci i wolne łącze (APDU). Klucze, podpisy i łańcuchy rosną kilkanaście razy. Wymaga to nowych kart i firmware’u HSM z obsługą ML-DSA (np. PKCS#11 3.2).",
+      "trudnosc": 55
+    }
+  ]
+}

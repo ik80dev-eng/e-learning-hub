@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pq-podstawy",
+  "temat": "it-pqc",
+  "nazwa": "1 · Po co kryptografia postkwantowa",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-pq-podstawy-01",
+      "tresc": "Którą kryptografię komputer kwantowy z algorytmem Shora łamie całkowicie?",
+      "odpowiedzi": [
+        "RSA, Diffie-Hellmana i krzywe eliptyczne"
+      ],
+      "bledne": [
+        "AES-256 i SHA-256",
+        "tylko hasła krótsze niż 8 znaków",
+        "wyłącznie szyfr Cezara"
+      ],
+      "wyjasnienie": "Shor szybko rozkłada liczby na czynniki i liczy logarytm dyskretny — na tym stoją RSA, DH, ECDH, ECDSA i Ed25519. Szyfry symetryczne i skróty zostają, najwyżej z dłuższym kluczem. [obraz sha256:1b8411450113be5c9cd89e7a23caed00dd8a824b65568d31be4aabc78e1dad7c.svg]",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-pq-podstawy-02",
+      "tresc": "Co algorytm Grovera robi z bezpieczeństwem AES-128?",
+      "odpowiedzi": [
+        "obniża je mniej więcej do 64 bitów"
+      ],
+      "bledne": [
+        "łamie go w kilka sekund",
+        "nic nie zmienia",
+        "podwaja je do 256 bitów"
+      ],
+      "wyjasnienie": "Grover przyspiesza przeszukiwanie z 2¹²⁸ do ok. 2⁶⁴ kroków, ale tych kroków nie da się zrównoleglić tak łatwo jak klasycznych. AES-256 daje zapas: ok. 2¹²⁸. [obraz sha256:1b8411450113be5c9cd89e7a23caed00dd8a824b65568d31be4aabc78e1dad7c.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-pq-podstawy-03",
+      "tresc": "Co oznacza „zbierz teraz, odszyfruj później” (harvest now, decrypt later)?",
+      "odpowiedzi": [
+        "dziś nagrany ruch odszyfruje się w przyszłości"
+      ],
+      "bledne": [
+        "dziś zebrane hasła wygasają po roku",
+        "dane zbiera się do kopii zapasowej",
+        "atakujący najpierw musi zhakować serwer"
+      ],
+      "wyjasnienie": "Atakujący zapisuje dziś zaszyfrowaną wymianę kluczy (np. TLS z ECDH). Gdy będzie miał komputer kwantowy, odtworzy klucz i odczyta treść. Dlatego szyfrowanie trzeba wymieniać już teraz, a podpisy mogą chwilę poczekać.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-pq-podstawy-04",
+      "tresc": "Dlaczego wymianę kluczy przenosi się na PQC wcześniej niż podpisy?",
+      "odpowiedzi": [
+        "nagrane szyfrogramy można złamać później"
+      ],
+      "bledne": [
+        "podpisy są zawsze bezpieczne",
+        "podpisy nie używają matematyki",
+        "wymiana kluczy jest tańsza w zmianie"
+      ],
+      "wyjasnienie": "Podpis sprawdza się teraz — przyszły komputer kwantowy nie zmieni wyniku wczorajszej weryfikacji. Zaszyfrowane dane czekają w nagraniach. Wyjątek: podpisy, które mają działać latami (oprogramowanie, dokumenty, korzenie PKI).",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pq-podstawy-05",
+      "tresc": "Co oznacza skrót CRQC?",
+      "odpowiedzi": [
+        "komputer kwantowy zdolny złamać kryptografię"
+      ],
+      "bledne": [
+        "certyfikat odporny na komputery kwantowe",
+        "nowy standard szyfrowania dysków",
+        "protokół kwantowej dystrybucji kluczy"
+      ],
+      "wyjasnienie": "Cryptographically Relevant Quantum Computer — komputer kwantowy na tyle duży i odporny na błędy, że łamie RSA-2048 albo krzywe 256-bitowe. Dziś takiego nie ma.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-pq-podstawy-06",
+      "tresc": "Dane muszą być tajne przez 10 lat (x), migracja potrwa 5 lat (y), a CRQC może powstać za 12 lat (z). Czy masz problem?",
+      "odpowiedzi": [
+        "tak, bo x + y = 15 > 12"
+      ],
+      "bledne": [
+        "nie, bo 10 < 12",
+        "nie, bo 5 < 12",
+        "tak, bo 12 − 10 = 2"
+      ],
+      "wyjasnienie": "To nierówność Moski: jeśli x + y > z, część danych będzie jeszcze tajna, gdy komputer kwantowy już powstanie. Tu brakuje 3 lat — migrację trzeba zacząć wcześniej albo skrócić.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-pq-podstawy-07",
+      "tresc": "Jak NIST nazwał w standardach algorytm CRYSTALS-Kyber?",
+      "odpowiedzi": [
+        "ML-KEM"
+      ],
+      "bledne": [
+        "ML-DSA",
+        "SLH-DSA",
+        "FN-DSA"
+      ],
+      "wyjasnienie": "FIPS 203 (sierpień 2024): ML-KEM — Module-Lattice Key Encapsulation Mechanism. Dilithium to ML-DSA (FIPS 204), SPHINCS+ to SLH-DSA (FIPS 205), Falcon to FN-DSA (FIPS 206, jeszcze w projekcie).",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-pq-podstawy-08",
+      "tresc": "Które standardy NIST opublikował 13 sierpnia 2024?",
+      "odpowiedzi": [
+        "FIPS 203, 204 i 205"
+      ],
+      "bledne": [
+        "FIPS 140-3 i 186-5",
+        "FIPS 206 i 207",
+        "tylko FIPS 203"
+      ],
+      "wyjasnienie": "FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) i FIPS 205 (SLH-DSA). FIPS 206 (FN-DSA) i FIPS 207 (HQC) były w grudniu 2026 jeszcze w przygotowaniu.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-pq-podstawy-09",
+      "tresc": "Po co NIST wybrał w 2025 r. jeszcze jeden KEM — HQC?",
+      "odpowiedzi": [
+        "jako zapas oparty na innej matematyce"
+      ],
+      "bledne": [
+        "bo ML-KEM został złamany",
+        "bo HQC jest szybszy od AES",
+        "do podpisów dokumentów"
+      ],
+      "wyjasnienie": "HQC opiera się na kodach korekcyjnych, a ML-KEM na kratach. Gdyby ktoś znalazł atak na kraty, jest gotowa alternatywa. NIST zaleca dalej wdrażać ML-KEM.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-pq-podstawy-10",
+      "tresc": "Czy kryptografia postkwantowa wymaga komputera kwantowego?",
+      "odpowiedzi": [
+        "nie, działa na zwykłych komputerach"
+      ],
+      "bledne": [
+        "tak, do generowania kluczy",
+        "tak, do każdej operacji",
+        "tylko po stronie serwera"
+      ],
+      "wyjasnienie": "PQC to zwykłe algorytmy (kraty, skróty, kody) liczone na zwykłym procesorze. Odporne są na ataki komputerem kwantowym. Nie mylić z QKD — kwantową dystrybucją kluczy, która potrzebuje specjalnego sprzętu.",
+      "trudnosc": 6
+    },
+    {
+      "id": "it-pq-podstawy-11",
+      "tresc": "Co oznacza „poziom bezpieczeństwa 3” w kategoriach NIST?",
+      "odpowiedzi": [
+        "tak trudny do złamania jak AES-192"
+      ],
+      "bledne": [
+        "3 razy mocniejszy niż RSA",
+        "3 lata gwarancji bezpieczeństwa",
+        "trzy algorytmy połączone razem"
+      ],
+      "wyjasnienie": "Kategorie 1, 3 i 5 odpowiadają przeszukaniu klucza AES-128, AES-192 i AES-256. ML-KEM-768 i ML-DSA-65 mają kategorię 3.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-pq-podstawy-12",
+      "tresc": "Kiedy według planu UE kraje członkowskie mają zacząć przejście na PQC?",
+      "odpowiedzi": [
+        "do końca 2026 roku"
+      ],
+      "bledne": [
+        "do końca 2040 roku",
+        "dopiero po powstaniu CRQC",
+        "do końca 2023 roku"
+      ],
+      "wyjasnienie": "Mapa drogowa UE z czerwca 2025: start i plany krajowe do końca 2026, systemy wysokiego ryzyka i infrastruktura krytyczna do końca 2030, reszta jak najwięcej do końca 2035. [obraz sha256:75b47646ffa4cf82d6f3191ba5f16c7094db3c97df5432e201e270c42730e577.svg]",
+      "trudnosc": 20
+    }
+  ]
+}
