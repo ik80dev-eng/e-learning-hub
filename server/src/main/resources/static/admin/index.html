@@ -511,7 +511,7 @@ const alertMsg = err => { $("goalList").insertAdjacentHTML("afterbegin", `<p cla
 function renderTree() {
   $("setTree").innerHTML = tree.map(a => `<h3 style="margin-top:12px">${esc(a.name)}</h3>` + a.topics.map(t =>
     `<div class="soft" style="margin-top:6px">${esc(t.name)}</div>` + t.sets.map(s =>
-      `<button data-set="${esc(s.id)}">${esc(s.name)} <span class="soft">— ${ile(s.items, SLOWA.pytanie)}${s.generated ? ", generowany" : ""}</span></button>`).join("")).join("")).join("");
+      `<button data-set="${esc(s.id)}">${esc(s.name)} <span class="soft">— ${ile(s.items, SLOWA.pytanie)}${s.generated ? ", generowany" : s.paczka ? ", z paczki" : ""}</span></button>`).join("")).join("")).join("");
   $("seTopic").innerHTML = tree.map(a => `<optgroup label="${esc(a.name)}">${a.topics.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</optgroup>`).join("");
 }
 function openEditor(d) {
@@ -522,9 +522,10 @@ function openEditor(d) {
   $("seTopic").value = isNew ? ($("seTopic").value || "") : d.set.topicId;
   $("seName").value = isNew ? "" : d.set.name;
   $("seRev").checked = !isNew && d.set.reverse;
-  const gen = !isNew && d.set.generated;
+  const gen = !isNew && (d.set.generated || d.set.paczka);
   $("seText").value = isNew ? "" : (d.text || d.items.map(i => `${i.question} = ${i.answers.join(" / ")}`).join("\n"));
   $("seText").readOnly = gen; $("seSave").classList.toggle("hide", gen); $("seGen").classList.toggle("hide", !gen);
+  $("seGen").textContent = !isNew && d.set.paczka ? "Ten zestaw pochodzi z paczki materiału — można go wybrać w celu, a zmienia się go kolejną paczką." : "Ten zestaw jest generowany przez aplikację — można go wybrać w celu, ale nie edytować.";
   $("seMsg").textContent = ""; $("seErrors").innerHTML = "";
   $("setEditor").scrollIntoView({ behavior: "smooth" });
 }

@@ -120,6 +120,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-104](#r-104) | Rodzic | Wyszukiwanie i filtry materiału w panelu | POWINNA | E2 | zatwierdzone |
 | [R-105](#r-105) | Platforma | Progi sprzętowe w monitoringu | MOŻE | E2 | zatwierdzone |
 | [R-106](#r-106) | Rodzic | Wygodny wybór zestawów przy ustawianiu celu | POWINNA | E2 | zrobione |
+| [R-107](#r-107) | Rodzic | Cel wg trudności z pytań z paczek | MUSI | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1898,6 +1899,20 @@ Kryteria:
 
 Historia:
 - 2026-12-21: utworzone na prośbę rodzica („jest już tego tyle w inżynierii oprogramowania, że niewygodnie ustawia się cel”), wybrane punkty 1–3 (grupy z trójstanem, wyszukiwarka, pasek); zrobione w wersji 1.44.0.
+
+### R-107
+
+**Cel wg trudności z pytań z paczek**
+
+- Obszar: Rodzic (A-03)
+- Priorytet: MUSI
+- Etap: E2
+- Status: zrobione
+
+Zestaw z paczki materiału (R-96) nie ma tekstu w panelu, ale nie jest zestawem generowanym: ma zwykłe pytania z oceną trudności. Serwer odróżnia oba przypadki (`generated` — pytania tworzy aplikacja; `paczka` — zestaw z paczki), więc tematy z paczek biorą udział w celu wg trudności (R-70), a w panelu zestaw z paczki opisany jest „z paczki” (zmienia się kolejną paczką, można go usunąć jak zwykły zestaw). Formularz celu wraca do zaznaczania zestawów, gdy obszar nie ma tematów z pytaniami — nie da się w nim utknąć w trybie trudności.
+
+Historia:
+- 2026-12-21: utworzone po zrzucie ekranu rodzica: w „Inżynierii oprogramowania” tryb wg trudności nie pokazywał żadnego tematu i „Żadne pytanie nie pasuje”. Przyczyna: zestawy z paczek (source_text = NULL) traktowane jak generowane. Zrobione w wersji 1.45.0; test e2e `[R-107]`.
 
 ## Analizy
 
