@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sn-podstawy",
+  "temat": "it-sieci",
+  "nazwa": "Sieci — podstawy",
+  "kolejnosc": 55,
+  "pytania": [
+    {
+      "id": "Co robi DNS?→zamienia nazwę domeny na adres IP",
+      "tresc": "Co robi DNS?",
+      "odpowiedzi": [
+        "zamienia nazwę domeny na adres IP"
+      ],
+      "bledne": [
+        "szyfruje ruch",
+        "przydziela adresy w sieci domowej",
+        "blokuje ataki"
+      ],
+      "wyjasnienie": "jak książka telefoniczna internetu [obraz it/sieci-dns.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Na co wskazuje rekord DNS typu A?→na adres IPv4",
+      "tresc": "Na co wskazuje rekord DNS typu A?",
+      "odpowiedzi": [
+        "na adres IPv4"
+      ],
+      "bledne": [
+        "na adres IPv6",
+        "na serwer poczty",
+        "na inną nazwę"
+      ],
+      "trudnosc": 20,
+      "wyjasnienie": "Np. nauka.example.pl A 203.0.113.10. Rekord AAAA to samo dla IPv6."
+    },
+    {
+      "id": "Na co wskazuje rekord AAAA?→na adres IPv6",
+      "tresc": "Na co wskazuje rekord AAAA?",
+      "odpowiedzi": [
+        "na adres IPv6"
+      ],
+      "bledne": [
+        "na adres IPv4",
+        "na alias",
+        "na serwer nazw"
+      ],
+      "trudnosc": 22,
+      "wyjasnienie": "AAAA, bo adres IPv6 jest 4 razy dłuższy (128 bitów) niż IPv4 (32 bity)."
+    },
+    {
+      "id": "Czym jest rekord CNAME?→aliasem wskazującym inną nazwę domeny",
+      "tresc": "Czym jest rekord CNAME?",
+      "odpowiedzi": [
+        "aliasem na inną nazwę"
+      ],
+      "bledne": [
+        "adresem IPv4 serwera",
+        "serwerem poczty domeny",
+        "kluczem DNSSEC strefy"
+      ],
+      "trudnosc": 24,
+      "wyjasnienie": "Np. www.example.pl CNAME nauka.example.pl — resolver pyta dalej o nauka.example.pl i dopiero tam dostaje adres."
+    },
+    {
+      "id": "Czym jest TTL rekordu DNS?→czasem, przez który odpowiedź może leżeć w cache",
+      "tresc": "Czym jest TTL rekordu DNS?",
+      "odpowiedzi": [
+        "czasem trzymania odpowiedzi w cache"
+      ],
+      "bledne": [
+        "liczbą przeskoków w sieci",
+        "ważnością certyfikatu",
+        "limitem zapytań do DNS"
+      ],
+      "wyjasnienie": "dlatego zmiana DNS „rozchodzi się” z opóźnieniem [obraz it/sieci-dns.svg]",
+      "trudnosc": 26
+    },
+    {
+      "id": "Czym jest forward proxy?→pośrednikiem, przez który klienci wychodzą do internetu",
+      "tresc": "Czym jest forward proxy?",
+      "odpowiedzi": [
+        "pośrednikiem dla klientów wychodzących do sieci"
+      ],
+      "bledne": [
+        "serwerem stojącym przed aplikacjami",
+        "serwerem nazw DNS w firmie",
+        "zaporą sieciową w routerze"
+      ],
+      "wyjasnienie": "[obraz it/sieci-proxy.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Czym jest reverse proxy?→serwerem przed aplikacjami, który przyjmuje ruch od klientów",
+      "tresc": "Czym jest reverse proxy?",
+      "odpowiedzi": [
+        "serwerem przed aplikacjami, który przyjmuje ruch od klientów"
+      ],
+      "bledne": [
+        "pośrednikiem dla klientów wychodzących do internetu",
+        "serwerem DNS",
+        "kartą sieciową"
+      ],
+      "wyjasnienie": "U nas na malince to nginx przed aplikacją (Traefik z repozytorium jest wyłączony). [obraz it/sieci-proxy.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Na jakim porcie domyślnie działa HTTPS?→443",
+      "tresc": "Na jakim porcie domyślnie działa HTTPS?",
+      "odpowiedzi": [
+        "443"
+      ],
+      "bledne": [
+        "80",
+        "8080",
+        "22"
+      ],
+      "trudnosc": 32,
+      "wyjasnienie": "443 dla HTTPS, 80 dla zwykłego HTTP. Inny port trzeba podać w adresie, np. https://host:8443/."
+    },
+    {
+      "id": "Co zapewnia TLS?→szyfrowanie i potwierdzenie tożsamości serwera",
+      "tresc": "Co zapewnia TLS?",
+      "odpowiedzi": [
+        "szyfrowanie i tożsamość serwera"
+      ],
+      "bledne": [
+        "tylko kompresję danych",
+        "przydział adresu IP",
+        "szybsze ładowanie stron"
+      ],
+      "trudnosc": 34,
+      "wyjasnienie": "Nikt po drodze nie przeczyta ani nie zmieni danych, a certyfikat potwierdza, że rozmawiasz z właściwym serwerem."
+    },
+    {
+      "id": "Czym jest WAF?→zaporą aplikacji webowych, która filtruje żądania HTTP",
+      "tresc": "Czym jest WAF?",
+      "odpowiedzi": [
+        "zaporą filtrującą żądania HTTP"
+      ],
+      "bledne": [
+        "zaporą filtrującą porty TCP",
+        "serwerem nazw DNS",
+        "programem antywirusowym"
+      ],
+      "wyjasnienie": "Web Application Firewall. wyłapuje np. SQL injection i XSS [obraz it/sieci-waf.svg]",
+      "trudnosc": 36
+    },
+    {
+      "id": "Czym jest load balancer?→rozdziela ruch między kilka serwerów",
+      "tresc": "Czym jest load balancer?",
+      "odpowiedzi": [
+        "rozdziela ruch między kilka serwerów"
+      ],
+      "bledne": [
+        "szyfruje ruch",
+        "zamienia nazwy na IP",
+        "trzyma sesje w bazie"
+      ],
+      "trudnosc": 38,
+      "wyjasnienie": "Klienci znają jeden adres, a load balancer wybiera serwer (np. po kolei albo najmniej obciążony) i omija niesprawne."
+    },
+    {
+      "id": "Co znaczy terminacja HTTPS na proxy?→proxy odszyfrowuje ruch i przekazuje go dalej do aplikacji",
+      "tresc": "Co znaczy terminacja HTTPS na proxy?",
+      "odpowiedzi": [
+        "proxy odszyfrowuje ruch i przekazuje go dalej"
+      ],
+      "bledne": [
+        "aplikacja sama obsługuje certyfikat",
+        "proxy blokuje cały ruch HTTPS",
+        "proxy usuwa certyfikat z ruchu"
+      ],
+      "wyjasnienie": "U nas na malince nginx ma certyfikat (Let's Encrypt przez DuckDNS), a aplikacja dostaje zwykłe HTTP na 127.0.0.1:8090. [obraz it/sieci-terminacja.svg]",
+      "trudnosc": 40
+    }
+  ]
+}

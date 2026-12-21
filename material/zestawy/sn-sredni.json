@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "sn-sredni",
+  "temat": "it-sieci",
+  "nazwa": "Sieci — średni",
+  "kolejnosc": 56,
+  "pytania": [
+    {
+      "id": "Czym jest VIP (virtual IP)?→adresem, który nie jest na stałe przypisany do jednej maszyny i może przejść na inną",
+      "tresc": "Czym jest VIP (virtual IP)?",
+      "odpowiedzi": [
+        "adresem, który może przejść na inną maszynę"
+      ],
+      "bledne": [
+        "adresem dla klientów premium",
+        "prywatnym adresem w domu",
+        "zawsze adresem IPv6"
+      ],
+      "wyjasnienie": "Nie jest na stałe przypisany do jednej maszyny. przy awarii VIP przejmuje maszyna zapasowa [obraz it/sieci-vip.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Jakim protokołem keepalived przenosi VIP między maszynami?→VRRP",
+      "tresc": "Jakim protokołem keepalived przenosi VIP między maszynami?",
+      "odpowiedzi": [
+        "VRRP"
+      ],
+      "bledne": [
+        "DNS",
+        "HTTP redirect",
+        "DHCP"
+      ],
+      "wyjasnienie": "[obraz it/sieci-vip.svg]",
+      "trudnosc": 47
+    },
+    {
+      "id": "Skąd aplikacja za reverse proxy zna prawdziwy adres IP klienta?→z nagłówka X-Forwarded-For",
+      "tresc": "Skąd aplikacja za reverse proxy zna prawdziwy adres IP klienta?",
+      "odpowiedzi": [
+        "z nagłówka X-Forwarded-For"
+      ],
+      "bledne": [
+        "z nagłówka Host",
+        "z ciasteczka",
+        "nie da się go poznać"
+      ],
+      "trudnosc": 49,
+      "wyjasnienie": "Proxy dopisuje adres klienta: X-Forwarded-For: 198.51.100.7. Bez tego aplikacja widziałaby tylko adres proxy (np. 127.0.0.1)."
+    },
+    {
+      "id": "Co mówi aplikacji nagłówek X-Forwarded-Proto: https?→że klient połączył się z proxy przez HTTPS",
+      "tresc": "Co mówi aplikacji nagłówek X-Forwarded-Proto: https?",
+      "odpowiedzi": [
+        "że klient połączył się z proxy przez HTTPS"
+      ],
+      "bledne": [
+        "że aplikacja musi włączyć TLS",
+        "że proxy nie ma certyfikatu",
+        "że ruch jest szyfrowany aż do aplikacji"
+      ],
+      "wyjasnienie": "[obraz it/sieci-terminacja.svg]",
+      "trudnosc": 51
+    },
+    {
+      "id": "Czym jest SNI w TLS?→nazwą hosta wysyłaną na początku połączenia, żeby serwer wybrał certyfikat",
+      "tresc": "Czym jest SNI w TLS?",
+      "odpowiedzi": [
+        "nazwą hosta wysyłaną przez klienta"
+      ],
+      "bledne": [
+        "nowym szyfrem w TLS 1.3",
+        "numerem sesji klienta",
+        "adresem IP klienta"
+      ],
+      "wyjasnienie": "Po niej serwer wybiera certyfikat. dzięki SNI jeden adres IP obsługuje wiele domen z różnymi certyfikatami",
+      "trudnosc": 53
+    },
+    {
+      "id": "Czym jest mTLS?→TLS, w którym także klient pokazuje certyfikat",
+      "tresc": "Czym jest mTLS?",
+      "odpowiedzi": [
+        "TLS z certyfikatem także po stronie klienta"
+      ],
+      "bledne": [
+        "TLS całkowicie bez certyfikatów",
+        "podwójnym szyfrowaniem danych",
+        "TLS tylko dla poczty e-mail"
+      ],
+      "wyjasnienie": "[obraz it/sieci-mtls.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "Gdzie najczęściej stosuje się mTLS?→w komunikacji serwis–serwis i w API dla partnerów",
+      "tresc": "Gdzie najczęściej stosuje się mTLS?",
+      "odpowiedzi": [
+        "w komunikacji serwis–serwis i w API dla partnerów"
+      ],
+      "bledne": [
+        "na publicznych stronach dla wszystkich",
+        "w DNS",
+        "w domowym Wi-Fi"
+      ],
+      "wyjasnienie": "[obraz it/sieci-mtls.svg]",
+      "trudnosc": 57
+    },
+    {
+      "id": "Jak Let's Encrypt sprawdza, że kontrolujesz domenę?→wyzwaniem ACME HTTP-01 albo DNS-01",
+      "tresc": "Jak Let's Encrypt sprawdza, że kontrolujesz domenę?",
+      "odpowiedzi": [
+        "wyzwaniem ACME HTTP-01 albo DNS-01"
+      ],
+      "bledne": [
+        "e-mailem do właściciela",
+        "wizytą w urzędzie",
+        "opłatą kartą"
+      ],
+      "wyjasnienie": "DNS-01 jest potrzebne do certyfikatu wildcard",
+      "trudnosc": 59
+    },
+    {
+      "id": "Co obejmuje certyfikat *.example.com?→jeden poziom subdomen (np. app.example.com)",
+      "tresc": "Co obejmuje certyfikat *.example.com?",
+      "odpowiedzi": [
+        "jeden poziom subdomen (np. app.example.com)"
+      ],
+      "bledne": [
+        "wszystkie poziomy subdomen",
+        "tylko example.com",
+        "wszystkie domeny w .com"
+      ],
+      "wyjasnienie": "a.b.example.com już nie, samo example.com też nie",
+      "trudnosc": 61
+    },
+    {
+      "id": "Czym load balancer warstwy 7 różni się od warstwy 4?→rozumie HTTP — ścieżki i nagłówki",
+      "tresc": "Czym load balancer warstwy 7 różni się od warstwy 4?",
+      "odpowiedzi": [
+        "rozumie HTTP — ścieżki i nagłówki"
+      ],
+      "bledne": [
+        "działa tylko na adresach IP i portach",
+        "jest zawsze szybszy",
+        "nie obsługuje TLS"
+      ],
+      "trudnosc": 63,
+      "wyjasnienie": "L4 widzi tylko adresy i porty (TCP/UDP). L7 czyta HTTP, więc może kierować /api na jedne serwery, a /static na inne."
+    },
+    {
+      "id": "Co robi WAF w trybie detekcji?→tylko zapisuje w logach podejrzane żądania",
+      "tresc": "Co robi WAF w trybie detekcji?",
+      "odpowiedzi": [
+        "tylko zapisuje podejrzane żądania"
+      ],
+      "bledne": [
+        "blokuje wszystkie żądania",
+        "przepuszcza ruch bez logów",
+        "szyfruje podejrzane żądania"
+      ],
+      "wyjasnienie": "dobry na start, żeby wyłapać fałszywe alarmy przed włączeniem blokowania [obraz it/sieci-waf.svg]",
+      "trudnosc": 65
+    },
+    {
+      "id": "Na co wskazuje rekord DNS MX?→na serwery poczty domeny",
+      "tresc": "Na co wskazuje rekord DNS MX?",
+      "odpowiedzi": [
+        "na serwery poczty domeny"
+      ],
+      "bledne": [
+        "na adres IPv6",
+        "na alias",
+        "na serwery nazw"
+      ],
+      "trudnosc": 67,
+      "wyjasnienie": "MX (Mail eXchanger) wskazuje serwery poczty z priorytetem, np. 10 mx1.example.pl — niższa liczba = ważniejszy."
+    }
+  ]
+}

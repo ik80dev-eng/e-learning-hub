@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "rs-zaawans",
+  "temat": "it-rest",
+  "nazwa": "REST — zaawansowany",
+  "kolejnosc": 65,
+  "pytania": [
+    {
+      "id": "Czym jest HATEOAS?→odpowiedzi zawierają linki do możliwych dalszych akcji",
+      "tresc": "Czym jest HATEOAS?",
+      "odpowiedzi": [
+        "linkami do dalszych akcji w odpowiedzi"
+      ],
+      "bledne": [
+        "szyfrowaniem odpowiedzi API",
+        "cache'owaniem odpowiedzi u klienta",
+        "standardowym formatem błędów"
+      ],
+      "wyjasnienie": "klient idzie za linkami zamiast sklejać adresy — np. format HAL [obraz it/kod-rest-hal.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co opisuje model dojrzałości Richardsona?→poziomy REST: jeden endpoint, zasoby, metody HTTP, linki",
+      "tresc": "Co opisuje model dojrzałości Richardsona?",
+      "odpowiedzi": [
+        "poziomy REST"
+      ],
+      "bledne": [
+        "szybkość API",
+        "poziomy uprawnień",
+        "wersje HTTP"
+      ],
+      "wyjasnienie": "Jeden endpoint, zasoby, metody HTTP, linki. poziom 0 to wszystko przez POST na jeden adres",
+      "trudnosc": 72
+    },
+    {
+      "id": "Czym jest BOLA (IDOR)?→dostępem do cudzego obiektu przez podmianę identyfikatora w adresie",
+      "tresc": "Czym jest BOLA (IDOR)?",
+      "odpowiedzi": [
+        "dostępem do cudzego obiektu po podmianie id"
+      ],
+      "bledne": [
+        "atakiem słownikowym na hasła",
+        "przepełnieniem bufora serwera",
+        "błędną konfiguracją CORS"
+      ],
+      "wyjasnienie": "Wystarczy podmienić identyfikator w adresie. pierwsze miejsce w OWASP API Security Top 10 [obraz it/kod-rest-bola.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Czym jest mass assignment?→klient ustawia pola, których nie powinien (np. rolę), bo serwer wiąże cały JSON z encją",
+      "tresc": "Czym jest mass assignment?",
+      "odpowiedzi": [
+        "klient ustawia pola, których nie powinien"
+      ],
+      "bledne": [
+        "masowym usuwaniem danych",
+        "wysyłaniem wielu żądań naraz",
+        "nadaniem wielu ról jednemu adminowi"
+      ],
+      "wyjasnienie": "Np. rolę — bo serwer wiąże cały JSON z encją. ochrona: osobne DTO tylko z dozwolonymi polami",
+      "trudnosc": 76
+    },
+    {
+      "id": "Jak obsłużyć długą operację (np. generowanie raportu)?→zwrócić 202 Accepted z adresem statusu, który klient odpytuje",
+      "tresc": "Jak obsłużyć długą operację (np. generowanie raportu)?",
+      "odpowiedzi": [
+        "202 Accepted z adresem statusu"
+      ],
+      "bledne": [
+        "trzymać połączenie do końca pracy",
+        "zwrócić 200 z pustym ciałem",
+        "zwrócić 504 Gateway Timeout"
+      ],
+      "wyjasnienie": "Klient odpytuje ten adres. Retry-After mówi, co ile pytać [obraz it/kod-rest-202.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co mówią nagłówki Deprecation i Sunset?→endpoint jest przestarzały i ma datę wyłączenia",
+      "tresc": "Co mówią nagłówki Deprecation i Sunset?",
+      "odpowiedzi": [
+        "endpoint jest przestarzały i ma datę wyłączenia"
+      ],
+      "bledne": [
+        "serwer zaraz się zrestartuje",
+        "odpowiedź pochodzi z cache",
+        "token wkrótce wygaśnie"
+      ],
+      "wyjasnienie": "Link z rel successor-version wskazuje następcę [obraz it/kod-rest-deprecation.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Czym jest JSON Merge Patch?→PATCH, w którym wysyłasz tylko zmienione pola, a null usuwa pole",
+      "tresc": "Czym jest JSON Merge Patch?",
+      "odpowiedzi": [
+        "PATCH z samymi zmienionymi polami"
+      ],
+      "bledne": [
+        "listą operacji add i remove",
+        "formatem odpowiedzi błędów",
+        "sposobem łączenia dwóch API"
+      ],
+      "wyjasnienie": "null usuwa pole. typ treści application/merge-patch+json",
+      "trudnosc": 82
+    },
+    {
+      "id": "Czym różni się JSON Patch od JSON Merge Patch?→JSON Patch to lista operacji (op, path, value), a Merge Patch to fragment dokumentu",
+      "tresc": "Czym różni się JSON Patch od JSON Merge Patch?",
+      "odpowiedzi": [
+        "Patch to lista operacji, Merge Patch to fragment"
+      ],
+      "bledne": [
+        "JSON Patch jest zawsze szybszy",
+        "Merge Patch działa tylko w XML",
+        "niczym się nie różnią"
+      ],
+      "wyjasnienie": "JSON Patch: (op, path, value); Merge Patch: fragment dokumentu. JSON Patch to RFC 6902, Merge Patch to RFC 7396",
+      "trudnosc": 84
+    },
+    {
+      "id": "Jak API chroni się przed zalewem żądań?→limitem żądań (rate limiting) z kodem 429 i nagłówkiem Retry-After",
+      "tresc": "Jak API chroni się przed zalewem żądań?",
+      "odpowiedzi": [
+        "limitem żądań: 429 i Retry-After"
+      ],
+      "bledne": [
+        "odcięciem całej sieci",
+        "zwracaniem kodu 500",
+        "wyłączeniem HTTPS"
+      ],
+      "wyjasnienie": "nagłówki RateLimit mówią klientowi, ile zostało",
+      "trudnosc": 86
+    },
+    {
+      "id": "Czym jest negocjacja treści (content negotiation)?→wyborem formatu odpowiedzi na podstawie nagłówka Accept",
+      "tresc": "Czym jest negocjacja treści (content negotiation)?",
+      "odpowiedzi": [
+        "wyborem formatu odpowiedzi według Accept"
+      ],
+      "bledne": [
+        "negocjacją ceny dostępu do API",
+        "wyborem wersji protokołu TLS",
+        "kompresją ciała odpowiedzi"
+      ],
+      "wyjasnienie": "brak zgodnego formatu — 406 Not Acceptable",
+      "trudnosc": 88
+    },
+    {
+      "id": "Kiedy warto wybrać GraphQL albo gRPC zamiast REST?→GraphQL gdy klient sam wybiera pola, a gRPC do szybkiej komunikacji między usługami",
+      "tresc": "Kiedy warto wybrać GraphQL albo gRPC zamiast REST?",
+      "odpowiedzi": [
+        "GraphQL — klient wybiera pola; gRPC — między usługami"
+      ],
+      "bledne": [
+        "zawsze, bo REST jest przestarzały",
+        "tylko w aplikacjach w przeglądarce",
+        "nigdy — REST jest zawsze lepszy"
+      ],
+      "wyjasnienie": "REST jest prosty, cache'owalny i zrozumiały dla każdego narzędzia",
+      "trudnosc": 90
+    },
+    {
+      "id": "Po co w odpowiedzi błędu pole type (Problem Details)?→stale identyfikuje rodzaj błędu, niezależnie od tłumaczenia title",
+      "tresc": "Po co w odpowiedzi błędu pole type (Problem Details)?",
+      "odpowiedzi": [
+        "stale identyfikuje rodzaj błędu"
+      ],
+      "bledne": [
+        "przekierowuje klienta",
+        "zawiera stos wywołań",
+        "wskazuje serwer"
+      ],
+      "wyjasnienie": "Niezależnie od tłumaczenia title. nigdy nie zwracaj klientowi stosu wywołań Javy [obraz it/rest-problem.svg]",
+      "trudnosc": 92
+    }
+  ]
+}

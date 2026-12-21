@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "tl-s-ossl-bledy",
+  "temat": "it-tls",
+  "nazwa": "TLS senior — nieudane połączenia w logach OpenSSL",
+  "kolejnosc": 81,
+  "pytania": [
+    {
+      "id": "[obraz it/log-ossl-bez-posredniego.svg] Jaka jest przyczyna błędów 20 i 21 przy depth 0?→serwer wysyła sam swój certyfikat bez pośredniego (R11)",
+      "tresc": "Jaka jest przyczyna błędów 20 i 21 przy depth 0?",
+      "odpowiedzi": [
+        "serwer nie wysyła certyfikatu pośredniego"
+      ],
+      "bledne": [
+        "certyfikat serwera wygasł",
+        "klient nie ma żadnego roota",
+        "nazwa w certyfikacie się nie zgadza"
+      ],
+      "wyjasnienie": "Wysyła sam swój, bez R11. łańcuch ma tylko pozycję 0 — poprawka: pełny łańcuch (fullchain) w konfiguracji [obraz it/tlss-weryfikacja.svg]",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "CONNECTED(00000003)\ndepth=0 CN = sklep.example\nverify error:num=20:unable to get local issuer\n  certificate\nverify return:1\ndepth=0 CN = sklep.example\nverify error:num=21:unable to verify the first\n  certificate\n---\nCertificate chain\n 0 s:CN = sklep.example\n   i:C = US, O = Let's Encrypt, CN = R11\n---\nVerify return code: 21 (unable to verify the first\n  certificate)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-bez-posredniego.svg] Dlaczego ta sama strona otwiera się w Chrome bez błędu?→przeglądarka dociąga brakujący pośredni (AIA) albo ma go w pamięci — OpenSSL, Java i curl tego nie robią",
+      "tresc": "Dlaczego ta sama strona otwiera się w Chrome bez błędu?",
+      "odpowiedzi": [
+        "przeglądarka sama dociąga brakujący pośredni"
+      ],
+      "bledne": [
+        "Chrome ignoruje błędy certyfikatów",
+        "Chrome dostaje inny certyfikat",
+        "Chrome w ogóle nie sprawdza łańcucha"
+      ],
+      "wyjasnienie": "Przez AIA albo z pamięci — OpenSSL, Java i curl tego nie robią. „u mnie działa” w przeglądarce nie dowodzi poprawnej konfiguracji",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "CONNECTED(00000003)\ndepth=0 CN = sklep.example\nverify error:num=20:unable to get local issuer\n  certificate\nverify return:1\ndepth=0 CN = sklep.example\nverify error:num=21:unable to verify the first\n  certificate\n---\nCertificate chain\n 0 s:CN = sklep.example\n   i:C = US, O = Let's Encrypt, CN = R11\n---\nVerify return code: 21 (unable to verify the first\n  certificate)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-selfsigned.svg] Co mówi kod 18 i równe s: oraz i:?→certyfikat podpisał sam siebie — nie ma CA, któremu klient ufa",
+      "tresc": "Co mówi kod 18 i równe s: oraz i:?",
+      "odpowiedzi": [
+        "certyfikat podpisał sam siebie"
+      ],
+      "bledne": [
+        "brakuje pośredniego",
+        "certyfikat wygasł",
+        "nazwa jest zła"
+      ],
+      "wyjasnienie": "Nie ma CA, któremu klient ufa. dla urządzeń w sieci domowej: własne CA albo jawne zaufanie temu certyfikatowi (-CAfile) [obraz it/tlss-weryfikacja.svg]",
+      "trudnosc": 63,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "depth=0 CN = printsrv.lan\nverify error:num=18:self-signed certificate\nverify return:1\n---\nCertificate chain\n 0 s:CN = printsrv.lan\n   i:CN = printsrv.lan\n---\nVerify return code: 18 (self-signed certificate)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-wygasl.svg] Co jest przyczyną i co naprawić?→certyfikat serwera wygasł 30 listopada — odnowić i zautomatyzować odnawianie",
+      "tresc": "Co jest przyczyną i co naprawić?",
+      "odpowiedzi": [
+        "certyfikat wygasł — odnowić i zautomatyzować"
+      ],
+      "bledne": [
+        "zegar klienta się spóźnia",
+        "brakuje certyfikatu pośredniego",
+        "nazwa w certyfikacie jest zła"
+      ],
+      "wyjasnienie": "Wygasł 30 listopada. notAfter w logu od razu podaje datę [obraz it/tlss-weryfikacja.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "depth=0 CN = stary.example\nverify error:num=10:certificate has expired\nnotAfter=Nov 30 23:59:59 2026 GMT\nverify return:1\n---\nVerify return code: 10 (certificate has expired)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-nazwa.svg] Dlaczego błąd 62?→łączysz się po adresie IP, a certyfikat ma w SAN tylko nazwy DNS",
+      "tresc": "Dlaczego błąd 62?",
+      "odpowiedzi": [
+        "łączysz się po IP, a SAN ma tylko nazwy"
+      ],
+      "bledne": [
+        "certyfikat serwera wygasł",
+        "brakuje certyfikatu pośredniego",
+        "serwer nie obsługuje TLS 1.3"
+      ],
+      "wyjasnienie": "poprawka: łącz się po nazwie albo dodaj IP:10.0.0.5 do SAN [obraz it/tls-mtls-sprawdzanie.svg]",
+      "trudnosc": 65,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect 10.0.0.5:443 \\\n    -verify_hostname 10.0.0.5\ndepth=0 CN = api.example\nverify error:num=62:hostname mismatch\nverify return:1\n---\n 0 s:CN = api.example\n   X509v3 Subject Alternative Name:\n     DNS:api.example, DNS:www.api.example\n---\nVerify return code: 62 (hostname mismatch)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-wersja.svg] Jak czytać „tlsv1 alert protocol version … SSL alert number 70”?→SERWER odesłał alert 70 — nie akceptuje TLS 1.1, którego żąda klient",
+      "tresc": "Jak czytać „tlsv1 alert protocol version … SSL alert number 70”?",
+      "odpowiedzi": [
+        "SERWER odesłał alert 70"
+      ],
+      "bledne": [
+        "klient ma zły certyfikat",
+        "serwer wysłał zły certyfikat",
+        "w sieci jest firewall"
+      ],
+      "wyjasnienie": "Nie akceptuje TLS 1.1, którego żąda klient. „alert …” w błędzie OpenSSL to alert odebrany od drugiej strony [obraz it/tlss-alerty.svg]",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "CONNECTED(00000003)\n4087D1F7:error:0A00042E:SSL routines:\n  ssl3_read_bytes:tlsv1 alert protocol version:\n  ../ssl/record/rec_layer_s3.c:916:\n  SSL alert number 70\n---\nno peer certificate available\n---\nNew, (NONE), Cipher is (NONE)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-szyfry.svg] Co oznacza alert 40 handshake_failure w tym teście?→serwer nie ma żadnego wspólnego szyfru z jedynym zaproponowanym (ECDSA, a serwer ma certyfikat RSA)",
+      "tresc": "Co oznacza alert 40 handshake_failure w tym teście?",
+      "odpowiedzi": [
+        "brak wspólnego szyfru z jedynym zaproponowanym"
+      ],
+      "bledne": [
+        "serwer odrzucił certyfikat klienta",
+        "strony mają różne wersje TLS",
+        "port serwera jest zamknięty"
+      ],
+      "wyjasnienie": "Klient chciał ECDSA, a serwer ma certyfikat RSA. alert 40 = „nie umiemy się dogadać” — porównaj listy szyfrów i typ klucza [obraz it/tlss-alerty.svg]",
+      "trudnosc": 67,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect legacy.example:443 \\\n    -tls1_2 -cipher 'ECDHE-ECDSA-AES128-GCM-SHA256'\nCONNECTED(00000003)\n40E7C3:error:0A000410:SSL routines:\n  ssl3_read_bytes:sslv3 alert handshake failure:\n  SSL alert number 40\n---\nno peer certificate available",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-zly-port.svg] Co oznacza „wrong version number” przy porcie 80?→po drugiej stronie mówi zwykły HTTP — odpowiedź tekstowa nie wygląda jak rekord TLS",
+      "tresc": "Co oznacza „wrong version number” przy porcie 80?",
+      "odpowiedzi": [
+        "po drugiej stronie mówi zwykły HTTP"
+      ],
+      "bledne": [
+        "serwer ma za starą wersję TLS",
+        "certyfikat jest zły",
+        "klient ma stary OpenSSL"
+      ],
+      "wyjasnienie": "Odpowiedź tekstowa nie wygląda jak rekord TLS. klasyka: https na port HTTP albo TLS przez proxy, które nie robi CONNECT [obraz it/tlss-gdzie-pada.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.example:80\nCONNECTED(00000003)\n40B7E1:error:0A00010B:SSL routines:\n  ssl3_get_record:wrong version number:\n  ../ssl/record/ssl3_record.c:354:\n---\nno peer certificate available\n---\nSSL handshake has read 5 bytes and written 299 bytes",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-eof.svg] Co mówi „read 0 bytes and written 312 bytes”?→klient wysłał Client Hello, a druga strona zamknęła połączenie bez odpowiedzi",
+      "tresc": "Co mówi „read 0 bytes and written 312 bytes”?",
+      "odpowiedzi": [
+        "klient wysłał ClientHello i nic nie dostał"
+      ],
+      "bledne": [
+        "serwer wysłał swój certyfikat",
+        "uzgadnianie zakończyło się sukcesem",
+        "klient niczego nie wysłał"
+      ],
+      "wyjasnienie": "Druga strona zamknęła połączenie bez odpowiedzi. typowo: odrzucenie SNI, brak wspólnych parametrów bez alertu albo proxy bez TLS [obraz it/tlss-gdzie-pada.svg]",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "CONNECTED(00000003)\nwrite:errno=0\n---\nno peer certificate available\n---\nSSL handshake has read 0 bytes and written 312 bytes\n# po stronie serwera (HAProxy) w logu:\n# fe_https/1: SSL handshake failure (Connection\n#   closed by remote host)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-zegar.svg] Co jest przyczyną błędu 9 w urządzeniu IoT?→zegar urządzenia stoi na 1970 — certyfikat jest dla niego „z przyszłości”",
+      "tresc": "Co jest przyczyną błędu 9 w urządzeniu IoT?",
+      "odpowiedzi": [
+        "zegar urządzenia stoi na 1970"
+      ],
+      "bledne": [
+        "certyfikat jest fałszywy",
+        "CA jest nieznane",
+        "brak SNI"
+      ],
+      "wyjasnienie": "Certyfikat jest dla niego „z przyszłości”. poprawka: NTP przed pierwszym połączeniem TLS [obraz it/tlss-weryfikacja.svg]",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "depth=0 CN = czujnik.example\nverify error:num=9:certificate is not yet valid\nnotBefore=Dec 11 09:12:00 2026 GMT\nverify return:1\n---\nVerify return code: 9 (certificate is not yet valid)\n$ date -u\nThu Jan  1 00:03:12 UTC 1970",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-wolno.svg] Dlaczego uzgadnianie trwa ponad 2 sekundy?→2 sekundy zajmuje samo DNS — TLS nie jest winny",
+      "tresc": "Dlaczego uzgadnianie trwa ponad 2 sekundy?",
+      "odpowiedzi": [
+        "2 sekundy zajmuje samo DNS — TLS nie jest winny"
+      ],
+      "bledne": [
+        "szyfr jest za mocny",
+        "certyfikat ma za długi klucz",
+        "TLS 1.3 jest wolny"
+      ],
+      "wyjasnienie": "zawsze mierz warstwy osobno: DNS, TCP, TLS, czas odpowiedzi",
+      "trudnosc": 74,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ time openssl s_client -connect api.example:443 \\\n    < /dev/null > /dev/null\nreal    0m2.214s\n$ time getent hosts api.example\n93.184.216.34   api.example\nreal    0m2.003s",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-bez-sni.svg] Dlaczego klient bez SNI może dostać błąd 62, choć certyfikat sklepu jest poprawny?→serwer pokazuje certyfikat domyślny dla innej domeny",
+      "tresc": "Dlaczego klient bez SNI może dostać błąd 62, choć certyfikat sklepu jest poprawny?",
+      "odpowiedzi": [
+        "serwer pokazuje certyfikat domyślny dla innej domeny"
+      ],
+      "bledne": [
+        "certyfikat sklepu właśnie wygasł",
+        "klient nie ufa urzędowi CA sklepu",
+        "TLS 1.3 w ogóle nie obsługuje SNI"
+      ],
+      "wyjasnienie": "częste przy starych bibliotekach i ręcznych skryptach [obraz it/tls-sni-ech.svg]",
+      "trudnosc": 76,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect 203.0.113.10:443 \\\n    -noservername\ndepth=0 CN = domyslny.hosting.example\nverify return:1\n---\n 0 s:CN = domyslny.hosting.example\n---\n$ openssl s_client -connect 203.0.113.10:443 \\\n    -servername sklep.example\ndepth=0 CN = sklep.example\nverify return:1",
+        "kompiluj": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ht-zaawans",
+  "temat": "it-http",
+  "nazwa": "HTTP — zaawansowany",
+  "kolejnosc": 61,
+  "pytania": [
+    {
+      "id": "Co wniosło HTTP/2?→wiele równoległych strumieni w jednym połączeniu i kompresję nagłówków",
+      "tresc": "Co wniosło HTTP/2?",
+      "odpowiedzi": [
+        "równoległe strumienie w jednym połączeniu"
+      ],
+      "bledne": [
+        "obowiązkowe szyfrowanie TLS",
+        "nowe metody HTTP",
+        "obsługę ciasteczek"
+      ],
+      "wyjasnienie": "Plus kompresja nagłówków (HPACK). koniec kolejki „jedno żądanie za drugim” na poziomie HTTP [obraz it/http-wersje.svg]",
+      "trudnosc": 70
+    },
+    {
+      "id": "Na czym działa HTTP/3?→na QUIC, czyli na UDP",
+      "tresc": "Na czym działa HTTP/3?",
+      "odpowiedzi": [
+        "na QUIC, czyli na UDP"
+      ],
+      "bledne": [
+        "na TCP",
+        "na WebSocket",
+        "na SMTP"
+      ],
+      "wyjasnienie": "QUIC łączy transport z TLS 1.3 — szybszy start, utrata pakietu nie blokuje innych strumieni [obraz it/http-wersje.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Czym jest CORS?→zasadą, według której serwer pozwala stronom z innych domen czytać odpowiedzi",
+      "tresc": "Czym jest CORS?",
+      "odpowiedzi": [
+        "zgodą serwera na czytanie odpowiedzi z innej domeny"
+      ],
+      "bledne": [
+        "ochroną bazy przed SQL injection",
+        "szyfrowaniem ciasteczek w przeglądarce",
+        "protokołem logowania przez Google"
+      ],
+      "wyjasnienie": "pilnuje tego przeglądarka, serwer tylko deklaruje zgodę [obraz it/http-cors.svg]",
+      "trudnosc": 74
+    },
+    {
+      "id": "Kiedy przeglądarka wysyła zapytanie wstępne OPTIONS (preflight)?→przed „nieprostym” żądaniem z innej domeny, np. PUT albo z nagłówkiem Authorization",
+      "tresc": "Kiedy przeglądarka wysyła zapytanie wstępne OPTIONS (preflight)?",
+      "odpowiedzi": [
+        "przed „nieprostym” żądaniem z innej domeny"
+      ],
+      "bledne": [
+        "przed każdym żądaniem GET",
+        "tylko przy połączeniach HTTP/2",
+        "nigdy — to przestarzały mechanizm"
+      ],
+      "wyjasnienie": "Np. PUT albo z nagłówkiem Authorization. [obraz it/http-cors.svg]",
+      "trudnosc": 76
+    },
+    {
+      "id": "Co oznacza Access-Control-Allow-Origin: *?→każda domena może czytać odpowiedź, ale bez ciasteczek",
+      "tresc": "Co oznacza Access-Control-Allow-Origin: *?",
+      "odpowiedzi": [
+        "każda domena czyta odpowiedź, bez ciasteczek"
+      ],
+      "bledne": [
+        "odpowiedź jest publiczna w cache",
+        "każdy może wysyłać żądania POST",
+        "CORS jest całkowicie wyłączony"
+      ],
+      "wyjasnienie": "z ciasteczkami trzeba podać konkretną domenę",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co robi nagłówek Content-Security-Policy?→ogranicza, skąd strona może ładować skrypty i inne zasoby",
+      "tresc": "Co robi nagłówek Content-Security-Policy?",
+      "odpowiedzi": [
+        "ogranicza, skąd strona ładuje skrypty"
+      ],
+      "bledne": [
+        "szyfruje treść strony",
+        "ustawia ciasteczka sesji",
+        "wymusza połączenie HTTPS"
+      ],
+      "wyjasnienie": "I inne zasoby: style, obrazki, ramki. główna druga linia obrony przed XSS",
+      "trudnosc": 80
+    },
+    {
+      "id": "Co robi nagłówek X-Content-Type-Options: nosniff?→zabrania przeglądarce zgadywać typ treści",
+      "tresc": "Co robi nagłówek X-Content-Type-Options: nosniff?",
+      "odpowiedzi": [
+        "zabrania przeglądarce zgadywać typ treści"
+      ],
+      "bledne": [
+        "wyłącza cache przeglądarki",
+        "blokuje osadzanie w ramkach",
+        "wymusza połączenie HTTPS"
+      ],
+      "wyjasnienie": "np. plik tekstowy nie zostanie potraktowany jak skrypt",
+      "trudnosc": 82
+    },
+    {
+      "id": "Przed czym chroni frame-ancestors w CSP (dawniej X-Frame-Options)?→przed osadzeniem strony w ramce obcej strony (clickjacking)",
+      "tresc": "Przed czym chroni frame-ancestors w CSP (dawniej X-Frame-Options)?",
+      "odpowiedzi": [
+        "przed osadzeniem w obcej ramce"
+      ],
+      "bledne": [
+        "przed wstrzyknięciem skryptu (XSS)",
+        "przed obcym POST-em (CSRF)",
+        "przed podsłuchem połączenia"
+      ],
+      "trudnosc": 84,
+      "wyjasnienie": "Clickjacking: obca strona pokazuje Twoją w niewidocznej ramce i podsuwa kliknięcia. frame-ancestors 'none' (lub 'self') zabrania osadzania."
+    },
+    {
+      "id": "Czym jest WebSocket?→trwałym dwukierunkowym połączeniem, uzgodnionym przez HTTP (Upgrade)",
+      "tresc": "Czym jest WebSocket?",
+      "odpowiedzi": [
+        "trwałym dwukierunkowym połączeniem"
+      ],
+      "bledne": [
+        "nową wersją protokołu HTTP",
+        "protokołem do wysyłania poczty",
+        "rodzajem trwałego ciasteczka"
+      ],
+      "wyjasnienie": "Uzgadnianym przez HTTP (Upgrade). serwer odpowiada 101 Switching Protocols",
+      "trudnosc": 86
+    },
+    {
+      "id": "Czym jest Transfer-Encoding: chunked?→wysyłaniem ciała w kawałkach bez znanej z góry długości",
+      "tresc": "Czym jest Transfer-Encoding: chunked?",
+      "odpowiedzi": [
+        "wysyłaniem ciała w kawałkach"
+      ],
+      "bledne": [
+        "kompresją ciała odpowiedzi",
+        "szyfrowaniem kolejnych kawałków",
+        "dzieleniem na wiele połączeń"
+      ],
+      "wyjasnienie": "Bez znanej z góry długości. tylko HTTP/1.1 — HTTP/2 ma własne ramki",
+      "trudnosc": 88
+    },
+    {
+      "id": "Co oznacza odpowiedź 503 z nagłówkiem Retry-After?→serwer chwilowo niedostępny — spróbuj po podanym czasie",
+      "tresc": "Co oznacza odpowiedź 503 z nagłówkiem Retry-After?",
+      "odpowiedzi": [
+        "serwer chwilowo niedostępny"
+      ],
+      "bledne": [
+        "zasób usunięty na stałe",
+        "błąd klienta",
+        "przekierowanie"
+      ],
+      "trudnosc": 90,
+      "wyjasnienie": "Spróbuj po podanym czasie."
+    },
+    {
+      "id": "Po co w odpowiedzi nagłówek Vary: Accept-Encoding?→mówi cache, że wersja odpowiedzi zależy od tego nagłówka żądania",
+      "tresc": "Po co w odpowiedzi nagłówek Vary: Accept-Encoding?",
+      "odpowiedzi": [
+        "odpowiedź zależy od tego nagłówka żądania"
+      ],
+      "bledne": [
+        "prosi klienta o kompresję",
+        "wymienia dozwolone metody",
+        "podaje wersję protokołu HTTP"
+      ],
+      "wyjasnienie": "Informacja dla cache. bez niego cache mógłby dać wersję gzip klientowi, który jej nie obsłuży",
+      "trudnosc": 92
+    }
+  ]
+}

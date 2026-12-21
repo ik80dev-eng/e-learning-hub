@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "tl-ekspert",
+  "temat": "it-tls",
+  "nazwa": "TLS — ekspert",
+  "kolejnosc": 77,
+  "pytania": [
+    {
+      "id": "Co kryje się za grupą X25519MLKEM768 w TLS 1.3?→hybrydowa wymiana klucza: klasyczne X25519 plus postkwantowe ML-KEM-768",
+      "tresc": "Co kryje się za grupą X25519MLKEM768 w TLS 1.3?",
+      "odpowiedzi": [
+        "hybrydowa wymiana klucza"
+      ],
+      "bledne": [
+        "podpis postkwantowy certyfikatu",
+        "szyfr symetryczny 768-bitowy",
+        "nowa wersja TLS 1.4"
+      ],
+      "wyjasnienie": "Klasyczne X25519 plus postkwantowe ML-KEM-768. bezpieczna, jeśli choć jeden z algorytmów się trzyma [obraz it/tls-hybryda-pq.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Przed jakim zagrożeniem chroni postkwantowa wymiana klucza już dziś?→„zbierz teraz, odszyfruj później” — nagrany ruch złamany przyszłym komputerem kwantowym",
+      "tresc": "Przed jakim zagrożeniem chroni postkwantowa wymiana klucza już dziś?",
+      "odpowiedzi": [
+        "„zbierz teraz, odszyfruj później”"
+      ],
+      "bledne": [
+        "przed phishingiem",
+        "przed wygaśnięciem certyfikatu",
+        "przed atakami DDoS"
+      ],
+      "wyjasnienie": "Nagrany ruch złamany przyszłym komputerem kwantowym. podpis może poczekać, wymiana klucza musi być odporna już teraz [obraz it/krypto-hndl.svg]",
+      "trudnosc": 82
+    },
+    {
+      "id": "Co oznacza HelloRetryRequest?→serwer prosi klienta o inny udział klucza, bo nie obsługuje zgadniętej grupy",
+      "tresc": "Co oznacza HelloRetryRequest?",
+      "odpowiedzi": [
+        "serwer prosi o inny udział klucza"
+      ],
+      "bledne": [
+        "serwer odrzuca certyfikat klienta",
+        "klient ponawia zapytanie DNS",
+        "serwer wymusza powrót do TLS 1.2"
+      ],
+      "wyjasnienie": "Bo nie obsługuje grupy, którą klient zgadł. kosztuje dodatkową podróż — dlatego klient wysyła popularne grupy",
+      "trudnosc": 83
+    },
+    {
+      "id": "Czym grozi przypięcie certyfikatu (pinning) w aplikacji mobilnej?→po zmianie klucza serwera stare wersje aplikacji przestają działać",
+      "tresc": "Czym grozi przypięcie certyfikatu (pinning) w aplikacji mobilnej?",
+      "odpowiedzi": [
+        "po zmianie klucza serwera stare wersje aplikacji przestają działać"
+      ],
+      "bledne": [
+        "połączenie staje się wolniejsze o jedną podróż",
+        "aplikacja wyłącza szyfrowanie TLS po aktualizacji",
+        "serwer przestaje zapisywać logi połączeń"
+      ],
+      "wyjasnienie": "przypina się klucz publiczny (SPKI) i trzyma zapasowy — HPKP w przeglądarkach wycofano",
+      "trudnosc": 84
+    },
+    {
+      "id": "Dlaczego bilety sesji (session tickets) mogą osłabić forward secrecy?→klucz szyfrujący bilety, jeśli wycieknie, odszyfruje wznowione sesje",
+      "tresc": "Dlaczego bilety sesji (session tickets) mogą osłabić forward secrecy?",
+      "odpowiedzi": [
+        "klucz szyfrujący bilety, jeśli wycieknie, odszyfruje wznowione sesje"
+      ],
+      "bledne": [
+        "bilety są wysyłane jawnie w ClientHello",
+        "bilety wyłączają szyfrowanie AEAD",
+        "bilety zawierają klucz prywatny certyfikatu"
+      ],
+      "wyjasnienie": "klucze biletów trzeba często zmieniać albo wyłączyć bilety",
+      "trudnosc": 85
+    },
+    {
+      "id": "Co to jest atak typu Raccoon czy Lucky13?→atak czasowy (side channel) wydobywający sekrety z różnic w czasie obliczeń",
+      "tresc": "Co to jest atak typu Raccoon czy Lucky13?",
+      "odpowiedzi": [
+        "ataki czasowe (side channel) na obliczenia"
+      ],
+      "bledne": [
+        "ataki słownikowe na hasło użytkownika",
+        "podmiana odpowiedzi serwera DNS",
+        "przepełnienie bufora w przeglądarce"
+      ],
+      "wyjasnienie": "Wydobywają sekrety z różnic w czasie obliczeń. dlatego implementacje TLS liczą w stałym czasie [obraz it/tls-ataki.svg]",
+      "trudnosc": 86
+    },
+    {
+      "id": "Na czym polegał Heartbleed?→błąd w OpenSSL pozwalał odczytać fragment pamięci serwera z kluczami",
+      "tresc": "Na czym polegał Heartbleed?",
+      "odpowiedzi": [
+        "błąd OpenSSL ujawniał pamięć serwera"
+      ],
+      "bledne": [
+        "słaby szyfr w TLS 1.3 dał się złamać",
+        "CA wystawił fałszywy certyfikat Google",
+        "atak podmieniał odpowiedzi serwera DNS"
+      ],
+      "wyjasnienie": "Także klucze prywatne (2014). błąd implementacji, nie protokołu — trzeba było wymienić klucze i certyfikaty [obraz it/tls-ataki.svg]",
+      "trudnosc": 87
+    },
+    {
+      "id": "Co to jest kTLS?→szyfrowanie rekordów TLS w jądrze systemu po uzgodnieniu w aplikacji",
+      "tresc": "Co to jest kTLS?",
+      "odpowiedzi": [
+        "szyfrowanie rekordów TLS w jądrze systemu"
+      ],
+      "bledne": [
+        "TLS dla klastrów Kubernetes",
+        "nowa wersja protokołu po TLS 1.3",
+        "TLS bez certyfikatu serwera"
+      ],
+      "wyjasnienie": "Uzgadnianie robi aplikacja, a potem jądro szyfruje dane. pozwala na sendfile i odciążenie karty sieciowej",
+      "trudnosc": 88
+    },
+    {
+      "id": "Po co rozszerzenie Extended Master Secret w TLS 1.2?→wiąże sekret sesji z całym uzgadnianiem i zapobiega atakowi triple handshake",
+      "tresc": "Po co rozszerzenie Extended Master Secret w TLS 1.2?",
+      "odpowiedzi": [
+        "wiąże sekret sesji z całym uzgadnianiem"
+      ],
+      "bledne": [
+        "wydłuża klucz sesji do 512 bitów",
+        "włącza dane 0-RTT w TLS 1.2",
+        "ukrywa nazwę serwera (SNI)"
+      ],
+      "wyjasnienie": "Zapobiega atakowi triple handshake. w TLS 1.3 to wiązanie jest wbudowane",
+      "trudnosc": 89
+    },
+    {
+      "id": "Co to jest Delegated Credentials?→krótko żyjący klucz podpisany certyfikatem serwera, np. dla brzegu CDN",
+      "tresc": "Co to jest Delegated Credentials?",
+      "odpowiedzi": [
+        "krótko żyjący klucz podpisany certyfikatem serwera"
+      ],
+      "bledne": [
+        "certyfikat wydawany dla klienta API",
+        "uprawnienia nadawane przez OAuth",
+        "klucz do szyfrowania biletów sesji"
+      ],
+      "wyjasnienie": "Np. dla brzegu CDN. CDN nie musi trzymać długoterminowego klucza właściciela",
+      "trudnosc": 90
+    },
+    {
+      "id": "Czym QUIC różni się od TLS nad TCP?→QUIC wbudowuje uzgadnianie TLS 1.3 w transport UDP i szyfruje też nagłówki transportu",
+      "tresc": "Czym QUIC różni się od TLS nad TCP?",
+      "odpowiedzi": [
+        "QUIC ma TLS 1.3 wbudowany w transport UDP"
+      ],
+      "bledne": [
+        "QUIC w ogóle nie używa szyfrowania",
+        "QUIC to nowa nazwa protokołu SSL",
+        "QUIC działa tylko w sieci lokalnej"
+      ],
+      "wyjasnienie": "Szyfruje też nagłówki transportu. HTTP/3 = HTTP nad QUIC, mniej podróży i brak blokady na zgubionym pakiecie [obraz it/http-wersje.svg]",
+      "trudnosc": 91
+    },
+    {
+      "id": "Jakie pole ClientHello tworzy odcisk JA3/JA4?→kolejność wersji, szyfrów i rozszerzeń w ClientHello",
+      "tresc": "Jakie pole ClientHello tworzy odcisk JA3/JA4?",
+      "odpowiedzi": [
+        "kolejność wersji, szyfrów i rozszerzeń w ClientHello"
+      ],
+      "bledne": [
+        "numer seryjny certyfikatu serwera",
+        "adres MAC karty sieciowej klienta",
+        "skrót hasła wpisanego przez użytkownika"
+      ],
+      "wyjasnienie": "WAF i CDN rozpoznają po nim boty i złośliwe programy",
+      "trudnosc": 92
+    }
+  ]
+}

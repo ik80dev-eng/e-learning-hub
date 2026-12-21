@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "id": "rs-konfig",
+  "temat": "it-rest",
+  "nazwa": "REST — przykłady w kodzie i w HTTP",
+  "kolejnosc": 66,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-rest-controller.svg] Co zwróci metoda create po utworzeniu celu?→201 Created z nagłówkiem Location",
+      "tresc": "Co zwróci metoda create po utworzeniu celu?",
+      "odpowiedzi": [
+        "201 Created z nagłówkiem Location"
+      ],
+      "bledne": [
+        "200 OK",
+        "204 No Content",
+        "302 Found"
+      ],
+      "wyjasnienie": "ResponseEntity.created(uri) ustawia kod i Location",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@RestController\n@RequestMapping(\"/api/goals\")\nclass GoalController {\n  @GetMapping(\"/{id}\")\n  ResponseEntity<Goal> one(@PathVariable long id) {\n    return ResponseEntity.of(goals.find(id));\n  }\n  @PostMapping\n  ResponseEntity<Goal> create(@RequestBody NewGoal g) {\n    Goal saved = goals.create(g);\n    URI uri = URI.create(\"/api/goals/\" + saved.id());\n    return ResponseEntity.created(uri).body(saved);\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-problem.svg] W jakim standardzie jest ta odpowiedź błędu?→Problem Details (RFC 9457)",
+      "tresc": "W jakim standardzie jest ta odpowiedź błędu?",
+      "odpowiedzi": [
+        "Problem Details (RFC 9457)"
+      ],
+      "bledne": [
+        "JSON Patch",
+        "OpenAPI",
+        "HAL"
+      ],
+      "wyjasnienie": "w Springu: ProblemDetail albo spring.mvc.problemdetails.enabled [obraz it/rest-problem.svg]",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "HTTP/1.1 409 Conflict\nContent-Type: application/problem+json\n\n{ \"type\": \"https://nauka.example/bledy/zestaw-w-celu\",\n  \"title\": \"Zestaw jest używany w celu\",\n  \"status\": 409,\n  \"detail\": \"Zestaw dk-podstawy jest w celu 7\",\n  \"instance\": \"/api/sets/dk-podstawy\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-spring-validation.svg] Co się stanie, gdy name będzie pusty?→Spring zwróci 400, zanim metoda się wykona",
+      "tresc": "Co się stanie, gdy name będzie pusty?",
+      "odpowiedzi": [
+        "Spring zwróci 400, zanim metoda się wykona"
+      ],
+      "bledne": [
+        "metoda zapisze pusty cel",
+        "serwer zwróci 500",
+        "pole dostanie wartość domyślną"
+      ],
+      "wyjasnienie": "@Valid uruchamia sprawdzenie @NotBlank, @Min i @Max",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "record NewGoal(@NotBlank String name,\n               @Min(1) @Max(30) int round) {}\n\n@PostMapping\nResponseEntity<Goal> create(@Valid @RequestBody NewGoal g) {\n  ...\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-paginacja.svg] Jak pobrać następną stronę?→użyć adresu z pola next",
+      "tresc": "Jak pobrać następną stronę?",
+      "odpowiedzi": [
+        "użyć adresu z pola next"
+      ],
+      "bledne": [
+        "zwiększyć limit do 1000",
+        "wysłać POST z numerem strony",
+        "nie da się"
+      ],
+      "wyjasnienie": "kursor after wskazuje ostatni widziany element [obraz it/rest-paginacja.svg]",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{ \"items\": [ { \"id\": 21 }, … { \"id\": 40 } ],\n  \"next\": \"/api/goals?limit=20&after=40\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-ifmatch.svg] Co oznacza ta odpowiedź 412?→ktoś zmienił cel, zanim zapisałeś — trzeba pobrać go od nowa",
+      "tresc": "Co oznacza ta odpowiedź 412?",
+      "odpowiedzi": [
+        "ktoś zmienił cel, zanim zapisałeś"
+      ],
+      "bledne": [
+        "token wygasł",
+        "wysłano zły JSON",
+        "serwer jest przeciążony"
+      ],
+      "wyjasnienie": "Trzeba pobrać go od nowa. [obraz it/rest-optimistic.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "PUT /api/goals/7 HTTP/1.1\nIf-Match: \"v1\"\nContent-Type: application/json\n\nHTTP/1.1 412 Precondition Failed\nETag: \"v2\"",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-idempotency.svg] Co zrobi serwer, gdy to samo żądanie z tym kluczem przyjdzie drugi raz?→zwróci wynik pierwszego razu bez drugiej płatności",
+      "tresc": "Co zrobi serwer, gdy to samo żądanie z tym kluczem przyjdzie drugi raz?",
+      "odpowiedzi": [
+        "zwróci wynik pierwszego razu"
+      ],
+      "bledne": [
+        "wykona drugą płatność",
+        "zawsze zwróci błąd 500",
+        "usunie pierwszą płatność"
+      ],
+      "wyjasnienie": "Bez drugiej płatności. [obraz it/rest-idempotency.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /api/payments HTTP/1.1\nIdempotency-Key: 7f9c2a10-5b3e-4d21-9a8f-1c2d3e4f5a6b\nContent-Type: application/json\n\n{ \"amount\": 4900, \"currency\": \"PLN\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-openapi.svg] Co opisuje ten fragment?→endpoint GET z parametrem id w ścieżce i odpowiedziami 200 i 404",
+      "tresc": "Co opisuje ten fragment?",
+      "odpowiedzi": [
+        "endpoint GET z parametrem id i kodami 200/404"
+      ],
+      "bledne": [
+        "konfigurację serwera Spring Boot",
+        "schemat tabel w bazie danych celu",
+        "regułę firewalla dla ruchu do API"
+      ],
+      "wyjasnienie": "z takiego opisu Swagger UI rysuje dokumentację",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "paths:\n  /api/goals/{id}:\n    get:\n      summary: Jeden cel\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: integer }\n      responses:\n        \"200\": { description: Cel }\n        \"404\": { description: Nie ma takiego celu }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-202.svg] Co ma zrobić klient po tej odpowiedzi?→odpytywać adres z Location, aż raport będzie gotowy",
+      "tresc": "Co ma zrobić klient po tej odpowiedzi?",
+      "odpowiedzi": [
+        "odpytywać adres z Location"
+      ],
+      "bledne": [
+        "uznać raport za gotowy",
+        "powtórzyć to samo żądanie POST",
+        "czekać na powiadomienie e-mailem"
+      ],
+      "wyjasnienie": "Aż raport będzie gotowy. Retry-After: 5 — pytaj co 5 sekund",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "POST /api/raporty HTTP/1.1\n\nHTTP/1.1 202 Accepted\nLocation: /api/raporty/zadania/91\nRetry-After: 5\n\n{ \"status\": \"w toku\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-hal.svg] Skąd klient wie, jak przejść do pytań celu?→z linku w polu _links",
+      "tresc": "Skąd klient wie, jak przejść do pytań celu?",
+      "odpowiedzi": [
+        "z linku w polu _links"
+      ],
+      "bledne": [
+        "z dokumentacji na papierze",
+        "zgadując adres",
+        "z nagłówka Server"
+      ],
+      "wyjasnienie": "HATEOAS — klient idzie za linkami",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "{ \"id\": 7,\n  \"name\": \"Docker od podstaw\",\n  \"_links\": {\n    \"self\":      { \"href\": \"/api/goals/7\" },\n    \"pytania\":   { \"href\": \"/api/goals/7/items\" },\n    \"statystyki\": { \"href\": \"/api/goals/7/stats\" }\n  } }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-zly.svg] Co jest nie tak z tym API?→czasowniki w adresach i kod 200 nawet przy błędzie",
+      "tresc": "Co jest nie tak z tym API?",
+      "odpowiedzi": [
+        "czasowniki w adresach i 200 przy błędach"
+      ],
+      "bledne": [
+        "nic — to poprawny REST",
+        "za długie nazwy zasobów",
+        "brak odpowiedzi w XML"
+      ],
+      "wyjasnienie": "poprawnie: GET i POST na /api/goals, DELETE na /api/goals/7, błąd jako 4xx z Problem Details [obraz it/rest-zasoby.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "POST /api/getGoals\nPOST /api/createGoal\nPOST /api/deleteGoal?id=7\n\nHTTP/1.1 200 OK\n{ \"ok\": false, \"error\": \"brak celu\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-bola.svg] Jaką lukę ma ten kod?→nie sprawdza, czy zamówienie należy do zalogowanego użytkownika (BOLA)",
+      "tresc": "Jaką lukę ma ten kod?",
+      "odpowiedzi": [
+        "nie sprawdza, czyje jest zamówienie"
+      ],
+      "bledne": [
+        "jest podatny na SQL injection",
+        "działa bez szyfrowania HTTPS",
+        "wykonuje za wolne zapytanie"
+      ],
+      "wyjasnienie": "To BOLA: zamówienie może nie należeć do zalogowanego użytkownika. np. findByIdAndOwner(id, user) albo 404 dla cudzego obiektu",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@GetMapping(\"/api/orders/{id}\")\nOrder one(@PathVariable long id) {\n  // zalogowany użytkownik: ok\n  return orders.findById(id).orElseThrow();\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-rest-deprecation.svg] Co ta odpowiedź mówi klientowi?→endpoint zostanie wyłączony — trzeba przejść na wersję v2",
+      "tresc": "Co ta odpowiedź mówi klientowi?",
+      "odpowiedzi": [
+        "endpoint zostanie wyłączony"
+      ],
+      "bledne": [
+        "serwer ma awarię",
+        "odpowiedź jest błędna",
+        "trzeba zalogować się ponownie"
+      ],
+      "wyjasnienie": "Trzeba przejść na wersję v2. Sunset podaje datę, Link wskazuje następcę [obraz it/rest-wersje.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "HTTP/1.1 200 OK\nDeprecation: @1767225600\nSunset: Wed, 30 Jun 2027 23:59:59 GMT\nLink: </api/v2/goals>; rel=\"successor-version\"",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-rest-nowe-01",
+      "tresc": "Jaki Content-Type będzie miała odpowiedź z tej obsługi wyjątku?",
+      "odpowiedzi": [
+        "application/problem+json"
+      ],
+      "bledne": [
+        "application/json",
+        "text/plain",
+        "application/xml"
+      ],
+      "wyjasnienie": "ProblemDetail w Spring (6+) serializuje się jako Problem Details z RFC 9457 — z typem treści application/problem+json i polami type, title, status, detail.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "@RestControllerAdvice\nclass Bledy {\n    @ExceptionHandler(CelNieIstnieje.class)\n    ProblemDetail brak(CelNieIstnieje e) {\n        ProblemDetail p = ProblemDetail.forStatusAndDetail(\n                HttpStatus.NOT_FOUND, \"Nie ma celu \" + e.id());\n        p.setType(URI.create(\"https://nauka-seb.duckdns.org/bledy/brak-celu\"));\n        return p;\n    }\n}",
+        "kompiluj": false
+      }
+    }
+  ]
+}

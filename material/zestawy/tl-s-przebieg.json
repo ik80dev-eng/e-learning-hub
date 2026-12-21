@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "tl-s-przebieg",
+  "temat": "it-tls",
+  "nazwa": "TLS senior — przebieg połączenia w logach",
+  "kolejnosc": 79,
+  "pytania": [
+    {
+      "id": "[obraz it/log-tshark-ok.svg] Które ramki to TCP 3-way handshake?→1–3: SYN, SYN-ACK, ACK",
+      "tresc": "Które ramki to TCP 3-way handshake?",
+      "odpowiedzi": [
+        "1–3: SYN, SYN-ACK, ACK"
+      ],
+      "bledne": [
+        "4–6: Client Hello i Server Hello",
+        "1 i 5: SYN i Server Hello",
+        "tylko ramka 3"
+      ],
+      "wyjasnienie": "TLS zaczyna się dopiero w ramce 4, na gotowym połączeniu TCP [obraz it/tlss-tcp-tls13.svg]",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [SYN]\n2 0.012 93.184.216.34 → 10.0.0.5 TCP 443 → 51514\n         [SYN, ACK]\n3 0.012 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [ACK]\n4 0.013 10.0.0.5 → … TLSv1 Client Hello\n         (SNI=api.example)\n5 0.025 … → 10.0.0.5 TLSv1.3 Server Hello,\n         Change Cipher Spec, Application Data\n6 0.026 10.0.0.5 → … TLSv1.3 Change Cipher Spec,\n         Application Data\n7 0.026 10.0.0.5 → … TLSv1.3 Application Data\n8 0.040 … → 10.0.0.5 TLSv1.3 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-ok.svg] Dlaczego Client Hello jest opisany jako TLSv1, choć to połączenie TLS 1.3?→nagłówek rekordu ma ze zgodności wersję 0x0301 — prawdziwe wersje są w rozszerzeniu supported_versions",
+      "tresc": "Dlaczego Client Hello jest opisany jako TLSv1, choć to połączenie TLS 1.3?",
+      "odpowiedzi": [
+        "nagłówek rekordu ma ze zgodności wersję 0x0301"
+      ],
+      "bledne": [
+        "klient próbuje najpierw TLS 1.0",
+        "Wireshark się pomylił",
+        "to atak downgrade"
+      ],
+      "wyjasnienie": "Prawdziwe wersje są w rozszerzeniu supported_versions. o TLS 1.3 decyduje supported_versions, nie nagłówek rekordu [obraz it/log-ossl-msg.svg]",
+      "trudnosc": 57,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [SYN]\n2 0.012 93.184.216.34 → 10.0.0.5 TCP 443 → 51514\n         [SYN, ACK]\n3 0.012 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [ACK]\n4 0.013 10.0.0.5 → … TLSv1 Client Hello\n         (SNI=api.example)\n5 0.025 … → 10.0.0.5 TLSv1.3 Server Hello,\n         Change Cipher Spec, Application Data\n6 0.026 10.0.0.5 → … TLSv1.3 Change Cipher Spec,\n         Application Data\n7 0.026 10.0.0.5 → … TLSv1.3 Application Data\n8 0.040 … → 10.0.0.5 TLSv1.3 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-ok.svg] Co jest w ramce 5 opisanej „Application Data”?→zaszyfrowane wiadomości uzgadniania: EncryptedExtensions, Certificate, CertificateVerify, Finished",
+      "tresc": "Co jest w ramce 5 opisanej „Application Data”?",
+      "odpowiedzi": [
+        "zaszyfrowane wiadomości uzgadniania"
+      ],
+      "bledne": [
+        "już odpowiedź HTTP",
+        "dane śmieci",
+        "kopia Server Hello"
+      ],
+      "wyjasnienie": "EncryptedExtensions, Certificate, CertificateVerify, Finished. w TLS 1.3 po ServerHello wszystko jest zaszyfrowane — bez kluczy Wireshark widzi tylko Application Data [obraz it/tlss-tcp-tls13.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [SYN]\n2 0.012 93.184.216.34 → 10.0.0.5 TCP 443 → 51514\n         [SYN, ACK]\n3 0.012 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [ACK]\n4 0.013 10.0.0.5 → … TLSv1 Client Hello\n         (SNI=api.example)\n5 0.025 … → 10.0.0.5 TLSv1.3 Server Hello,\n         Change Cipher Spec, Application Data\n6 0.026 10.0.0.5 → … TLSv1.3 Change Cipher Spec,\n         Application Data\n7 0.026 10.0.0.5 → … TLSv1.3 Application Data\n8 0.040 … → 10.0.0.5 TLSv1.3 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-ok.svg] Po co klient TLS 1.3 wysyła Change Cipher Spec w ramce 6?→tylko dla zgodności ze starymi urządzeniami pośrednimi (middlebox compatibility)",
+      "tresc": "Po co klient TLS 1.3 wysyła Change Cipher Spec w ramce 6?",
+      "odpowiedzi": [
+        "tylko dla zgodności z urządzeniami pośrednimi"
+      ],
+      "bledne": [
+        "zmienia szyfr na AES-256",
+        "wznawia poprzednią sesję",
+        "kończy uzgadnianie zamiast Finished"
+      ],
+      "wyjasnienie": "w TLS 1.3 CCS nic nie robi — prawdziwy koniec to zaszyfrowany Finished",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [SYN]\n2 0.012 93.184.216.34 → 10.0.0.5 TCP 443 → 51514\n         [SYN, ACK]\n3 0.012 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [ACK]\n4 0.013 10.0.0.5 → … TLSv1 Client Hello\n         (SNI=api.example)\n5 0.025 … → 10.0.0.5 TLSv1.3 Server Hello,\n         Change Cipher Spec, Application Data\n6 0.026 10.0.0.5 → … TLSv1.3 Change Cipher Spec,\n         Application Data\n7 0.026 10.0.0.5 → … TLSv1.3 Application Data\n8 0.040 … → 10.0.0.5 TLSv1.3 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-ok.svg] Ile RTT minęło od SYN do pierwszych danych aplikacji klienta (ramka 7)?→dwa: jeden na TCP i jeden na TLS 1.3",
+      "tresc": "Ile RTT minęło od SYN do pierwszych danych aplikacji klienta (ramka 7)?",
+      "odpowiedzi": [
+        "dwa"
+      ],
+      "bledne": [
+        "jeden",
+        "trzy",
+        "cztery"
+      ],
+      "wyjasnienie": "Jeden na TCP i jeden na TLS 1.3. ramki 1–2 (12 ms) i 4–5 (12 ms) — z TLS 1.2 byłyby trzy [obraz it/tlss-tcp-tls13.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [SYN]\n2 0.012 93.184.216.34 → 10.0.0.5 TCP 443 → 51514\n         [SYN, ACK]\n3 0.012 10.0.0.5 → 93.184.216.34 TCP 51514 → 443 [ACK]\n4 0.013 10.0.0.5 → … TLSv1 Client Hello\n         (SNI=api.example)\n5 0.025 … → 10.0.0.5 TLSv1.3 Server Hello,\n         Change Cipher Spec, Application Data\n6 0.026 10.0.0.5 → … TLSv1.3 Change Cipher Spec,\n         Application Data\n7 0.026 10.0.0.5 → … TLSv1.3 Application Data\n8 0.040 … → 10.0.0.5 TLSv1.3 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-tls12.svg] Po czym od razu widać, że to TLS 1.2, a nie 1.3?→Certificate i Server Key Exchange idą jawnie i jest Client Key Exchange",
+      "tresc": "Po czym od razu widać, że to TLS 1.2, a nie 1.3?",
+      "odpowiedzi": [
+        "jawne Certificate i ServerKeyExchange"
+      ],
+      "bledne": [
+        "jest w nim Client Hello",
+        "są w nim Application Data",
+        "połączenie idzie na port 443"
+      ],
+      "wyjasnienie": "Do tego jest Client Key Exchange. w TLS 1.3 nie ma ServerKeyExchange ani ClientKeyExchange, a certyfikat jest zaszyfrowany [obraz it/tlss-tls12.svg]",
+      "trudnosc": 63,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "4 0.013 C → S TLSv1.2 Client Hello\n5 0.025 S → C TLSv1.2 Server Hello\n6 0.025 S → C TLSv1.2 Certificate, Server Key\n         Exchange, Server Hello Done\n7 0.026 C → S TLSv1.2 Client Key Exchange, Change\n         Cipher Spec, Encrypted Handshake Message\n8 0.038 S → C TLSv1.2 Change Cipher Spec,\n         Encrypted Handshake Message\n9 0.039 C → S TLSv1.2 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-tls12.svg] Czym jest „Encrypted Handshake Message” w ramkach 7 i 8?→zaszyfrowanym Finished — pierwszą wiadomością na nowych kluczach",
+      "tresc": "Czym jest „Encrypted Handshake Message” w ramkach 7 i 8?",
+      "odpowiedzi": [
+        "zaszyfrowanym Finished"
+      ],
+      "bledne": [
+        "zaszyfrowanym certyfikatem",
+        "danymi HTTP",
+        "alertem błędu"
+      ],
+      "wyjasnienie": "Pierwszą wiadomością na nowych kluczach. Finished zawiera skrót całego uzgadniania — wykrywa podmianę [obraz it/tlss-tls12.svg]",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "4 0.013 C → S TLSv1.2 Client Hello\n5 0.025 S → C TLSv1.2 Server Hello\n6 0.025 S → C TLSv1.2 Certificate, Server Key\n         Exchange, Server Hello Done\n7 0.026 C → S TLSv1.2 Client Key Exchange, Change\n         Cipher Spec, Encrypted Handshake Message\n8 0.038 S → C TLSv1.2 Change Cipher Spec,\n         Encrypted Handshake Message\n9 0.039 C → S TLSv1.2 Application Data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-refused.svg] Na której warstwie jest problem?→TCP — serwer odpowiada RST, bo na porcie 8443 nic nie słucha",
+      "tresc": "Na której warstwie jest problem?",
+      "odpowiedzi": [
+        "TCP"
+      ],
+      "bledne": [
+        "TLS — zły certyfikat",
+        "DNS — zła nazwa",
+        "HTTP — błąd 404"
+      ],
+      "wyjasnienie": "Serwer odpowiada RST, bo na porcie 8443 nic nie słucha. RST na SYN = connection refused: usługa nie działa albo słucha na innym porcie lub adresie [obraz it/tlss-gdzie-pada.svg]",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 10.0.0.9 TCP 51600 → 8443 [SYN]\n2 0.001 10.0.0.9 → 10.0.0.5 TCP 8443 → 51600\n         [RST, ACK]\n# curl: (7) Failed to connect to 10.0.0.9 port 8443:\n#   Connection refused",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-timeout.svg] Co najpewniej się dzieje?→firewall po drodze po cichu odrzuca pakiety (DROP) albo host nie istnieje",
+      "tresc": "Co najpewniej się dzieje?",
+      "odpowiedzi": [
+        "firewall po cichu odrzuca pakiety"
+      ],
+      "bledne": [
+        "serwer odrzuca certyfikat klienta",
+        "port jest zamknięty i odpowiada RST",
+        "TLS ma złą wersję po obu stronach"
+      ],
+      "wyjasnienie": "DROP albo host nie istnieje. brak SYN-ACK = retransmisje SYN i timeout — szukaj reguł firewall i routingu [obraz it/tlss-gdzie-pada.svg]",
+      "trudnosc": 67,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 10.0.0.9 TCP 51700 → 443 [SYN]\n2 1.012 10.0.0.5 → 10.0.0.9 TCP [TCP Retransmission]\n         51700 → 443 [SYN]\n3 3.044 10.0.0.5 → 10.0.0.9 TCP [TCP Retransmission]\n         51700 → 443 [SYN]\n# curl: (28) Failed to connect … Timeout was reached",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-sni-reset.svg] Co sugeruje RST zaraz po Client Hello z daną nazwą SNI?→urządzenie pośrednie (firewall lub filtr) blokuje połączenie po nazwie z SNI",
+      "tresc": "Co sugeruje RST zaraz po Client Hello z daną nazwą SNI?",
+      "odpowiedzi": [
+        "filtr po drodze blokuje nazwę z SNI"
+      ],
+      "bledne": [
+        "serwer odrzucił hasło użytkownika",
+        "port serwera jest zamknięty",
+        "certyfikat serwera wygasł"
+      ],
+      "wyjasnienie": "Firewall albo filtr treści. TCP doszedł do skutku — przerwanie po odczytaniu SNI to typowy filtr treści [obraz it/tls-sni-ech.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "1 0.000 10.0.0.5 → 203.0.113.7 TCP [SYN]\n2 0.020 203.0.113.7 → 10.0.0.5 TCP [SYN, ACK]\n3 0.020 10.0.0.5 → 203.0.113.7 TCP [ACK]\n4 0.021 10.0.0.5 → … TLSv1 Client Hello\n         (SNI=zakazana.example)\n5 0.022 203.0.113.7 → 10.0.0.5 TCP [RST, ACK]\n# curl: (35) Recv failure: Connection reset by peer",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-tshark-alert.svg] Kto przerwał połączenie i dlaczego?→serwer — alert protocol_version, bo klient nie oferuje akceptowanej wersji TLS",
+      "tresc": "Kto przerwał połączenie i dlaczego?",
+      "odpowiedzi": [
+        "serwer"
+      ],
+      "bledne": [
+        "klient — zły certyfikat",
+        "serwer — brak wspólnego szyfru",
+        "firewall — RST"
+      ],
+      "wyjasnienie": "Alert protocol_version, bo klient nie oferuje akceptowanej wersji TLS. alert 70 to brak wspólnej wersji protokołu [obraz it/tlss-alerty.svg]",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "4 0.013 C → S TLSv1.2 Client Hello\n5 0.024 S → C TLSv1.2 Alert (Level: Fatal,\n         Description: Protocol Version)\n6 0.024 S → C TCP [FIN, ACK]\n# klient wysłał max TLS 1.1, serwer chce >= 1.2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/log-ossl-state-ok.svg] W jakiej kolejności klient weryfikuje łańcuch w tym logu?→od roota (depth=2) przez pośredni do certyfikatu serwera (depth=0)",
+      "tresc": "W jakiej kolejności klient weryfikuje łańcuch w tym logu?",
+      "odpowiedzi": [
+        "od roota (depth=2) do serwera (depth=0)"
+      ],
+      "bledne": [
+        "od serwera do roota",
+        "w losowej kolejności",
+        "tylko poziom depth=0"
+      ],
+      "wyjasnienie": "callback weryfikacji idzie od góry łańcucha w dół — verify return:1 przy każdym poziomie = OK",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl s_client -connect api.example:443 -state\nCONNECTED(00000003)\nSSL_connect:before SSL initialization\nSSL_connect:SSLv3/TLS write client hello\nSSL_connect:SSLv3/TLS read server hello\nSSL_connect:TLSv1.3 read encrypted extensions\ndepth=2 C = US, O = ISRG, CN = ISRG Root X1\nverify return:1\ndepth=1 C = US, O = Let's Encrypt, CN = R11\nverify return:1\ndepth=0 CN = api.example\nverify return:1\nSSL_connect:SSLv3/TLS read server certificate\nSSL_connect:TLSv1.3 read server certificate verify\nSSL_connect:SSLv3/TLS read finished\nSSL_connect:SSLv3/TLS write change cipher spec\nSSL_connect:SSLv3/TLS write finished",
+        "kompiluj": false
+      }
+    }
+  ]
+}

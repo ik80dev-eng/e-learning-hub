@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ht-podstawy",
+  "temat": "it-http",
+  "nazwa": "HTTP — podstawy",
+  "kolejnosc": 59,
+  "pytania": [
+    {
+      "id": "Z czego składa się żądanie HTTP?→z linii żądania, nagłówków i opcjonalnego ciała",
+      "tresc": "Z czego składa się żądanie HTTP?",
+      "odpowiedzi": [
+        "z linii żądania, nagłówków i ciała"
+      ],
+      "bledne": [
+        "z samego adresu URL strony",
+        "z certyfikatu i klucza klienta",
+        "z kodu statusu i ciała odpowiedzi"
+      ],
+      "wyjasnienie": "Ciało jest opcjonalne. najpierw np. GET /api/goals HTTP/1.1, potem nagłówki, pusta linia i ciało [obraz it/http-zadanie.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Która metoda HTTP służy do pobierania danych?→GET",
+      "tresc": "Która metoda HTTP służy do pobierania danych?",
+      "odpowiedzi": [
+        "GET"
+      ],
+      "bledne": [
+        "POST",
+        "PUT",
+        "DELETE"
+      ],
+      "trudnosc": 20,
+      "wyjasnienie": "GET tylko odczytuje — nie powinien niczego zmieniać, więc można go bezpiecznie ponawiać i trzymać w cache."
+    },
+    {
+      "id": "Która metoda zwykle tworzy nowy zasób?→POST",
+      "tresc": "Która metoda zwykle tworzy nowy zasób?",
+      "odpowiedzi": [
+        "POST"
+      ],
+      "bledne": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "wyjasnienie": "odpowiedź 201 Created z nagłówkiem Location",
+      "trudnosc": 22
+    },
+    {
+      "id": "Co oznacza kod 200?→sukces (OK)",
+      "tresc": "Co oznacza kod 200?",
+      "odpowiedzi": [
+        "sukces (OK)"
+      ],
+      "bledne": [
+        "przekierowanie",
+        "błąd klienta",
+        "błąd serwera"
+      ],
+      "wyjasnienie": "[obraz it/http-kody.svg]",
+      "trudnosc": 24
+    },
+    {
+      "id": "Co oznacza grupa kodów 3xx?→przekierowania",
+      "tresc": "Co oznacza grupa kodów 3xx?",
+      "odpowiedzi": [
+        "przekierowania"
+      ],
+      "bledne": [
+        "sukcesy",
+        "błędy klienta",
+        "błędy serwera"
+      ],
+      "wyjasnienie": "[obraz it/http-kody.svg]",
+      "trudnosc": 26
+    },
+    {
+      "id": "Co oznacza grupa kodów 4xx?→błąd po stronie klienta",
+      "tresc": "Co oznacza grupa kodów 4xx?",
+      "odpowiedzi": [
+        "błąd po stronie klienta"
+      ],
+      "bledne": [
+        "błąd serwera",
+        "sukces",
+        "informację"
+      ],
+      "wyjasnienie": "klient wysłał coś złego albo nie ma prawa [obraz it/http-kody.svg]",
+      "trudnosc": 28
+    },
+    {
+      "id": "Co oznacza grupa kodów 5xx?→błąd po stronie serwera",
+      "tresc": "Co oznacza grupa kodów 5xx?",
+      "odpowiedzi": [
+        "błąd po stronie serwera"
+      ],
+      "bledne": [
+        "błąd klienta",
+        "przekierowanie",
+        "sukces"
+      ],
+      "wyjasnienie": "[obraz it/http-kody.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Co mówi nagłówek Content-Type?→jaki format ma ciało wiadomości (np. JSON)",
+      "tresc": "Co mówi nagłówek Content-Type?",
+      "odpowiedzi": [
+        "jaki format ma ciało wiadomości (np. JSON)"
+      ],
+      "bledne": [
+        "jak długie jest ciało",
+        "kto wysłał żądanie",
+        "jak długo trzymać w cache"
+      ],
+      "trudnosc": 32,
+      "wyjasnienie": "Np. Content-Type: application/json; charset=utf-8. Format, który klient chce dostać, podaje Accept."
+    },
+    {
+      "id": "Do czego służy nagłówek Host?→mówi, do której domeny jest żądanie",
+      "tresc": "Do czego służy nagłówek Host?",
+      "odpowiedzi": [
+        "mówi, do której domeny jest żądanie"
+      ],
+      "bledne": [
+        "zawiera adres IP klienta",
+        "wskazuje serwer proxy",
+        "zawiera hasło"
+      ],
+      "wyjasnienie": "dzięki niemu jeden serwer obsługuje wiele domen",
+      "trudnosc": 34
+    },
+    {
+      "id": "Czym jest ciasteczko (cookie)?→małą porcją danych, którą serwer ustawia, a przeglądarka odsyła w kolejnych żądaniach",
+      "tresc": "Czym jest ciasteczko (cookie)?",
+      "odpowiedzi": [
+        "danymi, które serwer ustawia, a przeglądarka odsyła"
+      ],
+      "bledne": [
+        "plikiem wykonywalnym od serwera",
+        "częścią certyfikatu serwera",
+        "nagłówkiem odpowiedzi z kodem błędu"
+      ],
+      "wyjasnienie": "Mała porcja danych odsyłana w kolejnych żądaniach. ustawia je Set-Cookie, odsyła nagłówek Cookie [obraz it/http-ciasteczka.svg]",
+      "trudnosc": 36
+    },
+    {
+      "id": "Czym HTTPS różni się od HTTP?→to HTTP przesyłane wewnątrz szyfrowanego TLS",
+      "tresc": "Czym HTTPS różni się od HTTP?",
+      "odpowiedzi": [
+        "to HTTP przesyłane wewnątrz szyfrowanego TLS"
+      ],
+      "bledne": [
+        "ma inne metody niż GET i POST",
+        "w ogóle nie ma nagłówków",
+        "niczym się nie różni od HTTP"
+      ],
+      "trudnosc": 38,
+      "wyjasnienie": "HTTPS = HTTP wewnątrz TLS, zwykle na porcie 443. Metody, nagłówki i kody są te same — TLS szyfruje całość i potwierdza tożsamość serwera."
+    },
+    {
+      "id": "Czy HTTP pamięta poprzednie żądania?→nie — każde żądanie jest niezależne, stan niosą ciasteczka i tokeny",
+      "tresc": "Czy HTTP pamięta poprzednie żądania?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — serwer pamięta połączenie",
+        "tak — po adresie IP",
+        "tylko w HTTP/2"
+      ],
+      "wyjasnienie": "Każde żądanie jest niezależne, stan niosą ciasteczka i tokeny. HTTP jest bezstanowy",
+      "trudnosc": 40
+    }
+  ]
+}

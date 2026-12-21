@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "tl-konfig",
+  "temat": "it-tls",
+  "nazwa": "TLS — przykłady (OpenSSL, nginx, Java, Spring)",
+  "kolejnosc": 78,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-tls-sclient.svg] Jaka wymiana klucza została uzgodniona?→hybrydowa X25519 z ML-KEM-768",
+      "tresc": "Jaka wymiana klucza została uzgodniona?",
+      "odpowiedzi": [
+        "hybrydowa X25519 z ML-KEM-768"
+      ],
+      "bledne": [
+        "RSA 2048",
+        "sam ML-DSA",
+        "AES-128"
+      ],
+      "wyjasnienie": "grupa to sposób uzgodnienia sekretu, szyfr danych to AES-128-GCM [obraz it/tls-hybryda-pq.svg]",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl s_client -connect bank.example:443 \\\n  -servername bank.example -tls1_3 -brief\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_128_GCM_SHA256\nPeer certificate: CN = bank.example\nVerification: OK\nNegotiated TLS1.3 group: X25519MLKEM768",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-sclient.svg] Po co opcja -servername?→wysyła SNI, żeby serwer pokazał certyfikat tej domeny",
+      "tresc": "Po co opcja -servername?",
+      "odpowiedzi": [
+        "wysyła SNI z nazwą domeny"
+      ],
+      "bledne": [
+        "wymusza użycie TLS 1.3",
+        "zmienia adres IP połączenia",
+        "wyłącza sprawdzanie certyfikatu"
+      ],
+      "wyjasnienie": "Serwer pokaże wtedy certyfikat tej domeny. bez SNI serwer z wieloma domenami pokaże domyślny certyfikat",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "openssl s_client -connect bank.example:443 \\\n  -servername bank.example -tls1_3 -brief\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_128_GCM_SHA256\nPeer certificate: CN = bank.example\nVerification: OK\nNegotiated TLS1.3 group: X25519MLKEM768",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-nginx.svg] Dlaczego ssl_certificate wskazuje „pełny łańcuch”?→serwer musi wysłać swój certyfikat razem z pośrednim",
+      "tresc": "Dlaczego ssl_certificate wskazuje „pełny łańcuch”?",
+      "odpowiedzi": [
+        "serwer musi wysłać swój certyfikat razem z pośrednim"
+      ],
+      "bledne": [
+        "bo plik zawiera też klucz prywatny",
+        "bo nginx wymaga certyfikatu roota",
+        "bo inaczej nie zadziała HTTP/2"
+      ],
+      "wyjasnienie": "fullchain.pem z Let's Encrypt [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n  listen 443 ssl;\n  http2 on;\n  ssl_certificate     /etc/ssl/pelny-lancuch.pem;\n  ssl_certificate_key /etc/ssl/klucz.pem;\n  ssl_protocols TLSv1.2 TLSv1.3;\n  ssl_prefer_server_ciphers off;\n  ssl_session_tickets off;\n  ssl_stapling on;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-nginx.svg] Po co ssl_session_tickets off?→żeby klucz biletów nie osłabiał forward secrecy",
+      "tresc": "Po co ssl_session_tickets off?",
+      "odpowiedzi": [
+        "żeby klucz biletów nie osłabiał forward secrecy"
+      ],
+      "bledne": [
+        "żeby wyłączyć TLS 1.3",
+        "żeby klienci nie mogli wznawiać sesji nigdy",
+        "żeby przyspieszyć uzgadnianie"
+      ],
+      "wyjasnienie": "nginx nie zmienia sam klucza biletów — stąd zalecenie wyłączenia",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "server {\n  listen 443 ssl;\n  http2 on;\n  ssl_certificate     /etc/ssl/pelny-lancuch.pem;\n  ssl_certificate_key /etc/ssl/klucz.pem;\n  ssl_protocols TLSv1.2 TLSv1.3;\n  ssl_prefer_server_ciphers off;\n  ssl_session_tickets off;\n  ssl_stapling on;\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-curl.svg] Kto wystawił certyfikat serwera?→Let's Encrypt, pośredni CA R11",
+      "tresc": "Kto wystawił certyfikat serwera?",
+      "odpowiedzi": [
+        "Let's Encrypt, pośredni CA R11"
+      ],
+      "bledne": [
+        "api.example",
+        "curl",
+        "główny CA ISRG bezpośrednio"
+      ],
+      "wyjasnienie": "issuer = wystawca, subject = właściciel",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "curl -v https://api.example/zdrowie\n* SSL connection using TLSv1.3 /\n*   TLS_AES_256_GCM_SHA384\n* Server certificate:\n*  subject: CN=api.example\n*  issuer: C=US; O=Let's Encrypt; CN=R11\n*  SSL certificate verify ok.\n> GET /zdrowie HTTP/2",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-blad-nazwy.svg] Dlaczego połączenie się nie udało?→adres w żądaniu nie jest na liście nazw (SAN) certyfikatu",
+      "tresc": "Dlaczego połączenie się nie udało?",
+      "odpowiedzi": [
+        "adresu z żądania nie ma w SAN certyfikatu"
+      ],
+      "bledne": [
+        "certyfikat serwera wygasł",
+        "serwer nie obsługuje TLS 1.3",
+        "brakuje certyfikatu pośredniego"
+      ],
+      "wyjasnienie": "połącz się po nazwie albo dodaj IP do SAN [obraz it/tls-mtls-sprawdzanie.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "curl https://10.0.0.5/\ncurl: (60) SSL: no alternative certificate\nsubject name matches target host name\n'10.0.0.5'\n# certyfikat jest dla api.example (SAN),\n# a łączymy się po adresie IP",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-boot.svg] Co ustawia spring.ssl.bundle w Spring Boot?→nazwany zestaw certyfikatu i klucza, używany przez serwer albo klienta",
+      "tresc": "Co ustawia spring.ssl.bundle w Spring Boot?",
+      "odpowiedzi": [
+        "nazwany zestaw certyfikatu i klucza"
+      ],
+      "bledne": [
+        "listę zaufanych stron WWW",
+        "hasło do bazy danych",
+        "aktywny profil aplikacji"
+      ],
+      "wyjasnienie": "Używany przez serwer albo klienta. od Boot 3.1 — ten sam bundle podasz serwerowi i RestClient",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "spring:\n  ssl:\n    bundle:\n      pem:\n        serwer:\n          keystore:\n            certificate: file:/ssl/cert.pem\n            private-key: file:/ssl/klucz.pem\nserver:\n  port: 8443\n  ssl:\n    bundle: serwer",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-java-klient.svg] Skąd klient wie, którym certyfikatom ufać?→z TrustManagerów zbudowanych z magazynu zaufanych (truststore)",
+      "tresc": "Skąd klient wie, którym certyfikatom ufać?",
+      "odpowiedzi": [
+        "z magazynu zaufanych (truststore)"
+      ],
+      "bledne": [
+        "z certyfikatu przysłanego przez serwer",
+        "zawsze z pliku application.yml",
+        "domyślnie ufa wszystkim certyfikatom"
+      ],
+      "wyjasnienie": "TrustManagery buduje się z truststore. domyślnie Java używa cacerts z JDK",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "SSLContext ctx = SSLContext.getInstance(\"TLSv1.3\");\nctx.init(null, zaufane.getTrustManagers(), null);\nHttpClient klient = HttpClient.newBuilder()\n    .sslContext(ctx)\n    .build();\n// NIGDY: TrustManager, który ufa wszystkim",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-zly-trust.svg] Co jest nie tak z tym kodem?→nie sprawdza żadnego certyfikatu — każdy podsłuchujący może udawać serwer",
+      "tresc": "Co jest nie tak z tym kodem?",
+      "odpowiedzi": [
+        "nie sprawdza żadnego certyfikatu"
+      ],
+      "bledne": [
+        "jest za wolny",
+        "nie skompiluje się",
+        "wyłącza TLS 1.3"
+      ],
+      "wyjasnienie": "Każdy podsłuchujący może udawać serwer. klasyczny błąd z Stack Overflow — szyfrowanie bez uwierzytelnienia nic nie daje",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "new X509TrustManager() {\n  public void checkServerTrusted(\n      X509Certificate[] c, String a) { }\n  public X509Certificate[] getAcceptedIssuers() {\n    return new X509Certificate[0];\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-keylog.svg] Do czego służy SSLKEYLOGFILE?→zapisuje klucze sesji, żeby Wireshark mógł odszyfrować ruch",
+      "tresc": "Do czego służy SSLKEYLOGFILE?",
+      "odpowiedzi": [
+        "zapisuje klucze sesji dla Wiresharka"
+      ],
+      "bledne": [
+        "szyfruje logi aplikacji",
+        "wyłącza szyfrowanie TLS",
+        "zapisuje hasła użytkowników"
+      ],
+      "wyjasnienie": "Dzięki nim Wireshark odszyfruje ruch. tylko do diagnostyki na własnym komputerze",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "export SSLKEYLOGFILE=$HOME/klucze-tls.log\ncurl https://example.org > /dev/null\n# Wireshark: Preferences > TLS >\n#   (Pre)-Master-Secret log filename\n# teraz widać odszyfrowany HTTP",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-mtls-nginx.svg] Co robi ssl_verify_client on?→wymaga od klienta certyfikatu podpisanego przez wskazane CA",
+      "tresc": "Co robi ssl_verify_client on?",
+      "odpowiedzi": [
+        "wymaga od klienta certyfikatu podpisanego przez wskazane CA"
+      ],
+      "bledne": [
+        "wyłącza sprawdzanie certyfikatu klienta",
+        "sprawdza tylko certyfikat serwera",
+        "szyfruje nagłówki żądania HTTP"
+      ],
+      "wyjasnienie": "aplikacja dostaje nazwę klienta w nagłówku X-Client-DN [obraz it/sieci-mtls.svg]",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "nginx",
+        "tekst": "ssl_client_certificate /etc/ssl/ca-klientow.pem;\nssl_verify_client on;\nssl_verify_depth 2;\nproxy_set_header X-Client-DN $ssl_client_s_dn;",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-tls-ciphers.svg] Co trzeba poprawić w tym serwerze?→wyłączyć TLS 1.0 i stary szyfr 3DES-CBC",
+      "tresc": "Co trzeba poprawić w tym serwerze?",
+      "odpowiedzi": [
+        "wyłączyć TLS 1.0 i stary szyfr 3DES-CBC"
+      ],
+      "bledne": [
+        "dodać więcej szyfrów CBC",
+        "włączyć SSLv3",
+        "wyłączyć TLS 1.2"
+      ],
+      "wyjasnienie": "ocena C ciągnie w dół cały serwer — zostaw 1.2 z AEAD i 1.3 [obraz it/tls-ataki.svg]",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "nmap --script ssl-enum-ciphers -p 443 \\\n  sklep.example\n| TLSv1.0:\n|   TLS_RSA_WITH_3DES_EDE_CBC_SHA (rsa 2048) - C\n| TLSv1.2:\n|   TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 - A\n|_  least strength: C",
+        "kompiluj": false
+      }
+    }
+  ]
+}

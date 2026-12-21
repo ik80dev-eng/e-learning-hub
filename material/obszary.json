@@ -30,6 +30,30 @@
       "obszar": "it",
       "nazwa": "Bezpieczeństwo · OAuth 2.0 i OpenID Connect",
       "app": "cwicz"
+    },
+    {
+      "id": "it-sieci",
+      "obszar": "it",
+      "nazwa": "Infrastruktura · Sieci: DNS, proxy, TLS, WAF",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-http",
+      "obszar": "it",
+      "nazwa": "Infrastruktura · HTTP: protokół i nagłówki",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-tls",
+      "obszar": "it",
+      "nazwa": "Infrastruktura · TLS: szyfrowane połączenia",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-rest",
+      "obszar": "it",
+      "nazwa": "Architektura · REST API",
+      "app": "cwicz"
     }
   ]
 }

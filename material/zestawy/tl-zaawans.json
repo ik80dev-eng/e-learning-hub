@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "tl-zaawans",
+  "temat": "it-tls",
+  "nazwa": "TLS — zaawansowany",
+  "kolejnosc": 76,
+  "pytania": [
+    {
+      "id": "Co to jest PSK w TLS 1.3?→wspólny klucz z poprzedniego połączenia albo ustalony wcześniej",
+      "tresc": "Co to jest PSK w TLS 1.3?",
+      "odpowiedzi": [
+        "wspólny klucz ustalony wcześniej"
+      ],
+      "bledne": [
+        "klucz prywatny serwera",
+        "klucz publiczny urzędu CA",
+        "hasło do pliku PEM"
+      ],
+      "wyjasnienie": "Np. z poprzedniego połączenia. z biletu NewSessionTicket — przyspiesza kolejne połączenie [obraz it/tls-wznowienie.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Jakie ryzyko niosą dane 0-RTT?→napastnik może je powtórzyć (replay)",
+      "tresc": "Jakie ryzyko niosą dane 0-RTT?",
+      "odpowiedzi": [
+        "napastnik może je powtórzyć (replay)"
+      ],
+      "bledne": [
+        "są wysyłane bez szyfrowania",
+        "łamią certyfikat",
+        "wyłączają PFS na zawsze"
+      ],
+      "wyjasnienie": "dlatego 0-RTT tylko dla bezpiecznych żądań (GET), nigdy dla zmian [obraz it/tls-wznowienie.svg]",
+      "trudnosc": 64
+    },
+    {
+      "id": "Jaki kod HTTP zwraca serwer, który nie chce przetworzyć żądania z 0-RTT?→425 Too Early",
+      "tresc": "Jaki kod HTTP zwraca serwer, który nie chce przetworzyć żądania z 0-RTT?",
+      "odpowiedzi": [
+        "425 Too Early"
+      ],
+      "bledne": [
+        "408 Request Timeout",
+        "429 Too Many Requests",
+        "426 Upgrade Required"
+      ],
+      "wyjasnienie": "klient ponawia żądanie po pełnym uzgodnieniu",
+      "trudnosc": 66
+    },
+    {
+      "id": "Jak TLS 1.3 wyprowadza klucze sesji?→funkcją HKDF z sekretu ECDHE i skrótu transkryptu",
+      "tresc": "Jak TLS 1.3 wyprowadza klucze sesji?",
+      "odpowiedzi": [
+        "przez HKDF z sekretu ECDHE i transkryptu"
+      ],
+      "bledne": [
+        "wprost z certyfikatu serwera",
+        "z hasła wpisanego przez użytkownika",
+        "losuje je serwer i wysyła jawnie"
+      ],
+      "wyjasnienie": "osobne klucze dla uzgadniania i danych, osobne w każdą stronę [obraz it/tls-klucze.svg]",
+      "trudnosc": 68
+    },
+    {
+      "id": "Po co skrót całego transkryptu w wiadomości Finished?→wykrywa każdą zmianę wiadomości uzgadniania (np. downgrade)",
+      "tresc": "Po co skrót całego transkryptu w wiadomości Finished?",
+      "odpowiedzi": [
+        "wykrywa zmianę wiadomości uzgadniania"
+      ],
+      "bledne": [
+        "szyfruje dane aplikacji",
+        "przenosi certyfikat serwera",
+        "mierzy czas połączenia"
+      ],
+      "wyjasnienie": "Np. próbę downgrade. napastnik w środku nie przerobi ClientHello niezauważenie",
+      "trudnosc": 70
+    },
+    {
+      "id": "Jak TLS 1.3 chroni przed zmuszeniem do starszej wersji (downgrade)?→serwer wpisuje znacznik w losowe bajty ServerHello, gdy negocjuje niższą wersję",
+      "tresc": "Jak TLS 1.3 chroni przed zmuszeniem do starszej wersji (downgrade)?",
+      "odpowiedzi": [
+        "serwer wpisuje znacznik w losowe bajty ServerHello"
+      ],
+      "bledne": [
+        "całkowicie zabrania używania TLS 1.2",
+        "zawsze szyfruje całe ClientHello",
+        "wymaga mTLS przy każdym połączeniu"
+      ],
+      "wyjasnienie": "Robi to, gdy negocjuje niższą wersję. klient 1.3 widzi znacznik i przerywa — atak wykryty [obraz it/tls-ataki.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Czym jest stapling OCSP?→serwer dołącza do uzgadniania świeżą odpowiedź OCSP o swoim certyfikacie",
+      "tresc": "Czym jest stapling OCSP?",
+      "odpowiedzi": [
+        "serwer dołącza świeżą odpowiedź OCSP"
+      ],
+      "bledne": [
+        "klient pyta CA przy każdym połączeniu",
+        "serwer zszywa dwa certyfikaty w jeden",
+        "CA wysyła klientowi listę CRL"
+      ],
+      "wyjasnienie": "O swoim certyfikacie, w uzgadnianiu TLS. Uwaga: Let's Encrypt zakończył OCSP w 2025 i publikuje tylko CRL. prywatność i szybkość: przeglądarka nie musi pytać CA",
+      "trudnosc": 74
+    },
+    {
+      "id": "Co to jest Certificate Transparency?→publiczne dzienniki wszystkich wydanych certyfikatów",
+      "tresc": "Co to jest Certificate Transparency?",
+      "odpowiedzi": [
+        "publiczne dzienniki wszystkich wydanych certyfikatów"
+      ],
+      "bledne": [
+        "szyfrowanie certyfikatu w TLS 1.3",
+        "przezroczysty proxy dla TLS",
+        "lista zaufanych CA w systemie"
+      ],
+      "wyjasnienie": "właściciel domeny widzi, czy ktoś nie wystawił certyfikatu na jego nazwę",
+      "trudnosc": 76
+    },
+    {
+      "id": "Co ukrywa ECH (Encrypted Client Hello)?→nazwę domeny i inne pola ClientHello przed podsłuchem",
+      "tresc": "Co ukrywa ECH (Encrypted Client Hello)?",
+      "odpowiedzi": [
+        "nazwę domeny i inne pola ClientHello"
+      ],
+      "bledne": [
+        "adres IP serwera docelowego",
+        "długość przesyłanych danych",
+        "czas trwania połączenia"
+      ],
+      "wyjasnienie": "klucz publiczny do ECH przychodzi z DNS (rekord HTTPS) [obraz it/tls-sni-ech.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co to jest ALPN?→uzgodnienie w TLS, jakim protokołem będą rozmawiać aplikacje (np. h2)",
+      "tresc": "Co to jest ALPN?",
+      "odpowiedzi": [
+        "uzgodnienie protokołu aplikacji w TLS"
+      ],
+      "bledne": [
+        "lista zaufanych urzędów CA",
+        "algorytm podpisu certyfikatu",
+        "rozszerzenie do kompresji danych"
+      ],
+      "wyjasnienie": "Np. h2 albo http/1.1. dzięki ALPN HTTP/2 startuje bez dodatkowej podróży",
+      "trudnosc": 80
+    },
+    {
+      "id": "Czym różni się terminacja TLS na proxy od przepuszczenia (passthrough)?→przy terminacji proxy odszyfrowuje ruch, przy passthrough szyfrowanie kończy się na aplikacji",
+      "tresc": "Czym różni się terminacja TLS na proxy od przepuszczenia (passthrough)?",
+      "odpowiedzi": [
+        "terminacja odszyfrowuje na proxy, passthrough nie"
+      ],
+      "bledne": [
+        "przy terminacji ruch nigdy nie jest szyfrowany",
+        "passthrough działa tylko z HTTP/1.0",
+        "niczym się nie różnią w praktyce"
+      ],
+      "wyjasnienie": "Przy passthrough szyfrowanie kończy się dopiero na aplikacji. terminacja pozwala na WAF i routing po ścieżce [obraz it/sieci-terminacja.svg]",
+      "trudnosc": 82
+    },
+    {
+      "id": "Dlaczego TLS 1.3 usunął wymianę klucza RSA?→nie daje forward secrecy i była podatna na ataki (ROBOT)",
+      "tresc": "Dlaczego TLS 1.3 usunął wymianę klucza RSA?",
+      "odpowiedzi": [
+        "nie dawała forward secrecy"
+      ],
+      "bledne": [
+        "była za szybka dla serwerów",
+        "RSA jest odporne na kwanty",
+        "przeglądarki jej nie znały"
+      ],
+      "wyjasnienie": "Była też podatna na ataki (ROBOT). zostały tylko (EC)DHE i PSK [obraz it/tls-ataki.svg]",
+      "trudnosc": 84
+    },
+    {
+      "id": "it-tls-nowe-02",
+      "tresc": "Dlaczego Let's Encrypt wyłączył w 2025 roku usługę OCSP?",
+      "odpowiedzi": [
+        "bo zdradzała CA, kto odwiedza które strony"
+      ],
+      "bledne": [
+        "bo OCSP nie działał w TLS 1.3",
+        "bo certyfikaty przestały być odwoływane",
+        "bo przeglądarki zakazały list CRL"
+      ],
+      "wyjasnienie": "Każde zapytanie OCSP mówi CA: ten adres IP właśnie odwiedza tę stronę. Let's Encrypt przeszedł na listy CRL (OCSP wyłączony 6.08.2025); CA/Browser Forum już wcześniej uczyniło OCSP opcjonalnym.",
+      "trudnosc": 72
+    }
+  ]
+}

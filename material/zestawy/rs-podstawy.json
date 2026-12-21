@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "rs-podstawy",
+  "temat": "it-rest",
+  "nazwa": "REST — podstawy",
+  "kolejnosc": 63,
+  "pytania": [
+    {
+      "id": "Czym jest REST?→stylem budowy API opartym na zasobach i metodach HTTP",
+      "tresc": "Czym jest REST?",
+      "odpowiedzi": [
+        "stylem API opartym na zasobach i HTTP"
+      ],
+      "bledne": [
+        "protokołem sieciowym",
+        "formatem danych",
+        "biblioteką Springa"
+      ],
+      "wyjasnienie": "opisał go Roy Fielding w 2000 roku [obraz it/rest-zasoby.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "Czym jest zasób w REST?→rzeczą, którą API udostępnia pod własnym adresem (np. cel)",
+      "tresc": "Czym jest zasób w REST?",
+      "odpowiedzi": [
+        "rzeczą udostępnianą pod własnym adresem"
+      ],
+      "bledne": [
+        "metodą HTTP",
+        "plikiem konfiguracyjnym",
+        "tabelą w bazie"
+      ],
+      "wyjasnienie": "Np. cel. zasób to pojęcie z dziedziny — nie musi być jedną tabelą [obraz it/rest-zasoby.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "Jak nazywać zasoby w adresach?→rzeczownikami w liczbie mnogiej (np. goals)",
+      "tresc": "Jak nazywać zasoby w adresach?",
+      "odpowiedzi": [
+        "rzeczownikami w liczbie mnogiej (np. goals)"
+      ],
+      "bledne": [
+        "czasownikami (np. getGoals)",
+        "nazwami klas Javy",
+        "numerami tabel"
+      ],
+      "wyjasnienie": "czynność wyraża metoda HTTP, a nie adres [obraz it/rest-zasoby.svg]",
+      "trudnosc": 22
+    },
+    {
+      "id": "Jaką metodą pobrać listę celów?→GET na kolekcję",
+      "tresc": "Jaką metodą pobrać listę celów?",
+      "odpowiedzi": [
+        "GET na kolekcję"
+      ],
+      "bledne": [
+        "POST na kolekcję",
+        "PUT na kolekcję",
+        "OPTIONS na kolekcję"
+      ],
+      "wyjasnienie": "GET /api/goals — kolekcja, GET /api/goals/7 — jeden element [obraz it/rest-zasoby.svg]",
+      "trudnosc": 24
+    },
+    {
+      "id": "Jaką metodą usunąć cel numer 7?→DELETE na adres celu",
+      "tresc": "Jaką metodą usunąć cel numer 7?",
+      "odpowiedzi": [
+        "DELETE na adres celu"
+      ],
+      "bledne": [
+        "GET z parametrem delete",
+        "POST na adres usuwania",
+        "PUT z pustym ciałem"
+      ],
+      "wyjasnienie": "DELETE /api/goals/7 [obraz it/rest-zasoby.svg]",
+      "trudnosc": 26
+    },
+    {
+      "id": "Czym różni się kolekcja od elementu?→kolekcja to lista zasobów, a element to jeden zasób z identyfikatorem",
+      "tresc": "Czym różni się kolekcja od elementu?",
+      "odpowiedzi": [
+        "kolekcja to lista, element to jeden zasób"
+      ],
+      "bledne": [
+        "kolekcja jest tylko do odczytu",
+        "element jest zawsze w XML",
+        "niczym się nie różnią"
+      ],
+      "wyjasnienie": "np. /api/goals i /api/goals/7",
+      "trudnosc": 28
+    },
+    {
+      "id": "Jaki kod zwrócić po utworzeniu zasobu przez POST?→201 Created z nagłówkiem Location",
+      "tresc": "Jaki kod zwrócić po utworzeniu zasobu przez POST?",
+      "odpowiedzi": [
+        "201 Created z nagłówkiem Location"
+      ],
+      "bledne": [
+        "200 OK bez ciała",
+        "204 No Content",
+        "302 Found"
+      ],
+      "wyjasnienie": "Location mówi, gdzie jest nowy zasób",
+      "trudnosc": 30
+    },
+    {
+      "id": "Jaki kod zwrócić, gdy zasobu nie ma?→404 Not Found",
+      "tresc": "Jaki kod zwrócić, gdy zasobu nie ma?",
+      "odpowiedzi": [
+        "404 Not Found"
+      ],
+      "bledne": [
+        "400 Bad Request",
+        "500 Internal Server Error",
+        "200 z pustym ciałem"
+      ],
+      "trudnosc": 32,
+      "wyjasnienie": "404 dla GET /api/goals/999, gdy celu 999 nie ma. Dla cudzego obiektu też często zwraca się 404 — żeby nie zdradzać, że istnieje."
+    },
+    {
+      "id": "Jaki kod zwrócić, gdy dane w żądaniu są błędne (np. brak nazwy)?→400 Bad Request",
+      "tresc": "Jaki kod zwrócić, gdy dane w żądaniu są błędne (np. brak nazwy)?",
+      "odpowiedzi": [
+        "400 Bad Request"
+      ],
+      "bledne": [
+        "404 Not Found",
+        "500 Internal Server Error",
+        "201 Created"
+      ],
+      "wyjasnienie": "część API używa 422 dla błędów walidacji",
+      "trudnosc": 34
+    },
+    {
+      "id": "Co oznacza odpowiedź 204 No Content?→sukces bez ciała odpowiedzi",
+      "tresc": "Co oznacza odpowiedź 204 No Content?",
+      "odpowiedzi": [
+        "sukces bez ciała odpowiedzi"
+      ],
+      "bledne": [
+        "brak zasobu",
+        "błąd serwera",
+        "odpowiedź z cache"
+      ],
+      "wyjasnienie": "częsta po DELETE",
+      "trudnosc": 36
+    },
+    {
+      "id": "Jaki format danych ma najczęściej REST API?→JSON",
+      "tresc": "Jaki format danych ma najczęściej REST API?",
+      "odpowiedzi": [
+        "JSON"
+      ],
+      "bledne": [
+        "CSV",
+        "YAML",
+        "binarny format Javy"
+      ],
+      "wyjasnienie": "format ciała opisuje Content-Type, a oczekiwany format — Accept",
+      "trudnosc": 38
+    },
+    {
+      "id": "Co znaczy, że REST jest bezstanowy?→każde żądanie niesie wszystko, czego serwer potrzebuje (np. token)",
+      "tresc": "Co znaczy, że REST jest bezstanowy?",
+      "odpowiedzi": [
+        "każde żądanie niesie wszystko, co potrzebne"
+      ],
+      "bledne": [
+        "serwer nie ma żadnej bazy danych",
+        "odpowiedzi nigdy się nie zmieniają",
+        "nie wolno używać nagłówków HTTP"
+      ],
+      "wyjasnienie": "Np. token. serwer nie trzyma sesji klienta między żądaniami",
+      "trudnosc": 40
+    }
+  ]
+}
