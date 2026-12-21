@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-kreacyjne",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce kreacyjne — jaki problem rozwiązują",
+  "kolejnosc": 121,
+  "pytania": [
+    {
+      "id": "Problem: konstruktor ma 9 parametrów, część opcjonalnych — łatwo pomylić kolejność. Wzorzec?→Builder — czytelne ustawianie po nazwach i walidacja na końcu",
+      "tresc": "Problem: konstruktor ma 9 parametrów, część opcjonalnych — łatwo pomylić kolejność. Wzorzec?",
+      "odpowiedzi": [
+        "Builder"
+      ],
+      "bledne": [
+        "Singleton",
+        "Adapter",
+        "Obserwator"
+      ],
+      "wyjasnienie": "Czytelne ustawianie po nazwach i walidacja na końcu. HttpRequest.newBuilder().uri(…).timeout(…).build()",
+      "trudnosc": 30
+    },
+    {
+      "id": "Problem: kod tworzy obiekty przez new KonkretnaKlasa w wielu miejscach, a chcesz decydować o typie w jednym miejscu. Wzorzec?→Metoda wytwórcza (Factory Method) albo statyczna fabryka",
+      "tresc": "Problem: kod tworzy obiekty przez new KonkretnaKlasa w wielu miejscach, a chcesz decydować o typie w jednym miejscu. Wzorzec?",
+      "odpowiedzi": [
+        "Metoda wytwórcza albo statyczna fabryka"
+      ],
+      "bledne": [
+        "Dekorator (Decorator)",
+        "Strategia (Strategy)",
+        "Fasada (Facade)"
+      ],
+      "wyjasnienie": "List.of, Optional.of, EnumSet.noneOf — statyczne fabryki z czytelną nazwą",
+      "trudnosc": 32
+    },
+    {
+      "id": "Problem: tworzysz całe rodziny pasujących obiektów (np. elementy UI w stylu jasnym i ciemnym) i nie chcesz ich pomieszać. Wzorzec?→Fabryka abstrakcyjna",
+      "tresc": "Problem: tworzysz całe rodziny pasujących obiektów (np. elementy UI w stylu jasnym i ciemnym) i nie chcesz ich pomieszać. Wzorzec?",
+      "odpowiedzi": [
+        "Fabryka abstrakcyjna"
+      ],
+      "bledne": [
+        "Builder",
+        "Prototyp",
+        "Singleton"
+      ],
+      "wyjasnienie": "jedna fabryka na rodzinę: CiemnaFabryka tworzy CiemnyPrzycisk i CiemneOkno",
+      "trudnosc": 36
+    },
+    {
+      "id": "Problem: obiekt ma istnieć w jednym egzemplarzu na całą aplikację (np. konfiguracja). Wzorzec i jego współczesna forma?→Singleton — w Springu zwykły bean (domyślnie jeden na kontekst) zamiast statycznego getInstance",
+      "tresc": "Problem: obiekt ma istnieć w jednym egzemplarzu na całą aplikację (np. konfiguracja). Wzorzec i jego współczesna forma?",
+      "odpowiedzi": [
+        "Singleton"
+      ],
+      "bledne": [
+        "Fabryka abstrakcyjna",
+        "Pula obiektów",
+        "Obserwator"
+      ],
+      "wyjasnienie": "W Springu zwykły bean (domyślnie jeden na kontekst) zamiast statycznego getInstance. Klasyczny Singleton ze static utrudnia testy i ukrywa zależności",
+      "trudnosc": 34
+    },
+    {
+      "id": "Problem: utworzenie obiektu jest drogie (np. parsowanie dużego szablonu), a potrzebujesz wielu podobnych kopii. Wzorzec?→Prototyp — klonujesz gotowy egzemplarz i zmieniasz szczegóły",
+      "tresc": "Problem: utworzenie obiektu jest drogie (np. parsowanie dużego szablonu), a potrzebujesz wielu podobnych kopii. Wzorzec?",
+      "odpowiedzi": [
+        "Prototyp"
+      ],
+      "bledne": [
+        "Builder",
+        "Singleton",
+        "Fasada"
+      ],
+      "wyjasnienie": "Klonujesz gotowy egzemplarz i zmieniasz szczegóły. Uwaga na płytkie kopie — współdzielone listy w środku",
+      "trudnosc": 38
+    },
+    {
+      "id": "Najbezpieczniejszy sposób na Singleton w czystej Javie?→enum z jednym elementem albo holder z klasą wewnętrzną",
+      "tresc": "Najbezpieczniejszy sposób na Singleton w czystej Javie?",
+      "odpowiedzi": [
+        "enum z jednym elementem albo holder z klasą wewnętrzną"
+      ],
+      "bledne": [
+        "publiczne pole static zainicjowane null",
+        "synchronized na każdym getInstance",
+        "podwójne sprawdzanie bez volatile"
+      ],
+      "wyjasnienie": "enum jest odporny na serializację i refleksję",
+      "trudnosc": 40
+    },
+    {
+      "id": "Dlaczego statyczny Singleton bywa antywzorcem?→to ukryty stan globalny — trudny do podmiany w testach i źródło niejawnych zależności",
+      "tresc": "Dlaczego statyczny Singleton bywa antywzorcem?",
+      "odpowiedzi": [
+        "to ukryty stan globalny"
+      ],
+      "bledne": [
+        "bo zużywa dużo pamięci",
+        "bo jest wolny",
+        "bo Java go nie wspiera"
+      ],
+      "wyjasnienie": "Trudny do podmiany w testach i źródło niejawnych zależności. Wstrzykiwanie zależności rozwiązuje to samo bez globalności",
+      "trudnosc": 42
+    },
+    {
+      "id": "Builder a konstruktor z rekordem (record) w Javie — kiedy Builder nadal ma sens?→gdy pól jest dużo, są opcjonalne albo obiekt trzeba walidować przed złożeniem",
+      "tresc": "Builder a konstruktor z rekordem (record) w Javie — kiedy Builder nadal ma sens?",
+      "odpowiedzi": [
+        "gdy pól jest dużo, są opcjonalne albo walidacja"
+      ],
+      "bledne": [
+        "nigdy, rekord zawsze go zastępuje",
+        "zawsze, bo rekord jest gorszy",
+        "tylko przy budowaniu kolekcji"
+      ],
+      "wyjasnienie": "Walidacja całego obiektu przed złożeniem. Dla 2–3 obowiązkowych pól wystarczy rekord",
+      "trudnosc": 44
+    },
+    {
+      "id": "W Springu BeanFactory i FactoryBean to przykłady…?→wzorców fabryki — kontener tworzy obiekty za Ciebie",
+      "tresc": "W Springu BeanFactory i FactoryBean to przykłady…?",
+      "odpowiedzi": [
+        "wzorców fabryki"
+      ],
+      "bledne": [
+        "Obserwatora",
+        "Dekoratora",
+        "Strategii"
+      ],
+      "wyjasnienie": "Kontener tworzy obiekty za Ciebie. FactoryBean pozwala złożyć skomplikowany bean (np. klienta z pulą) w jednym miejscu",
+      "trudnosc": 46
+    },
+    {
+      "id": "Fabryka zwracająca różne implementacje w zależności od konfiguracji (np. PaymentGatewayFactory.forCountry) — jaki problem rozwiązuje?→kod wywołujący nie zna konkretnych klas i nie ma rozgałęzień if po kraju w wielu miejscach",
+      "tresc": "Fabryka zwracająca różne implementacje w zależności od konfiguracji (np. PaymentGatewayFactory.forCountry) — jaki problem rozwiązuje?",
+      "odpowiedzi": [
+        "wywołujący nie zna konkretnych klas"
+      ],
+      "bledne": [
+        "aplikacja startuje szybciej",
+        "powstaje mniej obiektów",
+        "dane są szyfrowane"
+      ],
+      "wyjasnienie": "I nie ma rozgałęzień if po kraju w wielu miejscach. W Springu często zastępuje ją Map<String, PaymentGateway> wstrzyknięta przez kontener",
+      "trudnosc": 48
+    },
+    {
+      "id": "Object Pool (pula obiektów) — kiedy ma sens w nowoczesnej Javie?→dla drogich zasobów zewnętrznych — połączeń z bazą, wątków",
+      "tresc": "Object Pool (pula obiektów) — kiedy ma sens w nowoczesnej Javie?",
+      "odpowiedzi": [
+        "dla drogich zasobów zewnętrznych"
+      ],
+      "bledne": [
+        "dla zwykłych małych obiektów",
+        "dla Stringów",
+        "zawsze dla wydajności"
+      ],
+      "wyjasnienie": "Połączeń z bazą, wątków. HikariCP i pule wątków; zwykłe obiekty tworzy się taniej, niż je pulować",
+      "trudnosc": 50
+    },
+    {
+      "id": "Lazy initialization (leniwe tworzenie) — jaki problem i jakie ryzyko?→odkłada drogie tworzenie do pierwszego użycia — ryzyko: wyścig wątków i błąd wychodzi późno",
+      "tresc": "Lazy initialization (leniwe tworzenie) — jaki problem i jakie ryzyko?",
+      "odpowiedzi": [
+        "odkłada drogie tworzenie do pierwszego użycia"
+      ],
+      "bledne": [
+        "przyspiesza każdą operację",
+        "nie ma ryzyk",
+        "zmniejsza zależności"
+      ],
+      "wyjasnienie": "Ryzyko: wyścig wątków i błąd wychodzi późno. @Lazy w Springu, Supplier, holder idiom",
+      "trudnosc": 52
+    }
+  ]
+}

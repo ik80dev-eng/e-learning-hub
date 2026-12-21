@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "so-lsp-isp-dip",
+  "temat": "it-solid",
+  "nazwa": "SOLID — LSP, ISP i DIP na przykładach",
+  "kolejnosc": 130,
+  "pytania": [
+    {
+      "id": "Klasyczny przykład naruszenia LSP: Kwadrat dziedziczy po Prostokącie. Dlaczego problem?→ustawienie szerokości kwadratu zmienia też wysokość — kod oczekujący prostokąta dostaje błędne pole",
+      "tresc": "Klasyczny przykład naruszenia LSP: Kwadrat dziedziczy po Prostokącie. Dlaczego problem?",
+      "odpowiedzi": [
+        "zmiana szerokości kwadratu zmienia też wysokość"
+      ],
+      "bledne": [
+        "kwadrat ma mniej pól niż prostokąt",
+        "Java nie skompiluje takiego dziedziczenia",
+        "prostokąt liczy pole wolniej niż kwadrat"
+      ],
+      "wyjasnienie": "Kod oczekujący prostokąta dostaje błędne pole. Po setSzerokosc(5), setWysokosc(4) prostokąt ma pole 20, „kwadrat” — 16",
+      "trudnosc": 40
+    },
+    {
+      "id": "[obraz it/so-kod-lsp.svg] Która zasada jest naruszona?→LSP — podklasa rzuca wyjątek tam, gdzie klasa bazowa działa",
+      "tresc": "Która zasada jest naruszona?",
+      "odpowiedzi": [
+        "LSP"
+      ],
+      "bledne": [
+        "ISP",
+        "SRP",
+        "OCP"
+      ],
+      "wyjasnienie": "Podklasa rzuca wyjątek tam, gdzie klasa bazowa działa. Kod pętli po wszystkich ptakach wywróci się na pingwinie",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Ptak {\n    void lec() { /* macha skrzydłami */ }\n}\nclass Pingwin extends Ptak {\n    @Override void lec() {\n        throw new UnsupportedOperationException();\n    }\n}\n\nptaki.forEach(Ptak::lec);   // 💥 na pingwinie",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Jak poprawić hierarchię z niezdolnym do lotu pingwinem?→rozdzielić zdolności: interfejs Latajacy tylko dla ptaków, które latają",
+      "tresc": "Jak poprawić hierarchię z niezdolnym do lotu pingwinem?",
+      "odpowiedzi": [
+        "rozdzielić zdolności"
+      ],
+      "bledne": [
+        "rzucać wyjątek w pingwinie",
+        "zwracać null",
+        "dodać if (ptak instanceof Pingwin)"
+      ],
+      "wyjasnienie": "Interfejs Latajacy tylko dla ptaków, które latają. Typ obiecuje zachowanie — obietnica musi być prawdziwa",
+      "trudnosc": 44
+    },
+    {
+      "id": "Objaw naruszenia LSP w kodzie klienta?→if (x instanceof Podklasa) przed wywołaniem metody bazowej",
+      "tresc": "Objaw naruszenia LSP w kodzie klienta?",
+      "odpowiedzi": [
+        "if (x instanceof Podklasa) przed wywołaniem"
+      ],
+      "bledne": [
+        "dużo małych interfejsów w kodzie",
+        "krótkie metody w klasach bazowych",
+        "testy jednostkowe dla podklas"
+      ],
+      "wyjasnienie": "klient nie powinien wiedzieć, którą podklasę dostał",
+      "trudnosc": 46
+    },
+    {
+      "id": "[obraz it/so-kod-isp.svg] Która zasada jest naruszona?→ISP — implementacja musi dostarczyć metody, których nie potrzebuje",
+      "tresc": "Która zasada jest naruszona?",
+      "odpowiedzi": [
+        "ISP"
+      ],
+      "bledne": [
+        "LSP",
+        "OCP",
+        "DIP"
+      ],
+      "wyjasnienie": "Implementacja musi dostarczyć metody, których nie potrzebuje. Drukarka bez skanera ma „skanuj” rzucające wyjątek — przy okazji naruszenie LSP",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "interface Urzadzenie {\n    void drukuj(Dokument d);\n    void skanuj(Dokument d);\n    void faksuj(Dokument d);\n}\nclass ProstaDrukarka implements Urzadzenie {\n    public void drukuj(Dokument d) { … }\n    public void skanuj(Dokument d) { throw new UOE(); }\n    public void faksuj(Dokument d) { throw new UOE(); }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Jak poprawić ten gruby interfejs?→podzielić na Drukujacy, Skanujacy, Faksujacy — klasa implementuje tylko to, co umie",
+      "tresc": "Jak poprawić ten gruby interfejs?",
+      "odpowiedzi": [
+        "podzielić na Drukujacy, Skanujacy, Faksujacy"
+      ],
+      "bledne": [
+        "dodać domyślne metody rzucające wyjątek",
+        "zostawić jak jest",
+        "usunąć interfejs"
+      ],
+      "wyjasnienie": "Klasa implementuje tylko to, co umie. Klient zależy tylko od potrzebnej części",
+      "trudnosc": 50
+    },
+    {
+      "id": "Collections.unmodifiableList rzuca UnsupportedOperationException przy add. Czy to zgodne z LSP?→to świadomy kompromis JDK — kontrakt List mówi, że add jest „opcjonalne”",
+      "tresc": "Collections.unmodifiableList rzuca UnsupportedOperationException przy add. Czy to zgodne z LSP?",
+      "odpowiedzi": [
+        "to świadomy kompromis JDK"
+      ],
+      "bledne": [
+        "tak — wzorcowo",
+        "nie — i trzeba to naprawić w swoim kodzie",
+        "to błąd kompilatora"
+      ],
+      "wyjasnienie": "Kontrakt List mówi, że add jest „opcjonalne”. Częsty przykład z rozmów: kontrakt zawiera wyjątek, ale wielu uważa to za wadę projektu",
+      "trudnosc": 52
+    },
+    {
+      "id": "[obraz it/so-kod-dip.svg] Która zasada jest naruszona?→DIP — serwis sam tworzy konkretną klasę bazy i od niej zależy",
+      "tresc": "Która zasada jest naruszona?",
+      "odpowiedzi": [
+        "DIP"
+      ],
+      "bledne": [
+        "ISP",
+        "LSP",
+        "OCP"
+      ],
+      "wyjasnienie": "Serwis sam tworzy konkretną klasę bazy i od niej zależy. New MySqlRepo() w środku — nie podmienisz w teście ani nie zmienisz bazy",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class ZamowienieService {\n    private final MySqlZamowieniaRepo repo\n        = new MySqlZamowieniaRepo(\"jdbc:mysql://prod…\");\n\n    void zloz(Zamowienie z) {\n        repo.insert(z);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Jak poprawić ten kod zgodnie z DIP?→serwis zależy od interfejsu repozytorium, implementację dostaje przez konstruktor",
+      "tresc": "Jak poprawić ten kod zgodnie z DIP?",
+      "odpowiedzi": [
+        "zależność od interfejsu przez konstruktor"
+      ],
+      "bledne": [
+        "zrobić repozytorium statycznym",
+        "dziedziczyć po klasie MySqlRepo",
+        "dodać if na typ bazy danych"
+      ],
+      "wyjasnienie": "Serwis zna interfejs repozytorium, a implementację dostaje z zewnątrz. W Springu: wstrzyknięcie przez konstruktor",
+      "trudnosc": 56
+    },
+    {
+      "id": "Odwrócenie zależności (DIP) a wstrzykiwanie zależności (DI) — różnica?→DIP to zasada (zależ od abstrakcji), DI to technika dostarczania zależności z zewnątrz",
+      "tresc": "Odwrócenie zależności (DIP) a wstrzykiwanie zależności (DI) — różnica?",
+      "odpowiedzi": [
+        "DIP to zasada, DI to technika"
+      ],
+      "bledne": [
+        "to dwa synonimy",
+        "DI to zasada, a DIP to framework",
+        "DIP dotyczy tylko baz danych"
+      ],
+      "wyjasnienie": "DIP: zależ od abstrakcji. DI: zależności przychodzą z zewnątrz. Spring to kontener IoC realizujący DI",
+      "trudnosc": 58
+    },
+    {
+      "id": "Kto „posiada” interfejs w DIP — domena czy infrastruktura?→domena (warstwa wyższa) definiuje interfejs, infrastruktura go implementuje",
+      "tresc": "Kto „posiada” interfejs w DIP — domena czy infrastruktura?",
+      "odpowiedzi": [
+        "domena definiuje, infrastruktura implementuje"
+      ],
+      "bledne": [
+        "infrastruktura definiuje go dla domeny",
+        "biblioteka bazy danych dostarcza go",
+        "nie ma to żadnego znaczenia"
+      ],
+      "wyjasnienie": "dlatego w architekturze heksagonalnej porty są w domenie [obraz sha256:933260ca5b87ed1c1e4fcf93177bcefe0f3737f0758e90fb092280eafa86b974.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "Czy każda klasa powinna mieć interfejs „dla DIP”?→nie — interfejs ma sens na granicy (infrastruktura, wymienne implementacje), nie dla każdej klasy",
+      "tresc": "Czy każda klasa powinna mieć interfejs „dla DIP”?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — zawsze",
+        "tak — tylko w Springu",
+        "nie — interfejsy są przestarzałe"
+      ],
+      "wyjasnienie": "Interfejs ma sens na granicy (infrastruktura, wymienne implementacje), nie dla każdej klasy. IFooService z jedną implementacją FooServiceImpl to często szum",
+      "trudnosc": 62
+    }
+  ]
+}

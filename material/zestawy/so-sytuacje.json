@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "so-sytuacje",
+  "temat": "it-solid",
+  "nazwa": "SOLID — rozpoznaj naruszoną zasadę w sytuacji",
+  "kolejnosc": 131,
+  "pytania": [
+    {
+      "id": "Klasa Raport ma metody: generuj(), zapiszPdf(), wyslijMailem(), zapiszDoBazy(). Naruszona zasada?→SRP",
+      "tresc": "Klasa Raport ma metody: generuj(), zapiszPdf(), wyslijMailem(), zapiszDoBazy(). Naruszona zasada?",
+      "odpowiedzi": [
+        "SRP"
+      ],
+      "bledne": [
+        "LSP",
+        "ISP",
+        "DIP"
+      ],
+      "wyjasnienie": "cztery osie zmian: treść, format, transport, przechowywanie",
+      "trudnosc": 45
+    },
+    {
+      "id": "Każde nowe państwo wysyłki wymaga dopisania case w KalkulatorCla.oblicz(). Naruszona zasada?→OCP",
+      "tresc": "Każde nowe państwo wysyłki wymaga dopisania case w KalkulatorCla.oblicz(). Naruszona zasada?",
+      "odpowiedzi": [
+        "OCP"
+      ],
+      "bledne": [
+        "SRP",
+        "LSP",
+        "ISP"
+      ],
+      "wyjasnienie": "strategia per państwo albo tabela stawek w konfiguracji",
+      "trudnosc": 46
+    },
+    {
+      "id": "Interfejs Repozytorium ma 25 metod, a większość klientów używa dwóch. Naruszona zasada?→ISP",
+      "tresc": "Interfejs Repozytorium ma 25 metod, a większość klientów używa dwóch. Naruszona zasada?",
+      "odpowiedzi": [
+        "ISP"
+      ],
+      "bledne": [
+        "DIP",
+        "OCP",
+        "LSP"
+      ],
+      "wyjasnienie": "ReadRepository i WriteRepository — przy okazji krok w stronę CQRS",
+      "trudnosc": 48
+    },
+    {
+      "id": "Serwis zamówień w konstruktorze robi new KafkaProducer(…) i new JdbcTemplate(…). Naruszona zasada?→DIP",
+      "tresc": "Serwis zamówień w konstruktorze robi new KafkaProducer(…) i new JdbcTemplate(…). Naruszona zasada?",
+      "odpowiedzi": [
+        "DIP"
+      ],
+      "bledne": [
+        "SRP",
+        "LSP",
+        "OCP"
+      ],
+      "wyjasnienie": "testy jednostkowe wymagają działającej Kafki i bazy",
+      "trudnosc": 48
+    },
+    {
+      "id": "Podklasa KontoOszczednosciowe nadpisuje wyplac() tak, że czasem nic nie robi bez błędu. Naruszona zasada?→LSP — klient myśli, że wypłata się udała",
+      "tresc": "Podklasa KontoOszczednosciowe nadpisuje wyplac() tak, że czasem nic nie robi bez błędu. Naruszona zasada?",
+      "odpowiedzi": [
+        "LSP"
+      ],
+      "bledne": [
+        "ISP",
+        "SRP",
+        "OCP"
+      ],
+      "wyjasnienie": "Klient myśli, że wypłata się udała. Ciche „nic nie rób” to złamanie kontraktu",
+      "trudnosc": 50
+    },
+    {
+      "id": "Metoda przyjmuje Object i robi instanceof na 6 typach. Która zasada najbardziej cierpi?→OCP — nowy typ wymaga zmiany metody",
+      "tresc": "Metoda przyjmuje Object i robi instanceof na 6 typach. Która zasada najbardziej cierpi?",
+      "odpowiedzi": [
+        "OCP"
+      ],
+      "bledne": [
+        "ISP",
+        "DIP",
+        "YAGNI"
+      ],
+      "wyjasnienie": "Nowy typ wymaga zmiany metody. Polimorfizm albo sealed + switch z kontrolą kompilatora",
+      "trudnosc": 52
+    },
+    {
+      "id": "Kontroler REST liczy rabaty i wysyła SQL. Co poprawić najpierw?→przenieść logikę do serwisu domenowego, a dostęp do bazy do repozytorium — SRP i warstwy",
+      "tresc": "Kontroler REST liczy rabaty i wysyła SQL. Co poprawić najpierw?",
+      "odpowiedzi": [
+        "logikę do serwisu, a SQL do repozytorium"
+      ],
+      "bledne": [
+        "dodać więcej endpointów w kontrolerze",
+        "przepisać kontroler na WebFlux",
+        "dodać cache do wyników kontrolera"
+      ],
+      "wyjasnienie": "To SRP i podział na warstwy. Kontroler: tłumaczenie HTTP ↔ wywołanie przypadku użycia",
+      "trudnosc": 54
+    },
+    {
+      "id": "Klasa ma 12 zależności w konstruktorze. Co to sygnalizuje?→prawdopodobnie za dużo odpowiedzialności — SRP",
+      "tresc": "Klasa ma 12 zależności w konstruktorze. Co to sygnalizuje?",
+      "odpowiedzi": [
+        "prawdopodobnie za dużo odpowiedzialności"
+      ],
+      "bledne": [
+        "że DI działa dobrze",
+        "że brakuje interfejsów",
+        "nic"
+      ],
+      "wyjasnienie": "SRP. Wstrzykiwanie przez konstruktor ujawnia ten problem — przez pole łatwo go ukryć",
+      "trudnosc": 56
+    },
+    {
+      "id": "Test jednostkowy wymaga mockowania 8 obiektów. Co to mówi o projekcie?→wysokie sprzężenie — klasa robi za dużo albo zależy od zbyt wielu szczegółów",
+      "tresc": "Test jednostkowy wymaga mockowania 8 obiektów. Co to mówi o projekcie?",
+      "odpowiedzi": [
+        "wysokie sprzężenie"
+      ],
+      "bledne": [
+        "że testy są dobre",
+        "że trzeba więcej mocków",
+        "że Mockito jest wolne"
+      ],
+      "wyjasnienie": "Klasa robi za dużo albo zależy od zbyt wielu szczegółów. Trudny test to informacja zwrotna o projekcie",
+      "trudnosc": 58
+    },
+    {
+      "id": "Zmiana formatu daty w jednym raporcie psuje trzy inne. Która zasada złamana?→SRP albo DRY źle zastosowane — wspólny kod dla rzeczy, które zmieniają się z różnych powodów",
+      "tresc": "Zmiana formatu daty w jednym raporcie psuje trzy inne. Która zasada złamana?",
+      "odpowiedzi": [
+        "SRP albo źle użyte DRY"
+      ],
+      "bledne": [
+        "LSP (podstawienie Liskov)",
+        "ISP (segregacja interfejsów)",
+        "KISS (prostota rozwiązania)"
+      ],
+      "wyjasnienie": "Wspólny kod dla rzeczy, które zmieniają się z różnych powodów. Przypadkowe powtórzenie nie jest wiedzą — nie każda duplikacja jest zła",
+      "trudnosc": 60
+    },
+    {
+      "id": "Nowy programista pyta, gdzie jest reguła „klient VIP ma darmową dostawę”, a ona jest w 4 miejscach. Co złamano?→DRY — wiedza biznesowa powtórzona",
+      "tresc": "Nowy programista pyta, gdzie jest reguła „klient VIP ma darmową dostawę”, a ona jest w 4 miejscach. Co złamano?",
+      "odpowiedzi": [
+        "DRY"
+      ],
+      "bledne": [
+        "ISP",
+        "LSP",
+        "OCP"
+      ],
+      "wyjasnienie": "Wiedza biznesowa powtórzona. Jedna reguła — jedno miejsce, np. w obiekcie Klient albo polityce dostawy",
+      "trudnosc": 62
+    },
+    {
+      "id": "Hierarchia: Pracownik → Kierownik → Dyrektor → Prezes, każdy nadpisuje 5 metod. Co rozważyć?→kompozycję ról zamiast głębokiego dziedziczenia",
+      "tresc": "Hierarchia: Pracownik → Kierownik → Dyrektor → Prezes, każdy nadpisuje 5 metod. Co rozważyć?",
+      "odpowiedzi": [
+        "kompozycję ról zamiast głębokiego dziedziczenia"
+      ],
+      "bledne": [
+        "jeszcze głębsze dziedziczenie",
+        "kopiowanie klas",
+        "statyczne metody"
+      ],
+      "wyjasnienie": "rola jako obiekt — pracownik może pełnić kilka ról naraz",
+      "trudnosc": 64
+    }
+  ]
+}

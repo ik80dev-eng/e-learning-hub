@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "cq-praktyka",
+  "temat": "it-cqrs",
+  "nazwa": "CQRS — praktyka w Javie i Springu",
+  "kolejnosc": 141,
+  "pytania": [
+    {
+      "id": "Najprostszy CQRS w Spring Boot?→serwis poleceń z agregatami JPA i osobne zapytania odczytu (np. JdbcTemplate albo projekcje DTO) na tej samej bazie",
+      "tresc": "Najprostszy CQRS w Spring Boot?",
+      "odpowiedzi": [
+        "osobne zapytania odczytu na tej samej bazie"
+      ],
+      "bledne": [
+        "dwie osobne aplikacje połączone Kafką",
+        "event sourcing z użyciem Axona",
+        "osobny klaster bazy tylko do odczytu"
+      ],
+      "wyjasnienie": "Serwis poleceń używa agregatów JPA, a odczyty np. JdbcTemplate albo projekcji DTO. Tani start, zysk od razu",
+      "trudnosc": 50
+    },
+    {
+      "id": "Dlaczego zapytania odczytu często piszę się SQL-em zamiast przez encje JPA?→widok pod ekran to złączenia i agregacje — SQL robi to wprost, bez ładowania encji",
+      "tresc": "Dlaczego zapytania odczytu często piszę się SQL-em zamiast przez encje JPA?",
+      "odpowiedzi": [
+        "widok pod ekran to złączenia i agregacje"
+      ],
+      "bledne": [
+        "JPA nie umie odczytów",
+        "SQL jest bezpieczniejszy zawsze",
+        "encje są zabronione w CQRS"
+      ],
+      "wyjasnienie": "SQL robi to wprost, bez ładowania encji. Projekcje Spring Data na interfejsach lub rekordach też działają",
+      "trudnosc": 52
+    },
+    {
+      "id": "Gdzie trzymać read model przy dużym ruchu odczytów?→w magazynie dobranym do zapytań — Elasticsearch do wyszukiwania, Redis do szybkich widoków, osobna replika bazy",
+      "tresc": "Gdzie trzymać read model przy dużym ruchu odczytów?",
+      "odpowiedzi": [
+        "w magazynie dobranym do zapytań"
+      ],
+      "bledne": [
+        "zawsze w tej samej tabeli co zapis",
+        "w plikach tekstowych",
+        "w pamięci przeglądarki"
+      ],
+      "wyjasnienie": "Elasticsearch do wyszukiwania, Redis do szybkich widoków, osobna replika bazy. Magazyn odczytu można przebudować ze zdarzeń",
+      "trudnosc": 54
+    },
+    {
+      "id": "Szyna poleceń (command bus) w kodzie — kiedy warto?→gdy chcesz wspólnie obsługiwać przekrojowe sprawy (transakcje, logi, uprawnienia) dla wielu poleceń",
+      "tresc": "Szyna poleceń (command bus) w kodzie — kiedy warto?",
+      "odpowiedzi": [
+        "gdy wiele poleceń ma wspólne sprawy przekrojowe"
+      ],
+      "bledne": [
+        "zawsze, w każdym projekcie od początku",
+        "gdy w systemie jest tylko jedno polecenie",
+        "nigdy, bo szyna zawsze komplikuje kod"
+      ],
+      "wyjasnienie": "Np. transakcje, logi i uprawnienia w jednym miejscu. W Springu wystarczają często zwykłe serwisy i AOP",
+      "trudnosc": 56
+    },
+    {
+      "id": "Testowanie agregatu z event sourcingiem w stylu given–when–then?→given: wcześniejsze zdarzenia, when: polecenie, then: oczekiwane nowe zdarzenia albo wyjątek",
+      "tresc": "Testowanie agregatu z event sourcingiem w stylu given–when–then?",
+      "odpowiedzi": [
+        "given"
+      ],
+      "bledne": [
+        "given baza when SQL then logi",
+        "tylko testy E2E",
+        "testy z mockami Kafki"
+      ],
+      "wyjasnienie": "Wcześniejsze zdarzenia, when: polecenie, then: oczekiwane nowe zdarzenia albo wyjątek. Czytelne i bez bazy",
+      "trudnosc": 58
+    },
+    {
+      "id": "Spring Modulith i zdarzenia: @ApplicationModuleListener z rejestrem publikacji to…?→outbox w pamięci aplikacji — zdarzenia zapisane z transakcją i ponawiane po awarii",
+      "tresc": "Spring Modulith i zdarzenia: @ApplicationModuleListener z rejestrem publikacji to…?",
+      "odpowiedzi": [
+        "outbox w pamięci aplikacji"
+      ],
+      "bledne": [
+        "Kafka wbudowana",
+        "kolejka w przeglądarce",
+        "cache wyników"
+      ],
+      "wyjasnienie": "Zdarzenia zapisane z transakcją i ponawiane po awarii. Prosty krok przed zewnętrznym brokerem",
+      "trudnosc": 60
+    },
+    {
+      "id": "CQRS w REST API: jak zwrócić wynik polecenia, które jest asynchroniczne?→202 Accepted z adresem do sprawdzenia statusu (Location)",
+      "tresc": "CQRS w REST API: jak zwrócić wynik polecenia, które jest asynchroniczne?",
+      "odpowiedzi": [
+        "202 Accepted z adresem statusu w Location"
+      ],
+      "bledne": [
+        "200 OK z pustym ciałem odpowiedzi",
+        "500 Internal Server Error, dopóki trwa",
+        "404 Not Found do czasu zakończenia"
+      ],
+      "wyjasnienie": "albo WebSocket i SSE z powiadomieniem",
+      "trudnosc": 62
+    },
+    {
+      "id": "Paginacja i filtrowanie dużej listy zamówień — model zapisu czy odczytu?→odczytu — tabela lub indeks przygotowany pod filtr i sortowanie",
+      "tresc": "Paginacja i filtrowanie dużej listy zamówień — model zapisu czy odczytu?",
+      "odpowiedzi": [
+        "odczytu"
+      ],
+      "bledne": [
+        "zapisu — agregaty z kolekcjami",
+        "oba naraz",
+        "z cache przeglądarki"
+      ],
+      "wyjasnienie": "Tabela lub indeks przygotowany pod filtr i sortowanie. Agregaty ładowane do pamięci tylko po to, by filtrować, to strata",
+      "trudnosc": 64
+    },
+    {
+      "id": "Aplikacja na Androida offline + serwer: jak to się ma do CQRS?→telefon zapisuje polecenia i zdarzenia lokalnie, wysyła je później — serwer przelicza widoki — idempotentne identyfikatory są kluczowe",
+      "tresc": "Aplikacja na Androida offline + serwer: jak to się ma do CQRS?",
+      "odpowiedzi": [
+        "telefon zapisuje polecenia i wysyła je później"
+      ],
+      "bledne": [
+        "nie ma żadnego związku z CQRS",
+        "telefon zawsze trzyma read model serwera",
+        "polecenia można wysyłać tylko online"
+      ],
+      "wyjasnienie": "Serwer przelicza widoki, a kluczowe są idempotentne identyfikatory poleceń. Jak kolejka odpowiedzi w tej aplikacji",
+      "trudnosc": 66
+    },
+    {
+      "id": "Jak migrować istniejący CRUD do CQRS bez wielkiego wybuchu?→najpierw rozdziel klasy zapisu i odczytu w kodzie, potem dla wolnych ekranów osobne widoki, na końcu ewentualnie zdarzenia",
+      "tresc": "Jak migrować istniejący CRUD do CQRS bez wielkiego wybuchu?",
+      "odpowiedzi": [
+        "najpierw rozdziel klasy zapisu i odczytu w kodzie"
+      ],
+      "bledne": [
+        "przepisać cały system naraz od zera",
+        "zacząć od wdrożenia Kafki w projekcie",
+        "zacząć od pełnego event sourcingu"
+      ],
+      "wyjasnienie": "Potem osobne widoki dla wolnych ekranów, a na końcu ewentualnie zdarzenia. Ewolucja, nie rewolucja",
+      "trudnosc": 68
+    },
+    {
+      "id": "Gdzie liczyć sumy do raportów miesięcznych, gdy zapisów jest dużo?→w projekcji aktualizowanej przyrostowo — nie licz całej historii przy każdym zapytaniu",
+      "tresc": "Gdzie liczyć sumy do raportów miesięcznych, gdy zapisów jest dużo?",
+      "odpowiedzi": [
+        "w projekcji aktualizowanej przyrostowo"
+      ],
+      "bledne": [
+        "przy każdym zapytaniu od zera",
+        "w przeglądarce",
+        "w agregacie przy zapisie zawsze"
+      ],
+      "wyjasnienie": "Nie licz całej historii przy każdym zapytaniu. Sumy na bieżąco + odtwarzanie przy zmianie reguł",
+      "trudnosc": 70
+    },
+    {
+      "id": "Bezpieczeństwo w CQRS: gdzie sprawdzać uprawnienia?→przy poleceniach (czy wolno zmienić) i przy zapytaniach (czy wolno zobaczyć — filtrowanie wierszy)",
+      "tresc": "Bezpieczeństwo w CQRS: gdzie sprawdzać uprawnienia?",
+      "odpowiedzi": [
+        "i przy poleceniach, i przy zapytaniach"
+      ],
+      "bledne": [
+        "tylko przy zapytaniach o dane",
+        "tylko w regułach samej bazy",
+        "tylko w interfejsie użytkownika"
+      ],
+      "wyjasnienie": "Polecenie: czy wolno zmienić. Zapytanie: czy wolno zobaczyć — filtrowanie wierszy. Read model może zawierać dane wielu klientów — filtr obowiązkowy",
+      "trudnosc": 72
+    }
+  ]
+}

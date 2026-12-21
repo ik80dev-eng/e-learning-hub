@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "cq-event-sourcing",
+  "temat": "it-cqrs",
+  "nazwa": "Event sourcing — stan jako historia zdarzeń",
+  "kolejnosc": 139,
+  "pytania": [
+    {
+      "id": "Na czym polega event sourcing?→zapisujesz zdarzenia (co się stało), a bieżący stan odtwarzasz, odgrywając je",
+      "tresc": "Na czym polega event sourcing?",
+      "odpowiedzi": [
+        "zapisujesz zdarzenia, a stan odtwarzasz z nich"
+      ],
+      "bledne": [
+        "zapisujesz wyłącznie aktualny stan obiektu",
+        "logujesz błędy aplikacji do osobnego pliku",
+        "wysyłasz e-maile przy każdej zmianie danych"
+      ],
+      "wyjasnienie": "Stan odtwarzasz, odgrywając zdarzenia po kolei. Konto = suma wpłat i wypłat, nie pole saldo [obraz sha256:cbadb452d70c351bdeab30c4b083a1dbadad91d18ac76cd6c473021735cdf876.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Zdarzenie w event sourcingu jest…?→niezmienne — nie edytuje się przeszłości — błędy poprawia się kolejnym zdarzeniem",
+      "tresc": "Zdarzenie w event sourcingu jest…?",
+      "odpowiedzi": [
+        "niezmienne"
+      ],
+      "bledne": [
+        "edytowalne",
+        "usuwane po roku",
+        "nadpisywane przy zmianie"
+      ],
+      "wyjasnienie": "Nie edytuje się przeszłości — błędy poprawia się kolejnym zdarzeniem. Jak w księgowości: storno zamiast gumki",
+      "trudnosc": 48
+    },
+    {
+      "id": "Główna korzyść event sourcingu?→pełna historia i audyt — możesz odpowiedzieć „jak i dlaczego” i odtworzyć stan z dowolnej chwili",
+      "tresc": "Główna korzyść event sourcingu?",
+      "odpowiedzi": [
+        "pełna historia i audyt"
+      ],
+      "bledne": [
+        "mniej danych w bazie",
+        "prostszy kod",
+        "szybsze zapisy zawsze"
+      ],
+      "wyjasnienie": "Możesz odpowiedzieć „jak i dlaczego” i odtworzyć stan z dowolnej chwili. Plus nowe widoki z istniejącej historii",
+      "trudnosc": 50
+    },
+    {
+      "id": "Migawka (snapshot) — po co?→żeby nie odgrywać tysięcy zdarzeń przy każdym ładowaniu agregatu",
+      "tresc": "Migawka (snapshot) — po co?",
+      "odpowiedzi": [
+        "żeby nie odgrywać tysięcy zdarzeń przy ładowaniu"
+      ],
+      "bledne": [
+        "do tworzenia kopii zapasowej całej bazy",
+        "do przygotowania danych do testów",
+        "do szyfrowania starych zdarzeń kluczem"
+      ],
+      "wyjasnienie": "ładowanie: ostatnia migawka + zdarzenia po niej",
+      "trudnosc": 52
+    },
+    {
+      "id": "Wersjonowanie zdarzeń — dlaczego trudne?→stare zdarzenia zostają na zawsze, więc kod musi czytać wszystkie ich wersje (upcasting)",
+      "tresc": "Wersjonowanie zdarzeń — dlaczego trudne?",
+      "odpowiedzi": [
+        "stare zdarzenia zostają, kod czyta wszystkie wersje"
+      ],
+      "bledne": [
+        "zdarzenia w ogóle nie mają numeru wersji",
+        "bazy danych nie obsługują wersji schematu",
+        "nie jest trudne, wystarczy zmienić klasę"
+      ],
+      "wyjasnienie": "Pomaga upcasting: zamiana starej wersji na nową przy odczycie. Zmiana nazwy pola w zdarzeniu z 2019 roku wymaga tłumacza",
+      "trudnosc": 54
+    },
+    {
+      "id": "Jak w event sourcingu realizuje się „prawo do bycia zapomnianym” (RODO)?→przechowywanie danych osobowych osobno albo szyfrowanie kluczem per osoba i usunięcie klucza (crypto-shredding)",
+      "tresc": "Jak w event sourcingu realizuje się „prawo do bycia zapomnianym” (RODO)?",
+      "odpowiedzi": [
+        "dane osobowe osobno albo szyfrowane i usunięcie klucza"
+      ],
+      "bledne": [
+        "usunięcie wszystkich zdarzeń danego strumienia",
+        "pominięcie RODO, bo zdarzeń nie wolno zmieniać",
+        "ręczna edycja treści zapisanych zdarzeń w bazie"
+      ],
+      "wyjasnienie": "Usunięcie klucza to crypto-shredding: zdarzenia zostają, ale nie da się ich odczytać. Niezmienność zdarzeń zderza się z prawem do usunięcia",
+      "trudnosc": 56
+    },
+    {
+      "id": "Odtworzenie modelu odczytu (replay) — kiedy się przydaje?→nowy widok albo błąd w projekcji — odgrywasz historię od początku",
+      "tresc": "Odtworzenie modelu odczytu (replay) — kiedy się przydaje?",
+      "odpowiedzi": [
+        "nowy widok albo błąd w projekcji"
+      ],
+      "bledne": [
+        "przy każdym zapytaniu",
+        "przy starcie aplikacji zawsze",
+        "nigdy"
+      ],
+      "wyjasnienie": "Odgrywasz historię od początku. Projekcje muszą być idempotentne i deterministyczne",
+      "trudnosc": 58
+    },
+    {
+      "id": "Optymistyczna współbieżność w magazynie zdarzeń?→zapis zdarzeń z oczekiwaną wersją strumienia — konflikt, gdy ktoś zapisał wcześniej",
+      "tresc": "Optymistyczna współbieżność w magazynie zdarzeń?",
+      "odpowiedzi": [
+        "zapis zdarzeń z oczekiwaną wersją strumienia"
+      ],
+      "bledne": [
+        "blokada tabeli",
+        "zapis bez sprawdzania",
+        "kolejka jednowątkowa zawsze"
+      ],
+      "wyjasnienie": "Konflikt, gdy ktoś zapisał wcześniej. Append(strumień, zdarzenia, expectedVersion)",
+      "trudnosc": 60
+    },
+    {
+      "id": "Event sourcing bez CQRS — czy ma sens?→rzadko — odczyty wymagałyby odgrywania zdarzeń przy każdym zapytaniu, więc prawie zawsze idzie z modelami odczytu",
+      "tresc": "Event sourcing bez CQRS — czy ma sens?",
+      "odpowiedzi": [
+        "rzadko"
+      ],
+      "bledne": [
+        "zawsze",
+        "nigdy się nie łączą",
+        "to jest wymagane przez Javę"
+      ],
+      "wyjasnienie": "Odczyty wymagałyby odgrywania zdarzeń przy każdym zapytaniu, więc prawie zawsze idzie z modelami odczytu. Zdarzenia to model zapisu, widoki to modele odczytu",
+      "trudnosc": 62
+    },
+    {
+      "id": "Kiedy NIE stosować event sourcingu?→gdy historia nie ma wartości biznesowej, a zespół nie ma doświadczenia — koszt złożoności przewyższa zysk",
+      "tresc": "Kiedy NIE stosować event sourcingu?",
+      "odpowiedzi": [
+        "gdy historia nie ma wartości biznesowej"
+      ],
+      "bledne": [
+        "zawsze, gdy system przechowuje ważne dane",
+        "gdy system zapisuje dużo danych naraz",
+        "gdy zespół ma już doświadczenie z SQL"
+      ],
+      "wyjasnienie": "Do tego brak doświadczenia zespołu — koszt złożoności przewyższa zysk. CRUD z tabelą audytu często wystarczy",
+      "trudnosc": 64
+    },
+    {
+      "id": "Narzędzia event sourcingu w świecie Javy?→Axon Framework, EventStoreDB, a prościej — tabela zdarzeń w Postgresie",
+      "tresc": "Narzędzia event sourcingu w świecie Javy?",
+      "odpowiedzi": [
+        "Axon, KurrentDB, a prościej tabela zdarzeń"
+      ],
+      "bledne": [
+        "wyłącznie Hibernate z encjami JPA",
+        "Spring Batch do przetwarzania wsadowego",
+        "wyłącznie Redis jako baza w pamięci"
+      ],
+      "wyjasnienie": "KurrentDB to dawny EventStoreDB (nazwa zmieniona w 2025). Tabela zdarzeń w Postgresie często wystarcza. Magazyn zdarzeń to w gruncie rzeczy log z indeksem po strumieniu",
+      "trudnosc": 66
+    },
+    {
+      "id": "Zdarzenie domenowe a zdarzenie integracyjne — różnica?→domenowe — wewnątrz kontekstu, bogate w szczegóły — integracyjne — publiczny, stabilny kontrakt dla innych systemów",
+      "tresc": "Zdarzenie domenowe a zdarzenie integracyjne — różnica?",
+      "odpowiedzi": [
+        "domenowe"
+      ],
+      "bledne": [
+        "to synonimy",
+        "integracyjne jest prywatne",
+        "domenowe idzie do Kafki zawsze"
+      ],
+      "wyjasnienie": "Wewnątrz kontekstu, bogate w szczegóły — integracyjne — publiczny, stabilny kontrakt dla innych systemów. Nie wystawiaj wewnętrznych zdarzeń na zewnątrz",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-arch-nowe-01",
+      "tresc": "Do strumienia z rysunku dopisano zdarzenie „Wyplacono 40”. Jakie saldo pokaże odtworzony stan? [obraz sha256:cbadb452d70c351bdeab30c4b083a1dbadad91d18ac76cd6c473021735cdf876.svg]",
+      "odpowiedzi": [
+        "80"
+      ],
+      "bledne": [
+        "120",
+        "160",
+        "40"
+      ],
+      "trudnosc": 30,
+      "wyjasnienie": "0 + 100 − 30 + 50 − 40 = 80. Stare zdarzenia się nie zmieniają — nowe zdarzenie tylko się dopisuje, a stan liczy się od nowa (albo od migawki)."
+    }
+  ]
+}

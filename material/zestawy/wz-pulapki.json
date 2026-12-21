@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-pulapki",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce — senior: pułapki, nadużycia, alternatywy",
+  "kolejnosc": 127,
+  "pytania": [
+    {
+      "id": "Co to „wzorcoza” (pattern-itis)?→używanie wzorców na siłę — fabryka fabryk dla jednej implementacji",
+      "tresc": "Co to „wzorcoza” (pattern-itis)?",
+      "odpowiedzi": [
+        "używanie wzorców na siłę"
+      ],
+      "bledne": [
+        "brak wzorców w projekcie",
+        "choroba zawodowa architektów",
+        "wzorce w testach"
+      ],
+      "wyjasnienie": "Fabryka fabryk dla jednej implementacji. AbstractSingletonProxyFactoryBean bywa żartem, ale i przestrogą",
+      "trudnosc": 60
+    },
+    {
+      "id": "Service Locator (ServiceLocator.get(Klasa)) — dlaczego uważany za antywzorzec?→ukrywa zależności klasy — nie widać ich w konstruktorze, trudno testować",
+      "tresc": "Service Locator (ServiceLocator.get(Klasa)) — dlaczego uważany za antywzorzec?",
+      "odpowiedzi": [
+        "ukrywa zależności klasy"
+      ],
+      "bledne": [
+        "jest za wolny",
+        "nie działa z interfejsami",
+        "wymaga Springa"
+      ],
+      "wyjasnienie": "Nie widać ich w konstruktorze, trudno testować. Wstrzykiwanie przez konstruktor pokazuje zależności jawnie",
+      "trudnosc": 62
+    },
+    {
+      "id": "Anemiczny model domeny (encje z samymi getterami i setterami, logika w serwisach) — kiedy jest problemem?→gdy reguły biznesowe są złożone — rozlewają się po serwisach i można złamać niezmienniki",
+      "tresc": "Anemiczny model domeny (encje z samymi getterami i setterami, logika w serwisach) — kiedy jest problemem?",
+      "odpowiedzi": [
+        "gdy reguły biznesowe są złożone"
+      ],
+      "bledne": [
+        "nigdy",
+        "zawsze — to antywzorzec bez wyjątków",
+        "tylko w mikroserwisach"
+      ],
+      "wyjasnienie": "Rozlewają się po serwisach i można złamać niezmienniki. W prostym CRUD-zie bywa w porządku",
+      "trudnosc": 64
+    },
+    {
+      "id": "Sealed interface + switch z pattern matchingiem w Javie 21 — który wzorzec często zastępuje?→Odwiedzającego (Visitor)",
+      "tresc": "Sealed interface + switch z pattern matchingiem w Javie 21 — który wzorzec często zastępuje?",
+      "odpowiedzi": [
+        "Odwiedzającego (Visitor)"
+      ],
+      "bledne": [
+        "Singletona",
+        "Buildera",
+        "Fasadę"
+      ],
+      "wyjasnienie": "kompilator pilnuje, że obsłużyłeś wszystkie typy",
+      "trudnosc": 66
+    },
+    {
+      "id": "Dlaczego dziedziczenie po klasie konkretnej z biblioteki (np. HashMap) bywa groźne?→zależysz od szczegółów implementacji rodzica — zmiana w nim psuje Twoją klasę (kruchy rodzic)",
+      "tresc": "Dlaczego dziedziczenie po klasie konkretnej z biblioteki (np. HashMap) bywa groźne?",
+      "odpowiedzi": [
+        "zależysz od szczegółów implementacji rodzica"
+      ],
+      "bledne": [
+        "Java zabrania dziedziczenia z bibliotek",
+        "taki kod się nie skompiluje",
+        "obiekt zużywa dwa razy więcej pamięci"
+      ],
+      "wyjasnienie": "Zmiana w rodzicu psuje Twoją klasę — kruchy rodzic. Klasyk: liczenie elementów w podklasie HashSet przez addAll i add",
+      "trudnosc": 68
+    },
+    {
+      "id": "Dekoratory nakładane przez AOP (np. @Transactional, @Cacheable, @Retryable) — na co uważać?→kolejność aspektów i wywołania z tej samej klasy, które omijają proxy",
+      "tresc": "Dekoratory nakładane przez AOP (np. @Transactional, @Cacheable, @Retryable) — na co uważać?",
+      "odpowiedzi": [
+        "kolejność aspektów i wywołania z tej samej klasy"
+      ],
+      "bledne": [
+        "aspekty w ogóle nie działają w Springu",
+        "aspekty są zawsze bardzo wolne",
+        "aspekty wyłączają testy jednostkowe"
+      ],
+      "wyjasnienie": "Wywołanie z tej samej klasy omija proxy. Cache przed transakcją czy po? — ma znaczenie",
+      "trudnosc": 70
+    },
+    {
+      "id": "Obserwator synchroniczny w jednej transakcji: słuchacz rzuca wyjątek. Co z zapisem?→cała transakcja może zostać wycofana",
+      "tresc": "Obserwator synchroniczny w jednej transakcji: słuchacz rzuca wyjątek. Co z zapisem?",
+      "odpowiedzi": [
+        "cała transakcja może zostać wycofana"
+      ],
+      "bledne": [
+        "zapis zostaje",
+        "słuchacz zostaje pominięty",
+        "wyjątek jest ignorowany"
+      ],
+      "wyjasnienie": "@TransactionalEventListener po commicie albo obsługa błędów w słuchaczu",
+      "trudnosc": 72
+    },
+    {
+      "id": "Kiedy „zwykły if” jest lepszy niż Strategia?→gdy wariantów jest 2–3, rzadko się zmieniają i są proste",
+      "tresc": "Kiedy „zwykły if” jest lepszy niż Strategia?",
+      "odpowiedzi": [
+        "gdy są 2–3 proste, rzadko zmieniane warianty"
+      ],
+      "bledne": [
+        "nigdy, Strategia zawsze jest lepsza",
+        "zawsze, Strategia to przesada",
+        "gdy można użyć lambdy"
+      ],
+      "wyjasnienie": "wzorzec wprowadź, gdy if-y się mnożą albo powtarzają w wielu miejscach",
+      "trudnosc": 74
+    },
+    {
+      "id": "Fabryka zwracająca null dla nieznanego typu — lepsza alternatywa?→rzucić wyjątek z jasnym komunikatem albo zwrócić Optional albo obiekt „nic nie rób” (Null Object)",
+      "tresc": "Fabryka zwracająca null dla nieznanego typu — lepsza alternatywa?",
+      "odpowiedzi": [
+        "wyjątek, Optional albo Null Object"
+      ],
+      "bledne": [
+        "zawsze zwracać po prostu null",
+        "zapisać w logu i zwrócić null",
+        "rzucać NullPointerException"
+      ],
+      "wyjasnienie": "Wyjątek z jasnym komunikatem. Null Object usuwa sprawdzanie null w kliencie",
+      "trudnosc": 76
+    },
+    {
+      "id": "Proxy zdalne (np. klient REST jak zwykły interfejs) — czego nie ukrywać przed programistą?→że to sieć: opóźnienia, timeouty, częściowe awarie i ponawianie",
+      "tresc": "Proxy zdalne (np. klient REST jak zwykły interfejs) — czego nie ukrywać przed programistą?",
+      "odpowiedzi": [
+        "że to sieć"
+      ],
+      "bledne": [
+        "że to Java",
+        "że interfejs ma metody",
+        "że są typy"
+      ],
+      "wyjasnienie": "Opóźnienia, timeouty, częściowe awarie i ponawianie. „błędy rozproszonego przetwarzania” — sieć nie jest niezawodna ani darmowa",
+      "trudnosc": 78
+    },
+    {
+      "id": "Command z kolejką i ponawianiem w systemie rozproszonym — kluczowa właściwość polecenia?→idempotencja — ponowne wykonanie nie dubluje skutków",
+      "tresc": "Command z kolejką i ponawianiem w systemie rozproszonym — kluczowa właściwość polecenia?",
+      "odpowiedzi": [
+        "idempotencja"
+      ],
+      "bledne": [
+        "szybkość",
+        "krótka nazwa",
+        "serializacja do XML"
+      ],
+      "wyjasnienie": "Ponowne wykonanie nie dubluje skutków. Identyfikator polecenia i sprawdzanie, czy już wykonane",
+      "trudnosc": 80
+    },
+    {
+      "id": "Jak poznać, że czas na refaktoryzację do wzorca?→powtarzające się rozgałęzienia, zmiany w wielu miejscach naraz, trudne testy jednej klasy",
+      "tresc": "Jak poznać, że czas na refaktoryzację do wzorca?",
+      "odpowiedzi": [
+        "powtarzające się rozgałęzienia"
+      ],
+      "bledne": [
+        "gdy klasa przekroczy 50 linijek",
+        "regularnie, w każdym sprincie",
+        "gdy pojawi się nowy framework"
+      ],
+      "wyjasnienie": "Zmiany w wielu miejscach naraz. „refaktoryzacja w stronę wzorca”, a nie „od wzorca”",
+      "trudnosc": 82
+    }
+  ]
+}

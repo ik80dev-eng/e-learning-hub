@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "cq-podstawy",
+  "temat": "it-cqrs",
+  "nazwa": "CQRS — podstawy: polecenia i zapytania",
+  "kolejnosc": 138,
+  "pytania": [
+    {
+      "id": "Co oznacza CQRS?→Command Query Responsibility Segregation — osobny model do zmian (polecenia) i do odczytów (zapytania)",
+      "tresc": "Co oznacza CQRS?",
+      "odpowiedzi": [
+        "Command Query Responsibility Segregation"
+      ],
+      "bledne": [
+        "Cache Query Result System",
+        "Common Queue Routing Service",
+        "Central Query Repository Store"
+      ],
+      "wyjasnienie": "Osobny model do zmian (polecenia) i do odczytów (zapytania). Rozwinięcie zasady CQS Bertranda Meyera na całą architekturę",
+      "trudnosc": 22
+    },
+    {
+      "id": "Zasada CQS (Command–Query Separation) na poziomie metody?→metoda albo zmienia stan (polecenie), albo zwraca dane (zapytanie) — nie oba naraz",
+      "tresc": "Zasada CQS (Command–Query Separation) na poziomie metody?",
+      "odpowiedzi": [
+        "metoda albo zmienia stan, albo zwraca dane"
+      ],
+      "bledne": [
+        "każda metoda musi zwracać void",
+        "każda metoda musi być statyczna",
+        "metoda przyjmuje tylko jeden parametr"
+      ],
+      "wyjasnienie": "Nie oba naraz. PobierzIUsun() myli czytelnika i utrudnia ponawianie",
+      "trudnosc": 24
+    },
+    {
+      "id": "Polecenie (command) w CQRS to…?→intencja zmiany nazwana w trybie rozkazującym (ZlozZamowienie) — może zostać odrzucona",
+      "tresc": "Polecenie (command) w CQRS to…?",
+      "odpowiedzi": [
+        "intencja zmiany, która może zostać odrzucona"
+      ],
+      "bledne": [
+        "fakt, który już się wydarzył",
+        "zapytanie o dane do ekranu",
+        "wiadomość e-mail do użytkownika"
+      ],
+      "wyjasnienie": "Nazwana w trybie rozkazującym, np. ZlozZamowienie. Polecenie waliduje się i wykonuje na modelu zapisu",
+      "trudnosc": 26
+    },
+    {
+      "id": "Zapytanie (query) w CQRS to…?→prośba o dane bez skutków ubocznych — zwraca widok przygotowany pod ekran",
+      "tresc": "Zapytanie (query) w CQRS to…?",
+      "odpowiedzi": [
+        "prośba o dane bez skutków ubocznych"
+      ],
+      "bledne": [
+        "zmiana stanu w modelu zapisu",
+        "zdarzenie o tym, co się stało",
+        "transakcja obejmująca kilka tabel"
+      ],
+      "wyjasnienie": "Zwraca widok przygotowany pod ekran. Zapytanie można bezpiecznie powtórzyć i cache’ować",
+      "trudnosc": 28
+    },
+    {
+      "id": "Jaki problem rozwiązuje CQRS?→model pod zmiany (reguły, niezmienniki) i model pod odczyty (szybkie widoki, złączenia) mają sprzeczne potrzeby",
+      "tresc": "Jaki problem rozwiązuje CQRS?",
+      "odpowiedzi": [
+        "zapis i odczyt mają sprzeczne potrzeby modelu"
+      ],
+      "bledne": [
+        "brak testów jednostkowych w projekcie",
+        "zbyt wolny kompilator Javy",
+        "brak zabezpieczeń przed atakami"
+      ],
+      "wyjasnienie": "Zapis pilnuje reguł i niezmienników, odczyt potrzebuje szybkich widoków i złączeń. Ekran z danymi z 6 agregatów nie musi przechodzić przez logikę domeny [obraz sha256:c261d1474eee4f86dd3b1293bdd06d46013cb50af98a406b6b7c54c5c486b210.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "Czy CQRS wymaga dwóch baz danych?→nie — najprostszy CQRS to osobne klasy do zapisu i odczytu na tej samej bazie",
+      "tresc": "Czy CQRS wymaga dwóch baz danych?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — zawsze",
+        "tak — i kolejki",
+        "tak — i event sourcingu"
+      ],
+      "wyjasnienie": "Najprostszy CQRS to osobne klasy do zapisu i odczytu na tej samej bazie. Dopiero przy potrzebie skali osobne magazyny odczytu",
+      "trudnosc": 32
+    },
+    {
+      "id": "Model odczytu (read model) zwykle jest…?→zdenormalizowany — gotowy pod konkretny ekran albo API",
+      "tresc": "Model odczytu (read model) zwykle jest…?",
+      "odpowiedzi": [
+        "zdenormalizowany"
+      ],
+      "bledne": [
+        "znormalizowany jak model zapisu",
+        "identyczny z agregatem",
+        "zawsze w pamięci"
+      ],
+      "wyjasnienie": "Gotowy pod konkretny ekran albo API. Np. tabela „lista_zamowien_klienta” z już policzonymi sumami",
+      "trudnosc": 34
+    },
+    {
+      "id": "Kiedy CQRS to przesada?→w prostym CRUD-zie, gdzie zapis i odczyt to te same dane i ekrany",
+      "tresc": "Kiedy CQRS to przesada?",
+      "odpowiedzi": [
+        "w prostym CRUD-zie z tymi samymi danymi"
+      ],
+      "bledne": [
+        "zawsze, gdy projekt używa DDD",
+        "w każdym mikroserwisie bez wyjątku",
+        "przy bardzo dużym ruchu odczytów"
+      ],
+      "wyjasnienie": "Gdy zapis i odczyt to te same dane i ekrany. Greg Young: CQRS stosuj w wybranych kontekstach, nie w całym systemie",
+      "trudnosc": 36
+    },
+    {
+      "id": "Spójność ostateczna (eventual consistency) w CQRS — co znaczy dla użytkownika?→po zapisie widok może przez chwilę pokazywać stare dane",
+      "tresc": "Spójność ostateczna (eventual consistency) w CQRS — co znaczy dla użytkownika?",
+      "odpowiedzi": [
+        "po zapisie widok chwilę pokazuje stare dane"
+      ],
+      "bledne": [
+        "zapisane dane mogą bezpowrotnie zginąć",
+        "dane na ekranie są zawsze aktualne",
+        "zapisy trwają kilka razy dłużej"
+      ],
+      "wyjasnienie": "trzeba to zaprojektować w UI („zapisano, odświeżanie…”)",
+      "trudnosc": 38
+    },
+    {
+      "id": "Jak w CQRS aktualizuje się model odczytu przy osobnym magazynie?→projekcje reagujące na zdarzenia z modelu zapisu",
+      "tresc": "Jak w CQRS aktualizuje się model odczytu przy osobnym magazynie?",
+      "odpowiedzi": [
+        "projekcje reagujące na zdarzenia z modelu zapisu"
+      ],
+      "bledne": [
+        "ręcznie co noc",
+        "przez to samo zapytanie co zapis",
+        "nigdy — jest stały"
+      ],
+      "wyjasnienie": "projekcja = funkcja zdarzenia → zmiana widoku",
+      "trudnosc": 40
+    },
+    {
+      "id": "Gdzie w CQRS jest walidacja reguł biznesowych?→po stronie poleceń — w modelu zapisu (agregaty)",
+      "tresc": "Gdzie w CQRS jest walidacja reguł biznesowych?",
+      "odpowiedzi": [
+        "po stronie poleceń"
+      ],
+      "bledne": [
+        "w zapytaniach",
+        "w projekcjach",
+        "w bazie odczytu"
+      ],
+      "wyjasnienie": "W modelu zapisu (agregaty). Model odczytu nie podejmuje decyzji biznesowych",
+      "trudnosc": 42
+    },
+    {
+      "id": "Interfejsy repozytorium: ZamowieniaZapis i ZamowieniaOdczyt zamiast jednego. Jaka zasada SOLID stoi obok CQRS?→ISP — segregacja interfejsów",
+      "tresc": "Interfejsy repozytorium: ZamowieniaZapis i ZamowieniaOdczyt zamiast jednego. Jaka zasada SOLID stoi obok CQRS?",
+      "odpowiedzi": [
+        "ISP — segregacja interfejsów"
+      ],
+      "bledne": [
+        "LSP",
+        "OCP",
+        "SRP wyłącznie"
+      ],
+      "wyjasnienie": "mały krok w stronę CQRS bez zmiany infrastruktury",
+      "trudnosc": 44
+    }
+  ]
+}

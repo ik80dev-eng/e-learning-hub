@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-sytuacje-2",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce — rozpoznaj wzorzec po sytuacji (2): Java i Spring",
+  "kolejnosc": 125,
+  "pytania": [
+    {
+      "id": "Comparator przekazany do list.sort to przykład…?→Strategii",
+      "tresc": "Comparator przekazany do list.sort to przykład…?",
+      "odpowiedzi": [
+        "Strategii"
+      ],
+      "bledne": [
+        "Obserwatora",
+        "Fasady",
+        "Buildera"
+      ],
+      "wyjasnienie": "sposób porównania wymienny bez zmiany algorytmu sortowania",
+      "trudnosc": 45
+    },
+    {
+      "id": "JdbcTemplate, RestTemplate, TransactionTemplate to przykłady…?→Metody szablonowej (szkielet + Twój fragment jako callback)",
+      "tresc": "JdbcTemplate, RestTemplate, TransactionTemplate to przykłady…?",
+      "odpowiedzi": [
+        "Metody szablonowej"
+      ],
+      "bledne": [
+        "Singletona",
+        "Proxy ochronnego",
+        "Adaptera"
+      ],
+      "wyjasnienie": "Spring robi powtarzalne kroki: połączenie, wyjątki, zamykanie",
+      "trudnosc": 46
+    },
+    {
+      "id": "HandlerAdapter w Spring MVC to…?→Adapter — pozwala DispatcherServlet wołać różne rodzaje kontrolerów jednakowo",
+      "tresc": "HandlerAdapter w Spring MVC to…?",
+      "odpowiedzi": [
+        "Adapter"
+      ],
+      "bledne": [
+        "Fasada",
+        "Obserwator",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "Pozwala DispatcherServlet wołać różne rodzaje kontrolerów jednakowo. @Controller, HttpRequestHandler, stare Controller — każdy ma swój adapter [obraz it/sm-mvc.svg]",
+      "trudnosc": 48
+    },
+    {
+      "id": "Łańcuch filtrów Spring Security to…?→Łańcuch odpowiedzialności",
+      "tresc": "Łańcuch filtrów Spring Security to…?",
+      "odpowiedzi": [
+        "Łańcuch odpowiedzialności"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Strategia",
+        "Stan"
+      ],
+      "wyjasnienie": "każdy filtr robi swoje i woła chain.doFilter — albo przerywa [obraz it/spring-lancuchy.svg]",
+      "trudnosc": 50
+    },
+    {
+      "id": "@EventListener i ApplicationEventPublisher to…?→Obserwator",
+      "tresc": "@EventListener i ApplicationEventPublisher to…?",
+      "odpowiedzi": [
+        "Obserwator"
+      ],
+      "bledne": [
+        "Mediator",
+        "Polecenie",
+        "Fasada"
+      ],
+      "wyjasnienie": "publikujący nie zna słuchaczy",
+      "trudnosc": 50
+    },
+    {
+      "id": "Optional.map, Stream.filter z lambdą — jaki wzorzec przypomina przekazywanie zachowania w lambdzie?→Strategię (funkcja jako wymienne zachowanie)",
+      "tresc": "Optional.map, Stream.filter z lambdą — jaki wzorzec przypomina przekazywanie zachowania w lambdzie?",
+      "odpowiedzi": [
+        "Strategię (funkcja jako zachowanie)"
+      ],
+      "bledne": [
+        "Singleton (Singleton)",
+        "Kompozyt (Composite)",
+        "Pyłek (Flyweight)"
+      ],
+      "wyjasnienie": "lambdy zrobiły z wielu wzorców po prostu funkcje",
+      "trudnosc": 52
+    },
+    {
+      "id": "Collections.unmodifiableList(lista) to…?→Proxy ochronne (albo dekorator) — ten sam interfejs, blokada zmian",
+      "tresc": "Collections.unmodifiableList(lista) to…?",
+      "odpowiedzi": [
+        "Proxy ochronne (albo dekorator)"
+      ],
+      "bledne": [
+        "Adapter (Adapter)",
+        "Budowniczy (Builder)",
+        "Prototyp (Prototype)"
+      ],
+      "wyjasnienie": "Ten sam interfejs, ale zmiany są zablokowane. Wywołanie add rzuca UnsupportedOperationException",
+      "trudnosc": 54
+    },
+    {
+      "id": "Arrays.asList(tablica) to…?→Adapter — tablica widziana jako List",
+      "tresc": "Arrays.asList(tablica) to…?",
+      "odpowiedzi": [
+        "Adapter"
+      ],
+      "bledne": [
+        "Dekorator",
+        "Fasada",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "Tablica widziana jako List. Widok na tę samą tablicę — zmiana w liście zmienia tablicę",
+      "trudnosc": 55
+    },
+    {
+      "id": "Spring Data: interfejs repozytorium bez implementacji, a wszystko działa. Jaki mechanizm?→Proxy generowane w czasie działania",
+      "tresc": "Spring Data: interfejs repozytorium bez implementacji, a wszystko działa. Jaki mechanizm?",
+      "odpowiedzi": [
+        "Proxy generowane w czasie działania"
+      ],
+      "bledne": [
+        "Adapter pisany ręcznie",
+        "Builder",
+        "Prototyp"
+      ],
+      "wyjasnienie": "Spring tworzy obiekt implementujący interfejs i tłumaczy nazwy metod na zapytania",
+      "trudnosc": 56
+    },
+    {
+      "id": "ExecutorService.submit(Callable) to połączenie…?→Polecenia (zadanie jako obiekt) i puli obiektów (wątków)",
+      "tresc": "ExecutorService.submit(Callable) to połączenie…?",
+      "odpowiedzi": [
+        "Polecenia i puli obiektów (wątków)"
+      ],
+      "bledne": [
+        "Obserwatora i Fasady",
+        "Stanu i Mediatora",
+        "Buildera i Adaptera"
+      ],
+      "wyjasnienie": "Zadanie to obiekt-polecenie. Zadanie oddzielone od tego, kto i kiedy je wykona",
+      "trudnosc": 58
+    },
+    {
+      "id": "Spring Boot auto-konfiguracja z @ConditionalOnMissingBean — jaki problem rozwiązuje w duchu wzorców?→domyślna implementacja (strategia), którą łatwo podmienić własnym beanem",
+      "tresc": "Spring Boot auto-konfiguracja z @ConditionalOnMissingBean — jaki problem rozwiązuje w duchu wzorców?",
+      "odpowiedzi": [
+        "domyślna implementacja łatwa do podmiany"
+      ],
+      "bledne": [
+        "globalny Singleton dla aplikacji",
+        "Obserwator zdarzeń kontekstu",
+        "Memento stanu konfiguracji"
+      ],
+      "wyjasnienie": "Domyślna strategia, którą zastąpisz własnym beanem. Otwarte na rozszerzenie bez zmian w bibliotece",
+      "trudnosc": 60
+    },
+    {
+      "id": "Hibernate ładuje kolekcję dopiero przy pierwszym dostępie. Wzorzec?→Proxy (leniwe ładowanie, lazy loading)",
+      "tresc": "Hibernate ładuje kolekcję dopiero przy pierwszym dostępie. Wzorzec?",
+      "odpowiedzi": [
+        "Proxy (leniwe ładowanie)"
+      ],
+      "bledne": [
+        "Prototyp (Prototype)",
+        "Dekorator (Decorator)",
+        "Kompozyt (Composite)"
+      ],
+      "wyjasnienie": "poza transakcją: LazyInitializationException",
+      "trudnosc": 62
+    }
+  ]
+}

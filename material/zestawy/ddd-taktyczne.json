@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "ddd-taktyczne",
+  "temat": "it-ddd",
+  "nazwa": "DDD taktyczne — encje, obiekty wartości, agregaty",
+  "kolejnosc": 134,
+  "pytania": [
+    {
+      "id": "Encja (entity) to obiekt, który…?→ma tożsamość trwającą w czasie — dwa obiekty z tymi samymi danymi to wciąż różne byty",
+      "tresc": "Encja (entity) to obiekt, który…?",
+      "odpowiedzi": [
+        "ma tożsamość trwającą w czasie"
+      ],
+      "bledne": [
+        "nie ma identyfikatora",
+        "jest zawsze niezmienny",
+        "jest tabelą"
+      ],
+      "wyjasnienie": "Dwa obiekty z tymi samymi danymi to wciąż różne byty. Dwie osoby o tym samym imieniu to dwie osoby",
+      "trudnosc": 35
+    },
+    {
+      "id": "Obiekt wartości (value object) to obiekt, który…?→nie ma tożsamości — liczą się tylko wartości — jest niezmienny i porównywany po wartościach",
+      "tresc": "Obiekt wartości (value object) to obiekt, który…?",
+      "odpowiedzi": [
+        "nie ma tożsamości"
+      ],
+      "bledne": [
+        "ma identyfikator z bazy",
+        "jest zawsze encją",
+        "może się zmieniać"
+      ],
+      "wyjasnienie": "Liczą się tylko wartości — jest niezmienny i porównywany po wartościach. Kwota(100, PLN), Adres, ZakresDat — w Javie idealnie jako record",
+      "trudnosc": 36
+    },
+    {
+      "id": "Dlaczego warto zamienić BigDecimal kwota + String waluta na obiekt Pieniadze?→obiekt pilnuje reguł (nie dodasz PLN do EUR, zaokrąglenia) i nazywa pojęcie",
+      "tresc": "Dlaczego warto zamienić BigDecimal kwota + String waluta na obiekt Pieniadze?",
+      "odpowiedzi": [
+        "obiekt pilnuje reguł i nazywa pojęcie"
+      ],
+      "bledne": [
+        "działa szybciej niż BigDecimal",
+        "zajmuje mniej pamięci niż dwa pola",
+        "bo tego wymaga specyfikacja JPA"
+      ],
+      "wyjasnienie": "Nie dodasz PLN do EUR, a zaokrąglenia są w jednym miejscu. „primitive obsession” — prymitywy zamiast pojęć domenowych",
+      "trudnosc": 38
+    },
+    {
+      "id": "Czym jest agregat?→grupa obiektów traktowana jako całość przy zmianach, z korzeniem, który pilnuje niezmienników",
+      "tresc": "Czym jest agregat?",
+      "odpowiedzi": [
+        "grupa obiektów zmieniana jako całość"
+      ],
+      "bledne": [
+        "każda tabela w bazie danych",
+        "serwis z wieloma metodami",
+        "cała baza danych aplikacji"
+      ],
+      "wyjasnienie": "Ma korzeń, który pilnuje niezmienników. Zamowienie (korzeń) + PozycjeZamowienia [obraz sha256:b53eb25fcd71cf7bba59c2f427e04a00ff4642c185b62d32972a9e6d95208079.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "Dlaczego z zewnątrz modyfikuje się agregat tylko przez korzeń?→korzeń pilnuje niezmienników całości — np. limitu pozycji albo sumy",
+      "tresc": "Dlaczego z zewnątrz modyfikuje się agregat tylko przez korzeń?",
+      "odpowiedzi": [
+        "korzeń pilnuje niezmienników całości"
+      ],
+      "bledne": [
+        "bo tak szybciej",
+        "bo JPA tego wymaga",
+        "bo pozycje nie mają getterów"
+      ],
+      "wyjasnienie": "Np. limitu pozycji albo sumy. Zamowienie.dodajPozycje(…), nie zamowienie.getPozycje().add(…)",
+      "trudnosc": 42
+    },
+    {
+      "id": "Jedna transakcja powinna zmieniać…?→jeden agregat — pozostałe przez zdarzenia i spójność ostateczną",
+      "tresc": "Jedna transakcja powinna zmieniać…?",
+      "odpowiedzi": [
+        "jeden agregat"
+      ],
+      "bledne": [
+        "całą bazę",
+        "dowolnie wiele agregatów",
+        "tylko jedną tabelę"
+      ],
+      "wyjasnienie": "Pozostałe przez zdarzenia i spójność ostateczną. Duże transakcje przez wiele agregatów to blokady i konflikty",
+      "trudnosc": 44
+    },
+    {
+      "id": "Jak agregat odwołuje się do innego agregatu?→przez identyfikator (np. KlientId), nie przez referencję do obiektu",
+      "tresc": "Jak agregat odwołuje się do innego agregatu?",
+      "odpowiedzi": [
+        "przez identyfikator, np. KlientId"
+      ],
+      "bledne": [
+        "przez pole z całym obiektem",
+        "przez dziedziczenie klas",
+        "przez statyczną mapę obiektów"
+      ],
+      "wyjasnienie": "Nie przez referencję do obiektu. Dzięki temu granice zostają jasne, a ładowanie tanie",
+      "trudnosc": 46
+    },
+    {
+      "id": "Mały czy duży agregat?→jak najmniejszy, który wciąż chroni niezmienniki — duże agregaty to konflikty i wolne ładowanie",
+      "tresc": "Mały czy duży agregat?",
+      "odpowiedzi": [
+        "najmniejszy, który chroni niezmienniki"
+      ],
+      "bledne": [
+        "jak największy, żeby było mniej klas",
+        "cała domena w jednym agregacie",
+        "zawsze jeden agregat na tabelę"
+      ],
+      "wyjasnienie": "Duże agregaty to konflikty i wolne ładowanie. „Klient ze wszystkimi zamówieniami z 10 lat” to zły agregat",
+      "trudnosc": 48
+    },
+    {
+      "id": "Repozytorium w DDD to…?→abstrakcja kolekcji agregatów — zapisz i znajdź korzeń, bez szczegółów bazy",
+      "tresc": "Repozytorium w DDD to…?",
+      "odpowiedzi": [
+        "abstrakcja kolekcji agregatów"
+      ],
+      "bledne": [
+        "DAO na każdą tabelę",
+        "cache",
+        "kontroler REST"
+      ],
+      "wyjasnienie": "Zapisz i znajdź korzeń, bez szczegółów bazy. Jedno repozytorium na agregat, nie na encję wewnętrzną",
+      "trudnosc": 50
+    },
+    {
+      "id": "Fabryka w DDD — kiedy?→gdy tworzenie agregatu jest złożone i ma swoje reguły",
+      "tresc": "Fabryka w DDD — kiedy?",
+      "odpowiedzi": [
+        "gdy tworzenie agregatu jest złożone"
+      ],
+      "bledne": [
+        "zawsze, zamiast każdego new",
+        "wyłącznie w testach jednostkowych",
+        "nigdy, bo wystarczy konstruktor"
+      ],
+      "wyjasnienie": "I ma swoje reguły. Np. Zamowienie.zKoszyka(koszyk, cennik)",
+      "trudnosc": 52
+    },
+    {
+      "id": "Zdarzenie domenowe (domain event) to…?→fakt biznesowy, który się wydarzył, nazwany w czasie przeszłym (ZamowienieZlozone)",
+      "tresc": "Zdarzenie domenowe (domain event) to…?",
+      "odpowiedzi": [
+        "fakt biznesowy nazwany w czasie przeszłym"
+      ],
+      "bledne": [
+        "polecenie do wykonania",
+        "wpis w logu z błędem",
+        "wyjątek rzucony w kodzie"
+      ],
+      "wyjasnienie": "Np. ZamowienieZlozone. Inne części systemu reagują, a agregat o nich nie wie",
+      "trudnosc": 54
+    },
+    {
+      "id": "Optymistyczne blokowanie (wersja) w agregacie — po co?→wykrywa równoległe zmiany tego samego agregatu i odrzuca nieaktualny zapis",
+      "tresc": "Optymistyczne blokowanie (wersja) w agregacie — po co?",
+      "odpowiedzi": [
+        "wykrywa równoległe zmiany tego agregatu"
+      ],
+      "bledne": [
+        "blokuje całą tabelę na czas zapisu",
+        "przyspiesza odczyty z bazy danych",
+        "szyfruje dane zapisywane w bazie"
+      ],
+      "wyjasnienie": "Nieaktualny zapis zostaje odrzucony. @Version w JPA [obraz it/sps-log-optimistic.svg]",
+      "trudnosc": 56
+    }
+  ]
+}

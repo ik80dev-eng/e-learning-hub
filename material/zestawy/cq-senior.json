@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "cq-senior",
+  "temat": "it-cqrs",
+  "nazwa": "CQRS i event sourcing — senior: decyzje i pułapki",
+  "kolejnosc": 142,
+  "pytania": [
+    {
+      "id": "Najczęstszy błąd wdrożenia CQRS?→stosowanie go w całym systemie, także tam, gdzie wystarczy CRUD — złożoność bez zysku",
+      "tresc": "Najczęstszy błąd wdrożenia CQRS?",
+      "odpowiedzi": [
+        "stosowanie go wszędzie, także w prostym CRUD-zie"
+      ],
+      "bledne": [
+        "za mała liczba tabel w bazie",
+        "brak Kafki jako brokera zdarzeń",
+        "brak podziału na mikroserwisy"
+      ],
+      "wyjasnienie": "Złożoność bez zysku. CQRS to wzorzec dla wybranych kontekstów",
+      "trudnosc": 70
+    },
+    {
+      "id": "„CQRS i event sourcing to to samo” — prawda?→nie — CQRS rozdziela modele, ES zapisuje stan jako zdarzenia — często razem, ale niezależne",
+      "tresc": "„CQRS i event sourcing to to samo” — prawda?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak",
+        "ES jest częścią CQRS zawsze",
+        "CQRS jest częścią ES zawsze"
+      ],
+      "wyjasnienie": "CQRS rozdziela modele, ES zapisuje stan jako zdarzenia — często razem, ale niezależne. CQRS bez ES jest dużo prostszy",
+      "trudnosc": 72
+    },
+    {
+      "id": "Projekcja z efektami ubocznymi (np. wysyła e-mail) przy odtwarzaniu historii — co się stanie?→przy replay wyśle stare e-maile jeszcze raz",
+      "tresc": "Projekcja z efektami ubocznymi (np. wysyła e-mail) przy odtwarzaniu historii — co się stanie?",
+      "odpowiedzi": [
+        "przy replay wyśle stare e-maile jeszcze raz"
+      ],
+      "bledne": [
+        "nic",
+        "e-maile są idempotentne",
+        "replay pomija projekcje zawsze"
+      ],
+      "wyjasnienie": "oddziel projekcje (widoki) od reakcji (procesy z efektami)",
+      "trudnosc": 74
+    },
+    {
+      "id": "Zdarzenia jako kontrakt między zespołami — jak zarządzać zmianami?→schemat zdarzeń (Avro, JSON Schema) z rejestrem i zasadami zgodności wstecz",
+      "tresc": "Zdarzenia jako kontrakt między zespołami — jak zarządzać zmianami?",
+      "odpowiedzi": [
+        "schemat zdarzeń z rejestrem i zgodnością wstecz"
+      ],
+      "bledne": [
+        "zmieniać zdarzenia dowolnie, gdy trzeba",
+        "zawsze wspólna biblioteka klas Javy",
+        "w ogóle nie wersjonować zdarzeń"
+      ],
+      "wyjasnienie": "Np. Avro albo JSON Schema. Usuwanie pól = zmiana łamiąca",
+      "trudnosc": 76
+    },
+    {
+      "id": "Koszt przechowywania zdarzeń rośnie latami. Strategie?→migawki, archiwizacja starych strumieni do taniego magazynu, zamykanie strumieni („zamknięto rok”)",
+      "tresc": "Koszt przechowywania zdarzeń rośnie latami. Strategie?",
+      "odpowiedzi": [
+        "migawki, archiwizacja i zamykanie strumieni"
+      ],
+      "bledne": [
+        "usuwanie starych zdarzeń bez śladu",
+        "kompresja wszystkich zdarzeń do pliku",
+        "nic, miejsce na dysku jest tanie"
+      ],
+      "wyjasnienie": "Stare strumienie trafiają do taniego magazynu, np. po „zamknięciu roku”. Wzorzec „closing the books”",
+      "trudnosc": 78
+    },
+    {
+      "id": "Dlaczego „event-driven” łatwo zamienia się w „event-spaghetti”?→nikt nie widzi całego procesu — reakcje na zdarzenia rozsiane po wielu serwisach",
+      "tresc": "Dlaczego „event-driven” łatwo zamienia się w „event-spaghetti”?",
+      "odpowiedzi": [
+        "nikt nie widzi całego procesu"
+      ],
+      "bledne": [
+        "zdarzeń jest za mało",
+        "Kafka jest za wolna",
+        "brakuje REST"
+      ],
+      "wyjasnienie": "Reakcje na zdarzenia rozsiane po wielu serwisach. Dla długich procesów — orkiestracja i wizualizacja przepływu",
+      "trudnosc": 80
+    },
+    {
+      "id": "Zdarzenia „grube” (całe dane) czy „chude” (tylko identyfikator)?→grube oszczędzają dopytywania, ale wiążą kontrakt — chude wymagają zapytania zwrotnego — wybór zależy od konsumentów",
+      "tresc": "Zdarzenia „grube” (całe dane) czy „chude” (tylko identyfikator)?",
+      "odpowiedzi": [
+        "zależy od konsumentów: grube wiążą kontrakt"
+      ],
+      "bledne": [
+        "zawsze grube, z kompletem danych",
+        "zawsze chude, z samym identyfikatorem",
+        "nie ma to żadnego znaczenia w praktyce"
+      ],
+      "wyjasnienie": "Grube oszczędzają dopytywania, chude wymagają zapytania zwrotnego. „event-carried state transfer” vs „notification”",
+      "trudnosc": 82
+    },
+    {
+      "id": "Jak testować całą ścieżkę polecenie → zdarzenie → projekcja → zapytanie?→testy integracyjne z Testcontainers (baza, broker) i oczekiwaniem na projekcję (np. Awaitility)",
+      "tresc": "Jak testować całą ścieżkę polecenie → zdarzenie → projekcja → zapytanie?",
+      "odpowiedzi": [
+        "testy integracyjne z Testcontainers i Awaitility"
+      ],
+      "bledne": [
+        "Thread.sleep(5000) przed każdą asercją",
+        "wyłącznie testy jednostkowe agregatów",
+        "ręczne sprawdzanie na produkcji"
+      ],
+      "wyjasnienie": "Prawdziwa baza i broker, a test czeka, aż projekcja się zaktualizuje. Asynchroniczność trzeba testować cierpliwie, ale z limitem",
+      "trudnosc": 84
+    },
+    {
+      "id": "Zespół chce event sourcingu „bo modne”. Jakie pytania zadać?→czy historia ma wartość biznesową, kto obsłuży wersjonowanie i replay, czy spójność ostateczna jest akceptowalna",
+      "tresc": "Zespół chce event sourcingu „bo modne”. Jakie pytania zadać?",
+      "odpowiedzi": [
+        "czy historia ma wartość i kto obsłuży wersjonowanie"
+      ],
+      "bledne": [
+        "który framework jest teraz najnowszy",
+        "ile to kosztuje w chmurze i nic więcej",
+        "czy da się to zrobić bez żadnych testów"
+      ],
+      "wyjasnienie": "Do tego: czy spójność ostateczna jest akceptowalna. Decyzja architektoniczna — zapisz ją w ADR",
+      "trudnosc": 86
+    },
+    {
+      "id": "ADR (Architecture Decision Record) — po co przy decyzji o CQRS?→krótko zapisany kontekst, decyzja i konsekwencje — za rok wiadomo, dlaczego tak",
+      "tresc": "ADR (Architecture Decision Record) — po co przy decyzji o CQRS?",
+      "odpowiedzi": [
+        "zapisuje kontekst, decyzję i konsekwencje"
+      ],
+      "bledne": [
+        "służy do dokumentowania API dla klientów",
+        "zastępuje testy architektury w CI",
+        "jest formatem faktur za usługi chmury"
+      ],
+      "wyjasnienie": "Za rok wiadomo, dlaczego wybrano takie rozwiązanie. Tani nawyk, który oszczędza długich dyskusji",
+      "trudnosc": 88
+    },
+    {
+      "id": "Kiedy wycofać się z event sourcingu w jednym kontekście?→gdy koszty (wersjonowanie, replay, złożoność) trwale przewyższają korzyści — migracja do stanu z tabelą audytu",
+      "tresc": "Kiedy wycofać się z event sourcingu w jednym kontekście?",
+      "odpowiedzi": [
+        "gdy koszty trwale przewyższają korzyści"
+      ],
+      "bledne": [
+        "nigdy, raz wybranej decyzji się nie zmienia",
+        "przy pierwszym błędzie w projekcji",
+        "gdy zdarzeń zaczyna szybko przybywać"
+      ],
+      "wyjasnienie": "Koszty to wersjonowanie, replay i złożoność. Migracja: stan w tabeli plus tabela audytu. Decyzje architektoniczne też można zmieniać — kosztownie, ale można",
+      "trudnosc": 90
+    },
+    {
+      "id": "Jedno zdanie, które podsumowuje CQRS dla seniora?→osobne modele tam, gdzie potrzeby zapisu i odczytu realnie się rozjeżdżają — i tylko tam",
+      "tresc": "Jedno zdanie, które podsumowuje CQRS dla seniora?",
+      "odpowiedzi": [
+        "osobne modele tylko tam, gdzie potrzeby się rozjeżdżają"
+      ],
+      "bledne": [
+        "zawsze dwie osobne bazy danych w systemie",
+        "wszystkie systemy zawsze sterowane zdarzeniami",
+        "każda metoda serwisu w osobnej klasie"
+      ],
+      "wyjasnienie": "prostota domyślnie, złożoność świadomie",
+      "trudnosc": 92
+    }
+  ]
+}

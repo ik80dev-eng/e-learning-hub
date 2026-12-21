@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "ddd-kod",
+  "temat": "it-ddd",
+  "nazwa": "DDD — rozpoznaj i popraw w kodzie",
+  "kolejnosc": 136,
+  "pytania": [
+    {
+      "id": "[obraz it/ddd-kod-anemiczny.svg] Co jest problemem w tym kodzie?→model anemiczny — reguła salda w serwisie, a setter pozwala ją ominąć",
+      "tresc": "Co jest problemem w tym kodzie?",
+      "odpowiedzi": [
+        "model anemiczny"
+      ],
+      "bledne": [
+        "brak getterów",
+        "zła nazwa pakietu",
+        "BigDecimal zamiast double"
+      ],
+      "wyjasnienie": "Reguła salda w serwisie, a setter pozwala ją ominąć. Każdy kod z dostępem do settera może złamać niezmiennik",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Konto {\n    private BigDecimal saldo;\n    public BigDecimal getSaldo() { return saldo; }\n    public void setSaldo(BigDecimal s) { saldo = s; }\n}\nclass KontoService {\n    void wyplac(Konto k, BigDecimal kwota) {\n        if (k.getSaldo().compareTo(kwota) < 0)\n            throw new BrakSrodkow();\n        k.setSaldo(k.getSaldo().subtract(kwota));\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/ddd-kod-bogaty.svg] Co zyskuje ta wersja klasy Konto?→konto samo pilnuje reguły — nie da się wypłacić ponad limit z żadnego miejsca",
+      "tresc": "Co zyskuje ta wersja klasy Konto?",
+      "odpowiedzi": [
+        "konto samo pilnuje reguły"
+      ],
+      "bledne": [
+        "jest szybsza",
+        "ma mniej linijek zawsze",
+        "działa bez bazy"
+      ],
+      "wyjasnienie": "Nie da się wypłacić ponad limit z żadnego miejsca. Zachowanie przy danych, których dotyczy",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Konto {\n    private Pieniadze saldo;\n    private final Pieniadze limit;   // debet\n\n    void wyplac(Pieniadze kwota) {\n        if (saldo.minus(kwota).mniejszeNiz(limit.ujemny()))\n            throw new PrzekroczonyLimit(kwota);\n        saldo = saldo.minus(kwota);\n    }\n    // brak setSaldo\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/ddd-kod-wartosc.svg] Czym jest tu klasa Pieniadze?→obiektem wartości — niezmiennym i porównywanym po wartościach",
+      "tresc": "Czym jest tu klasa Pieniadze?",
+      "odpowiedzi": [
+        "obiektem wartości"
+      ],
+      "bledne": [
+        "encją",
+        "agregatem",
+        "repozytorium"
+      ],
+      "wyjasnienie": "Niezmiennym i porównywanym po wartościach. Record daje equals i hashCode po polach",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "record Pieniadze(BigDecimal kwota, Currency waluta) {\n    Pieniadze {\n        kwota = kwota.setScale(2, RoundingMode.HALF_EVEN);\n    }\n    Pieniadze plus(Pieniadze inne) {\n        if (!waluta.equals(inne.waluta))\n            throw new IllegalArgumentException(\"Waluty\");\n        return new Pieniadze(kwota.add(inne.kwota), waluta);\n    }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/ddd-kod-agregat.svg] Co jest nie tak w tym użyciu agregatu?→kod omija korzeń i dodaje pozycję bezpośrednio do listy — limit nie jest sprawdzany",
+      "tresc": "Co jest nie tak w tym użyciu agregatu?",
+      "odpowiedzi": [
+        "kod omija korzeń, więc limit nie jest sprawdzany"
+      ],
+      "bledne": [
+        "nic, kod jest poprawny i bezpieczny",
+        "brakuje adnotacji @Transactional",
+        "identyfikator ma niewłaściwy typ"
+      ],
+      "wyjasnienie": "Pozycja trafia bezpośrednio do listy. Korzeń powinien zwracać niemodyfikowalną kopię listy [obraz sha256:b53eb25fcd71cf7bba59c2f427e04a00ff4642c185b62d32972a9e6d95208079.svg]",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// Zamowienie: najwyżej 20 pozycji, suma ≤ limit klienta\nZamowienie z = zamowienia.znajdz(id);\nz.getPozycje().add(new Pozycja(produkt, 3));\nzamowienia.zapisz(z);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/ddd-kod-agregat.svg] Jak powinno wyglądać dodanie pozycji?→przez metodę korzenia zamowienie.dodaj(produkt, ilosc), która sprawdza reguły",
+      "tresc": "Jak powinno wyglądać dodanie pozycji?",
+      "odpowiedzi": [
+        "przez metodę korzenia, np. zamowienie.dodaj(…)"
+      ],
+      "bledne": [
+        "przez osobne repozytorium pozycji",
+        "przez setter całej listy pozycji",
+        "przez bezpośredni INSERT w SQL"
+      ],
+      "wyjasnienie": "Metoda korzenia sprawdza reguły. GetPozycje() zwraca List.copyOf albo widok tylko do odczytu",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// Zamowienie: najwyżej 20 pozycji, suma ≤ limit klienta\nZamowienie z = zamowienia.znajdz(id);\nz.getPozycje().add(new Pozycja(produkt, 3));\nzamowienia.zapisz(z);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Encja JPA z publicznym konstruktorem bez argumentów i setterami dla wszystkich pól — konflikt z DDD?→JPA wymaga konstruktora (może być protected), ale settery łamią enkapsulację — lepiej metody biznesowe",
+      "tresc": "Encja JPA z publicznym konstruktorem bez argumentów i setterami dla wszystkich pól — konflikt z DDD?",
+      "odpowiedzi": [
+        "JPA chce konstruktora, ale settery łamią enkapsulację"
+      ],
+      "bledne": [
+        "nie ma tu żadnego konfliktu z DDD",
+        "DDD całkowicie zakazuje używania JPA",
+        "setterów powinno być jeszcze więcej"
+      ],
+      "wyjasnienie": "Konstruktor może być protected, a zamiast setterów metody biznesowe. Protected konstruktor dla JPA, publiczna fabryka dla kodu",
+      "trudnosc": 60
+    },
+    {
+      "id": "Serwis aplikacyjny ma 300 linijek warunków biznesowych. Co zrobić?→przenieść reguły do agregatów i serwisów domenowych — aplikacyjny tylko koordynuje",
+      "tresc": "Serwis aplikacyjny ma 300 linijek warunków biznesowych. Co zrobić?",
+      "odpowiedzi": [
+        "przenieść reguły do agregatów i serwisów domenowych"
+      ],
+      "bledne": [
+        "podzielić na trzy serwisy aplikacyjne",
+        "dodać komentarze",
+        "przenieść do kontrolera"
+      ],
+      "wyjasnienie": "Aplikacyjny tylko koordynuje. „gruby serwis, chude encje” = model anemiczny",
+      "trudnosc": 62
+    },
+    {
+      "id": "Typ ZamowienieId zamiast Long jako identyfikator — po co?→kompilator nie pozwoli pomylić identyfikatora zamówienia z identyfikatorem klienta",
+      "tresc": "Typ ZamowienieId zamiast Long jako identyfikator — po co?",
+      "odpowiedzi": [
+        "kompilator nie pozwoli pomylić identyfikatorów"
+      ],
+      "bledne": [
+        "zapytania do bazy wykonują się szybciej",
+        "obiekt zajmuje mniej pamięci niż Long",
+        "takiego typu wymaga specyfikacja JPA"
+      ],
+      "wyjasnienie": "Np. ZamowienieId z KlientId. Record ZamowienieId(long value)",
+      "trudnosc": 64
+    },
+    {
+      "id": "Zdarzenie domenowe publikowane z agregatu — jak w Springu?→agregat zbiera zdarzenia, repozytorium publikuje je po zapisie (@DomainEvents w Spring Data)",
+      "tresc": "Zdarzenie domenowe publikowane z agregatu — jak w Springu?",
+      "odpowiedzi": [
+        "agregat zbiera, repozytorium publikuje po zapisie"
+      ],
+      "bledne": [
+        "agregat wstrzykuje ApplicationEventPublisher",
+        "kontroler REST publikuje je po zapisie",
+        "zdarzenia trafiają do pola statycznego"
+      ],
+      "wyjasnienie": "W Spring Data: @DomainEvents albo klasa AbstractAggregateRoot. Agregat nie zależy od infrastruktury",
+      "trudnosc": 66
+    },
+    {
+      "id": "Walidacja: gdzie sprawdzić, że e-mail ma poprawny format, a gdzie, że klient nie ma zaległości przed zamówieniem?→format — obiekt wartości Email przy tworzeniu — zaległości — reguła domenowa przy składaniu zamówienia",
+      "tresc": "Walidacja: gdzie sprawdzić, że e-mail ma poprawny format, a gdzie, że klient nie ma zaległości przed zamówieniem?",
+      "odpowiedzi": [
+        "format"
+      ],
+      "bledne": [
+        "obie w kontrolerze",
+        "obie w bazie",
+        "obie w JavaScripcie"
+      ],
+      "wyjasnienie": "Obiekt wartości Email przy tworzeniu — zaległości — reguła domenowa przy składaniu zamówienia. Walidacja wejścia a reguły biznesowe to różne rzeczy",
+      "trudnosc": 68
+    },
+    {
+      "id": "Lista pozycji w agregacie liczy się w tysiącach i ładuje za każdym razem. Co rozważyć?→podział agregatu — pozycje jako osobny agregat albo przeniesienie niezmiennika",
+      "tresc": "Lista pozycji w agregacie liczy się w tysiącach i ładuje za każdym razem. Co rozważyć?",
+      "odpowiedzi": [
+        "podział agregatu"
+      ],
+      "bledne": [
+        "EAGER zamiast LAZY",
+        "większy cache",
+        "więcej RAM"
+      ],
+      "wyjasnienie": "Pozycje jako osobny agregat albo przeniesienie niezmiennika. Wielkość agregatu wynika z niezmienników, nie z relacji w bazie",
+      "trudnosc": 70
+    },
+    {
+      "id": "Testowanie bogatego modelu domeny — największa zaleta?→szybkie testy jednostkowe reguł biznesowych bez Springa, bazy i mocków",
+      "tresc": "Testowanie bogatego modelu domeny — największa zaleta?",
+      "odpowiedzi": [
+        "szybkie testy reguł bez Springa i bazy"
+      ],
+      "bledne": [
+        "testy w ogóle nie są potrzebne",
+        "testy wyłącznie z Testcontainers",
+        "wystarczą same testy E2E"
+      ],
+      "wyjasnienie": "Do tego bez mocków. New Konto(…).wyplac(…) i asercja — milisekundy",
+      "trudnosc": 72
+    }
+  ]
+}

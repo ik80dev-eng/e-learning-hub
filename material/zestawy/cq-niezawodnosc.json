@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "cq-niezawodnosc",
+  "temat": "it-cqrs",
+  "nazwa": "CQRS — niezawodność: outbox, idempotencja, kolejność",
+  "kolejnosc": 140,
+  "pytania": [
+    {
+      "id": "Problem „dual write”: zapis do bazy i wysłanie zdarzenia do Kafki. Co może pójść źle?→jedno się uda, drugie nie — baza i zdarzenia się rozjadą",
+      "tresc": "Problem „dual write”: zapis do bazy i wysłanie zdarzenia do Kafki. Co może pójść źle?",
+      "odpowiedzi": [
+        "jedno się uda, drugie nie — baza i zdarzenia się rozjadą"
+      ],
+      "bledne": [
+        "nic",
+        "Kafka jest transakcyjna z bazą zawsze",
+        "zdarzenie wyśle się dwa razy zawsze"
+      ],
+      "wyjasnienie": "nie ma wspólnej transakcji między bazą a brokerem",
+      "trudnosc": 55
+    },
+    {
+      "id": "Jak wzorzec Transactional Outbox rozwiązuje dual write?→zdarzenie zapisujesz w tabeli outbox w tej samej transakcji co dane, a osobny proces je publikuje",
+      "tresc": "Jak wzorzec Transactional Outbox rozwiązuje dual write?",
+      "odpowiedzi": [
+        "zdarzenie trafia do outbox w tej samej transakcji"
+      ],
+      "bledne": [
+        "zdarzenie wysyłasz do brokera przed zapisem",
+        "wyłączasz transakcje na czas wysyłki zdarzeń",
+        "wysyłasz każde zdarzenie dwa razy dla pewności"
+      ],
+      "wyjasnienie": "Osobny proces czyta tabelę outbox i publikuje zdarzenia. Debezium (CDC) albo poller czyta outbox [obraz sha256:1edb4752df0cb7a80124142b3e8e9e82bab301aebc39b28091624f778c859a64.svg]",
+      "trudnosc": 58
+    },
+    {
+      "id": "Outbox daje gwarancję „co najmniej raz”. Co musi zrobić odbiorca?→być idempotentny — pamiętać przetworzone identyfikatory zdarzeń",
+      "tresc": "Outbox daje gwarancję „co najmniej raz”. Co musi zrobić odbiorca?",
+      "odpowiedzi": [
+        "być idempotentny"
+      ],
+      "bledne": [
+        "nic",
+        "usuwać duplikaty ręcznie",
+        "zwalniać przetwarzanie"
+      ],
+      "wyjasnienie": "Pamiętać przetworzone identyfikatory zdarzeń. Tabela processed_events albo naturalna idempotencja (UPSERT)",
+      "trudnosc": 60
+    },
+    {
+      "id": "Dlaczego „dokładnie raz” jest trudne w systemach rozproszonych?→awaria po przetworzeniu, a przed potwierdzeniem, powoduje ponowienie — trzeba łączyć „co najmniej raz” z idempotencją",
+      "tresc": "Dlaczego „dokładnie raz” jest trudne w systemach rozproszonych?",
+      "odpowiedzi": [
+        "awaria przed potwierdzeniem powoduje ponowienie"
+      ],
+      "bledne": [
+        "sieć jest zbyt szybka, by mierzyć czas",
+        "Kafka zabrania przetwarzania dokładnie raz",
+        "to nie jest trudne, wystarczy jedna transakcja"
+      ],
+      "wyjasnienie": "Dlatego łączy się dostarczanie „co najmniej raz” z idempotencją. Efektywnie-raz = co najmniej raz + deduplikacja",
+      "trudnosc": 62
+    },
+    {
+      "id": "Kolejność zdarzeń w Kafce jest gwarantowana…?→tylko w obrębie partycji — klucz partycji = identyfikator agregatu",
+      "tresc": "Kolejność zdarzeń w Kafce jest gwarantowana…?",
+      "odpowiedzi": [
+        "tylko w obrębie partycji"
+      ],
+      "bledne": [
+        "globalnie zawsze",
+        "nigdy",
+        "tylko w jednym temacie bez partycji"
+      ],
+      "wyjasnienie": "Klucz partycji = identyfikator agregatu. Zdarzenia tego samego zamówienia trafią w kolejności",
+      "trudnosc": 64
+    },
+    {
+      "id": "Projekcja dostała zdarzenie „wysłano” przed „opłacono”. Jak się bronić?→numer wersji lub sekwencji w zdarzeniu i obsługa kolejności (bufor albo odrzucenie starszych)",
+      "tresc": "Projekcja dostała zdarzenie „wysłano” przed „opłacono”. Jak się bronić?",
+      "odpowiedzi": [
+        "numer wersji w zdarzeniu i obsługa kolejności"
+      ],
+      "bledne": [
+        "ignorować zdarzenia, które przyszły za wcześnie",
+        "zawsze sortować po czasie zegara systemowego",
+        "restartować projekcję po każdym takim błędzie"
+      ],
+      "wyjasnienie": "Starsze zdarzenia buforujesz albo odrzucasz. Zegary różnych maszyn nie są wiarygodne",
+      "trudnosc": 66
+    },
+    {
+      "id": "Saga choreografia a orkiestracja?→choreografia — serwisy reagują na zdarzenia nawzajem — orkiestracja — centralny koordynator wydaje polecenia",
+      "tresc": "Saga choreografia a orkiestracja?",
+      "odpowiedzi": [
+        "choreografia"
+      ],
+      "bledne": [
+        "to synonimy",
+        "orkiestracja bez zdarzeń jest niemożliwa",
+        "choreografia wymaga jednej bazy"
+      ],
+      "wyjasnienie": "Serwisy reagują na zdarzenia nawzajem — orkiestracja — centralny koordynator wydaje polecenia. Orkiestracja łatwiejsza do śledzenia przy wielu krokach",
+      "trudnosc": 68
+    },
+    {
+      "id": "Kompensacja w sadze to…?→akcja odwracająca skutki wcześniejszego kroku (zwrot płatności, zwolnienie rezerwacji)",
+      "tresc": "Kompensacja w sadze to…?",
+      "odpowiedzi": [
+        "akcja odwracająca skutki wcześniejszego kroku"
+      ],
+      "bledne": [
+        "rollback transakcji w jednej bazie danych",
+        "ponowienie kroku, który się nie udał",
+        "usunięcie logów z nieudanego procesu"
+      ],
+      "wyjasnienie": "Np. zwrot płatności albo zwolnienie rezerwacji. Nie wszystko da się cofnąć — e-mail już poszedł",
+      "trudnosc": 70
+    },
+    {
+      "id": "Klient wysyła polecenie i od razu chce zobaczyć wynik na liście (read model nie nadążył). Rozwiązania?→zwrócić wynik z polecenia, zaczekać na wersję projekcji albo pokazać lokalnie stan „w toku”",
+      "tresc": "Klient wysyła polecenie i od razu chce zobaczyć wynik na liście (read model nie nadążył). Rozwiązania?",
+      "odpowiedzi": [
+        "zwrócić wynik z polecenia albo pokazać „w toku”"
+      ],
+      "bledne": [
+        "zawsze odczekać 10 sekund przed odświeżeniem",
+        "czytać wszystkie ekrany z modelu zapisu",
+        "wyłączyć spójność ostateczną w całym systemie"
+      ],
+      "wyjasnienie": "Można też zaczekać, aż projekcja osiągnie wersję z polecenia. „read your own writes”",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jak monitorować opóźnienie projekcji w produkcji?→metryka różnicy między pozycją ostatniego zdarzenia a pozycją przetworzoną (lag) z alertem",
+      "tresc": "Jak monitorować opóźnienie projekcji w produkcji?",
+      "odpowiedzi": [
+        "metryką opóźnienia (lag) projekcji z alertem"
+      ],
+      "bledne": [
+        "sprawdzając ręcznie raz w tygodniu",
+        "logując treść każdego zdarzenia",
+        "nie trzeba, projekcje się nie opóźniają"
+      ],
+      "wyjasnienie": "Lag = pozycja ostatniego zdarzenia minus pozycja przetworzona. Consumer lag w Kafce",
+      "trudnosc": 74
+    },
+    {
+      "id": "Polecenie wysłane dwa razy przez słabe Wi-Fi tabletu. Jak zapobiec duplikatowi?→identyfikator polecenia nadany przez klienta i sprawdzenie, czy już wykonane",
+      "tresc": "Polecenie wysłane dwa razy przez słabe Wi-Fi tabletu. Jak zapobiec duplikatowi?",
+      "odpowiedzi": [
+        "identyfikator polecenia od klienta i sprawdzenie"
+      ],
+      "bledne": [
+        "zablokować przycisk, to zawsze wystarczy",
+        "ignorować drugie żądanie po pewnym czasie",
+        "użyć poziomu izolacji SERIALIZABLE"
+      ],
+      "wyjasnienie": "Serwer pamięta wykonane identyfikatory i drugi raz polecenia nie wykona. Ta aplikacja: identyfikatory odpowiedzi z urządzenia (R-36)",
+      "trudnosc": 76
+    },
+    {
+      "id": "Dead letter queue (DLQ) w projekcjach — po co?→zdarzenia, których nie udało się przetworzyć, odkładasz do analizy, zamiast blokować całą projekcję",
+      "tresc": "Dead letter queue (DLQ) w projekcjach — po co?",
+      "odpowiedzi": [
+        "odkładasz nieudane zdarzenia, projekcja idzie dalej"
+      ],
+      "bledne": [
+        "do usuwania najstarszych zdarzeń",
+        "do szyfrowania wrażliwych zdarzeń",
+        "do zdarzeń używanych tylko w testach"
+      ],
+      "wyjasnienie": "Trafiają do analizy zamiast blokować całą projekcję. Plus alert i możliwość ponownego przetworzenia",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-arch-nowe-02",
+      "tresc": "Przekaźnik z rysunku wysłał zdarzenie do Kafki i padł przed oznaczeniem wiersza jako wysłany. Co stanie się po restarcie? [obraz sha256:1edb4752df0cb7a80124142b3e8e9e82bab301aebc39b28091624f778c859a64.svg]",
+      "odpowiedzi": [
+        "wyśle zdarzenie drugi raz"
+      ],
+      "bledne": [
+        "zdarzenie przepadnie na zawsze",
+        "baza wycofa zamówienie nr 17",
+        "Kafka sama usunie duplikat"
+      ],
+      "trudnosc": 62,
+      "wyjasnienie": "Wiersz w outbox dalej wygląda na niewysłany, więc przekaźnik go powtórzy. Outbox daje „co najmniej raz” — odbiorca rozpoznaje duplikat po identyfikatorze zdarzenia (idempotencja)."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wz-czynnosciowe",
+  "temat": "it-wzorce",
+  "nazwa": "Wzorce czynnościowe — jaki problem rozwiązują",
+  "kolejnosc": 123,
+  "pytania": [
+    {
+      "id": "Problem: kilka sposobów liczenia (np. rabat zwykły, świąteczny, firmowy), rosnący if-else i potrzeba wyboru w działaniu. Wzorzec?→Strategia — każdy algorytm w osobnej klasie za wspólnym interfejsem",
+      "tresc": "Problem: kilka sposobów liczenia (np. rabat zwykły, świąteczny, firmowy), rosnący if-else i potrzeba wyboru w działaniu. Wzorzec?",
+      "odpowiedzi": [
+        "Strategia"
+      ],
+      "bledne": [
+        "Obserwator",
+        "Stan",
+        "Polecenie"
+      ],
+      "wyjasnienie": "Każdy algorytm w osobnej klasie za wspólnym interfejsem. Nowy rabat = nowa klasa, bez dotykania istniejących (otwarte–zamknięte)",
+      "trudnosc": 32
+    },
+    {
+      "id": "Problem: po zmianie stanu obiektu kilka innych części ma zareagować (e-mail, statystyki, cache), a obiekt nie powinien ich znać. Wzorzec?→Obserwator — subskrybenci są powiadamiani o zdarzeniu",
+      "tresc": "Problem: po zmianie stanu obiektu kilka innych części ma zareagować (e-mail, statystyki, cache), a obiekt nie powinien ich znać. Wzorzec?",
+      "odpowiedzi": [
+        "Obserwator"
+      ],
+      "bledne": [
+        "Strategia",
+        "Fasada",
+        "Mediator"
+      ],
+      "wyjasnienie": "Subskrybenci są powiadamiani o zdarzeniu. W Springu ApplicationEvent i @EventListener",
+      "trudnosc": 34
+    },
+    {
+      "id": "Problem: zachowanie obiektu zależy od jego stanu (zamówienie: nowe, opłacone, wysłane), a metody pełne są switch po statusie. Wzorzec?→Stan — każdy stan to obiekt z własnym zachowaniem",
+      "tresc": "Problem: zachowanie obiektu zależy od jego stanu (zamówienie: nowe, opłacone, wysłane), a metody pełne są switch po statusie. Wzorzec?",
+      "odpowiedzi": [
+        "Stan"
+      ],
+      "bledne": [
+        "Strategia",
+        "Obserwator",
+        "Iterator"
+      ],
+      "wyjasnienie": "Każdy stan to obiekt z własnym zachowaniem. Nielegalne przejścia (wysłane → nowe) po prostu nie istnieją w kodzie",
+      "trudnosc": 36
+    },
+    {
+      "id": "Problem: chcesz zapisać operację jako obiekt — do kolejkowania, cofania (undo) albo ponawiania. Wzorzec?→Polecenie (Command)",
+      "tresc": "Problem: chcesz zapisać operację jako obiekt — do kolejkowania, cofania (undo) albo ponawiania. Wzorzec?",
+      "odpowiedzi": [
+        "Polecenie (Command)"
+      ],
+      "bledne": [
+        "Strategia",
+        "Memento",
+        "Iterator"
+      ],
+      "wyjasnienie": "Runnable to polecenie; w edytorze: każda zmiana to Command z execute i undo",
+      "trudnosc": 38
+    },
+    {
+      "id": "Problem: algorytm ma stały szkielet, a różnią się tylko niektóre kroki (np. import CSV i XML: otwórz, czytaj, waliduj, zapisz). Wzorzec?→Metoda szablonowa (Template Method)",
+      "tresc": "Problem: algorytm ma stały szkielet, a różnią się tylko niektóre kroki (np. import CSV i XML: otwórz, czytaj, waliduj, zapisz). Wzorzec?",
+      "odpowiedzi": [
+        "Metoda szablonowa (Template Method)"
+      ],
+      "bledne": [
+        "Strategia (Strategy)",
+        "Fasada (Facade)",
+        "Prototyp (Prototype)"
+      ],
+      "wyjasnienie": "JdbcTemplate: Spring robi połączenie i wyjątki, Ty — tylko mapowanie wiersza",
+      "trudnosc": 40
+    },
+    {
+      "id": "Problem: żądanie ma przejść przez kilka kroków przetwarzania, z których każdy może je obsłużyć albo przekazać dalej. Wzorzec?→Łańcuch odpowiedzialności (Chain of Responsibility)",
+      "tresc": "Problem: żądanie ma przejść przez kilka kroków przetwarzania, z których każdy może je obsłużyć albo przekazać dalej. Wzorzec?",
+      "odpowiedzi": [
+        "Łańcuch odpowiedzialności"
+      ],
+      "bledne": [
+        "Obserwator (Observer)",
+        "Dekorator (Decorator)",
+        "Iterator (Iterator)"
+      ],
+      "wyjasnienie": "Chain of Responsibility. Filtry Servletów i łańcuch filtrów Spring Security",
+      "trudnosc": 42
+    },
+    {
+      "id": "Problem: wiele obiektów komunikuje się każdy z każdym i powstaje pajęczyna zależności. Wzorzec?→Mediator — obiekty rozmawiają przez pośrednika",
+      "tresc": "Problem: wiele obiektów komunikuje się każdy z każdym i powstaje pajęczyna zależności. Wzorzec?",
+      "odpowiedzi": [
+        "Mediator"
+      ],
+      "bledne": [
+        "Obserwator",
+        "Adapter",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "Obiekty rozmawiają przez pośrednika. Np. formularz: pola nie znają się nawzajem, mediator decyduje, co wyłączyć",
+      "trudnosc": 44
+    },
+    {
+      "id": "Problem: chcesz zapamiętać stan obiektu, żeby go później przywrócić, nie ujawniając jego wnętrza. Wzorzec?→Memento",
+      "tresc": "Problem: chcesz zapamiętać stan obiektu, żeby go później przywrócić, nie ujawniając jego wnętrza. Wzorzec?",
+      "odpowiedzi": [
+        "Memento"
+      ],
+      "bledne": [
+        "Prototyp",
+        "Polecenie",
+        "Stan"
+      ],
+      "wyjasnienie": "„zapisz grę” — obiekt sam tworzy migawkę i sam ją odczytuje",
+      "trudnosc": 46
+    },
+    {
+      "id": "Problem: chcesz przechodzić po kolekcji bez wiedzy, jak jest zbudowana (tablica, drzewo, strona z bazy). Wzorzec?→Iterator",
+      "tresc": "Problem: chcesz przechodzić po kolekcji bez wiedzy, jak jest zbudowana (tablica, drzewo, strona z bazy). Wzorzec?",
+      "odpowiedzi": [
+        "Iterator"
+      ],
+      "bledne": [
+        "Kompozyt",
+        "Odwiedzający",
+        "Adapter"
+      ],
+      "wyjasnienie": "for-each w Javie działa na wszystkim, co jest Iterable",
+      "trudnosc": 48
+    },
+    {
+      "id": "Problem: wiele operacji (eksport, walidacja, liczenie) na stałej strukturze różnych typów węzłów, bez dopisywania metod do każdej klasy. Wzorzec?→Odwiedzający (Visitor)",
+      "tresc": "Problem: wiele operacji (eksport, walidacja, liczenie) na stałej strukturze różnych typów węzłów, bez dopisywania metod do każdej klasy. Wzorzec?",
+      "odpowiedzi": [
+        "Odwiedzający (Visitor)"
+      ],
+      "bledne": [
+        "Strategia",
+        "Iterator",
+        "Kompozyt"
+      ],
+      "wyjasnienie": "w Javie 21 często zastępuje go sealed interface + switch z pattern matchingiem",
+      "trudnosc": 52
+    },
+    {
+      "id": "Strategia a Stan — kod podobny, czym się różnią?→Strategię wybiera klient, a Stan zmienia się sam w trakcie działania obiektu",
+      "tresc": "Strategia a Stan — kod podobny, czym się różnią?",
+      "odpowiedzi": [
+        "Strategię wybiera klient, Stan zmienia się sam"
+      ],
+      "bledne": [
+        "to dwie nazwy tego samego wzorca",
+        "Stan w ogóle nie używa interfejsu",
+        "Strategia zmienia się sama w trakcie"
+      ],
+      "wyjasnienie": "rabat wybrany przy zamówieniu — strategia; status zamówienia — stan",
+      "trudnosc": 50
+    },
+    {
+      "id": "Metoda szablonowa a Strategia — różnica?→szablonowa opiera się na dziedziczeniu (nadpisujesz kroki), Strategia na kompozycji (podmieniasz cały obiekt)",
+      "tresc": "Metoda szablonowa a Strategia — różnica?",
+      "odpowiedzi": [
+        "szablonowa: dziedziczenie, Strategia: kompozycja"
+      ],
+      "bledne": [
+        "to dokładnie ten sam wzorzec",
+        "Strategia zawsze wymaga dziedziczenia",
+        "szablonowa działa tylko w Springu"
+      ],
+      "wyjasnienie": "W szablonowej nadpisujesz kroki, w Strategii podmieniasz cały obiekt. Nowocześnie: szablon przyjmujący lambdy (jak JdbcTemplate z RowMapper)",
+      "trudnosc": 54
+    }
+  ]
+}
