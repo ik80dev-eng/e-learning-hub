@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "ks-tryby",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — tryby pracy: ECB, CBC, CTR, GCM",
+  "kolejnosc": 92,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-anim-ecb.gif] Co widać na obrazku zaszyfrowanym w trybie ECB?→te same bloki danych dają te same bloki szyfrogramu — wzór zostaje",
+      "tresc": "[obraz it/kr-anim-ecb.gif] Co widać na obrazku zaszyfrowanym w trybie ECB?",
+      "odpowiedzi": [
+        "te same bloki dają te same szyfrogramy"
+      ],
+      "bledne": [
+        "że tryb ECB jest za wolny",
+        "że klucz wyciekł do obrazka",
+        "że obraz zepsuła kompresja JPEG"
+      ],
+      "wyjasnienie": "Wzór obrazu zostaje widoczny. ECB nie ukrywa powtórzeń — nie nadaje się do danych",
+      "trudnosc": 50
+    },
+    {
+      "id": "[obraz it/kr-log-ecb.svg] Co pokazuje ten wynik dla dwóch równych bloków w ECB?→dwa identyczne 16-bajtowe bloki szyfrogramu",
+      "tresc": "Co pokazuje ten wynik dla dwóch równych bloków w ECB?",
+      "odpowiedzi": [
+        "dwa identyczne 16-bajtowe bloki szyfrogramu"
+      ],
+      "bledne": [
+        "dwa różne, losowo wyglądające bloki",
+        "błąd paddingu w ostatnim bloku",
+        "wynik dłuższy o 16-bajtowy tag"
+      ],
+      "wyjasnienie": "z samego szyfrogramu widać, które fragmenty danych są równe",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "log",
+        "tekst": ">>> tekst = b\"0123456789ABCDEF\" * 2      # 2 równe bloki\n>>> ct = aes_ecb(klucz=bytes(16), dane=tekst)\n>>> ct[:16].hex()\n'42ccf91e2b45e17fb60d5e3cc21ec4c4'\n>>> ct[16:].hex()\n'42ccf91e2b45e17fb60d5e3cc21ec4c4'\n# te same bloki → te same szyfrogramy (ECB)\n# CBC / CTR / GCM dałyby dwa różne bloki",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-kod-zly-ecb.svg] Co jest złego w Cipher.getInstance(\"AES\")?→w SunJCE oznacza to AES w trybie ECB z PKCS5Padding — zawsze podawaj pełną nazwę",
+      "tresc": "Co jest złego w Cipher.getInstance(\"AES\")?",
+      "odpowiedzi": [
+        "w SunJCE oznacza tryb ECB"
+      ],
+      "bledne": [
+        "zawsze oznacza AES-256",
+        "Java sama wybiera wtedy GCM",
+        "zawsze rzuca wyjątek"
+      ],
+      "wyjasnienie": "Z PKCS5Padding. Zawsze podawaj pełną nazwę, np. AES/GCM/NoPadding. poprawnie np. \"AES/GCM/NoPadding\" — narzędzia SAST to wyłapują",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// ŹLE: w SunJCE to AES/ECB/PKCS5Padding\nCipher c = Cipher.getInstance(\"AES\");\nc.init(Cipher.ENCRYPT_MODE, key);\n// te same bloki → te same szyfrogramy,\n// brak IV, brak integralności\n\n// DOBRZE: zawsze pełna nazwa i AEAD\nCipher g = Cipher.getInstance(\"AES/GCM/NoPadding\");",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-anim-cbc.gif] Jak działa tryb CBC?→każdy blok przed szyfrowaniem jest XOR-owany z poprzednim szyfrogramem, pierwszy z IV",
+      "tresc": "[obraz it/kr-anim-cbc.gif] Jak działa tryb CBC?",
+      "odpowiedzi": [
+        "każdy blok XOR z poprzednim szyfrogramem"
+      ],
+      "bledne": [
+        "każdy blok szyfruje się niezależnie",
+        "szyfruje się licznik i XOR-uje z danymi",
+        "bloki przetwarza się od ostatniego"
+      ],
+      "wyjasnienie": "Pierwszy blok XOR z IV. szyfrowanie jest sekwencyjne, odszyfrowanie może być równoległe [obraz it/kr-cbc.svg]",
+      "trudnosc": 54
+    },
+    {
+      "id": "Jaki musi być IV w trybie CBC?→losowy i nieprzewidywalny dla każdej wiadomości (nie musi być tajny)",
+      "tresc": "Jaki musi być IV w trybie CBC?",
+      "odpowiedzi": [
+        "losowy i nieprzewidywalny"
+      ],
+      "bledne": [
+        "stały dla całej aplikacji",
+        "równy kluczowi szyfrowania",
+        "zawsze złożony z samych zer"
+      ],
+      "wyjasnienie": "Nowy dla każdej wiadomości. Nie musi być tajny. przewidywalny IV umożliwił atak BEAST na TLS 1.0 (2011)",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-padding-oracle.svg] Na czym polega atak padding oracle?→serwer zdradza, czy padding po odszyfrowaniu jest poprawny — z tego odzyskuje się tekst bajt po bajcie",
+      "tresc": "[obraz it/kr-padding-oracle.svg] Na czym polega atak padding oracle?",
+      "odpowiedzi": [
+        "serwer zdradza, czy padding jest poprawny"
+      ],
+      "bledne": [
+        "atakujący zgaduje klucz po czasie",
+        "serwer wysyła klucz w komunikacie błędu",
+        "w paddingu ukryte jest hasło użytkownika"
+      ],
+      "wyjasnienie": "Z tej jednej informacji odzyskuje się tekst bajt po bajcie. Vaudenay 2002, POODLE 2014 (SSL 3.0), Lucky13 2013 — lekarstwo: AEAD",
+      "trudnosc": 70
+    },
+    {
+      "id": "[obraz it/kr-ctr.svg] Jak działa tryb CTR?→szyfruje kolejne wartości licznika, a wynik XOR-uje z danymi — z bloku robi się szyfr strumieniowy",
+      "tresc": "[obraz it/kr-ctr.svg] Jak działa tryb CTR?",
+      "odpowiedzi": [
+        "szyfruje licznik i XOR-uje wynik z danymi"
+      ],
+      "bledne": [
+        "szyfruje dane dwa razy tym samym kluczem",
+        "łączy bloki szyfrogramu tak jak CBC",
+        "dopisuje licznik do tekstu jawnego"
+      ],
+      "wyjasnienie": "Z szyfru blokowego robi się szyfr strumieniowy. bez paddingu i równolegle — ale nonce z licznikiem nie może się powtórzyć",
+      "trudnosc": 60
+    },
+    {
+      "id": "[obraz it/kr-gcm.svg] Co tryb GCM dodaje do CTR?→tag z GHASH — wykrywa każdą zmianę szyfrogramu i danych AAD",
+      "tresc": "[obraz it/kr-gcm.svg] Co tryb GCM dodaje do CTR?",
+      "odpowiedzi": [
+        "tag z GHASH"
+      ],
+      "bledne": [
+        "kompresję danych",
+        "dłuższy klucz",
+        "padding PKCS7"
+      ],
+      "wyjasnienie": "Wykrywa każdą zmianę szyfrogramu i danych AAD. McGrew i Viega 2004, NIST SP 800-38D 2007 — podstawowy szyfr TLS 1.3",
+      "trudnosc": 62
+    },
+    {
+      "id": "Co się dzieje, gdy w AES-GCM powtórzysz nonce z tym samym kluczem?→XOR szyfrogramów zdradza XOR tekstów, a atakujący może odzyskać klucz GHASH i podrabiać tagi",
+      "tresc": "Co się dzieje, gdy w AES-GCM powtórzysz nonce z tym samym kluczem?",
+      "odpowiedzi": [
+        "XOR szyfrogramów zdradza XOR tekstów"
+      ],
+      "bledne": [
+        "nic — nonce jest przecież jawny",
+        "spada tylko wydajność szyfrowania",
+        "Java sama naprawi powtórzenie"
+      ],
+      "wyjasnienie": "Do tego atakujący może odzyskać klucz GHASH i podrabiać tagi. tzw. forbidden attack (Joux 2006) [obraz it/kr-log-java-reuse.svg]",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jak bezpiecznie wybierać 96-bitowy nonce w GCM?→losowo z SecureRandom do ok. 2^32 wiadomości na klucz albo jako licznik",
+      "tresc": "Jak bezpiecznie wybierać 96-bitowy nonce w GCM?",
+      "odpowiedzi": [
+        "losowo z SecureRandom albo jako licznik"
+      ],
+      "bledne": [
+        "z System.currentTimeMillis()",
+        "z hashCode() szyfrowanej wiadomości",
+        "zawsze zero, bo nonce jest jawny"
+      ],
+      "wyjasnienie": "Losowo — do ok. 2^32 wiadomości na jeden klucz. po limicie nowy klucz — AES-GCM-SIV znosi przypadkowe powtórzenie nonce",
+      "trudnosc": 68
+    },
+    {
+      "id": "Którego trybu używa się do szyfrowania całego dysku?→XTS — szyfruje każdy sektor osobno, bez miejsca na IV i tag",
+      "tresc": "Którego trybu używa się do szyfrowania całego dysku?",
+      "odpowiedzi": [
+        "XTS — osobno każdy sektor"
+      ],
+      "bledne": [
+        "GCM z tagiem w każdym sektorze",
+        "ECB, bo jest najszybszy",
+        "CBC z IV równym zero"
+      ],
+      "wyjasnienie": "Bez miejsca na IV i tag. XTS (IEEE P1619, 2007) stosują BitLocker, LUKS i FileVault",
+      "trudnosc": 64
+    },
+    {
+      "id": "[obraz it/kr-log-java-tag.svg] Co oznacza AEADBadTagException: Tag mismatch?→szyfrogram, AAD, IV albo klucz nie zgadzają się z użytymi przy szyfrowaniu — dane odrzucone",
+      "tresc": "Co oznacza AEADBadTagException: Tag mismatch?",
+      "odpowiedzi": [
+        "dane, AAD, IV albo klucz się nie zgadzają"
+      ],
+      "bledne": [
+        "padding ostatniego bloku jest zły",
+        "klucz AES jest za krótki",
+        "brakuje providera kryptografii"
+      ],
+      "wyjasnienie": "Coś różni się od użytego przy szyfrowaniu — dane zostają odrzucone. to działa poprawnie — GCM w Javie nie oddaje odszyfrowanych bajtów przed sprawdzeniem tagu",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "c.init(ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));\nbyte[] ct = c.doFinal(\"przelew 100 zl\".getBytes());\nct[3] ^= 1;                      // zmiana 1 bitu\nc.init(DECRYPT_MODE, k, new GCMParameterSpec(128, iv));\nc.doFinal(ct);\njavax.crypto.AEADBadTagException: Tag mismatch\n  at com.sun.crypto.provider.GaloisCounterMode\n  …",
+        "kompiluj": false
+      }
+    }
+  ]
+}

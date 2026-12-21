@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "ks-incydenty",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — logi błędów i incydenty",
+  "kolejnosc": 99,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-log-enc-bad.svg] Co najczęściej oznacza „bad decrypt” w openssl enc?→po odszyfrowaniu padding się nie zgadza — zwykle złe hasło albo inne parametry KDF",
+      "tresc": "Co najczęściej oznacza „bad decrypt” w openssl enc?",
+      "odpowiedzi": [
+        "padding po odszyfrowaniu się nie zgadza"
+      ],
+      "bledne": [
+        "plik jest za duży dla openssl enc",
+        "procesor nie ma instrukcji AES-NI",
+        "certyfikat odbiorcy już wygasł"
+      ],
+      "wyjasnienie": "Zwykle złe hasło albo inne parametry KDF. CBC bez MAC nie umie powiedzieć nic więcej niż „zły padding”",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl enc -aes-256-cbc -pbkdf2 -iter 600000 \\\n    -salt -in m.txt -out m.enc -pass pass:dobre\n$ openssl enc -d -aes-256-cbc -pbkdf2 \\\n    -iter 600000 -in m.enc -pass pass:zle\nbad decrypt\n4087F7368A7F0000:error:1C800064:Provider\n  routines:ossl_cipher_unpadblock:bad decrypt:\n  ../providers/implementations/ciphers/\n  ciphercommon_block.c:124:\n$ openssl enc -d -aes-256-cbc -in m.enc \\\n    -pass pass:dobre\n*** WARNING : deprecated key derivation used.\nUsing -iter or -pbkdf2 would be better.\nbad decrypt",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-enc-bad.svg] Dlaczego odszyfrowanie bez -pbkdf2 zawodzi mimo dobrego hasła?→bez -pbkdf2 openssl wyprowadza klucz starą metodą — z tego samego hasła wychodzi inny klucz",
+      "tresc": "Dlaczego odszyfrowanie bez -pbkdf2 zawodzi mimo dobrego hasła?",
+      "odpowiedzi": [
+        "bez -pbkdf2 klucz z hasła liczony jest inaczej"
+      ],
+      "bledne": [
+        "hasło zawiera polskie znaki diakrytyczne",
+        "plik został uszkodzony przy kopiowaniu",
+        "do odszyfrowania potrzebny jest klucz RSA"
+      ],
+      "wyjasnienie": "openssl bez -pbkdf2 używa starej metody — z tego samego hasła wychodzi inny klucz. algorytm KDF i liczba iteracji muszą być takie same po obu stronach",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ openssl enc -aes-256-cbc -pbkdf2 -iter 600000 \\\n    -salt -in m.txt -out m.enc -pass pass:dobre\n$ openssl enc -d -aes-256-cbc -pbkdf2 \\\n    -iter 600000 -in m.enc -pass pass:zle\nbad decrypt\n4087F7368A7F0000:error:1C800064:Provider\n  routines:ossl_cipher_unpadblock:bad decrypt:\n  ../providers/implementations/ciphers/\n  ciphercommon_block.c:124:\n$ openssl enc -d -aes-256-cbc -in m.enc \\\n    -pass pass:dobre\n*** WARNING : deprecated key derivation used.\nUsing -iter or -pbkdf2 would be better.\nbad decrypt",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-salted.svg] Co oznacza nagłówek „Salted__” w pliku z openssl enc?→po nim jest 8 bajtów soli — klucz i IV wyprowadza się z hasła i tej soli",
+      "tresc": "Co oznacza nagłówek „Salted__” w pliku z openssl enc?",
+      "odpowiedzi": [
+        "po nim jest 8 bajtów soli"
+      ],
+      "bledne": [
+        "plik jest podpisany",
+        "plik jest skompresowany",
+        "klucz jest zapisany w pliku"
+      ],
+      "wyjasnienie": "Klucz i IV wyprowadza się z hasła i tej soli. to format OpenSSL — inne biblioteki go nie znają",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ od -A x -t x1z m.enc | head -2\n000000 53 61 6c 74 65 64 5f 5f 1a ab 80 2d fa b9 54 14\n       >Salted__...-..T.<\n000010 e8 52 31 e7 19 19 83 7f 8d c5 e1 79 7e a7 ff 67\n# bajty 0–7:  \"Salted__\"\n# bajty 8–15: sól (1a ab 80 2d fa b9 54 14)\n# dalej:      szyfrogram AES-256-CBC",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-java-pad.svg] BadPaddingException przy odszyfrowaniu AES-CBC — co sprawdzić najpierw?→klucz i IV: czy to te same bajty, to samo kodowanie i ten sam KDF",
+      "tresc": "BadPaddingException przy odszyfrowaniu AES-CBC — co sprawdzić najpierw?",
+      "odpowiedzi": [
+        "klucz i IV"
+      ],
+      "bledne": [
+        "wersję Javy",
+        "ilość pamięci",
+        "certyfikat serwera"
+      ],
+      "wyjasnienie": "Czy to te same bajty, to samo kodowanie i ten sam KDF. komunikat Javy sam podpowiada: bad key",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "c = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\nc.init(DECRYPT_MODE, innyKlucz, iv);\nc.doFinal(ct);\njavax.crypto.BadPaddingException: Given final\n  block not properly padded. Such issues can arise\n  if a bad key is used during decryption.\n# CBC bez MAC: zły klucz wychodzi dopiero jako\n# „zły padding” — albo wcale (1 na 256 przypadków)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-java-inne.svg] Co oznacza „Invalid AES key length: 10 bytes”?→klucz ma złą długość — AES przyjmuje tylko 16, 24 lub 32 bajty",
+      "tresc": "Co oznacza „Invalid AES key length: 10 bytes”?",
+      "odpowiedzi": [
+        "klucz ma złą długość"
+      ],
+      "bledne": [
+        "klucz jest za słaby",
+        "polityka JCE blokuje AES-256",
+        "brakuje providera"
+      ],
+      "wyjasnienie": "AES przyjmuje tylko 16, 24 lub 32 bajty. typowy błąd: klucz z napisu przez getBytes zamiast z KDF",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "InvalidKeyException:\n  Invalid AES key length: 10 bytes\nInvalidAlgorithmParameterException:\n  Wrong IV length: must be 16 bytes long\nIllegalBlockSizeException:            (NoPadding)\n  Input length not multiple of 16 bytes\nIllegalBlockSizeException:      (RSA-2048 OAEP-256)\n  Data must not be longer than 190 bytes\nInvalidAlgorithmParameterException:   (GCM, 64)\n  Unsupported TLen value.  Must be one of\n  {128, 120, 112, 104, 96}\nNoSuchAlgorithmException: Cannot find any\n  provider supporting AES/XYZ/NoPadding",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-java-inne.svg] Skąd „Wrong IV length: must be 16 bytes long” w trybie CBC?→podano 12-bajtowy IV jak dla GCM, a CBC wymaga 16 bajtów (rozmiar bloku)",
+      "tresc": "Skąd „Wrong IV length: must be 16 bytes long” w trybie CBC?",
+      "odpowiedzi": [
+        "podano 12-bajtowy IV jak dla GCM"
+      ],
+      "bledne": [
+        "klucz AES jest za krótki dla CBC",
+        "tag uwierzytelniający jest za długi",
+        "tekst jawny ma złą długość w bajtach"
+      ],
+      "wyjasnienie": "CBC wymaga 16 bajtów IV (rozmiar bloku). przy przejściu między GCM a CBC zmienia się długość IV",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "InvalidKeyException:\n  Invalid AES key length: 10 bytes\nInvalidAlgorithmParameterException:\n  Wrong IV length: must be 16 bytes long\nIllegalBlockSizeException:            (NoPadding)\n  Input length not multiple of 16 bytes\nIllegalBlockSizeException:      (RSA-2048 OAEP-256)\n  Data must not be longer than 190 bytes\nInvalidAlgorithmParameterException:   (GCM, 64)\n  Unsupported TLen value.  Must be one of\n  {128, 120, 112, 104, 96}\nNoSuchAlgorithmException: Cannot find any\n  provider supporting AES/XYZ/NoPadding",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-java-inne.svg] Co znaczy IllegalBlockSizeException przy AES/CBC/NoPadding?→dane nie są wielokrotnością 16 bajtów, a padding wyłączono",
+      "tresc": "Co znaczy IllegalBlockSizeException przy AES/CBC/NoPadding?",
+      "odpowiedzi": [
+        "dane nie są wielokrotnością 16 bajtów"
+      ],
+      "bledne": [
+        "klucz AES ma złą długość",
+        "tag GCM się nie zgadza",
+        "brakuje wektora IV"
+      ],
+      "wyjasnienie": "A padding wyłączono (NoPadding). dodaj padding (PKCS5Padding) albo użyj GCM",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "InvalidKeyException:\n  Invalid AES key length: 10 bytes\nInvalidAlgorithmParameterException:\n  Wrong IV length: must be 16 bytes long\nIllegalBlockSizeException:            (NoPadding)\n  Input length not multiple of 16 bytes\nIllegalBlockSizeException:      (RSA-2048 OAEP-256)\n  Data must not be longer than 190 bytes\nInvalidAlgorithmParameterException:   (GCM, 64)\n  Unsupported TLen value.  Must be one of\n  {128, 120, 112, 104, 96}\nNoSuchAlgorithmException: Cannot find any\n  provider supporting AES/XYZ/NoPadding",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kr-log-java-reuse.svg] Dlaczego Java rzuca „Cannot reuse iv for GCM encryption”?→to ochrona przed powtórzeniem nonce: ten sam klucz i IV drugi raz w jednym obiekcie Cipher",
+      "tresc": "Dlaczego Java rzuca „Cannot reuse iv for GCM encryption”?",
+      "odpowiedzi": [
+        "to ochrona przed powtórzeniem nonce"
+      ],
+      "bledne": [
+        "IV jest za krótki",
+        "Java 21 nie obsługuje GCM",
+        "brakuje tagu"
+      ],
+      "wyjasnienie": "Ten sam klucz i IV drugi raz w jednym obiekcie Cipher. losuj nowy IV przy każdym szyfrowaniu — Java chroni tylko w obrębie jednego obiektu",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "byte[] iv = new byte[12];          // stały IV!\nc.init(ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));\nc.doFinal(dane1);\nc.init(ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));\njava.security.InvalidAlgorithmParameterException:\n  Cannot reuse iv for GCM encryption\n# ochrona działa tylko w obrębie jednego obiektu\n# nowy Cipher z tym samym IV już tego nie wykryje",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Stara aplikacja na Javie 8 rzuca „Illegal key size” dla AES-256. Dlaczego?→dawna domyślna polityka JCE ograniczała długość kluczy — od 8u161 domyślnie jest bez ograniczeń",
+      "tresc": "Stara aplikacja na Javie 8 rzuca „Illegal key size” dla AES-256. Dlaczego?",
+      "odpowiedzi": [
+        "dawna polityka JCE ograniczała długość kluczy"
+      ],
+      "bledne": [
+        "AES-256 nie istnieje w Javie 8",
+        "klucz w magazynie jest uszkodzony",
+        "procesor nie ma instrukcji AES-NI"
+      ],
+      "wyjasnienie": "Od 8u161 domyślnie jest bez ograniczeń. poprawka: aktualizacja Javy albo crypto.policy unlimited",
+      "trudnosc": 54
+    },
+    {
+      "id": "Audyt znalazł MD5 do haseł i AES/ECB do numerów kart. Co zmienić?→hasła na Argon2id lub bcrypt, karty na AES-GCM z losowym IV albo tokenizację",
+      "tresc": "Audyt znalazł MD5 do haseł i AES/ECB do numerów kart. Co zmienić?",
+      "odpowiedzi": [
+        "hasła na Argon2id, karty na AES-GCM lub tokenizację"
+      ],
+      "bledne": [
+        "MD5 na SHA-1, a ECB na CBC z zerowym IV",
+        "zakodować hasła i numery kart w Base64",
+        "nic — dane są już przecież zaszyfrowane"
+      ],
+      "wyjasnienie": "Zamiast Argon2id może być bcrypt; GCM z losowym IV. ECB ujawnia powtórzenia, a szybki skrót haseł pada na kartach graficznych [obraz it/kr-anim-ecb.gif]",
+      "trudnosc": 64
+    },
+    {
+      "id": "Kody TOTP „czasem nie działają” na jednym telefonie. Jaka jest najczęstsza przyczyna?→zły czas w telefonie — kod pochodzi z innego okna 30 s",
+      "tresc": "Kody TOTP „czasem nie działają” na jednym telefonie. Jaka jest najczęstsza przyczyna?",
+      "odpowiedzi": [
+        "zły czas w telefonie"
+      ],
+      "bledne": [
+        "zły algorytm HMAC",
+        "wyciek sekretu",
+        "za długi kod"
+      ],
+      "wyjasnienie": "Kod pochodzi z innego okna 30 s. włącz automatyczny czas albo poszerz okno tolerancji na serwerze [obraz it/kr-totp-okno.svg]",
+      "trudnosc": 56
+    },
+    {
+      "id": "Logi pokazują dwa szyfrogramy GCM z tym samym IV dla jednego klucza. Co robisz?→uznaj klucz za skompromitowany: rotacja klucza, ponowne zaszyfrowanie danych i poprawka generowania IV",
+      "tresc": "Logi pokazują dwa szyfrogramy GCM z tym samym IV dla jednego klucza. Co robisz?",
+      "odpowiedzi": [
+        "uznaj klucz za skompromitowany"
+      ],
+      "bledne": [
+        "nic — IV jest jawny",
+        "zmieniasz tylko następne IV",
+        "wydłużasz tag do 256 bitów"
+      ],
+      "wyjasnienie": "Rotacja klucza, ponowne zaszyfrowanie danych i poprawka generowania IV. powtórzony nonce w GCM pozwala podrabiać tagi dla tego klucza",
+      "trudnosc": 70
+    }
+  ]
+}

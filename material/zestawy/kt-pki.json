@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kt-pki",
+  "temat": "it-krypto",
+  "nazwa": "PKI i PKCS — średni",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "Z czego składa się typowy łańcuch certyfikatów?→z certyfikatu końcowego, pośredniego CA i głównego CA (root)",
+      "tresc": "Z czego składa się typowy łańcuch certyfikatów?",
+      "odpowiedzi": [
+        "z certyfikatu końcowego, pośredniego CA i głównego CA (root)"
+      ],
+      "bledne": [
+        "z listy odwołanych certyfikatów i klucza",
+        "z kopii zapasowych kluczy prywatnych",
+        "z kilku certyfikatów tej samej osoby"
+      ],
+      "wyjasnienie": "zaufanie idzie od roota zapisanego w systemie w dół [obraz it/krypto-lancuch.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "Czym jest CSR (PKCS #10)?→wnioskiem o certyfikat z kluczem publicznym, podpisanym kluczem prywatnym",
+      "tresc": "Czym jest CSR (PKCS #10)?",
+      "odpowiedzi": [
+        "wnioskiem o certyfikat z kluczem publicznym"
+      ],
+      "bledne": [
+        "certyfikatem podpisanym już przez CA",
+        "plikiem z zaszyfrowanym kluczem prywatnym",
+        "listą certyfikatów odwołanych przez CA"
+      ],
+      "wyjasnienie": "podpis w CSR dowodzi, że masz klucz prywatny do tego klucza publicznego [obraz it/krypto-pkcs.svg]",
+      "trudnosc": 47
+    },
+    {
+      "id": "Do czego służy CRL?→do publikowania listy odwołanych certyfikatów",
+      "tresc": "Do czego służy CRL?",
+      "odpowiedzi": [
+        "do publikowania listy odwołanych certyfikatów"
+      ],
+      "bledne": [
+        "do zamawiania certyfikatów",
+        "do przechowywania kluczy",
+        "do szyfrowania poczty"
+      ],
+      "trudnosc": 49,
+      "wyjasnienie": "CRL (Certificate Revocation List) to podpisana przez CA lista numerów seryjnych odwołanych certyfikatów, publikowana okresowo."
+    },
+    {
+      "id": "Do czego służy OCSP?→do sprawdzenia online statusu jednego certyfikatu",
+      "tresc": "Do czego służy OCSP?",
+      "odpowiedzi": [
+        "do sprawdzenia online statusu jednego certyfikatu"
+      ],
+      "bledne": [
+        "do wydawania certyfikatów przez CA",
+        "do podpisywania dokumentów PDF",
+        "do synchronizacji czasu z serwerem"
+      ],
+      "trudnosc": 51,
+      "wyjasnienie": "OCSP odpowiada „good / revoked / unknown” dla jednego certyfikatu. OCSP stapling: serwer sam dołącza świeżą odpowiedź do TLS."
+    },
+    {
+      "id": "Co przechowuje plik PKCS #12 (.p12 albo .pfx)?→klucz prywatny z certyfikatem i łańcuchem, chroniony hasłem",
+      "tresc": "Co przechowuje plik PKCS #12 (.p12 albo .pfx)?",
+      "odpowiedzi": [
+        "klucz prywatny z certyfikatem i łańcuchem, chroniony hasłem"
+      ],
+      "bledne": [
+        "tylko klucz publiczny w formacie DER",
+        "listę certyfikatów odwołanych przez CA",
+        "sam podpis dokumentu bez certyfikatu"
+      ],
+      "wyjasnienie": "[obraz it/krypto-pkcs.svg]",
+      "trudnosc": 53
+    },
+    {
+      "id": "Czym jest PKCS #11?→standardowym interfejsem do kart i modułów HSM",
+      "tresc": "Czym jest PKCS #11?",
+      "odpowiedzi": [
+        "standardowym interfejsem do kart i modułów HSM"
+      ],
+      "bledne": [
+        "formatem zapisu certyfikatu X.509",
+        "formatem podpisu dokumentów XML",
+        "algorytmem szyfrowania dla kart"
+      ],
+      "wyjasnienie": "klucz nie opuszcza urządzenia — aplikacja prosi urządzenie o operację [obraz it/krypto-pkcs.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "Czym jest PKCS #7 (CMS)?→formatem podpisanych albo zaszyfrowanych danych",
+      "tresc": "Czym jest PKCS #7 (CMS)?",
+      "odpowiedzi": [
+        "formatem podpisanych albo zaszyfrowanych danych"
+      ],
+      "bledne": [
+        "formatem zapisu klucza prywatnego",
+        "interfejsem programowym do HSM",
+        "wnioskiem o wydanie certyfikatu"
+      ],
+      "wyjasnienie": "na CMS opiera się CAdES, a PDF-y w PAdES osadzają podpis CMS",
+      "trudnosc": 57
+    },
+    {
+      "id": "Co zawiera PKCS #8?→klucz prywatny (opcjonalnie zaszyfrowany hasłem)",
+      "tresc": "Co zawiera PKCS #8?",
+      "odpowiedzi": [
+        "klucz prywatny w standardowym formacie"
+      ],
+      "bledne": [
+        "certyfikat X.509 z łańcuchem",
+        "wniosek o certyfikat (CSR)",
+        "listę odwołanych certyfikatów"
+      ],
+      "trudnosc": 59,
+      "wyjasnienie": "Klucz może być dodatkowo zaszyfrowany hasłem (EncryptedPrivateKeyInfo)."
+    },
+    {
+      "id": "Co opisuje PKCS #1?→RSA — formaty kluczy, podpisy i szyfrowanie",
+      "tresc": "Co opisuje PKCS #1?",
+      "odpowiedzi": [
+        "RSA: formaty kluczy, podpisy i szyfrowanie"
+      ],
+      "bledne": [
+        "krzywe eliptyczne i podpisy ECDSA",
+        "interfejs do kart kryptograficznych",
+        "format pliku .p12 z kluczem i certyfikatem"
+      ],
+      "trudnosc": 61,
+      "wyjasnienie": "PKCS #1 (RFC 8017) opisuje RSA: format kluczy, podpisy (PKCS1-v1_5, PSS) i szyfrowanie (OAEP)."
+    },
+    {
+      "id": "Czym jest HSM?→sprzętowym modułem, który generuje i chroni klucze",
+      "tresc": "Czym jest HSM?",
+      "odpowiedzi": [
+        "sprzętowym modułem, który generuje i chroni klucze"
+      ],
+      "bledne": [
+        "serwerem DNS z podpisanymi strefami",
+        "rodzajem certyfikatu dla serwerów",
+        "protokołem do szyfrowania połączeń"
+      ],
+      "wyjasnienie": "podpis kwalifikowany wymaga certyfikowanego urządzenia QSCD — przy podpisie zdalnym to HSM u dostawcy",
+      "trudnosc": 63
+    },
+    {
+      "id": "Czym jest znacznik czasu (RFC 3161)?→podpisanym przez TSA poświadczeniem, że dane istniały w danej chwili",
+      "tresc": "Czym jest znacznik czasu (RFC 3161)?",
+      "odpowiedzi": [
+        "podpisanym przez TSA dowodem chwili istnienia danych"
+      ],
+      "bledne": [
+        "datą zapisaną w nagłówku pliku PDF",
+        "czasem systemowym serwera podpisu",
+        "polem „ważny od” w certyfikacie podpisu"
+      ],
+      "wyjasnienie": "do podpisu idzie skrót danych, nie same dane",
+      "trudnosc": 65
+    },
+    {
+      "id": "Co oznacza w certyfikacie Basic Constraints CA:TRUE?→że certyfikat może podpisywać inne certyfikaty",
+      "tresc": "Co oznacza w certyfikacie Basic Constraints CA:TRUE?",
+      "odpowiedzi": [
+        "że certyfikat może podpisywać inne certyfikaty"
+      ],
+      "bledne": [
+        "że certyfikat jest kwalifikowany",
+        "że klucz leży w HSM",
+        "że certyfikat nie wygasa"
+      ],
+      "trudnosc": 67,
+      "wyjasnienie": "To certyfikat urzędu (CA). Pole pathLenConstraint może ograniczać, ile poziomów pośrednich CA może być pod nim."
+    }
+  ]
+}

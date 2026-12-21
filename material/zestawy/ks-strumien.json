@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "ks-strumien",
+  "temat": "it-krypto-praktyk",
+  "nazwa": "Krypto senior — szyfry strumieniowe i one-time pad",
+  "kolejnosc": 93,
+  "pytania": [
+    {
+      "id": "[obraz it/kr-strumien.svg] Jak działa szyfr strumieniowy?→generuje strumień klucza i XOR-uje go bajt po bajcie z danymi",
+      "tresc": "[obraz it/kr-strumien.svg] Jak działa szyfr strumieniowy?",
+      "odpowiedzi": [
+        "XOR-uje dane ze strumieniem klucza"
+      ],
+      "bledne": [
+        "dzieli tekst na bloki po 16 bajtów",
+        "przestawia litery według klucza",
+        "mnoży dane przez klucz modulo 256"
+      ],
+      "wyjasnienie": "Bajt po bajcie. odszyfrowanie to ten sam XOR — dlatego strumień nigdy nie może się powtórzyć",
+      "trudnosc": 50
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Kto wymyślił szyfr z kluczem jednorazowym (one-time pad)?→Gilbert Vernam w 1917, razem z Josephem Mauborgne’em",
+      "tresc": "[obraz it/kr-os-czasu.svg] Kto wymyślił szyfr z kluczem jednorazowym (one-time pad)?",
+      "odpowiedzi": [
+        "Gilbert Vernam w 1917, razem z Josephem Mauborgne’em"
+      ],
+      "bledne": [
+        "Alan Turing w 1940 w Bletchley Park",
+        "Diffie i Hellman w 1976 roku",
+        "Juliusz Cezar w starożytnym Rzymie"
+      ],
+      "wyjasnienie": "Claude Shannon w 1949 udowodnił, że jest doskonale bezpieczny",
+      "trudnosc": 48
+    },
+    {
+      "id": "Jakie warunki musi spełnić one-time pad, żeby był doskonale bezpieczny?→klucz prawdziwie losowy, co najmniej tak długi jak wiadomość, tajny i użyty tylko raz",
+      "tresc": "Jakie warunki musi spełnić one-time pad, żeby był doskonale bezpieczny?",
+      "odpowiedzi": [
+        "klucz losowy, długi jak tekst, tajny, użyty raz"
+      ],
+      "bledne": [
+        "klucz wyprowadzony z długiego hasła",
+        "klucz 128-bitowy wybrany losowo",
+        "klucz zmieniany raz dziennie"
+      ],
+      "wyjasnienie": "stąd problem praktyczny: jak dostarczyć tyle klucza",
+      "trudnosc": 54
+    },
+    {
+      "id": "[obraz it/kr-log-otp.svg] Co pokazuje ten log po dwukrotnym użyciu klucza OTP?→c1 XOR c2 to m1 XOR m2 — klucz znika i teksty można odtworzyć",
+      "tresc": "Co pokazuje ten log po dwukrotnym użyciu klucza OTP?",
+      "odpowiedzi": [
+        "c1 XOR c2 to m1 XOR m2"
+      ],
+      "bledne": [
+        "klucz jest zapisany w szyfrogramie",
+        "szyfrogramy są identyczne",
+        "nic — OTP jest zawsze doskonały"
+      ],
+      "wyjasnienie": "Klucz znika i teksty można odtworzyć. tak Amerykanie w projekcie Venona czytali radzieckie depesze z powtórzonymi kluczami",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "log",
+        "tekst": ">>> m1 = b\"ATAK O SWICIE\"; m2 = b\"ODWROT O 9:00\"\n>>> k = bytes.fromhex(\"5a1f9c03e7b2446d81c0f3a92e\")\n>>> c1 = xor(m1, k); c1.hex()\n'1b4bdd48c7fd643ed689b0e06b'\n>>> c2 = xor(m2, k); c2.hex()     # ten sam klucz!\n'155bcb51a8e66422a1f9c9991e'\n>>> xor(c1, c2).hex()\n'0e1016196f1b001c7770797975'\n>>> xor(m1, m2).hex()\n'0e1016196f1b001c7770797975'   # identyczne\n# klucz zniknął — zostały same teksty",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Czy one-time pad zapewnia integralność?→nie — zmiana bitu szyfrogramu zmienia ten sam bit tekstu i nikt tego nie wykryje",
+      "tresc": "Czy one-time pad zapewnia integralność?",
+      "odpowiedzi": [
+        "nie"
+      ],
+      "bledne": [
+        "tak — zawsze",
+        "tak — przy długim kluczu",
+        "tylko w trybie bitowym"
+      ],
+      "wyjasnienie": "Zmiana bitu szyfrogramu zmienia ten sam bit tekstu i nikt tego nie wykryje. przykład: „100” zmienione na „900” przez XOR jednego bajtu",
+      "trudnosc": 56
+    },
+    {
+      "id": "[obraz it/kr-os-czasu.svg] Co stało się z RC4?→szybki szyfr Rivesta (1987) — złamany w WEP w 2001, w TLS zakazany od 2015 (RFC 7465)",
+      "tresc": "[obraz it/kr-os-czasu.svg] Co stało się z RC4?",
+      "odpowiedzi": [
+        "szybki szyfr Rivesta (1987)"
+      ],
+      "bledne": [
+        "nadal zalecany w TLS 1.3",
+        "to szyfr blokowy NIST",
+        "zastąpił AES"
+      ],
+      "wyjasnienie": "Złamany w WEP w 2001, w TLS zakazany od 2015 (RFC 7465). pierwsze bajty strumienia RC4 są statystycznie skrzywione",
+      "trudnosc": 58
+    },
+    {
+      "id": "[obraz it/kr-chacha.svg] Kto zaprojektował ChaCha20 i z czego się składa?→Daniel J. Bernstein (2008) — tylko dodawanie, obrót bitów i XOR (ARX)",
+      "tresc": "[obraz it/kr-chacha.svg] Kto zaprojektował ChaCha20 i z czego się składa?",
+      "odpowiedzi": [
+        "Daniel J. Bernstein (2008)"
+      ],
+      "bledne": [
+        "NSA z S-boxami",
+        "IBM jako sieć Feistela",
+        "Rivest na bazie RC4"
+      ],
+      "wyjasnienie": "Tylko dodawanie, obrót bitów i XOR (ARX). brak tablic daje stały czas działania i szybkość bez sprzętowego wsparcia",
+      "trudnosc": 60
+    },
+    {
+      "id": "Kiedy ChaCha20-Poly1305 jest szybszy od AES-GCM?→na procesorach bez instrukcji AES, np. w Raspberry Pi 4 i tanich telefonach",
+      "tresc": "Kiedy ChaCha20-Poly1305 jest szybszy od AES-GCM?",
+      "odpowiedzi": [
+        "na procesorach bez instrukcji AES"
+      ],
+      "bledne": [
+        "zawsze, na każdym procesorze",
+        "nigdy, AES-GCM jest zawsze szybszy",
+        "tylko dla plików powyżej 1 GB"
+      ],
+      "wyjasnienie": "Np. Raspberry Pi 4 i tanie telefony. na tym serwerze z AES-NI to AES-GCM był ok. 4,7 raza szybszy [obraz it/kr-wyd-sym.svg]",
+      "trudnosc": 62
+    },
+    {
+      "id": "Jaki nonce ma ChaCha20-Poly1305 (RFC 8439), a jaki XChaCha20?→96 bitów — XChaCha20 ma 192 bity, więc nonce można spokojnie losować",
+      "tresc": "Jaki nonce ma ChaCha20-Poly1305 (RFC 8439), a jaki XChaCha20?",
+      "odpowiedzi": [
+        "96 bitów"
+      ],
+      "bledne": [
+        "32 bity i 64 bity",
+        "nie mają nonce",
+        "128 bitów jak IV w CBC"
+      ],
+      "wyjasnienie": "XChaCha20 ma 192 bity, więc nonce można spokojnie losować. libsodium poleca XChaCha20-Poly1305 właśnie z tego powodu",
+      "trudnosc": 64
+    },
+    {
+      "id": "[obraz it/kr-strumien.svg] Przeciwnik zna format wiadomości „kwota:0100”. Co zrobi przy szyfrze strumieniowym bez MAC?→zmieni kwotę, XOR-ując znane pozycje szyfrogramu — bez znajomości klucza",
+      "tresc": "[obraz it/kr-strumien.svg] Przeciwnik zna format wiadomości „kwota:0100”. Co zrobi przy szyfrze strumieniowym bez MAC?",
+      "odpowiedzi": [
+        "zmieni kwotę, XOR-ując znane pozycje"
+      ],
+      "bledne": [
+        "nic nie zrobi bez znajomości klucza",
+        "odczyta tylko długość wiadomości",
+        "zmieni klucz zapisany w szyfrogramie"
+      ],
+      "wyjasnienie": "Nie potrzebuje do tego klucza — szyfr strumieniowy bez MAC nie wykryje zmiany. to atak bit-flipping — lekarstwo: AEAD",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co zastąpiło RC4 w TLS?→AES-GCM, a na urządzeniach bez AES-NI ChaCha20-Poly1305",
+      "tresc": "Co zastąpiło RC4 w TLS?",
+      "odpowiedzi": [
+        "AES-GCM i ChaCha20-Poly1305"
+      ],
+      "bledne": [
+        "DES z kluczem 56 bitów",
+        "3DES w trybie CBC",
+        "RC5 z 64-bitowym blokiem"
+      ],
+      "wyjasnienie": "ChaCha20-Poly1305 zwłaszcza na urządzeniach bez AES-NI. Google włączył ChaCha20-Poly1305 w Chrome na Androidzie w 2014",
+      "trudnosc": 54
+    },
+    {
+      "id": "W czym ChaCha20 przypomina AES w trybie CTR?→oba dają strumień klucza XOR-owany z danymi, więc oba wymagają unikalnego nonce",
+      "tresc": "W czym ChaCha20 przypomina AES w trybie CTR?",
+      "odpowiedzi": [
+        "oba XOR-ują strumień klucza z danymi"
+      ],
+      "bledne": [
+        "oba są sieciami Feistela",
+        "oba mają S-boxy w każdej rundzie",
+        "oba wymagają paddingu do bloku"
+      ],
+      "wyjasnienie": "Dlatego oba wymagają unikalnego nonce. ChaCha20 liczy blok 64 bajtów z klucza, nonce i licznika [obraz it/kr-chacha.svg]",
+      "trudnosc": 60
+    }
+  ]
+}

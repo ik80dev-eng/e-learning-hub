@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "kt-zaawans",
+  "temat": "it-krypto",
+  "nazwa": "Postkwantowa i podpis elektroniczny — zaawansowany",
+  "kolejnosc": 61,
+  "pytania": [
+    {
+      "id": "Do czego służy ML-KEM (dawniej Kyber)?→do uzgadniania klucza (KEM)",
+      "tresc": "Do czego służy ML-KEM (dawniej Kyber)?",
+      "odpowiedzi": [
+        "do uzgadniania klucza (KEM)"
+      ],
+      "bledne": [
+        "do podpisów cyfrowych",
+        "jako funkcja skrótu",
+        "do znaczników czasu"
+      ],
+      "wyjasnienie": "standard NIST FIPS 203",
+      "trudnosc": 70
+    },
+    {
+      "id": "Do czego służy ML-DSA (dawniej Dilithium)?→do podpisów cyfrowych",
+      "tresc": "Do czego służy ML-DSA (dawniej Dilithium)?",
+      "odpowiedzi": [
+        "do podpisów cyfrowych"
+      ],
+      "bledne": [
+        "do uzgadniania klucza",
+        "do szyfrowania symetrycznego",
+        "do haszowania haseł"
+      ],
+      "wyjasnienie": "standard NIST FIPS 204",
+      "trudnosc": 72
+    },
+    {
+      "id": "Na czym opiera się bezpieczeństwo SLH-DSA (dawniej SPHINCS+)?→tylko na funkcjach skrótu",
+      "tresc": "Na czym opiera się bezpieczeństwo SLH-DSA (dawniej SPHINCS+)?",
+      "odpowiedzi": [
+        "tylko na funkcjach skrótu"
+      ],
+      "bledne": [
+        "na kratach",
+        "na krzywych eliptycznych",
+        "na faktoryzacji liczb"
+      ],
+      "wyjasnienie": "FIPS 205 — duże podpisy, ale bardzo ostrożne założenia",
+      "trudnosc": 74
+    },
+    {
+      "id": "Na jakich problemach opierają się ML-KEM i ML-DSA?→na problemach kratowych (lattice)",
+      "tresc": "Na jakich problemach opierają się ML-KEM i ML-DSA?",
+      "odpowiedzi": [
+        "na problemach kratowych (lattice)"
+      ],
+      "bledne": [
+        "na faktoryzacji liczb",
+        "na logarytmie dyskretnym na krzywych",
+        "na funkcjach skrótu"
+      ],
+      "trudnosc": 76,
+      "wyjasnienie": "Problemy kratowe (Module-LWE) nie mają znanego szybkiego algorytmu kwantowego — w przeciwieństwie do faktoryzacji i logarytmu dyskretnego."
+    },
+    {
+      "id": "Na czym polega atak „harvest now, decrypt later”?→na zapisaniu szyfrowanego ruchu dziś, by odszyfrować go komputerem kwantowym w przyszłości",
+      "tresc": "Na czym polega atak „harvest now, decrypt later”?",
+      "odpowiedzi": [
+        "zapisanie ruchu dziś, by odszyfrować go w przyszłości"
+      ],
+      "bledne": [
+        "łamanie haseł słownikiem na kartach GPU",
+        "podsłuch zapytań DNS w sieci firmowej",
+        "kradzież kart kryptograficznych z biura"
+      ],
+      "wyjasnienie": "„W przyszłości” = gdy powstanie duży komputer kwantowy. dlatego najpierw migruje się wymianę klucza [obraz it/krypto-hndl.svg]",
+      "trudnosc": 78
+    },
+    {
+      "id": "Co łączy hybrydowa wymiana klucza w TLS (np. X25519MLKEM768)?→klasyczny ECDH z ML-KEM — wystarczy, że jeden z nich jest bezpieczny",
+      "tresc": "Co łączy hybrydowa wymiana klucza w TLS (np. X25519MLKEM768)?",
+      "odpowiedzi": [
+        "klasyczny ECDH z postkwantowym ML-KEM"
+      ],
+      "bledne": [
+        "dwa algorytmy kwantowe naraz",
+        "szyfr RSA z szyfrem AES",
+        "podpis ECDSA z szyfrowaniem AES"
+      ],
+      "wyjasnienie": "Wystarczy, że jeden z nich jest bezpieczny. [obraz it/krypto-hybryda.svg]",
+      "trudnosc": 80
+    },
+    {
+      "id": "Czym jest crypto-agility?→zdolnością systemu do wymiany algorytmów bez przebudowy",
+      "tresc": "Czym jest crypto-agility?",
+      "odpowiedzi": [
+        "zdolnością systemu do wymiany algorytmów bez przebudowy"
+      ],
+      "bledne": [
+        "szybkością szyfrowania dużych plików",
+        "odpornością systemu na ataki DDoS",
+        "używaniem krótszych kluczy dla wydajności"
+      ],
+      "wyjasnienie": "np. algorytm w konfiguracji, a nie na sztywno w kodzie",
+      "trudnosc": 82
+    },
+    {
+      "id": "Dlaczego podpisy postkwantowe są kłopotliwe w certyfikatach i dokumentach?→klucze i podpisy są dużo większe",
+      "tresc": "Dlaczego podpisy postkwantowe są kłopotliwe w certyfikatach i dokumentach?",
+      "odpowiedzi": [
+        "klucze i podpisy są dużo większe"
+      ],
+      "bledne": [
+        "zawsze są wolniejsze od RSA",
+        "nie działają w Javie",
+        "wymagają komputera kwantowego"
+      ],
+      "wyjasnienie": "ML-DSA-65: podpis ok. 3,3 KB, ECDSA P-256: 64 bajty",
+      "trudnosc": 84
+    },
+    {
+      "id": "Do ilu bitów bezpieczeństwa algorytm Grovera osłabia AES-128?→do ok. 64",
+      "tresc": "Do ilu bitów bezpieczeństwa algorytm Grovera osłabia AES-128?",
+      "odpowiedzi": [
+        "do ok. 64"
+      ],
+      "bledne": [
+        "do ok. 32",
+        "do 0",
+        "wcale go nie osłabia"
+      ],
+      "wyjasnienie": "stąd zalecenie AES-256",
+      "trudnosc": 86
+    },
+    {
+      "id": "Co zapewnia AES-GCM?→poufność i integralność naraz (szyfrowanie uwierzytelnione)",
+      "tresc": "Co zapewnia AES-GCM?",
+      "odpowiedzi": [
+        "poufność i integralność danych"
+      ],
+      "bledne": [
+        "tylko poufność, bez integralności",
+        "tylko integralność, bez poufności",
+        "podpis cyfrowy z niezaprzeczalnością"
+      ],
+      "wyjasnienie": "To szyfrowanie uwierzytelnione (AEAD). nigdy dwa razy ten sam nonce z tym samym kluczem",
+      "trudnosc": 88
+    },
+    {
+      "id": "Czym różnią się PAdES, CAdES, XAdES i JAdES?→formatem, w którym zapisany jest podpis (PDF, CMS, XML, JSON)",
+      "tresc": "Czym różnią się PAdES, CAdES, XAdES i JAdES?",
+      "odpowiedzi": [
+        "formatem zapisu podpisu"
+      ],
+      "bledne": [
+        "algorytmem kryptograficznym",
+        "długością klucza podpisu",
+        "rodzajem certyfikatu"
+      ],
+      "wyjasnienie": "PAdES — PDF, CAdES — CMS, XAdES — XML, JAdES — JSON. ten sam podpis kwalifikowany może być w każdym z nich [obraz it/krypto-ades-poziomy.svg]",
+      "trudnosc": 90
+    },
+    {
+      "id": "Co dodaje poziom B-LTA (np. PAdES-B-LTA)?→archiwalny znacznik czasu, odnawiany, by podpis dało się sprawdzić po latach",
+      "tresc": "Co dodaje poziom B-LTA (np. PAdES-B-LTA)?",
+      "odpowiedzi": [
+        "archiwalny znacznik czasu"
+      ],
+      "bledne": [
+        "szyfrowanie dokumentu",
+        "drugi podpis odbiorcy",
+        "kompresję dokumentu"
+      ],
+      "wyjasnienie": "Odnawiany co kilka lat, by podpis dało się sprawdzić nawet po wygaśnięciu certyfikatów i algorytmów. B-B → B-T (znacznik czasu) → B-LT (certyfikaty i statusy) → B-LTA [obraz it/krypto-ades-poziomy.svg]",
+      "trudnosc": 92
+    }
+  ]
+}

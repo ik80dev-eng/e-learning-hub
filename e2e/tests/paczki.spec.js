@@ -80,7 +80,7 @@ function paczkaZRepo() {
   return h.zip(pliki);
 }
 
-test("[R-98] materiał z repozytorium (sieci neuronowe) przechodzi podgląd importu bez błędów i ostrzeżeń", async ({ page }) => {
+test("[R-98] cały materiał z repozytorium (material/) przechodzi podgląd importu bez błędów i ostrzeżeń", async ({ page }) => {
   await h.zalogujRodzica(page);
   await page.click("nav [data-tab=material]");
   const karta = page.locator("#paczkaImport");
