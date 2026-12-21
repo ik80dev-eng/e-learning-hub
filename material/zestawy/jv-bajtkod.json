@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "jv-bajtkod",
+  "temat": "it-jvm",
+  "nazwa": "3 · Bajtkod i javap",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-jv-bajtkod-01",
+      "tresc": "Co robi instrukcja iadd w tym bajtkodzie?",
+      "odpowiedzi": [
+        "zdejmuje dwa inty ze stosu i odkłada sumę"
+      ],
+      "bledne": [
+        "dodaje stałą do zmiennej lokalnej",
+        "wywołuje metodę dodawania",
+        "zapisuje wynik w polu klasy"
+      ],
+      "wyjasnienie": "JVM to maszyna stosowa: iload_0 i iload_1 kładą argumenty na stos operandów, iadd je zdejmuje i kładzie wynik, ireturn zwraca szczyt stosu. [obraz sha256:dbdcb3aacdf1b324488342bab4a8e12a35800ec4243a315eab3b862a6d6726e0.svg]",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "static int suma(int, int);\n  Code:\n     0: iload_0\n     1: iload_1\n     2: iadd\n     3: ireturn",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-bajtkod-02",
+      "tresc": "Dlaczego w metodzie statycznej pierwszy argument to iload_0, a w zwykłej aload_0 to this?",
+      "odpowiedzi": [
+        "metoda instancji ma this w zmiennej 0"
+      ],
+      "bledne": [
+        "bo statyczne metody nie mają argumentów",
+        "bo javac numeruje od 1",
+        "to tylko konwencja nazewnicza"
+      ],
+      "wyjasnienie": "W metodzie instancji slot 0 zajmuje referencja this, a argumenty zaczynają się od slotu 1. Stąd aload_1 w metodzie licz(List).",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "int licz(List<String> l) { return l.size(); }\n// javap -c:\n     0: aload_1\n     1: invokeinterface #15,  1   // InterfaceMethod java/util/List.size:()I\n     6: ireturn",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-bajtkod-03",
+      "tresc": "Jak od Javy 9 kompiluje się sklejanie Stringów przez +?",
+      "odpowiedzi": [
+        "invokedynamic do makeConcatWithConstants"
+      ],
+      "bledne": [
+        "łańcuch wywołań StringBuilder.append",
+        "wywołanie String.concat dla każdej części",
+        "operację w natywnej bibliotece C"
+      ],
+      "wyjasnienie": "Sprawdzone javapem. Strategię sklejania wybiera JVM przy pierwszym wywołaniu — można ją poprawiać bez rekompilacji aplikacji.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "static String powitanie(String imie, int wiek) {\n    return \"Cześć \" + imie + \", masz \" + wiek + \" lat\";\n}\n// javap -c:\n     0: aload_0\n     1: iload_1\n     2: invokedynamic #7,  0  // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;\n     7: areturn",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-bajtkod-04",
+      "tresc": "Gdzie javac umieszcza ciało lambdy (x, y) -> x + y?",
+      "odpowiedzi": [
+        "w prywatnej metodzie lambda$dodaj$0"
+      ],
+      "bledne": [
+        "w osobnym pliku Kalk$1.class",
+        "w polu statycznym klasy",
+        "nigdzie, lambda jest interpretowana"
+      ],
+      "wyjasnienie": "javap -p pokazuje private static int lambda$dodaj$0. Obiekt interfejsu tworzy w locie invokedynamic (LambdaMetafactory) — dlatego nie ma pliku Kalk$1.class.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "static IntBinaryOperator dodaj() { return (x, y) -> x + y; }\n// javap -c -p:\n  static IntBinaryOperator dodaj();\n       0: invokedynamic #11,  0  // InvokeDynamic #1:applyAsInt:()Ljava/util/function/IntBinaryOperator;\n       5: areturn\n  private static int lambda$dodaj$0(int, int);\n       0: iload_0\n       1: iload_1\n       2: iadd\n       3: ireturn",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-bajtkod-05",
+      "tresc": "Którą instrukcją wywołuje się metodę interfejsu, np. List.size()?",
+      "odpowiedzi": [
+        "invokeinterface"
+      ],
+      "bledne": [
+        "invokestatic",
+        "invokespecial",
+        "invokedynamic"
+      ],
+      "wyjasnienie": "invokevirtual — metody klas, invokeinterface — interfejsów, invokestatic — statyczne, invokespecial — konstruktory, private i super, invokedynamic — wiązanie ustalane w trakcie działania.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "int licz(List<String> l) { return l.size(); }\n// javap -c:\n     0: aload_1\n     1: invokeinterface #15,  1   // InterfaceMethod java/util/List.size:()I\n     6: ireturn",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-bajtkod-06",
+      "tresc": "Do czego służy pula stałych (constant pool) w pliku .class?",
+      "odpowiedzi": [
+        "trzyma nazwy, typy, stałe i odwołania do metod"
+      ],
+      "bledne": [
+        "przechowuje obiekty utworzone przez new",
+        "trzyma wartości zmiennych lokalnych",
+        "zawiera skompilowany kod maszynowy"
+      ],
+      "wyjasnienie": "Instrukcje odwołują się do niej numerami, np. invokedynamic #7. Odwołania symboliczne są rozwiązywane leniwie, przy pierwszym użyciu.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-bajtkod-07",
+      "tresc": "Jakim poleceniem obejrzysz bajtkod metody z pliku Kalk.class?",
+      "odpowiedzi": [
+        "javap -c -p Kalk"
+      ],
+      "bledne": [
+        "java -verbose Kalk",
+        "javac -g Kalk.java",
+        "jcmd Kalk Bytecode.print"
+      ],
+      "wyjasnienie": "-c pokazuje instrukcje, -p dodaje metody prywatne (np. ciała lambd), -v — pulę stałych i atrybuty.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-jv-bajtkod-08",
+      "tresc": "Co oznacza „maszyna stosowa” w kontekście JVM? [obraz sha256:dbdcb3aacdf1b324488342bab4a8e12a35800ec4243a315eab3b862a6d6726e0.svg]",
+      "odpowiedzi": [
+        "operacje biorą argumenty ze stosu operandów"
+      ],
+      "bledne": [
+        "programy muszą używać rekurencji",
+        "pamięć to jeden wielki stos",
+        "wątki ustawiają się w kolejkę"
+      ],
+      "wyjasnienie": "Zamiast rejestrów procesora bajtkod używa stosu operandów w każdej ramce. JIT i tak zamienia to później na rejestry konkretnego procesora.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-bajtkod-09",
+      "tresc": "Czy bajtkod wpływa bezpośrednio na szybkość działania po rozgrzaniu JVM?",
+      "odpowiedzi": [
+        "w małym stopniu — liczy się kod z JIT"
+      ],
+      "bledne": [
+        "tak, każda instrukcja to stały koszt",
+        "tak, krótszy bajtkod zawsze szybszy",
+        "nie, bo bajtkod nie jest wykonywany"
+      ],
+      "wyjasnienie": "Gorące metody są kompilowane przez C2, które optymalizuje (inlining, usuwanie sprawdzeń). Rozmiar bajtkodu ma znaczenie m.in. dla progów inliningu (np. 35 bajtów dla MaxInlineSize).",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-bajtkod-10",
+      "tresc": "Do czego służy invokedynamic, oprócz lambd i Stringów?",
+      "odpowiedzi": [
+        "do wiązania wywołań w czasie działania"
+      ],
+      "bledne": [
+        "do wywołań metod natywnych w C",
+        "do synchronizacji wątków",
+        "do zapisu plików na dysk"
+      ],
+      "wyjasnienie": "Metoda startowa (bootstrap) decyduje przy pierwszym wywołaniu, co ma się wykonać. Korzystają z tego języki dynamiczne, rekordy (toString/equals) i switch ze wzorcami.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-bajtkod-11",
+      "tresc": "Rekord record P(int x, int y) ma equals i toString. Skąd się biorą?",
+      "odpowiedzi": [
+        "javac generuje je przez invokedynamic"
+      ],
+      "bledne": [
+        "z klasy Object bez żadnych zmian",
+        "z refleksji przy każdym wywołaniu",
+        "z biblioteki Lombok w czasie kompilacji"
+      ],
+      "wyjasnienie": "Korzystają z ObjectMethods.bootstrap. Kompilator dodaje metody, które przez invokedynamic korzystają z ObjectMethods.bootstrap. Dzięki temu implementację może ulepszać JVM, a nie kompilator.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-jv-bajtkod-12",
+      "tresc": "Masz tylko plik .class bez źródeł i NoSuchMethodError w produkcji. Co sprawdzasz javapem?",
+      "odpowiedzi": [
+        "sygnaturę metody wywoływanej i dostępnej"
+      ],
+      "bledne": [
+        "czy klasa ma komentarze",
+        "czy plik ma podpis cyfrowy",
+        "rozmiar pliku .class"
+      ],
+      "wyjasnienie": "NoSuchMethodError to zwykle niezgodność wersji: kod skompilowano z inną wersją biblioteki niż ta w czasie działania. javap -c pokazuje, jakiej sygnatury szuka wywołujący.",
+      "trudnosc": 50
+    }
+  ]
+}

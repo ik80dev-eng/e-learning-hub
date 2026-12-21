@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "jv-gc",
+  "temat": "it-jvm",
+  "nazwa": "5 · Garbage Collector: G1, ZGC i inne",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-jv-gc-01",
+      "tresc": "Na czym opiera się hipoteza generacyjna?",
+      "odpowiedzi": [
+        "większość obiektów umiera młodo"
+      ],
+      "bledne": [
+        "stare obiekty są najczęściej używane",
+        "obiekty żyją zawsze tak samo długo",
+        "duże obiekty żyją krócej od małych"
+      ],
+      "wyjasnienie": "Dlatego młode pokolenie sprząta się często i tanio (kopiując nieliczne żywe obiekty), a stare — rzadziej. Na tym opierają się G1, Parallel, Serial, a od JDK 21–23 także ZGC. [obraz sha256:fa6e0fa8c6b9d0c1121a0f8f9dcad445925e254a7dfd41f61709411c6ad3d10e.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-jv-gc-02",
+      "tresc": "Jak G1 dzieli stertę? [obraz sha256:fa6e0fa8c6b9d0c1121a0f8f9dcad445925e254a7dfd41f61709411c6ad3d10e.svg]",
+      "odpowiedzi": [
+        "na równe regiony z rolami: Eden, Survivor, Old"
+      ],
+      "bledne": [
+        "na dwie połowy: starą i młodą",
+        "na jeden ciągły obszar",
+        "na osobne sterty dla wątków"
+      ],
+      "wyjasnienie": "Regiony mają 1–32 MB (przy -Xmx1g wybrał 1 MB). G1 sprząta najpierw regiony z największą ilością śmieci — stąd nazwa Garbage-First.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-gc-03",
+      "tresc": "Jaki cel pauzy ma domyślnie G1?",
+      "odpowiedzi": [
+        "200 ms (MaxGCPauseMillis)"
+      ],
+      "bledne": [
+        "10 ms",
+        "1 sekunda",
+        "brak celu"
+      ],
+      "wyjasnienie": "To cel, nie gwarancja. G1 dobiera wielkość młodego pokolenia tak, by zmieścić się w czasie. Wartość odczytana z -XX:+PrintFlagsFinal w JDK 25.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-gc-04",
+      "tresc": "Czym ZGC różni się od G1 w czasie pauz?",
+      "odpowiedzi": [
+        "pauzy poniżej milisekundy, niezależnie od sterty"
+      ],
+      "bledne": [
+        "ZGC w ogóle nie zwalnia pamięci",
+        "ZGC ma dłuższe, ale rzadsze pauzy",
+        "ZGC działa tylko na stercie do 1 GB"
+      ],
+      "wyjasnienie": "ZGC przenosi obiekty współbieżnie, z barierami przy odczycie referencji. Kosztem jest trochę przepustowości i pamięci. Od JDK 23 jest domyślnie generacyjny, a od JDK 24 tryb niegeneracyjny usunięto.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-gc-05",
+      "tresc": "Kiedy wybrać Parallel GC?",
+      "odpowiedzi": [
+        "do zadań wsadowych, gdy liczy się przepustowość"
+      ],
+      "bledne": [
+        "do aplikacji z pauzami poniżej 1 ms",
+        "na maszynie z jednym CPU",
+        "do aplikacji desktopowych z GUI"
+      ],
+      "wyjasnienie": "Parallel sprząta wieloma wątkami, ale zatrzymuje aplikację. Przy nocnym przetwarzaniu pauzy nie przeszkadzają, a łączny czas pracy GC jest najmniejszy.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-gc-06",
+      "tresc": "Dlaczego na kontenerze z 1 CPU JVM wybiera Serial GC?",
+      "odpowiedzi": [
+        "wiele wątków GC nic nie da na jednym rdzeniu"
+      ],
+      "bledne": [
+        "bo G1 nie działa na Linuksie",
+        "bo Serial ma najkrótsze pauzy",
+        "bo Serial nie potrzebuje sterty"
+      ],
+      "wyjasnienie": "Ergonomia JVM uznaje maszynę z mniej niż 2 CPU (albo z małą pamięcią) za niebędącą „serwerem”. Sprawdziłem: -XX:ActiveProcessorCount=1 → „Using Serial”.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-gc-07",
+      "tresc": "Co to jest obiekt humongous w G1?",
+      "odpowiedzi": [
+        "obiekt większy niż pół regionu"
+      ],
+      "bledne": [
+        "obiekt żyjący dłużej niż godzinę",
+        "obiekt z ponad 100 polami",
+        "obiekt z referencją do siebie"
+      ],
+      "wyjasnienie": "Trafia od razu do ciągłych regionów starego pokolenia. W moim teście tablice po 3 MB przy regionach 1 MB dały „G1 Humongous Allocation”. Dużo takich alokacji to częste pauzy i fragmentacja. [obraz sha256:fa6e0fa8c6b9d0c1121a0f8f9dcad445925e254a7dfd41f61709411c6ad3d10e.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[0.005s][info][gc,init] Heap Region Size: 1M\n[0.046s][info][gc,start] GC(0) Pause Young (Concurrent Start) (G1 Humongous Allocation)\n[0.047s][info][gc,heap ] GC(0) Humongous regions: 40->40\n[0.047s][info][gc      ] GC(0) Pause Young (Concurrent Start) (G1 Humongous Allocation) 41M->41M(98M) 1.582ms",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-08",
+      "tresc": "Co to jest Shenandoah?",
+      "odpowiedzi": [
+        "współbieżny GC z krótkimi pauzami"
+      ],
+      "bledne": [
+        "domyślny GC w JDK 25",
+        "GC tylko dla Androida",
+        "narzędzie do zrzutów sterty"
+      ],
+      "wyjasnienie": "Rozwijany przez Red Hat. Podobny cel jak ZGC: pauzy niezależne od rozmiaru sterty. W JDK 25 tryb generacyjny Shenandoah stał się produkcyjny (JEP 521).",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-gc-09",
+      "tresc": "Co oznacza „stop-the-world”?",
+      "odpowiedzi": [
+        "pauza, w której wątki aplikacji stoją"
+      ],
+      "bledne": [
+        "wyłączenie JVM przez administratora",
+        "awarię sprzętu serwera",
+        "zatrzymanie wszystkich kontenerów"
+      ],
+      "wyjasnienie": "Część pracy GC wymaga zatrzymania aplikacji w bezpiecznym punkcie (safepoint). Nowoczesne GC robią większość pracy współbieżnie, ale krótkie pauzy zostają.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-gc-10",
+      "tresc": "Dlaczego System.gc() w kodzie aplikacji to zwykle zły pomysł?",
+      "odpowiedzi": [
+        "wymusza drogi pełny GC bez potrzeby"
+      ],
+      "bledne": [
+        "nic nie robi w nowych JVM",
+        "usuwa obiekty, które są w użyciu",
+        "wyłącza GC na zawsze"
+      ],
+      "wyjasnienie": "W G1 domyślnie wywołuje pełne sprzątanie i pauzę. JVM sama wie najlepiej, kiedy sprzątać. W razie złych bibliotek pomaga -XX:+DisableExplicitGC.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-gc-11",
+      "tresc": "Co to są „korzenie GC” (GC roots)?",
+      "odpowiedzi": [
+        "punkty startu: stosy, pola statyczne, JNI"
+      ],
+      "bledne": [
+        "najstarsze obiekty na stercie",
+        "klasy z pakietu java.lang",
+        "pierwsze regiony sterty"
+      ],
+      "wyjasnienie": "GC zaczyna od korzeni i oznacza wszystko, do czego dojdzie. Reszta to śmieci — także cykle obiektów odwołujących się do siebie nawzajem.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-gc-12",
+      "tresc": "Aplikacja ma stertę 64 GB i wymaga pauz poniżej 10 ms. Który GC wybierasz w JDK 25?",
+      "odpowiedzi": [
+        "ZGC (generacyjny)"
+      ],
+      "bledne": [
+        "Serial GC",
+        "Parallel GC",
+        "Epsilon GC"
+      ],
+      "wyjasnienie": "Pauzy ZGC nie rosną z rozmiarem sterty. G1 na tak dużej stercie zwykle nie utrzyma 10 ms. Epsilon w ogóle nie zwalnia pamięci — tylko do testów.",
+      "trudnosc": 45
+    }
+  ]
+}

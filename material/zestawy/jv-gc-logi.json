@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "id": "jv-gc-logi",
+  "temat": "it-jvm",
+  "nazwa": "6 · Czytanie logów GC i OOM",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-jv-gc-logi-01",
+      "tresc": "Co oznacza fragment „45M->5M(98M) 1.833ms”?",
+      "odpowiedzi": [
+        "przed GC 45 MB, po 5 MB, sterta 98 MB, pauza 1,8 ms"
+      ],
+      "bledne": [
+        "45 obiektów, 5 usuniętych, 98% wolne",
+        "45 regionów, 5 starych, 98 młodych",
+        "zużycie CPU 45% przed i 5% po"
+      ],
+      "wyjasnienie": "Zajętość sterty przed i po, w nawiasie — zatwierdzona wielkość sterty, na końcu — czas pauzy. Duży spadek przy młodym GC to dobry znak: obiekty umarły młodo.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[0.004s][info][gc] Using G1\n[0.050s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 15M->4M(98M) 2.290ms\n[0.075s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 45M->5M(98M) 1.833ms",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-02",
+      "tresc": "W logu widać kolejne Pause Full, a sterta po GC wciąż „63M->63M(64M)”. Co to znaczy?",
+      "odpowiedzi": [
+        "prawie wszystko żyje — wyciek albo za mała sterta"
+      ],
+      "bledne": [
+        "GC działa bardzo dobrze",
+        "log jest uszkodzony",
+        "JVM zaraz się zrestartuje sama"
+      ],
+      "wyjasnienie": "Pełne GC nic nie odzyskuje, więc za chwilę OutOfMemoryError (tak było w moim teście z -Xmx64m). Trzeba sprawdzić, co trzyma pamięć: zrzut sterty albo histogram klas.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "java -Xmx64m -Xlog:gc ...\n[0.121s][info][gc] GC(17) Concurrent Mark Cycle\n[0.124s][info][gc] GC(16) Pause Full (G1 Compaction Pause) 63M->63M(64M) 2.802ms\n[0.127s][info][gc] GC(18) Pause Full (G1 Compaction Pause) 63M->63M(64M) 2.999ms\njava.lang.OutOfMemoryError: Java heap space\nDumping heap to /tmp/hd.hprof ...\nHeap dump file created [36279836 bytes in 0.042 secs]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-03",
+      "tresc": "Po co ustawiać -XX:+HeapDumpOnOutOfMemoryError na produkcji?",
+      "odpowiedzi": [
+        "żeby mieć zrzut sterty z chwili awarii"
+      ],
+      "bledne": [
+        "żeby uniknąć OutOfMemoryError",
+        "żeby sterta rosła bez limitu",
+        "żeby GC działał szybciej"
+      ],
+      "wyjasnienie": "Po restarcie dowody znikają. Zrzut (w teście 36 MB dla sterty 64 MB) otwiera się w Eclipse MAT albo VisualVM i szuka największych zatrzymanych obiektów. Pamiętaj o miejscu na dysku i danych osobowych w zrzucie.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "java -Xmx64m -Xlog:gc ...\n[0.121s][info][gc] GC(17) Concurrent Mark Cycle\n[0.124s][info][gc] GC(16) Pause Full (G1 Compaction Pause) 63M->63M(64M) 2.802ms\n[0.127s][info][gc] GC(18) Pause Full (G1 Compaction Pause) 63M->63M(64M) 2.999ms\njava.lang.OutOfMemoryError: Java heap space\nDumping heap to /tmp/hd.hprof ...\nHeap dump file created [36279836 bytes in 0.042 secs]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-04",
+      "tresc": "Jaki to błąd i co zwiększa limit?",
+      "odpowiedzi": [
+        "brak pamięci na bufory direct — MaxDirectMemorySize"
+      ],
+      "bledne": [
+        "brak sterty — trzeba zwiększyć -Xmx",
+        "brak Metaspace — MaxMetaspaceSize",
+        "brak stosu — trzeba zwiększyć -Xss"
+      ],
+      "wyjasnienie": "Bufory direct (Netty, NIO) są poza stertą. Zanim zwiększysz limit, sprawdź, czy bufory są zwalniane — często to wyciek w obsłudze połączeń.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Exception in thread \"main\" java.lang.OutOfMemoryError: Cannot reserve 1048576 bytes of direct buffer memory (allocated: 33554432, limit: 33554432)\n\tat java.base/java.nio.Bits.reserveMemory(Bits.java:178)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-05",
+      "tresc": "OutOfMemoryError: Metaspace w aplikacji, która działa od tygodnia. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "wyciek ładowarek albo generowanie klas"
+      ],
+      "bledne": [
+        "za mała sterta ustawiona w -Xmx",
+        "zbyt duża liczba wątków",
+        "za mało miejsca na dysku"
+      ],
+      "wyjasnienie": "Np. przeładowywanie aplikacji bez zwalniania starych ładowarek albo biblioteka generująca nowe klasy proxy dla każdego żądania. Sprawdź jcmd VM.classloader_stats i liczbę klas w czasie.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Exception in thread \"main\" java.lang.OutOfMemoryError: Metaspace\n\tat java.base/java.lang.invoke.StringConcatFactory$InlineHiddenClassStrategy.generate(StringConcatFactory.java:1370)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-06",
+      "tresc": "Co oznacza przyczyna „G1 Humongous Allocation” w logu?",
+      "odpowiedzi": [
+        "GC wywołała alokacja bardzo dużego obiektu"
+      ],
+      "bledne": [
+        "obiekt był bardzo stary",
+        "brakło miejsca w Metaspace",
+        "użytkownik wywołał System.gc()"
+      ],
+      "wyjasnienie": "Duże tablice (np. bufory, wielkie JSON-y) idą prosto do regionów humongous. Lekarstwo: mniejsze porcje danych, strumieniowanie albo większe regiony (-XX:G1HeapRegionSize).",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[0.005s][info][gc,init] Heap Region Size: 1M\n[0.046s][info][gc,start] GC(0) Pause Young (Concurrent Start) (G1 Humongous Allocation)\n[0.047s][info][gc,heap ] GC(0) Humongous regions: 40->40\n[0.047s][info][gc      ] GC(0) Pause Young (Concurrent Start) (G1 Humongous Allocation) 41M->41M(98M) 1.582ms",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-07",
+      "tresc": "Co pokazuje ten log ZGC?",
+      "odpowiedzi": [
+        "zajętość i czas cyklu, bez pauzy"
+      ],
+      "bledne": [
+        "pauzę stop-the-world 10 ms",
+        "błąd braku pamięci",
+        "liczbę wątków aplikacji"
+      ],
+      "wyjasnienie": "„52M(10%)->32M(6%) 0.010s” to czas współbieżnego cyklu, a nie pauzy aplikacji. Pauzy ZGC widać w logach szczegółowych (-Xlog:gc*), zwykle poniżej 1 ms.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[0.019s][info][gc] Using The Z Garbage Collector\n[0.087s][info][gc] GC(0) Major Collection (Warmup)\n[0.097s][info][gc] GC(0) Major Collection (Warmup) 52M(10%)->32M(6%) 0.010s",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-08",
+      "tresc": "Którą flagą włączysz w JDK 25 log GC do pliku z rotacją?",
+      "odpowiedzi": [
+        "-Xlog:gc*:file=gc.log:time:filecount=5"
+      ],
+      "bledne": [
+        "-XX:+PrintGCDetails -Xloggc:gc.log",
+        "-verbose:gc=gc.log -Dgc.rotate=5",
+        "-Dgc.log=true -Dgc.files=5"
+      ],
+      "wyjasnienie": "Pełna forma: -Xlog:gc*:file=gc.log:time,uptime:filecount=5,filesize=20m. Od JDK 9 jest Unified Logging (-Xlog). Stare -XX:+PrintGCDetails i -Xloggc są zastąpione — część działa jako aliasy z ostrzeżeniem.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-gc-logi-09",
+      "tresc": "Ten log jest z Serial GC. Co znaczy „Allocation Failure”?",
+      "odpowiedzi": [
+        "Eden się zapełnił i nowy obiekt się nie zmieścił"
+      ],
+      "bledne": [
+        "system odmówił przydziału RAM",
+        "JVM się wyłącza",
+        "nastąpił błąd w programie"
+      ],
+      "wyjasnienie": "To normalny powód młodego GC, a nie błąd. Mylące słowo „Failure” niepokoi wielu początkujących.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "[0.050s][info][gc] GC(0) Pause Young (Allocation Failure) 26M->5M(92M) 3.525ms\n[0.065s][info][gc] GC(1) Pause Young (Allocation Failure) 30M->5M(92M) 2.878ms",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-gc-logi-10",
+      "tresc": "Pauzy G1 rosną z 5 do 300 ms przy stałym ruchu, a zajętość po GC stale rośnie. Co podejrzewasz?",
+      "odpowiedzi": [
+        "wyciek pamięci — obiekty nie umierają"
+      ],
+      "bledne": [
+        "za szybki procesor",
+        "za mały plik logu",
+        "błąd w sterowniku sieci"
+      ],
+      "wyjasnienie": "Więcej żywych obiektów oznacza więcej do skopiowania i oznaczenia. Linia „po GC” rosnąca w czasie to klasyczny objaw wycieku. Porównaj dwa histogramy klas w odstępie kilku minut.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-gc-logi-11",
+      "tresc": "Co mierzy „GC overhead”?",
+      "odpowiedzi": [
+        "jaki procent czasu zabiera GC"
+      ],
+      "bledne": [
+        "ile pamięci zużywa GC",
+        "ile wątków ma GC",
+        "jak długo trwa start JVM"
+      ],
+      "wyjasnienie": "Jeśli GC zabiera np. 20–30% czasu, aplikacja nie nadąża z właściwą pracą. Parallel GC rzuca nawet OutOfMemoryError „GC overhead limit exceeded”, gdy GC pracuje prawie cały czas.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-gc-logi-12",
+      "tresc": "Pauza GC to 3 ms, ale żądania stoją 2 s. Co jeszcze sprawdzasz w logach?",
+      "odpowiedzi": [
+        "czas dojścia do safepointu (-Xlog:safepoint)"
+      ],
+      "bledne": [
+        "kolor ikony aplikacji",
+        "liczbę plików w /tmp",
+        "wersję przeglądarki klienta"
+      ],
+      "wyjasnienie": "Pauza zaczyna się dopiero, gdy wszystkie wątki staną w bezpiecznym punkcie. Długa pętla bez safepointu, swap albo zamrożenie procesu przez system potrafią wydłużyć „time to safepoint”.",
+      "trudnosc": 70
+    }
+  ]
+}

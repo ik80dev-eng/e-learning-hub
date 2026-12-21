@@ -74,6 +74,12 @@
       "app": "cwicz"
     },
     {
+      "id": "it-jvm",
+      "obszar": "it",
+      "nazwa": "Java i Spring · JVM od środka",
+      "app": "cwicz"
+    },
+    {
       "id": "it-docker",
       "obszar": "it",
       "nazwa": "Infrastruktura · Docker",

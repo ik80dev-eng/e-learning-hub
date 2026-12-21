@@ -16,7 +16,7 @@
         "od JDK 21 (wrzesień 2023)",
         "dopiero od JDK 27"
       ],
-      "wyjasnienie": "JEP 496 (ML-KEM) i JEP 497 (ML-DSA) weszły w JDK 24. Pierwsze LTS z nimi to JDK 25 (wrzesień 2025). API KEM (JEP 452) jest od JDK 21, ale bez algorytmu postkwantowego.",
+      "wyjasnienie": "JEP 496 (ML-KEM) i JEP 497 (ML-DSA) weszły w JDK 24, a pierwsze LTS z nimi to JDK 25 (wrzesień 2025). Od 2026 r. trafiają też do aktualizacji starszych LTS: sprawdziłem, że OpenJDK 21.0.13 (październik 2026) ma ML-KEM i ML-DSA w dostawcach SunJCE i SUN; JDK 17 ma je dostać w 2027 r. API KEM (JEP 452) jest od JDK 21.",
       "trudnosc": 30
     },
     {
@@ -137,14 +137,14 @@
       "id": "it-pq-java-08",
       "tresc": "Aplikacja pada z tym błędem. Najprostsza naprawa?",
       "odpowiedzi": [
-        "uruchomić ją na JDK 25 LTS"
+        "zaktualizować JDK: 25 albo nowe 21.0.x"
       ],
       "bledne": [
-        "dodać flagę -Xmx2g",
+        "dodać flagę -Xmx2g przy starcie",
         "zmienić nazwę na „Dilithium3”",
-        "wyłączyć Security Manager"
+        "wyłączyć Security Manager w JVM"
       ],
-      "wyjasnienie": "JDK 21 nie ma ML-DSA. JDK 25 LTS ma ML-DSA i ML-KEM w dostawcy SUN. Gdy nie da się zmienić JDK, pomoże Bouncy Castle.",
+      "wyjasnienie": "JDK 21.0.5 z logu nie ma ML-DSA. Ma je JDK 25 LTS, a także nowe aktualizacje 21 (sprawdziłem na OpenJDK 21.0.13). Gdy nie da się zmienić JDK, pomoże Bouncy Castle.",
       "trudnosc": 25,
       "kod": {
         "jezyk": "log",

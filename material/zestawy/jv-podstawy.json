@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "jv-podstawy",
+  "temat": "it-jvm",
+  "nazwa": "1 · Co robi JVM",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-jv-podstawy-01",
+      "tresc": "Co dokładnie uruchamia JVM, gdy wpiszesz java -jar app.jar?",
+      "odpowiedzi": [
+        "bajtkod z plików .class"
+      ],
+      "bledne": [
+        "kod źródłowy z plików .java",
+        "kod maszynowy skompilowany przez javac",
+        "skrypty powłoki z pliku JAR"
+      ],
+      "wyjasnienie": "javac zamienia .java na bajtkod (.class), niezależny od procesora. JVM go wczytuje, interpretuje i najczęściej używane fragmenty kompiluje w locie (JIT) do kodu maszynowego.",
+      "trudnosc": 5
+    },
+    {
+      "id": "it-jv-podstawy-02",
+      "tresc": "Dlaczego ten sam plik .class działa na Windowsie, Linuksie i Macu?",
+      "odpowiedzi": [
+        "bajtkod jest dla JVM, nie dla procesora"
+      ],
+      "bledne": [
+        "javac kompiluje na wszystkie systemy naraz",
+        "plik .class zawiera trzy wersje kodu",
+        "systemy mają wbudowaną Javę w jądrze"
+      ],
+      "wyjasnienie": "„Napisz raz, uruchamiaj wszędzie”: inna jest tylko JVM (dla każdego systemu i procesora osobna), a bajtkod ten sam.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-jv-podstawy-03",
+      "tresc": "Czym jest JIT w JVM?",
+      "odpowiedzi": [
+        "kompilacja gorącego kodu w trakcie działania"
+      ],
+      "bledne": [
+        "kompilacja całego programu przed startem",
+        "narzędzie do pakowania plików JAR",
+        "moduł do zbierania śmieci"
+      ],
+      "wyjasnienie": "Just-In-Time: JVM liczy, które metody są często wołane, i kompiluje je do kodu maszynowego, korzystając z wiedzy o tym, jak program naprawdę działa.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-jv-podstawy-04",
+      "tresc": "Co robi Garbage Collector?",
+      "odpowiedzi": [
+        "zwalnia pamięć nieosiągalnych obiektów"
+      ],
+      "bledne": [
+        "usuwa nieużywane pliki z dysku",
+        "kasuje stare wersje klas z JAR",
+        "czyści historię logów aplikacji"
+      ],
+      "wyjasnienie": "Obiekt, do którego nie da się dojść od korzeni (zmienne na stosach, pola statyczne), jest śmieciem. GC odzyskuje jego pamięć — nie trzeba pisać free() jak w C.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-jv-podstawy-05",
+      "tresc": "Gdzie trafia obiekt utworzony przez new?",
+      "odpowiedzi": [
+        "na stertę (heap)"
+      ],
+      "bledne": [
+        "na stos wątku",
+        "do pliku .class",
+        "do Metaspace"
+      ],
+      "wyjasnienie": "Obiekty żyją na wspólnej stercie, a na stosie wątku są zmienne lokalne i referencje do obiektów. Wyjątek: gdy JIT udowodni, że obiekt nie ucieka z metody, może go w ogóle nie tworzyć (analiza ucieczki). [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-jv-podstawy-06",
+      "tresc": "Co jest na stosie wątku?",
+      "odpowiedzi": [
+        "ramki wywołań: zmienne lokalne i argumenty"
+      ],
+      "bledne": [
+        "wszystkie obiekty programu",
+        "kod maszynowy z JIT",
+        "opisy klas i metod"
+      ],
+      "wyjasnienie": "Każde wywołanie metody dokłada ramkę, a powrót ją zdejmuje. Za głęboka rekurencja kończy się StackOverflowError. [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-jv-podstawy-07",
+      "tresc": "Jaki jest domyślny GC w JDK 25 na serwerze z 2 CPU i kilkoma GB RAM?",
+      "odpowiedzi": [
+        "G1"
+      ],
+      "bledne": [
+        "Serial",
+        "ZGC",
+        "Parallel"
+      ],
+      "wyjasnienie": "G1 jest domyślny od JDK 9. Sprawdziłem: java -Xlog:gc -version wypisuje „Using G1”. Na maszynie z 1 CPU (-XX:ActiveProcessorCount=1) JVM wybrała Serial. [obraz sha256:fa6e0fa8c6b9d0c1121a0f8f9dcad445925e254a7dfd41f61709411c6ad3d10e.svg]",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-jv-podstawy-08",
+      "tresc": "Ile wynosi domyślny maksymalny rozmiar sterty, gdy nie podasz -Xmx?",
+      "odpowiedzi": [
+        "1/4 dostępnej pamięci RAM"
+      ],
+      "bledne": [
+        "zawsze 256 MB",
+        "cała pamięć RAM",
+        "zawsze 1 GB"
+      ],
+      "wyjasnienie": "MaxRAMPercentage = 25. Na maszynie z ok. 6 GB widocznej pamięci JVM ustawiła MaxHeapSize = 1 610 612 736 B (1,5 GB). W kontenerze liczy się limit kontenera.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-jv-podstawy-09",
+      "tresc": "Co znaczy, że JVM jest „wielojęzyczna”?",
+      "odpowiedzi": [
+        "uruchamia bajtkod z wielu języków"
+      ],
+      "bledne": [
+        "tłumaczy komunikaty na wiele języków",
+        "ma polskie słowa kluczowe",
+        "obsługuje wiele systemów plików"
+      ],
+      "wyjasnienie": "Kotlin, Scala, Groovy czy Clojure też kompilują się do bajtkodu i korzystają z tego samego JIT i GC.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-jv-podstawy-10",
+      "tresc": "Czym różni się JDK od JRE?",
+      "odpowiedzi": [
+        "JDK ma też narzędzia: javac, jcmd, jfr"
+      ],
+      "bledne": [
+        "JRE jest nowszą wersją JDK",
+        "JDK działa tylko na serwerach",
+        "nie ma żadnej różnicy"
+      ],
+      "wyjasnienie": "JRE to samo środowisko uruchomieniowe, JDK dokłada kompilator i narzędzia diagnostyczne. Od JDK 11 nie ma osobnego JRE — obrazy robi się przez jlink.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-jv-podstawy-11",
+      "tresc": "Co to jest HotSpot?",
+      "odpowiedzi": [
+        "najpopularniejsza implementacja JVM"
+      ],
+      "bledne": [
+        "serwer aplikacyjny Javy",
+        "biblioteka do HTTP",
+        "edytor kodu Javy"
+      ],
+      "wyjasnienie": "HotSpot jest w OpenJDK i większości dystrybucji (Temurin, Corretto, Zulu, Oracle). Nazwa od wyszukiwania „gorących punktów” do kompilacji JIT. Inne JVM to np. OpenJ9 i GraalVM.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-jv-podstawy-12",
+      "tresc": "Ile mniej więcej klas wczytuje JVM, żeby wypisać „Cześć” w Hello World (JDK 25)?",
+      "odpowiedzi": [
+        "ok. 430"
+      ],
+      "bledne": [
+        "1",
+        "ok. 40",
+        "ok. 40 000"
+      ],
+      "wyjasnienie": "Policzyłem -Xlog:class+load: 429 klas, z czego 423 z gotowego archiwum CDS („shared objects file”). Program to jedna klasa — reszta to String, System, wątki, kodowanie znaków itd.",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java -Xlog:class+load -cp . Hello | wc -l\n429\n$ java -Xlog:class+load -cp . Hello | grep -c \"shared objects file\"\n423\n[0.024s][info][class,load] Hello source: file:/home/claude/jvm/lab/",
+        "kompiluj": false
+      }
+    }
+  ]
+}

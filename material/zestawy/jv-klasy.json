@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "jv-klasy",
+  "temat": "it-jvm",
+  "nazwa": "2 · Ładowanie i inicjalizacja klas",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-jv-klasy-01",
+      "tresc": "Jaka jest kolejność ładowarek klas w JDK 9+?",
+      "odpowiedzi": [
+        "bootstrap → platform → application"
+      ],
+      "bledne": [
+        "application → platform → bootstrap",
+        "tylko jedna wspólna ładowarka",
+        "system → user → network"
+      ],
+      "wyjasnienie": "Bootstrap (w JVM, getClassLoader() zwraca null) ładuje java.base, platformowa — inne moduły JDK, aplikacyjna — classpath i module path. [obraz sha256:b6904638e26f6d91e35e29a5e43862931a47ec1a6b7db6d4b64ea9456e3b7b36.svg]",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-jv-klasy-02",
+      "tresc": "Na czym polega delegacja do rodzica przy ładowaniu klasy?",
+      "odpowiedzi": [
+        "ładowarka najpierw pyta rodzica"
+      ],
+      "bledne": [
+        "każda ładowarka ładuje własną kopię",
+        "rodzic pyta dziecko o klasę",
+        "klasa sama wybiera ładowarkę"
+      ],
+      "wyjasnienie": "Dzięki temu java.lang.String zawsze pochodzi z bootstrap — nie podmienisz go własnym plikiem na classpath. [obraz sha256:b6904638e26f6d91e35e29a5e43862931a47ec1a6b7db6d4b64ea9456e3b7b36.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-jv-klasy-03",
+      "tresc": "Co zwraca String.class.getClassLoader()?",
+      "odpowiedzi": [
+        "null"
+      ],
+      "bledne": [
+        "AppClassLoader",
+        "PlatformClassLoader",
+        "wyjątek SecurityException"
+      ],
+      "wyjasnienie": "Klasy z ładowarki bootstrap nie mają obiektu ładowarki w Javie, więc metoda zwraca null.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-klasy-04",
+      "tresc": "Co wypisze ten program — w jakiej kolejności?",
+      "odpowiedzi": [
+        "start, 42, po stałej, ładuję Konfig, 7"
+      ],
+      "bledne": [
+        "start, ładuję Konfig, 42, po stałej, 7",
+        "ładuję Konfig, start, 42, po stałej, 7",
+        "start, 42, ładuję Konfig, po stałej, 7"
+      ],
+      "wyjasnienie": "Uruchomiłem: STALA (static final int z wartością znaną kompilatorowi) jest wklejona w kod main, więc nie inicjalizuje klasy. Dopiero odczyt licznik uruchamia blok static.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "public class Init {\n  static class Konfig {\n    static { System.out.println(\"ładuję Konfig\"); }\n    static final int STALA = 42;\n    static int licznik = 7;\n  }\n  public static void main(String[] a) {\n    System.out.println(\"start\");\n    System.out.println(Konfig.STALA);\n    System.out.println(\"po stałej\");\n    System.out.println(Konfig.licznik);\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-klasy-05",
+      "tresc": "Kiedy JVM inicjalizuje klasę (uruchamia bloki static)?",
+      "odpowiedzi": [
+        "przy pierwszym aktywnym użyciu"
+      ],
+      "bledne": [
+        "przy starcie JVM, wszystkie naraz",
+        "przy kompilacji javac",
+        "gdy GC ją znajdzie"
+      ],
+      "wyjasnienie": "Np. new, wywołanie metody statycznej, odczyt niestałego pola statycznego, Class.forName. Leniwe ładowanie skraca start.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-klasy-06",
+      "tresc": "Co wypisze ten kod (uruchomiony na JDK 25)?",
+      "odpowiedzi": [
+        "CNFE, ExceptionInInitializerError, NoClassDefFoundError"
+      ],
+      "bledne": [
+        "trzy razy ClassNotFoundException",
+        "trzy razy NoClassDefFoundError",
+        "CNFE, potem dwa razy ArithmeticException"
+      ],
+      "wyjasnienie": "Wynik: 1: java.lang.ClassNotFoundException: pl.nauka.NieMa · 2: java.lang.ExceptionInInitializerError · 3: java.lang.NoClassDefFoundError: Could not initialize class Brak$Zly. Nieudana inicjalizacja zostaje zapamiętana — kolejne użycie daje już NoClassDefFoundError „Could not initialize class”.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "static class Zly { static int x = 1 / 0; }\n\ntry { Class.forName(\"pl.nauka.NieMa\"); } catch (Throwable t) { System.out.println(\"1: \" + t); }\ntry { int y = Zly.x; } catch (Throwable t) { System.out.println(\"2: \" + t); }\ntry { int y = Zly.x; } catch (Throwable t) { System.out.println(\"3: \" + t); }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-klasy-07",
+      "tresc": "W logach produkcji widzisz NoClassDefFoundError: Could not initialize class X. Czego szukasz?",
+      "odpowiedzi": [
+        "pierwszego błędu inicjalizacji klasy X wcześniej"
+      ],
+      "bledne": [
+        "brakującego pliku X.class w JAR",
+        "złej wersji Javy na serwerze",
+        "braku uprawnień do katalogu"
+      ],
+      "wyjasnienie": "Prawdziwa przyczyna to wcześniejszy ExceptionInInitializerError (np. wyjątek w bloku static, brak konfiguracji). Później widać już tylko NoClassDefFoundError.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-klasy-08",
+      "tresc": "Co robi etap weryfikacji (verification) przy ładowaniu klasy?",
+      "odpowiedzi": [
+        "sprawdza poprawność i bezpieczeństwo bajtkodu"
+      ],
+      "bledne": [
+        "podpisuje cyfrowo plik .class",
+        "kompiluje klasę kompilatorem JIT",
+        "sprawdza licencję każdej biblioteki"
+      ],
+      "wyjasnienie": "Weryfikator pilnuje typów na stosie operandów, skoków i dostępu do pól. Złośliwie zmieniony .class zostanie odrzucony z VerifyError.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-klasy-09",
+      "tresc": "Co to jest CDS (Class Data Sharing)?",
+      "odpowiedzi": [
+        "gotowe archiwum wczytanych klas"
+      ],
+      "bledne": [
+        "szyfrowanie klas w JAR",
+        "współdzielenie obiektów między wątkami",
+        "rozproszona pamięć podręczna"
+      ],
+      "wyjasnienie": "JDK ma domyślne archiwum klas JDK. W moim teście 423 z 429 klas Hello World przyszło z niego. Archiwum można rozszerzyć o klasy aplikacji.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-klasy-10",
+      "tresc": "Dwie ładowarki wczytały tę samą klasę com.app.User z tego samego pliku. Czy to ta sama klasa?",
+      "odpowiedzi": [
+        "nie — klasa to nazwa plus ładowarka"
+      ],
+      "bledne": [
+        "tak, liczy się tylko nazwa",
+        "tak, jeśli bajty są równe",
+        "JVM na to nie pozwoli"
+      ],
+      "wyjasnienie": "Stąd klasyczny błąd ClassCastException: User cannot be cast to User w serwerach aplikacji i przy przeładowywaniu w trybie deweloperskim.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-jv-klasy-11",
+      "tresc": "Do czego służą klasy ukryte (hidden classes)?",
+      "odpowiedzi": [
+        "do klas generowanych w locie, np. lambd"
+      ],
+      "bledne": [
+        "do klas z pakietu private",
+        "do ukrywania kodu przed dekompilacją",
+        "do klas testowych w JUnit"
+      ],
+      "wyjasnienie": "Lambdy, konkatenacja Stringów i frameworki generują klasy, które nie mają nazwy widocznej dla innych i mogą być zwolnione niezależnie. W śladzie stosu widać je jako np. Dl$$Lambda/0x….",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-klasy-12",
+      "tresc": "Dlaczego dynamicznie generowane klasy mogą zapełnić Metaspace?",
+      "odpowiedzi": [
+        "każda klasa zajmuje pamięć, aż zniknie jej ładowarka"
+      ],
+      "bledne": [
+        "bo Metaspace ma stały rozmiar 64 MB",
+        "bo klasy trafiają na stos",
+        "bo GC nie działa na klasy w ogóle"
+      ],
+      "wyjasnienie": "Klasa może zostać usunięta tylko razem z ładowarką (albo jako ukryta). Sprawdziłem: generowanie klas z -XX:MaxMetaspaceSize=16m kończy się OutOfMemoryError: Metaspace. [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "trudnosc": 55
+    }
+  ]
+}
