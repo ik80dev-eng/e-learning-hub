@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "et-podstawy",
+  "temat": "it-etsi-ades",
+  "nazwa": "1 · AdES: po co i jakie",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-et-podstawy-01",
+      "tresc": "Co oznacza skrót AdES?",
+      "odpowiedzi": [
+        "zaawansowany podpis elektroniczny (Advanced Electronic Signature)"
+      ],
+      "bledne": [
+        "automatyczny podpis dokumentów elektronicznych",
+        "algorytm szyfrowania danych w Europie",
+        "aplikacja do edycji podpisów graficznych"
+      ],
+      "wyjasnienie": "eIDAS definiuje podpis zaawansowany. ETSI opisuje formaty, które go realizują: CAdES, XAdES, PAdES, JAdES i kontener ASiC.",
+      "trudnosc": 6
+    },
+    {
+      "id": "it-et-podstawy-02",
+      "tresc": "Który format AdES najlepiej pasuje do podpisu pliku PDF?",
+      "odpowiedzi": [
+        "PAdES"
+      ],
+      "bledne": [
+        "CAdES",
+        "XAdES",
+        "JAdES"
+      ],
+      "wyjasnienie": "PDF ma wbudowane miejsce na podpis i czytniki (np. Acrobat) go pokazują. PAdES (ETSI EN 319 142) wkłada tam podpis CMS.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-et-podstawy-03",
+      "tresc": "Który format jest oparty na JSON i JWS?",
+      "odpowiedzi": [
+        "JAdES"
+      ],
+      "bledne": [
+        "CAdES",
+        "XAdES",
+        "PAdES"
+      ],
+      "wyjasnienie": "JAdES (ETSI TS 119 182-1) rozszerza JWS (RFC 7515) o atrybuty AdES: czas, certyfikat, znaczniki czasu, dane walidacyjne.",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-et-podstawy-04",
+      "tresc": "Na czym oparty jest CAdES?",
+      "odpowiedzi": [
+        "na CMS (Cryptographic Message Syntax)"
+      ],
+      "bledne": [
+        "na XML Signature",
+        "na JSON Web Signature",
+        "na formacie ZIP"
+      ],
+      "wyjasnienie": "CMS (RFC 5652) to następca PKCS#7. CAdES (ETSI EN 319 122) dodaje obowiązkowe atrybuty, np. odwołanie do certyfikatu podpisującego.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-et-podstawy-05",
+      "tresc": "Na czym oparty jest XAdES?",
+      "odpowiedzi": [
+        "na XML Signature (XMLDSig)"
+      ],
+      "bledne": [
+        "na CMS z PKCS#7",
+        "na JWS z JSON",
+        "na COSE z CBOR"
+      ],
+      "wyjasnienie": "XAdES (ETSI EN 319 132) dodaje do XMLDSig element QualifyingProperties z atrybutami podpisanymi i niepodpisanymi.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-et-podstawy-06",
+      "tresc": "Czym różni się podpis zaawansowany od kwalifikowanego?",
+      "odpowiedzi": [
+        "kwalifikowany wymaga certyfikatu kwalifikowanego i QSCD"
+      ],
+      "bledne": [
+        "kwalifikowany zawsze jest w formacie PDF",
+        "zaawansowany nie używa kryptografii",
+        "nie ma różnicy prawnej ani technicznej"
+      ],
+      "wyjasnienie": "Format (np. PAdES) jest ten sam. O kwalifikowaności decyduje certyfikat od QTSP i to, że klucz był w certyfikowanym urządzeniu.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-et-podstawy-07",
+      "tresc": "Do czego służy kontener ASiC?",
+      "odpowiedzi": [
+        "do spakowania dokumentów i podpisów w jeden plik ZIP"
+      ],
+      "bledne": [
+        "do szyfrowania dokumentów przed wysyłką",
+        "do kompresji dużych plików PDF",
+        "do przechowywania kluczy prywatnych"
+      ],
+      "wyjasnienie": "ASiC (ETSI EN 319 162): ASiC-S dla jednego dokumentu, ASiC-E dla wielu. W środku podpisy CAdES lub XAdES. [obraz sha256:fd995c42d218a33124fb4c4fac7bbf4094450315eef8c107c24d724213533cbb.svg]",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-et-podstawy-08",
+      "tresc": "Co to jest podpis „odłączony” (detached)?",
+      "odpowiedzi": [
+        "podpis w osobnym pliku, obok dokumentu"
+      ],
+      "bledne": [
+        "podpis, który stracił ważność",
+        "podpis bez certyfikatu",
+        "podpis wydrukowany na papierze"
+      ],
+      "wyjasnienie": "Np. umowa.txt i umowa.p7s. Do weryfikacji potrzebne są oba pliki — podpis zawiera tylko skrót dokumentu. [obraz sha256:d62610cdd9ddcec3931e11804aa7d6564566d1e1698ee277ee05f4f7d17313d9.svg]",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-et-podstawy-09",
+      "tresc": "Dlaczego podpisuje się skrót dokumentu, a nie cały dokument?",
+      "odpowiedzi": [
+        "skrót ma stałą, małą długość, a zmiana bajtu go zmienia"
+      ],
+      "bledne": [
+        "bo cały dokument jest tajny",
+        "bo podpis nie obsługuje polskich liter",
+        "bo tak jest szybciej tylko w Javie"
+      ],
+      "wyjasnienie": "SHA-256 daje 32 bajty dla pliku o dowolnej wielkości. Algorytm podpisu (ECDSA, RSA) działa na tych 32 bajtach.",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-et-podstawy-10",
+      "tresc": "Co dodaje AdES w porównaniu ze „zwykłym” podpisem CMS lub JWS?",
+      "odpowiedzi": [
+        "podpisane wskazanie certyfikatu i ważność długoterminową"
+      ],
+      "bledne": [
+        "szyfrowanie całej treści podpisanego dokumentu",
+        "obowiązkowy znak wodny na każdej stronie",
+        "kompresję podpisanego pliku do formatu ZIP"
+      ],
+      "wyjasnienie": "Kluczowe jest podpisane odwołanie do certyfikatu (zapobiega podmianie certyfikatu) i poziomy T/LT/LTA do walidacji po latach.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-et-podstawy-11",
+      "tresc": "Który dokument ETSI opisuje procedury tworzenia i walidacji podpisów AdES?",
+      "odpowiedzi": [
+        "ETSI EN 319 102-1"
+      ],
+      "bledne": [
+        "ETSI EN 319 142-1",
+        "ETSI TS 119 612",
+        "ETSI EN 319 411-2"
+      ],
+      "wyjasnienie": "319 102-1 to procedury (tworzenie, rozszerzanie, walidacja). 319 142 — PAdES, 119 612 — listy zaufania, 319 411-2 — polityki certyfikatów kwalifikowanych.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-et-podstawy-12",
+      "tresc": "Firma wymienia faktury w XML z systemem urzędu. Jaki format jest naturalny?",
+      "odpowiedzi": [
+        "XAdES"
+      ],
+      "bledne": [
+        "PAdES",
+        "JAdES compact",
+        "ASiC-S z PDF"
+      ],
+      "wyjasnienie": "Dokument jest w XML, więc podpis XAdES (np. otoczony) zostaje częścią tego samego pliku i parsery XML go obsłużą.",
+      "trudnosc": 18
+    }
+  ]
+}

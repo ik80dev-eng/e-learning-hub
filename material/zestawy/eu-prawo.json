@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "eu-prawo",
+  "temat": "it-eudi-arf",
+  "nazwa": "7 · Akty wykonawcze i obowiązki",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-eu-prawo-01",
+      "tresc": "Które akty wykonawcze z listopada 2024 określają podstawy portfela?",
+      "odpowiedzi": [
+        "2024/2977, 2024/2979, 2024/2980 i 2024/2982"
+      ],
+      "bledne": [
+        "2016/679, 2018/1725 i 2022/2554",
+        "910/2014 i 2024/1183",
+        "2015/1501 i 2015/1502"
+      ],
+      "wyjasnienie": "2977 — PID i EAA, 2979 — integralność i funkcje, 2980 — powiadomienia Komisji, 2982 — protokoły i interfejsy. Do tego 2981 — certyfikacja portfeli.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-prawo-02",
+      "tresc": "Który akt wykonawczy dotyczy rejestracji stron ufających?",
+      "odpowiedzi": [
+        "2025/848"
+      ],
+      "bledne": [
+        "2024/2982",
+        "2025/1945",
+        "2024/482"
+      ],
+      "wyjasnienie": "2025/848 z 6 maja 2025: rejestracja RP, certyfikaty dostępu i rejestracji. Zmieniony aktem 2026/1730 (lipiec 2026) o aktualne standardy i pośredników.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-eu-prawo-03",
+      "tresc": "Kiedy prywatne RP z sektorów regulowanych (banki, telekomy, energia) muszą przyjmować portfel? [obraz sha256:e61c85cd3715f486b0c78056e8e5f596746dac22492a07f5ba574422c3ca0659.svg]",
+      "odpowiedzi": [
+        "ok. 36 miesięcy od aktów, czyli koniec 2027"
+      ],
+      "bledne": [
+        "od razu, od wejścia w życie w maju 2024",
+        "dopiero od 2035 roku, razem z PQC",
+        "nigdy, dla nich jest to dobrowolne"
+      ],
+      "wyjasnienie": "Art. 5f: jeśli prawo lub umowa wymaga od nich silnego uwierzytelnienia, muszą przyjąć portfel na wniosek użytkownika. Dotyczy też bardzo dużych platform internetowych.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-eu-prawo-04",
+      "tresc": "Jakie protokoły do wydawania i prezentacji wskazuje akt 2024/2982 i ARF?",
+      "odpowiedzi": [
+        "OpenID4VCI, OpenID4VP i ISO/IEC 18013-5"
+      ],
+      "bledne": [
+        "SAML 2.0 i WS-Federation",
+        "FIDO U2F i Kerberos",
+        "SMTP i IMAP z S/MIME"
+      ],
+      "wyjasnienie": "OpenID4VCI do wydawania, OpenID4VP do prezentacji zdalnej, ISO 18013-5 do prezentacji z bliska (NFC/BLE). HAIP 1.0 (final, grudzień 2025) profiluje je dla wysokiego poziomu.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-eu-prawo-05",
+      "tresc": "Jaki poziom zapewnienia (LoA) musi mieć portfel przy identyfikacji osoby?",
+      "odpowiedzi": [
+        "wysoki (high)"
+      ],
+      "bledne": [
+        "niski (low)",
+        "znaczny (substantial)",
+        "żaden, poziomy zniesiono"
+      ],
+      "wyjasnienie": "Portfel ma być środkiem identyfikacji elektronicznej na poziomie wysokim. Stąd wymagania wobec WSCD, wydawania PID i certyfikacji.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-prawo-06",
+      "tresc": "Co ARF 3.0 (lipiec 2026) wniosło przede wszystkim?",
+      "odpowiedzi": [
+        "ramy oceny zgodności z wspólnymi przypadkami testowymi"
+      ],
+      "bledne": [
+        "całkowicie nowy format zamiast mdoc",
+        "rezygnację z OpenID4VP na rzecz SAML",
+        "obowiązkowe przechowywanie danych w chmurze"
+      ],
+      "wyjasnienie": "ARF dojrzał: 3.0 dodaje wspólne testy funkcjonalne do przedcertyfikacji, a kolejne wydania mają być drobnymi poprawkami, nie dużymi zmianami.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-eu-prawo-07",
+      "tresc": "Kto ponosi odpowiedzialność, gdy dostawca PID wyda PID na złą osobę z powodu własnego błędu?",
+      "odpowiedzi": [
+        "dostawca PID"
+      ],
+      "bledne": [
+        "użytkownik portfela",
+        "RP, która przyjęła PID",
+        "producent telefonu"
+      ],
+      "wyjasnienie": "eIDAS przypisuje odpowiedzialność wystawcy za poprawność wydania i powiązania danych z osobą. RP odpowiada za prawidłową weryfikację.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-eu-prawo-08",
+      "tresc": "Czy RP może odmówić usługi tylko dlatego, że użytkownik nie chce użyć portfela, gdy istnieje inna droga?",
+      "odpowiedzi": [
+        "w usługach publicznych nie — portfel jest dobrowolny"
+      ],
+      "bledne": [
+        "tak, zawsze i wszędzie",
+        "tak, od 2027 roku",
+        "nie dotyczy, portfel jest obowiązkowy"
+      ],
+      "wyjasnienie": "Rozporządzenie zakazuje dyskryminowania osób bez portfela. Usługi publiczne muszą mieć alternatywę.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-eu-prawo-09",
+      "tresc": "Jak państwa powiadamiają Komisję o dostawcach PID i portfeli?",
+      "odpowiedzi": [
+        "przez notyfikacje, z których powstają listy zaufania"
+      ],
+      "bledne": [
+        "przez rejestr prowadzony w sklepie z aplikacjami",
+        "przez osobne umowy z każdym bankiem w UE",
+        "nie powiadamiają, każdy kraj ma swoją listę"
+      ],
+      "wyjasnienie": "Akt 2024/2980 opisuje notyfikacje. Komisja publikuje listy (Lists of Trusted Entities, ETSI TS 119 602), z których portfele i RP biorą kotwice zaufania.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-eu-prawo-10",
+      "tresc": "Bank chce przyjmować portfel przy logowaniu do bankowości. Co jest pierwszym krokiem?",
+      "odpowiedzi": [
+        "rejestracja jako RP i uzyskanie certyfikatu dostępu"
+      ],
+      "bledne": [
+        "napisanie własnego portfela dla klientów",
+        "zakup certyfikatu kwalifikowanego dla klientów",
+        "integracja z mObywatelem przez web scraping"
+      ],
+      "wyjasnienie": "Bez rejestracji portfele nie pokażą żądania (brak zaufanego certyfikatu dostępu). Potem integracja OpenID4VP i weryfikacja atestacji.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-eu-prawo-11",
+      "tresc": "Co oznacza, że prawo do usunięcia danych w RP „wynika z RODO, a portfel je ułatwia”?",
+      "odpowiedzi": [
+        "portfel przekazuje żądanie usunięcia, a RP stosuje RODO"
+      ],
+      "bledne": [
+        "portfel sam kasuje dane z serwerów RP",
+        "dane w RP są usuwane po 24 godzinach",
+        "RP nie ma obowiązku niczego usuwać"
+      ],
+      "wyjasnienie": "Portfel nie ma dostępu do baz RP. Wysyła żądanie (art. 17 RODO) i zapisuje je w historii — obowiązek wykonania jest po stronie RP.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-eu-prawo-12",
+      "tresc": "Państwo wybiera dostawcę portfela spoza administracji. Jaki warunek musi być spełniony?",
+      "odpowiedzi": [
+        "portfel jest uznany przez państwo i certyfikowany"
+      ],
+      "bledne": [
+        "dostawca musi mieć siedzibę poza UE",
+        "portfel musi być płatny dla użytkownika",
+        "dostawca musi być operatorem komórkowym"
+      ],
+      "wyjasnienie": "Art. 5a dopuszcza portfele dostarczane przez państwo, na jego zlecenie lub niezależnie, ale uznane przez państwo. Zawsze wymagana jest certyfikacja.",
+      "trudnosc": 64
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "o4-dcapi",
+  "temat": "it-openid4vc",
+  "nazwa": "6 · Jedno urządzenie, dwa urządzenia i DC API",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-o4-dcapi-01",
+      "tresc": "Co to jest przepływ „cross-device” w OpenID4VP? [obraz sha256:f5adf73d7c85465690c662d83d6a2938825f3f041f6353a0490fe0a212ae6e0f.svg]",
+      "odpowiedzi": [
+        "QR na komputerze, odpowiedź z portfela w telefonie"
+      ],
+      "bledne": [
+        "portfel zainstalowany na dwóch telefonach naraz",
+        "dwa różne portfele odpowiadają razem",
+        "RP pyta dwa portfele o te same dane"
+      ],
+      "wyjasnienie": "Komputer pokazuje QR, telefon go skanuje, a portfel wysyła odpowiedź prosto na response_uri. Komputer dowiaduje się o wyniku od serwera RP.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-o4-dcapi-02",
+      "tresc": "Jaki atak jest typowy dla przepływu z QR między urządzeniami? [obraz sha256:f5adf73d7c85465690c662d83d6a2938825f3f041f6353a0490fe0a212ae6e0f.svg]",
+      "odpowiedzi": [
+        "podsunięcie ofierze QR z sesji atakującego"
+      ],
+      "bledne": [
+        "odczytanie klucza z ekranu telefonu",
+        "zmiana nonce przez operatora",
+        "atak na kamerę telefonu"
+      ],
+      "wyjasnienie": "Session fixation/phishing: ofiara skanuje QR atakującego i uwierzytelnia jego sesję. W przepływie cross-device nie ma silnego powiązania z przeglądarką ofiary.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-o4-dcapi-03",
+      "tresc": "Jak response_code chroni przepływ na jednym urządzeniu? [obraz sha256:b7ad47ae480b87ff51f9fc0d6a5d23646e90cd359b413aadf3e2dcd66997ffb8.svg]",
+      "odpowiedzi": [
+        "wynik dostaje tylko przeglądarka z tym kodem"
+      ],
+      "bledne": [
+        "szyfruje odpowiedź portfela kluczem RP",
+        "zastępuje nonce w KB-JWT prezentacji",
+        "blokuje skanowanie kodów QR w telefonie"
+      ],
+      "wyjasnienie": "Po direct_post RP zwraca portfelowi redirect_uri z response_code. Tylko przeglądarka, która go otworzy, dostanie wynik — atakujący z inną sesją nie.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-o4-dcapi-04",
+      "tresc": "Czym jest Digital Credentials API (DC API)?",
+      "odpowiedzi": [
+        "API przeglądarki do pobierania atestacji z portfeli"
+      ],
+      "bledne": [
+        "biblioteka Javy do podpisu PDF",
+        "usługa chmurowa Komisji Europejskiej",
+        "format kodów QR dla portfeli"
+      ],
+      "wyjasnienie": "W3C DC API: strona wywołuje navigator.credentials.get z polem digital, a przeglądarka i system pośredniczą w wyborze portfela. Obsługiwane m.in. przez Chrome i Safari. [obraz sha256:b9a768b12e633e4f757eb153e9ec014f2f627114c5093b0ea18a5f93578483de.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "javascript",
+        "tekst": "const cred = await navigator.credentials.get({\n  mediation: \"required\",\n  digital: {\n    requests: [{\n      protocol: \"openid4vp-v1-signed\",\n      data: { request: zadanieJwt }   // JAR od serwera RP\n    }]\n  }\n});\nawait fetch(\"/vp/odpowiedz\", { method: \"POST\", body: JSON.stringify(cred.data) });",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcapi-05",
+      "tresc": "Dlaczego DC API skutecznie chroni przed phishingiem przekazanego żądania? [obraz sha256:b9a768b12e633e4f757eb153e9ec014f2f627114c5093b0ea18a5f93578483de.svg]",
+      "odpowiedzi": [
+        "przeglądarka przekazuje prawdziwy origin strony"
+      ],
+      "bledne": [
+        "DC API zawsze wymaga podania kodu PIN",
+        "DC API w ogóle nie przesyła danych osobowych",
+        "DC API działa wyłącznie w sieci firmowej"
+      ],
+      "wyjasnienie": "Portfel i RP widzą origin podany przez przeglądarkę. Jeśli strona phishingowa przekaże żądanie banku, origin się nie zgodzi i odpowiedź będzie bezużyteczna.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-o4-dcapi-06",
+      "tresc": "Jaki identyfikator protokołu w DC API oznacza podpisane żądanie OpenID4VP?",
+      "odpowiedzi": [
+        "openid4vp-v1-signed"
+      ],
+      "bledne": [
+        "openid4vci-v1",
+        "oauth2-signed-request",
+        "org-iso-mdoc-v1-signed"
+      ],
+      "wyjasnienie": "Są też openid4vp-v1-unsigned i openid4vp-v1-multisigned. ISO 18013-7 definiuje własny protokół org-iso-mdoc.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "javascript",
+        "tekst": "const cred = await navigator.credentials.get({\n  mediation: \"required\",\n  digital: {\n    requests: [{\n      protocol: \"openid4vp-v1-signed\",\n      data: { request: zadanieJwt }   // JAR od serwera RP\n    }]\n  }\n});\nawait fetch(\"/vp/odpowiedz\", { method: \"POST\", body: JSON.stringify(cred.data) });",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcapi-07",
+      "tresc": "Po co mediation: \"required\" w kodzie DC API?",
+      "odpowiedzi": [
+        "użytkownik musi wybrać i zatwierdzić portfel"
+      ],
+      "bledne": [
+        "przeglądarka wybiera portfel sama",
+        "żądanie idzie bez wiedzy użytkownika",
+        "przyspiesza odpowiedź o połowę"
+      ],
+      "wyjasnienie": "Dane osobowe zawsze wymagają świadomej zgody. Przeglądarka pokazuje okno wyboru, a portfel — szczegóły żądania.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "javascript",
+        "tekst": "const cred = await navigator.credentials.get({\n  mediation: \"required\",\n  digital: {\n    requests: [{\n      protocol: \"openid4vp-v1-signed\",\n      data: { request: zadanieJwt }   // JAR od serwera RP\n    }]\n  }\n});\nawait fetch(\"/vp/odpowiedz\", { method: \"POST\", body: JSON.stringify(cred.data) });",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcapi-08",
+      "tresc": "Jak wygląda aud w KB-JWT, gdy prezentację wysłano przez DC API bez podpisanego żądania?",
+      "odpowiedzi": [
+        "origin:https://bank.example (origin strony)"
+      ],
+      "bledne": [
+        "client_id z prefiksem x509_san_dns",
+        "identyfikator instancji portfela użytkownika",
+        "pusty ciąg znaków bez żadnej wartości"
+      ],
+      "wyjasnienie": "Przy niepodpisanym żądaniu przez DC API brak client_id, więc portfel wiąże prezentację z origin dostarczonym przez przeglądarkę.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-o4-dcapi-09",
+      "tresc": "Jaką zaletę ma DC API w porównaniu z deep linkiem openid4vp://?",
+      "odpowiedzi": [
+        "system pokazuje tylko portfele z pasującą atestacją"
+      ],
+      "bledne": [
+        "działa bez przeglądarki internetowej",
+        "nie wymaga zgody użytkownika",
+        "pozwala pominąć podpis wystawcy"
+      ],
+      "wyjasnienie": "Deep link otwiera dowolną aplikację, która zarejestrowała schemat (także złośliwą). DC API pyta zainstalowane portfele i pokazuje wybór.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-o4-dcapi-10",
+      "tresc": "Telefon z portfelem jest daleko od komputera. Jak DC API obsługuje przepływ między urządzeniami?",
+      "odpowiedzi": [
+        "przez QR i Bluetooth, jak hybrid w passkeys"
+      ],
+      "bledne": [
+        "nie obsługuje, wymaga zawsze jednego urządzenia",
+        "wysyła SMS z żądaniem na numer telefonu",
+        "przez pocztę e-mail z linkiem do portfela"
+      ],
+      "wyjasnienie": "Przeglądarka używa mechanizmu podobnego do CTAP hybrid: QR i bliskość przez Bluetooth. Bliskość utrudnia zdalny phishing.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-o4-dcapi-11",
+      "tresc": "RP używa DC API i odbiera odpowiedź w JavaScripcie. Gdzie powinna ją zweryfikować?",
+      "odpowiedzi": [
+        "na swoim serwerze, nie w przeglądarce"
+      ],
+      "bledne": [
+        "w przeglądarce, to wystarczy",
+        "w portfelu użytkownika",
+        "w zewnętrznym narzędziu online"
+      ],
+      "wyjasnienie": "Kod w przeglądarce kontroluje użytkownik. Serwer sprawdza podpisy, nonce, aud/origin, status i dopiero wtedy podejmuje decyzję.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "javascript",
+        "tekst": "const cred = await navigator.credentials.get({\n  mediation: \"required\",\n  digital: {\n    requests: [{\n      protocol: \"openid4vp-v1-signed\",\n      data: { request: zadanieJwt }   // JAR od serwera RP\n    }]\n  }\n});\nawait fetch(\"/vp/odpowiedz\", { method: \"POST\", body: JSON.stringify(cred.data) });",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcapi-12",
+      "tresc": "Portfel w przepływie same-device dostaje redirect_uri na inną domenę niż RP. Co to może oznaczać?",
+      "odpowiedzi": [
+        "próbę przekierowania wyniku do atakującego"
+      ],
+      "bledne": [
+        "normalne zachowanie dla CDN",
+        "błąd w strefie czasowej",
+        "że portfel jest nieaktualny"
+      ],
+      "wyjasnienie": "redirect_uri po direct_post pochodzi od RP, ale portfel nie powinien ślepo ufać nietypowym domenom. Ważne, by RP wiązała response_code z sesją.",
+      "trudnosc": 64
+    }
+  ]
+}

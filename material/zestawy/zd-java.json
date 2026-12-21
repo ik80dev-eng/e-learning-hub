@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "zd-java",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "6 · Java: SunPKCS11 i DSS",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-zd-java-01",
+      "tresc": "Co wypisał kod dla k.getEncoded()?",
+      "odpowiedzi": [
+        "null — klucz nie opuszcza tokenu"
+      ],
+      "bledne": [
+        "pełny klucz prywatny w DER",
+        "certyfikat w base64",
+        "PIN zakodowany w hex"
+      ],
+      "wyjasnienie": "P11ECPrivateKeyInternal to uchwyt do obiektu w tokenie. Java nie dostaje bajtów klucza — podpis wykonuje token.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Provider p = Security.getProvider(\"SunPKCS11\").configure(\"pkcs11.cfg\");\nKeyStore ks = KeyStore.getInstance(\"PKCS11\", p);\nks.load(null, \"123456\".toCharArray());            // C_Login z PIN-em\nPrivateKey k = (PrivateKey) ks.getKey(\"jan-podpis\", null);\nSystem.out.println(\"klasa klucza: \" + k.getClass().getSimpleName());\nSystem.out.println(\"getEncoded(): \" + k.getEncoded());\n\nSignature s = Signature.getInstance(\"SHA256withECDSA\", p);\ns.initSign(k);\ns.update(\"Umowa najmu\\n\".getBytes());\nSystem.out.println(\"podpis DER: \" + s.sign().length + \" bajtów\");\n\n// wynik (OpenJDK 25, SoftHSM 2):\n// klasa klucza: P11ECPrivateKeyInternal\n// getEncoded(): null\n// podpis DER: 71 bajtów",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-02",
+      "tresc": "Ile bajtów miał podpis z SunPKCS11 w kodzie i dlaczego inaczej niż z pkcs11-tool?",
+      "odpowiedzi": [
+        "71 — Java zamienia R||S na DER"
+      ],
+      "bledne": [
+        "64 — tak samo jak z tokenu",
+        "32 — sam skrót",
+        "256 — jak RSA"
+      ],
+      "wyjasnienie": "Token zwraca 64 bajty, a JCA dla SHA256withECDSA zwraca DER (70–72 B). Długość DER zależy od wiodących bitów R i S.",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Provider p = Security.getProvider(\"SunPKCS11\").configure(\"pkcs11.cfg\");\nKeyStore ks = KeyStore.getInstance(\"PKCS11\", p);\nks.load(null, \"123456\".toCharArray());            // C_Login z PIN-em\nPrivateKey k = (PrivateKey) ks.getKey(\"jan-podpis\", null);\nSystem.out.println(\"klasa klucza: \" + k.getClass().getSimpleName());\nSystem.out.println(\"getEncoded(): \" + k.getEncoded());\n\nSignature s = Signature.getInstance(\"SHA256withECDSA\", p);\ns.initSign(k);\ns.update(\"Umowa najmu\\n\".getBytes());\nSystem.out.println(\"podpis DER: \" + s.sign().length + \" bajtów\");\n\n// wynik (OpenJDK 25, SoftHSM 2):\n// klasa klucza: P11ECPrivateKeyInternal\n// getEncoded(): null\n// podpis DER: 71 bajtów",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-03",
+      "tresc": "Jak SunPKCS11 podpisuje SHA256withECDSA na tokenie, który ma tylko CKM_ECDSA?",
+      "odpowiedzi": [
+        "liczy SHA-256 w Javie, podpisuje przez CKM_ECDSA"
+      ],
+      "bledne": [
+        "zwraca błąd braku mechanizmu",
+        "podpisuje dane w ogóle bez skrótu",
+        "przełącza się po cichu na RSA"
+      ],
+      "wyjasnienie": "SunPKCS11 dobiera mechanizm do możliwości tokenu. Dlatego kod działa z SoftHSM, choć pkcs11-tool z ECDSA-SHA256 nie.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Provider p = Security.getProvider(\"SunPKCS11\").configure(\"pkcs11.cfg\");\nKeyStore ks = KeyStore.getInstance(\"PKCS11\", p);\nks.load(null, \"123456\".toCharArray());            // C_Login z PIN-em\nPrivateKey k = (PrivateKey) ks.getKey(\"jan-podpis\", null);\nSystem.out.println(\"klasa klucza: \" + k.getClass().getSimpleName());\nSystem.out.println(\"getEncoded(): \" + k.getEncoded());\n\nSignature s = Signature.getInstance(\"SHA256withECDSA\", p);\ns.initSign(k);\ns.update(\"Umowa najmu\\n\".getBytes());\nSystem.out.println(\"podpis DER: \" + s.sign().length + \" bajtów\");\n\n// wynik (OpenJDK 25, SoftHSM 2):\n// klasa klucza: P11ECPrivateKeyInternal\n// getEncoded(): null\n// podpis DER: 71 bajtów",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-04",
+      "tresc": "Co oznacza ks.load(null, PIN) dla KeyStore PKCS11?",
+      "odpowiedzi": [
+        "logowanie do tokenu (C_Login) PIN-em"
+      ],
+      "bledne": [
+        "wczytanie pliku keystore z dysku",
+        "utworzenie nowego tokenu w HSM",
+        "zapis kluczy do pliku na dysku"
+      ],
+      "wyjasnienie": "Strumień jest null, bo nie ma pliku. Zły PIN kończy się FailedLoginException (sprawdzone w tym samym środowisku).",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Provider p = Security.getProvider(\"SunPKCS11\").configure(\"pkcs11.cfg\");\nKeyStore ks = KeyStore.getInstance(\"PKCS11\", p);\nks.load(null, \"123456\".toCharArray());            // C_Login z PIN-em\nPrivateKey k = (PrivateKey) ks.getKey(\"jan-podpis\", null);\nSystem.out.println(\"klasa klucza: \" + k.getClass().getSimpleName());\nSystem.out.println(\"getEncoded(): \" + k.getEncoded());\n\nSignature s = Signature.getInstance(\"SHA256withECDSA\", p);\ns.initSign(k);\ns.update(\"Umowa najmu\\n\".getBytes());\nSystem.out.println(\"podpis DER: \" + s.sign().length + \" bajtów\");\n\n// wynik (OpenJDK 25, SoftHSM 2):\n// klasa klucza: P11ECPrivateKeyInternal\n// getEncoded(): null\n// podpis DER: 71 bajtów",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-05",
+      "tresc": "Po co plik pkcs11.cfg w kodzie?",
+      "odpowiedzi": [
+        "wskazuje bibliotekę PKCS#11 i slot"
+      ],
+      "bledne": [
+        "zawiera PIN i klucz prywatny",
+        "konfiguruje serwer TLS aplikacji",
+        "zapisuje logi wszystkich podpisów"
+      ],
+      "wyjasnienie": "name, library i slot/slotListIndex. Sekretów tam nie ma — PIN podaje się w czasie działania.",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "properties",
+        "tekst": "# pkcs11.cfg\nname = SoftHSM\nlibrary = /usr/lib/softhsm/libsofthsm2.so\nslotListIndex = 0",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-06",
+      "tresc": "Dlaczego KeyStore PKCS11 nie pokazywał aliasu, dopóki nie zapisano certyfikatu w tokenie?",
+      "odpowiedzi": [
+        "Java pokazuje tylko klucz z certyfikatem"
+      ],
+      "bledne": [
+        "bo klucz był uszkodzony w tokenie",
+        "bo podany PIN był niepoprawny",
+        "bo SoftHSM nie obsługuje kluczy EC"
+      ],
+      "wyjasnienie": "PrivateKeyEntry wymaga łańcucha certyfikatów. Przy pierwszej próbie lista aliasów była pusta, mimo istniejącego klucza.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-zd-java-07",
+      "tresc": "Którą klasą DSS podpiszesz przez PKCS#11?",
+      "odpowiedzi": [
+        "Pkcs11SignatureToken"
+      ],
+      "bledne": [
+        "KeyStoreSignatureToken",
+        "MSCAPISignatureToken",
+        "RemoteSignatureToken"
+      ],
+      "wyjasnienie": "Pkcs11SignatureToken(ścieżka biblioteki, PIN, slot). KeyStoreSignatureToken jest dla plików .p12, MSCAPI — dla magazynu Windows.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-zd-java-08",
+      "tresc": "Usługa DSS podpisuje przez zdalny HSM w CSC. Jak zbudować SignatureValue?",
+      "odpowiedzi": [
+        "z wartości z signHash i algorytmu podpisu"
+      ],
+      "bledne": [
+        "z certyfikatu użytkownika w DER",
+        "z tokenu OAuth otrzymanego z QTSP",
+        "z oryginalnego pliku PDF"
+      ],
+      "wyjasnienie": "new SignatureValue(SignatureAlgorithm.ECDSA_SHA256, bajty) — DSS wstawi ją do struktury podpisu.",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/signatures/signHash\nAuthorization: Bearer 4/CKN69L8gdSYp5_pwH3XlFQZ3ndFhkXf9P2_TiHRG-bA\n{ \"credentialID\": \"GX0112348\",\n  \"hashes\": [\"xAvZ7DSYO7RdlQvqmuFNHDTek2uzVSKjsMd0Pz5WJd8=\"],\n  \"hashAlgorithmOID\": \"2.16.840.1.101.3.4.2.1\",\n  \"signAlgo\": \"1.2.840.10045.4.3.2\" }\n\n200 OK\n{ \"signatures\": [\"MEUCIQDr0k3k…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-09",
+      "tresc": "Jaki skrót wyślesz do signHash dla PAdES z DSS?",
+      "odpowiedzi": [
+        "skrót z getDataToSign, nie z samego PDF"
+      ],
+      "bledne": [
+        "skrót całego pliku PDF",
+        "skrót certyfikatu podpisującego",
+        "skrót samego zakresu ByteRange"
+      ],
+      "wyjasnienie": "Podpisuje się signedAttrs, które zawierają skrót PDF (messageDigest). Wysłanie skrótu pliku da niepoprawny podpis.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-zd-java-10",
+      "tresc": "SunPKCS11 dla tokenu sieciowego czasem zwraca błąd sesji po restarcie HSM. Co zrobić?",
+      "odpowiedzi": [
+        "obsłużyć ponowne logowanie i sesję"
+      ],
+      "bledne": [
+        "restartować JVM co godzinę",
+        "wyłączyć obsługę wszystkich błędów",
+        "zapisać klucz lokalnie na dysku"
+      ],
+      "wyjasnienie": "Dostawca PKCS#11 może wymagać ponownego logowania (C_Login). Usługi produkcyjne mają mechanizm odtworzenia połączenia i alarm.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-zd-java-11",
+      "tresc": "Dlaczego nie trzymać PIN-u tokenu w kodzie źródłowym jak w przykładzie?",
+      "odpowiedzi": [
+        "repozytorium to złe miejsce na sekrety"
+      ],
+      "bledne": [
+        "bo Java nie obsługuje PIN-ów",
+        "bo PIN jest za długi dla kodu",
+        "bo PKCS#11 wprost tego zabrania"
+      ],
+      "wyjasnienie": "Przykład jest testowy. W produkcji PIN-y pochodzą z menedżera sekretów lub od użytkownika (SCAL2 — w ogóle nie przez aplikację).",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "Provider p = Security.getProvider(\"SunPKCS11\").configure(\"pkcs11.cfg\");\nKeyStore ks = KeyStore.getInstance(\"PKCS11\", p);\nks.load(null, \"123456\".toCharArray());            // C_Login z PIN-em\nPrivateKey k = (PrivateKey) ks.getKey(\"jan-podpis\", null);\nSystem.out.println(\"klasa klucza: \" + k.getClass().getSimpleName());\nSystem.out.println(\"getEncoded(): \" + k.getEncoded());\n\nSignature s = Signature.getInstance(\"SHA256withECDSA\", p);\ns.initSign(k);\ns.update(\"Umowa najmu\\n\".getBytes());\nSystem.out.println(\"podpis DER: \" + s.sign().length + \" bajtów\");\n\n// wynik (OpenJDK 25, SoftHSM 2):\n// klasa klucza: P11ECPrivateKeyInternal\n// getEncoded(): null\n// podpis DER: 71 bajtów",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-java-12",
+      "tresc": "Twój test integracyjny podpisu działa na SoftHSM. Czego nie sprawdzi w porównaniu z prawdziwym HSM?",
+      "odpowiedzi": [
+        "sieci, limitów i mechanizmów producenta"
+      ],
+      "bledne": [
+        "poprawności formatu podpisu PAdES",
+        "poprawności kodu biblioteki DSS",
+        "obsługi PIN-u i logowania"
+      ],
+      "wyjasnienie": "SoftHSM świetnie zastępuje HSM w CI, ale nie odtworzy opóźnień, partycji, polityk ani różnic w mechanizmach.",
+      "trudnosc": 60
+    }
+  ]
+}

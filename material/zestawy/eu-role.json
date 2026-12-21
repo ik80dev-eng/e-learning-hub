@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "eu-role",
+  "temat": "it-eudi-arf",
+  "nazwa": "2 · Role i zaufanie w ekosystemie",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-eu-role-01",
+      "tresc": "Kim jest strona ufająca (relying party, RP) w ekosystemie EUDI? [obraz sha256:bdad4fd8eba0ca9d9ce6099f903b6ea6fc1bf7b152f18176aa899b7ea4680738.svg]",
+      "odpowiedzi": [
+        "usługą, która prosi portfel o dane"
+      ],
+      "bledne": [
+        "firmą produkującą telefony",
+        "operatorem sieci komórkowej",
+        "dostawcą PID wskazanym przez państwo"
+      ],
+      "wyjasnienie": "RP to np. bank, urząd, sklep czy wypożyczalnia aut — każdy, kto chce sprawdzić dane użytkownika przez portfel.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-eu-role-02",
+      "tresc": "Co musi zrobić RP, zanim zacznie prosić portfele o dane?",
+      "odpowiedzi": [
+        "zarejestrować się w krajowym rejestrze"
+      ],
+      "bledne": [
+        "kupić licencję od producenta telefonu",
+        "podpisać umowę z każdym użytkownikiem",
+        "nic, każdy może pytać bez ograniczeń"
+      ],
+      "wyjasnienie": "Art. 5b eIDAS 2.0: RP rejestruje się w państwie siedziby i deklaruje, do czego i jakich atrybutów będzie używać. Szczegóły w akcie wykonawczym 2025/848.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-eu-role-03",
+      "tresc": "Do czego służy certyfikat dostępu RP (wallet-relying party access certificate)?",
+      "odpowiedzi": [
+        "RP przedstawia się nim portfelowi"
+      ],
+      "bledne": [
+        "RP szyfruje nim dane w swojej bazie",
+        "użytkownik loguje się nim do RP",
+        "RP podpisuje nim faktury"
+      ],
+      "wyjasnienie": "Portfel sprawdza certyfikat dostępu, zanim pokaże użytkownikowi prośbę. Dzięki temu wie, kto naprawdę pyta, a nie tylko, co pyta.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-eu-role-04",
+      "tresc": "Co opisuje certyfikat rejestracji RP (registration certificate)?",
+      "odpowiedzi": [
+        "zarejestrowany cel i atrybuty, o które RP może prosić"
+      ],
+      "bledne": [
+        "adres serwera i port, na którym działa RP",
+        "listę użytkowników, którzy zaufali RP",
+        "klucz publiczny do szyfrowania odpowiedzi"
+      ],
+      "wyjasnienie": "To obiekt danych z zarejestrowanym celem (intended use) i atrybutami. Portfel może porównać prośbę z rejestracją i ostrzec, gdy RP prosi o więcej.",
+      "trudnosc": 28,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"rp_name\": \"Sklep Wino24 sp. z o.o.\",\n  \"intended_use\": \"weryfikacja pełnoletności przy zakupie wina\",\n  \"registered_attributes\": [\n    { \"credential\": \"urn:eudi:pid:1\", \"claim\": \"age_over_18\" }\n  ]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-role-05",
+      "tresc": "Sklep z rejestracją jak w kodzie prosi o age_over_18 i adres. Co powinien zrobić portfel?",
+      "odpowiedzi": [
+        "ostrzec, że adres wykracza poza rejestrację"
+      ],
+      "bledne": [
+        "po cichu wysłać oba atrybuty",
+        "zablokować sklep na zawsze",
+        "wysłać adres, ale bez wieku"
+      ],
+      "wyjasnienie": "Prośba wykracza poza zarejestrowany cel. Portfel informuje użytkownika o nadmiarowym żądaniu; użytkownik może odmówić i zgłosić RP do organu ochrony danych.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"rp_name\": \"Sklep Wino24 sp. z o.o.\",\n  \"intended_use\": \"weryfikacja pełnoletności przy zakupie wina\",\n  \"registered_attributes\": [\n    { \"credential\": \"urn:eudi:pid:1\", \"claim\": \"age_over_18\" }\n  ]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-role-06",
+      "tresc": "Kto jest dostawcą portfela (wallet provider)?",
+      "odpowiedzi": [
+        "podmiot, który dostarcza i utrzymuje aplikację portfela"
+      ],
+      "bledne": [
+        "sklep z aplikacjami Google lub Apple",
+        "operator, który sprzedał telefon",
+        "każda RP, która przyjmuje portfel"
+      ],
+      "wyjasnienie": "Dostawcą może być państwo albo podmiot przez nie upoważniony. Odpowiada za certyfikację rozwiązania, aktualizacje i wystawianie atestacji instancji.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-eu-role-07",
+      "tresc": "Jak portfel dowiaduje się, że podpis na PID złożył prawdziwy dostawca PID?",
+      "odpowiedzi": [
+        "sprawdza go względem zaufanej listy dostawców PID"
+      ],
+      "bledne": [
+        "pyta użytkownika, czy ufa wystawcy",
+        "sprawdza, czy domena ma certyfikat TLS",
+        "ufa każdemu podpisowi z algorytmem ES256"
+      ],
+      "wyjasnienie": "Komisja publikuje listy zaufanych podmiotów (dostawcy PID, dostawcy portfeli, dostawcy certyfikatów dostępu RP). Kotwica zaufania pochodzi z listy, nie z samego dokumentu.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-eu-role-08",
+      "tresc": "Czym jest QTSP w kontekście portfela EUDI?",
+      "odpowiedzi": [
+        "kwalifikowanym dostawcą usług zaufania"
+      ],
+      "bledne": [
+        "kwalifikowanym testem bezpieczeństwa",
+        "protokołem szybkiego transferu danych",
+        "krajowym punktem kontaktowym eIDAS"
+      ],
+      "wyjasnienie": "QTSP (po polsku: kwalifikowany dostawca usług zaufania, CUZ) jest nadzorowany i wpisany na krajową listę zaufania. Może wystawiać QEAA i zapewniać podpis kwalifikowany.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-eu-role-09",
+      "tresc": "Skąd RP wie, że dane w PID nie zostały zmienione po wydaniu?",
+      "odpowiedzi": [
+        "sprawdza podpis wystawcy nad danymi"
+      ],
+      "bledne": [
+        "porównuje dane z bazą PESEL",
+        "dzwoni do dostawcy portfela",
+        "sprawdza datę instalacji aplikacji"
+      ],
+      "wyjasnienie": "Wystawca podpisuje atestację (JWS w SD-JWT VC, COSE w mdoc). Zmiana choćby jednego bajtu łamie podpis.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-eu-role-10",
+      "tresc": "Skąd RP wie, że PID pokazuje jego prawowity właściciel, a nie ktoś, kto go skopiował?",
+      "odpowiedzi": [
+        "z podpisu kluczem związanym z atestacją"
+      ],
+      "bledne": [
+        "z adresu IP telefonu",
+        "z nazwy urządzenia",
+        "z daty wydania atestacji"
+      ],
+      "wyjasnienie": "Atestacja zawiera klucz publiczny (np. cnf w SD-JWT). Przy prezentacji portfel podpisuje świeże wyzwanie RP kluczem prywatnym z WSCD — kopii atestacji nie da się użyć bez tego klucza.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-eu-role-11",
+      "tresc": "Co to jest „rejestrator” (registrar) w ekosystemie EUDI?",
+      "odpowiedzi": [
+        "organ prowadzący krajowy rejestr RP"
+      ],
+      "bledne": [
+        "urzędnik rejestrujący nowych obywateli",
+        "moduł portfela zapisujący logi",
+        "sprzętowy rejestr kluczy w telefonie"
+      ],
+      "wyjasnienie": "Każde państwo wyznacza rejestratora. Prowadzi on publiczny rejestr RP, a dostawcy certyfikatów dostępu wydają je na podstawie wpisu.",
+      "trudnosc": 28
+    },
+    {
+      "id": "it-eu-role-12",
+      "tresc": "Pośrednik (intermediary) obsługuje weryfikację wieku dla wielu sklepów. Kogo portfel powinien pokazać użytkownikowi?",
+      "odpowiedzi": [
+        "sklep, dla którego działa pośrednik"
+      ],
+      "bledne": [
+        "tylko nazwę pośrednika",
+        "nikogo — to dane techniczne",
+        "dostawcę certyfikatu dostępu"
+      ],
+      "wyjasnienie": "Akt 2025/848 (zmieniony w 2026) wymaga rejestracji powiązania pośrednika z RP. Użytkownik ma widzieć, komu naprawdę daje dane, a nie tylko firmę techniczną.",
+      "trudnosc": 40
+    }
+  ]
+}

@@ -138,6 +138,48 @@
       "obszar": "it",
       "nazwa": "Architektura · Wzorce projektowe",
       "app": "cwicz"
+    },
+    {
+      "id": "it-eudi-arf",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · eIDAS 2.0 i ARF portfela EUDI",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-openid4vc",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · OpenID4VCI, OpenID4VP i HAIP",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-mdoc-sdjwt",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · mdoc, SD-JWT VC, BBS i ZKP",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-etsi-ades",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · Formaty podpisu ETSI (CAdES, XAdES, PAdES, JAdES)",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-walidacja",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · Walidacja podpisu i listy zaufania",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-podpis-zdalny",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · Podpis zdalny: CSC, QSCD, HSM, PKCS#11",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-pki-asn1",
+      "obszar": "it",
+      "nazwa": "Tożsamość i podpis · PKI od środka: ASN.1, DER i RFC 5280",
+      "app": "cwicz"
     }
   ]
 }

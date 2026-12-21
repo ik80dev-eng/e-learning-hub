@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "pk-tlv",
+  "temat": "it-pki-asn1",
+  "nazwa": "2 · ASN.1 i DER: TLV bajt po bajcie",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-pk-tlv-01",
+      "tresc": "Co oznaczają pierwsze bajty certyfikatu 30 82 02 17 z kodu?",
+      "odpowiedzi": [
+        "SEQUENCE o długości 0x0217 = 535 bajtów"
+      ],
+      "bledne": [
+        "wersję 3 certyfikatu",
+        "datę wydania 2017",
+        "klucz publiczny P-256"
+      ],
+      "wyjasnienie": "30 = SEQUENCE, 82 = długość zapisana na dwóch kolejnych bajtach, 02 17 = 535. Razem 4 + 535 = 539 bajtów. [obraz sha256:9b2d914f4bb6438f75fba383379d2b36a6caa100eff009b621bc453062618fb2.svg]",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-02",
+      "tresc": "Co oznacza „hl=4” w wyniku asn1parse?",
+      "odpowiedzi": [
+        "nagłówek (tag i długość) zajmuje 4 bajty"
+      ],
+      "bledne": [
+        "cztery poziomy zagłębienia",
+        "cztery certyfikaty w łańcuchu",
+        "cztery rozszerzenia"
+      ],
+      "wyjasnienie": "hl = header length. Dla 30 82 02 17 to 4 bajty: tag, bajt 82 i dwa bajty długości.",
+      "trudnosc": 28,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-03",
+      "tresc": "Jak DER zapisze długość 100 bajtów?",
+      "odpowiedzi": [
+        "jednym bajtem 0x64"
+      ],
+      "bledne": [
+        "dwoma bajtami 81 64",
+        "trzema bajtami 82 00 64",
+        "jako tekst \"100\""
+      ],
+      "wyjasnienie": "Długości do 127 zapisuje się w jednym bajcie. Forma długa (81 64) dla 100 byłaby niezgodna z DER — kodowanie ma być minimalne.",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-pk-tlv-04",
+      "tresc": "Co oznacza tag 0x02?",
+      "odpowiedzi": [
+        "INTEGER"
+      ],
+      "bledne": [
+        "SEQUENCE",
+        "OBJECT IDENTIFIER",
+        "BIT STRING"
+      ],
+      "wyjasnienie": "Najczęstsze tagi: 02 INTEGER, 03 BIT STRING, 04 OCTET STRING, 05 NULL, 06 OID, 30 SEQUENCE, 31 SET.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-pk-tlv-05",
+      "tresc": "Dlaczego liczba 0x80 jest kodowana jako 02 02 00 80?",
+      "odpowiedzi": [
+        "INTEGER jest ze znakiem — bez 00 byłaby ujemna"
+      ],
+      "bledne": [
+        "bo DER wymaga parzystej liczby bajtów",
+        "bo 0x80 jest liczbą zastrzeżoną",
+        "bo tak koduje się numery seryjne"
+      ],
+      "wyjasnienie": "Najwyższy bit 1 oznacza liczbę ujemną. 02 01 80 to −128. Stąd numery seryjne bywają o bajt dłuższe.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "# OID 1.2.840.10045.4.3.2 (ecdsa-with-SHA256)\n06 08 2a 86 48 ce 3d 04 03 02\n# OID 2.5.29.19 (basicConstraints)\n06 03 55 1d 13\n# OID 0.4.0.1862.1.4 (QcSSCD)\n06 06 04 00 8e 46 01 04\n\n# INTEGER\n0x1000 -> 02 02 10 00\n0x7f   -> 02 01 7f\n0x80   -> 02 02 00 80\n-1     -> 02 01 ff",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-06",
+      "tresc": "Jak zakodowano OID 2.5.29.19 (basicConstraints)?",
+      "odpowiedzi": [
+        "06 03 55 1d 13"
+      ],
+      "bledne": [
+        "06 04 02 05 1d 13",
+        "06 03 02 05 13",
+        "04 03 55 1d 13"
+      ],
+      "wyjasnienie": "Pierwsze dwa składniki: 40·2 + 5 = 85 = 0x55. Dalej 29 = 0x1d, 19 = 0x13. Tag 06 to OID.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "# OID 1.2.840.10045.4.3.2 (ecdsa-with-SHA256)\n06 08 2a 86 48 ce 3d 04 03 02\n# OID 2.5.29.19 (basicConstraints)\n06 03 55 1d 13\n# OID 0.4.0.1862.1.4 (QcSSCD)\n06 06 04 00 8e 46 01 04\n\n# INTEGER\n0x1000 -> 02 02 10 00\n0x7f   -> 02 01 7f\n0x80   -> 02 02 00 80\n-1     -> 02 01 ff",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-07",
+      "tresc": "Dlaczego 840 w OID 1.2.840.10045… zajmuje dwa bajty (86 48)?",
+      "odpowiedzi": [
+        "liczby > 127 koduje się po 7 bitów z kontynuacją"
+      ],
+      "bledne": [
+        "bo 840 to kod kraju USA w OID",
+        "bo każdy składnik OID ma 2 bajty",
+        "bo to suma kontrolna całego OID"
+      ],
+      "wyjasnienie": "840 = 6·128 + 72 → 0x86 (bit kontynuacji + 6), 0x48 (72). To kodowanie base-128.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "# OID 1.2.840.10045.4.3.2 (ecdsa-with-SHA256)\n06 08 2a 86 48 ce 3d 04 03 02\n# OID 2.5.29.19 (basicConstraints)\n06 03 55 1d 13\n# OID 0.4.0.1862.1.4 (QcSSCD)\n06 06 04 00 8e 46 01 04\n\n# INTEGER\n0x1000 -> 02 02 10 00\n0x7f   -> 02 01 7f\n0x80   -> 02 02 00 80\n-1     -> 02 01 ff",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-08",
+      "tresc": "Czym różni się „cons” od „prim” w asn1parse?",
+      "odpowiedzi": [
+        "konstruowany zawiera elementy, prosty — wartość"
+      ],
+      "bledne": [
+        "szyfrowany kontra jawny element",
+        "podpisany kontra niepodpisany",
+        "krytyczny kontra niekrytyczny"
+      ],
+      "wyjasnienie": "SEQUENCE i SET są konstruowane. INTEGER, OID, BIT STRING w DER są proste.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-09",
+      "tresc": "Co oznacza „cont [ 0 ]” przy wersji w kodzie?",
+      "odpowiedzi": [
+        "znacznik kontekstowy [0] — pole wersji"
+      ],
+      "bledne": [
+        "pierwszy certyfikat w pliku",
+        "zerową wersję certyfikatu X.509",
+        "brak wartości, czyli NULL"
+      ],
+      "wyjasnienie": "Znaczniki kontekstowe rozróżniają pola opcjonalne. [3] w tbsCertificate to rozszerzenia.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-10",
+      "tresc": "Dlaczego podpis używa DER, a nie BER?",
+      "odpowiedzi": [
+        "DER ma jedno kodowanie każdej wartości"
+      ],
+      "bledne": [
+        "DER jest dodatkowo szyfrowany",
+        "BER w ogóle nie obsługuje liczb",
+        "DER jest formatem tekstowym"
+      ],
+      "wyjasnienie": "BER dopuszcza różne zapisy tej samej wartości. Podpis dotyczy bajtów, więc potrzebne jest kodowanie kanoniczne.",
+      "trudnosc": 36
+    },
+    {
+      "id": "it-pk-tlv-11",
+      "tresc": "Ile bajtów ma pole podpisu w certyfikacie z kodu i dlaczego nie 64?",
+      "odpowiedzi": [
+        "72 — bajt nieużytych bitów + podpis w DER"
+      ],
+      "bledne": [
+        "64 — surowe R||S bez kodowania",
+        "32 — sam skrót SHA-256",
+        "256 — jak podpis RSA-2048"
+      ],
+      "wyjasnienie": "BIT STRING ma bajt „nieużyte bity” (00), a w środku podpis ECDSA w DER (SEQUENCE r, s), zwykle 70–72 bajty.",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-tlv-12",
+      "tresc": "Twój parser liczy długość tylko z jednego bajtu. Co się stanie przy certyfikacie z kodu?",
+      "odpowiedzi": [
+        "weźmie 0x82 za długość 130 bajtów"
+      ],
+      "bledne": [
+        "zadziała w pełni poprawnie",
+        "odczyta wyłącznie pole wersji",
+        "zwróci poprawną długość 539"
+      ],
+      "wyjasnienie": "0x82 to znacznik formy długiej, nie długość. Takie błędy w parserach ASN.1 bywały źródłem podatności.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    }
+  ]
+}

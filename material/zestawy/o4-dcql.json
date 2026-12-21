@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "o4-dcql",
+  "temat": "it-openid4vc",
+  "nazwa": "5 · DCQL — język zapytań",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-o4-dcql-01",
+      "tresc": "Co to jest DCQL? [obraz sha256:7830a20fb58c667ef8aaf66b51f6d41d509a8c0fb8f8525cb83e95b697e38261.svg]",
+      "odpowiedzi": [
+        "język zapytań o atestacje w OpenID4VP"
+      ],
+      "bledne": [
+        "baza danych wystawcy atestacji",
+        "format podpisu dla mdoc",
+        "protokół NFC do telefonów"
+      ],
+      "wyjasnienie": "Digital Credentials Query Language: JSON opisujący, jakie atestacje i atrybuty są potrzebne. W OpenID4VP 1.0 zastąpił Presentation Exchange.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-o4-dcql-02",
+      "tresc": "Jak w DCQL wskazać atrybut miejscowości w adresie PID w SD-JWT VC? [obraz sha256:7830a20fb58c667ef8aaf66b51f6d41d509a8c0fb8f8525cb83e95b697e38261.svg]",
+      "odpowiedzi": [
+        "path: [\"address\", \"locality\"]"
+      ],
+      "bledne": [
+        "path: \"address.locality\"",
+        "claim: address/locality",
+        "xpath: //address/locality"
+      ],
+      "wyjasnienie": "path to tablica kroków w strukturze JSON. Liczba w tablicy wskazuje element listy, null — wszystkie elementy.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-o4-dcql-03",
+      "tresc": "Jak w DCQL wskazać nazwisko w mDL (mdoc)?",
+      "odpowiedzi": [
+        "path: [\"org.iso.18013.5.1\", \"family_name\"]"
+      ],
+      "bledne": [
+        "path: [\"mDL\", \"nazwisko\"]",
+        "path: [\"family_name\"]",
+        "path: [\"doctype\", \"family_name\"]"
+      ],
+      "wyjasnienie": "W mdoc ścieżka ma zawsze dwa elementy: przestrzeń nazw i identyfikator elementu danych.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credentials\": [\n    { \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"family_name\"] }, { \"path\": [\"given_name\"] } ] },\n    { \"id\": \"mdl\", \"format\": \"mso_mdoc\",\n      \"meta\": { \"doctype_value\": \"org.iso.18013.5.1.mDL\" },\n      \"claims\": [ { \"path\": [\"org.iso.18013.5.1\", \"family_name\"] },\n                  { \"path\": [\"org.iso.18013.5.1\", \"driving_privileges\"] } ] },\n    { \"id\": \"karta\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"https://klub.example/karta\"] },\n      \"claims\": [ { \"path\": [\"numer\"] } ] }\n  ],\n  \"credential_sets\": [\n    { \"options\": [ [\"pid\"], [\"mdl\"] ] },\n    { \"options\": [ [\"karta\"] ], \"required\": false }\n  ]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcql-04",
+      "tresc": "Co oznacza credential_sets w kodzie?",
+      "odpowiedzi": [
+        "PID albo mDL obowiązkowo, a karta klubowa opcjonalnie"
+      ],
+      "bledne": [
+        "wszystkie trzy atestacje są wymagane",
+        "tylko karta klubowa jest wymagana",
+        "PID i mDL muszą być razem"
+      ],
+      "wyjasnienie": "Każdy element credential_sets to wybór (options) między kombinacjami. required: false oznacza, że portfel może pominąć ten zestaw.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credentials\": [\n    { \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"family_name\"] }, { \"path\": [\"given_name\"] } ] },\n    { \"id\": \"mdl\", \"format\": \"mso_mdoc\",\n      \"meta\": { \"doctype_value\": \"org.iso.18013.5.1.mDL\" },\n      \"claims\": [ { \"path\": [\"org.iso.18013.5.1\", \"family_name\"] },\n                  { \"path\": [\"org.iso.18013.5.1\", \"driving_privileges\"] } ] },\n    { \"id\": \"karta\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"https://klub.example/karta\"] },\n      \"claims\": [ { \"path\": [\"numer\"] } ] }\n  ],\n  \"credential_sets\": [\n    { \"options\": [ [\"pid\"], [\"mdl\"] ] },\n    { \"options\": [ [\"karta\"] ], \"required\": false }\n  ]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcql-05",
+      "tresc": "Co oznacza claim_sets w kodzie?",
+      "odpowiedzi": [
+        "wiek 18+ albo data urodzenia, w obu z obywatelstwem"
+      ],
+      "bledne": [
+        "wszystkie trzy atrybuty są zawsze wymagane",
+        "tylko obywatelstwo, a pozostałe są opcjonalne",
+        "portfel ma wysłać dwie osobne atestacje PID"
+      ],
+      "wyjasnienie": "claim_sets to lista alternatyw w kolejności preferencji. Portfel wybiera pierwszą, którą może spełnić — najpierw ta bardziej prywatna (a18).",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{ \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n  \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n  \"claims\": [\n    { \"id\": \"a18\", \"path\": [\"age_equal_or_over\", \"18\"] },\n    { \"id\": \"ur\",  \"path\": [\"birthdate\"] },\n    { \"id\": \"kraj\", \"path\": [\"nationalities\"], \"values\": [\"PL\"] }\n  ],\n  \"claim_sets\": [ [\"a18\", \"kraj\"], [\"ur\", \"kraj\"] ] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcql-06",
+      "tresc": "Do czego służy values przy atrybucie nationalities w kodzie?",
+      "odpowiedzi": [
+        "atestacja pasuje tylko, gdy obywatelstwo to PL"
+      ],
+      "bledne": [
+        "określa domyślną wartość dla portfela",
+        "szyfruje atrybut kluczem RP",
+        "zmienia nazwę atrybutu na PL"
+      ],
+      "wyjasnienie": "values to filtr: portfel zwróci atestację tylko wtedy, gdy wartość atrybutu jest na liście. Uwaga: sama obecność filtra też coś mówi RP.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{ \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n  \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n  \"claims\": [\n    { \"id\": \"a18\", \"path\": [\"age_equal_or_over\", \"18\"] },\n    { \"id\": \"ur\",  \"path\": [\"birthdate\"] },\n    { \"id\": \"kraj\", \"path\": [\"nationalities\"], \"values\": [\"PL\"] }\n  ],\n  \"claim_sets\": [ [\"a18\", \"kraj\"], [\"ur\", \"kraj\"] ] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcql-07",
+      "tresc": "Co oznacza \"multiple\": true w zapytaniu o atestację?",
+      "odpowiedzi": [
+        "portfel może zwrócić kilka pasujących atestacji"
+      ],
+      "bledne": [
+        "zapytanie zostanie wysłane wiele razy",
+        "atestacja będzie wydana w partii",
+        "RP przyjmie dowolny format"
+      ],
+      "wyjasnienie": "Np. RP chce wszystkie dyplomy użytkownika. Wtedy tablica w vp_token pod danym id ma kilka prezentacji.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-o4-dcql-08",
+      "tresc": "Po co trusted_authorities w zapytaniu DCQL?",
+      "odpowiedzi": [
+        "by wskazać, którzy wystawcy są akceptowani"
+      ],
+      "bledne": [
+        "by wymusić szyfrowanie odpowiedzi",
+        "by podać listę zaufanych portfeli",
+        "by ustalić strefę czasową"
+      ],
+      "wyjasnienie": "Np. typ aki (identyfikatory kluczy urzędów certyfikacji) albo etsi_tl (lista zaufania). Portfel nie pokaże atestacji od nieakceptowanego wystawcy.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-o4-dcql-09",
+      "tresc": "Zapytanie nie zawiera pola claims. Co portfel może zwrócić?",
+      "odpowiedzi": [
+        "atestację bez ujawniania atrybutów selektywnych"
+      ],
+      "bledne": [
+        "wszystkie atrybuty atestacji",
+        "błąd — claims jest obowiązkowe",
+        "tylko podpis wystawcy bez danych"
+      ],
+      "wyjasnienie": "Brak claims oznacza, że RP nie prosi o żadne atrybuty selektywne. Przydaje się np. do sprawdzenia samego posiadania ważnej karty klubowej.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-o4-dcql-10",
+      "tresc": "Co mówi pole meta.vct_values dla SD-JWT VC?",
+      "odpowiedzi": [
+        "jakie typy atestacji (vct) są akceptowane"
+      ],
+      "bledne": [
+        "jaka wersja portfela jest wymagana",
+        "ile dni atestacja jest ważna",
+        "kto jest wystawcą atestacji"
+      ],
+      "wyjasnienie": "vct to typ atestacji SD-JWT VC (np. urn:eudi:pid:1). Dla mdoc odpowiednikiem jest meta.doctype_value.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credentials\": [\n    { \"id\": \"pid\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"urn:eudi:pid:1\"] },\n      \"claims\": [ { \"path\": [\"family_name\"] }, { \"path\": [\"given_name\"] } ] },\n    { \"id\": \"mdl\", \"format\": \"mso_mdoc\",\n      \"meta\": { \"doctype_value\": \"org.iso.18013.5.1.mDL\" },\n      \"claims\": [ { \"path\": [\"org.iso.18013.5.1\", \"family_name\"] },\n                  { \"path\": [\"org.iso.18013.5.1\", \"driving_privileges\"] } ] },\n    { \"id\": \"karta\", \"format\": \"dc+sd-jwt\",\n      \"meta\": { \"vct_values\": [\"https://klub.example/karta\"] },\n      \"claims\": [ { \"path\": [\"numer\"] } ] }\n  ],\n  \"credential_sets\": [\n    { \"options\": [ [\"pid\"], [\"mdl\"] ] },\n    { \"options\": [ [\"karta\"] ], \"required\": false }\n  ]\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-dcql-11",
+      "tresc": "RP pyta o PID i niechcący dodaje do claims 20 atrybutów „na zapas”. Jaki może być efekt w ekosystemie EUDI?",
+      "odpowiedzi": [
+        "portfel ostrzeże o żądaniu poza rejestracją RP"
+      ],
+      "bledne": [
+        "szybsze przetwarzanie odpowiedzi",
+        "automatyczne zatwierdzenie przez portfel",
+        "nic, liczba atrybutów nie ma znaczenia"
+      ],
+      "wyjasnienie": "Portfel porówna żądanie z certyfikatem rejestracji. Nadmiarowe żądanie obniża konwersję i ryzykuje skargę do organu ochrony danych.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-o4-dcql-12",
+      "tresc": "Dlaczego OpenID4VP 1.0 zastąpił Presentation Exchange językiem DCQL?",
+      "odpowiedzi": [
+        "DCQL jest prostszy i obsługuje mdoc i SD-JWT VC"
+      ],
+      "bledne": [
+        "Presentation Exchange był płatny",
+        "DCQL pozwala pytać o hasła",
+        "Presentation Exchange nie obsługiwał JSON"
+      ],
+      "wyjasnienie": "Presentation Exchange (DIF) był bardzo ogólny (JSONPath, JSON Schema) i trudny do bezpiecznej implementacji. DCQL jest zwięzły i pasuje do formatów EUDI.",
+      "trudnosc": 60
+    }
+  ]
+}

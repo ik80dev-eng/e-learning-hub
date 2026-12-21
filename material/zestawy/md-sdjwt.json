@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "md-sdjwt",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "2 · SD-JWT od środka (RFC 9901)",
+  "kolejnosc": 20,
+  "pytania": [
+    {
+      "id": "it-md-sdjwt-01",
+      "tresc": "Jak zbudowany jest disclosure w SD-JWT dla atrybutu obiektu?",
+      "odpowiedzi": [
+        "tablica JSON [sól, nazwa, wartość] w base64url"
+      ],
+      "bledne": [
+        "obiekt JSON {nazwa: wartość} w XML",
+        "podpis wystawcy nad samą wartością",
+        "skrót SHA-256 nazwy atrybutu"
+      ],
+      "wyjasnienie": "Kod pokazuje disclosure dla given_name = Jan. Sól jest losowa i inna dla każdego atrybutu. [obraz sha256:475971e467bcf97ef9187e05e554ede14a4d50fceadc0312d9f6487c5bc78591.svg]",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "# Python — disclosure i jego skrót\nimport base64, hashlib, json\ndef b64(b): return base64.urlsafe_b64encode(b).rstrip(b\"=\").decode()\n\nd = json.dumps([\"2GLC42sKQveCfGfryNRN9w\", \"given_name\", \"Jan\"], separators=(\", \", \": \"))\ndisclosure = b64(d.encode())\nprint(disclosure)\nprint(b64(hashlib.sha256(disclosure.encode()).digest()))\n\n# wynik:\n# WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwgImdpdmVuX25hbWUiLCAiSmFuIl0\n# v_2YrJb_S1HTGL-RC2AoKgwhUJgoiXIgrD2XbBEfm10",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwt-02",
+      "tresc": "Z czego dokładnie liczy się skrót umieszczany w _sd?",
+      "odpowiedzi": [
+        "z tekstu base64url disclosure"
+      ],
+      "bledne": [
+        "z samej wartości atrybutu",
+        "z nazwy atrybutu i wartości bez soli",
+        "z całego JWT wystawcy"
+      ],
+      "wyjasnienie": "RFC 9901: skrót z ASCII zakodowanego disclosure. Dzięki temu weryfikator nie musi kanonikalizować JSON-a — liczy skrót z tego, co dostał.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "# Python — disclosure i jego skrót\nimport base64, hashlib, json\ndef b64(b): return base64.urlsafe_b64encode(b).rstrip(b\"=\").decode()\n\nd = json.dumps([\"2GLC42sKQveCfGfryNRN9w\", \"given_name\", \"Jan\"], separators=(\", \", \": \"))\ndisclosure = b64(d.encode())\nprint(disclosure)\nprint(b64(hashlib.sha256(disclosure.encode()).digest()))\n\n# wynik:\n# WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwgImdpdmVuX25hbWUiLCAiSmFuIl0\n# v_2YrJb_S1HTGL-RC2AoKgwhUJgoiXIgrD2XbBEfm10",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwt-03",
+      "tresc": "W kodzie wydrukowano dwa ciągi. Który z nich trafi do tablicy _sd w JWT wystawcy?",
+      "odpowiedzi": [
+        "drugi: v_2YrJb_S1HTGL-RC2AoKgwhUJgoiXIgrD2XbBEfm10"
+      ],
+      "bledne": [
+        "pierwszy: WyIyR0xDNDJzS1F2ZUNmR2Zy…",
+        "oba, jeden po drugim",
+        "żaden, _sd zawiera same wartości"
+      ],
+      "wyjasnienie": "Pierwszy to sam disclosure (dokleja go portfel po ~), drugi to jego skrót SHA-256 w base64url — ten jest podpisany przez wystawcę.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "python",
+        "tekst": "# Python — disclosure i jego skrót\nimport base64, hashlib, json\ndef b64(b): return base64.urlsafe_b64encode(b).rstrip(b\"=\").decode()\n\nd = json.dumps([\"2GLC42sKQveCfGfryNRN9w\", \"given_name\", \"Jan\"], separators=(\", \", \": \"))\ndisclosure = b64(d.encode())\nprint(disclosure)\nprint(b64(hashlib.sha256(disclosure.encode()).digest()))\n\n# wynik:\n# WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwgImdpdmVuX25hbWUiLCAiSmFuIl0\n# v_2YrJb_S1HTGL-RC2AoKgwhUJgoiXIgrD2XbBEfm10",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwt-04",
+      "tresc": "Jak SD-JWT oddziela JWT wystawcy, disclosures i KB-JWT? [obraz sha256:475971e467bcf97ef9187e05e554ede14a4d50fceadc0312d9f6487c5bc78591.svg]",
+      "odpowiedzi": [
+        "znakiem tyldy ~"
+      ],
+      "bledne": [
+        "kropką jak w zwykłym JWT",
+        "znakiem nowej linii",
+        "przecinkiem w tablicy JSON"
+      ],
+      "wyjasnienie": "Format: <JWT>~<disclosure>~<disclosure>~<KB-JWT>. Bez KB-JWT ciąg kończy się tyldą.",
+      "trudnosc": 25,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRjK3NkLWp3dCJ9.eyJfc2QiOlsi…In0.MEUCIQ…\n~WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwgImdpdmVuX25hbWUiLCAiSmFuIl0\n~eyJ0eXAiOiJrYitqd3QiLCJhbGciOiJFUzI1NiJ9.eyJub25jZSI6…fQ.MEQCIB…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwt-05",
+      "tresc": "Ile disclosures ujawnia portfel w prezentacji z kodu?",
+      "odpowiedzi": [
+        "jeden — given_name"
+      ],
+      "bledne": [
+        "dwa — given_name i family_name",
+        "żadnego, to sam JWT",
+        "trzy, w tym wabik"
+      ],
+      "wyjasnienie": "Między JWT a KB-JWT jest jeden segment: disclosure z imieniem Jan. Nazwisko zostało tylko jako skrót w _sd.",
+      "trudnosc": 32,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRjK3NkLWp3dCJ9.eyJfc2QiOlsi…In0.MEUCIQ…\n~WyIyR0xDNDJzS1F2ZUNmR2ZyeU5STjl3IiwgImdpdmVuX25hbWUiLCAiSmFuIl0\n~eyJ0eXAiOiJrYitqd3QiLCJhbGciOiJFUzI1NiJ9.eyJub25jZSI6…fQ.MEQCIB…",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwt-06",
+      "tresc": "Jak SD-JWT ukrywa pojedynczy element tablicy, np. jedno z obywatelstw?",
+      "odpowiedzi": [
+        "zastępuje go obiektem {\"...\": skrót}"
+      ],
+      "bledne": [
+        "usuwa całą tablicę z JWT",
+        "szyfruje element kluczem RP",
+        "zamienia go na null"
+      ],
+      "wyjasnienie": "Disclosure elementu tablicy ma dwa pola: [sól, wartość]. W tablicy zostaje obiekt z kluczem \"...\" i skrótem.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// ładunek JWT wystawcy\n{\n  \"nationalities\": [ { \"...\": \"g52kLxq2lQFmSfZOgryvOzaZwPfNvxQf-FL60va4Ye4\" } ],\n  \"_sd\": [\"v_2YrJb_S1HTGL-RC2AoKgwhUJgoiXIgrD2XbBEfm10\",\n          \"Pe4eDE3zE9xHf5qycajMgyW5Q9BBl26klVX3FeLOMBc\"]\n}\n// disclosure elementu tablicy (dwa pola, bez nazwy):\n[\"lklxF5jMYlGTPUovMNIvCA\", \"PL\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwt-07",
+      "tresc": "Po co wystawca dodaje do _sd fałszywe skróty (decoy digests)?",
+      "odpowiedzi": [
+        "by ukryć liczbę prawdziwych atrybutów"
+      ],
+      "bledne": [
+        "by przyspieszyć weryfikację podpisu",
+        "by RP mogła łatwiej sprawdzić wiek",
+        "by zastąpić podpis wystawcy w JWT"
+      ],
+      "wyjasnienie": "Liczba skrótów mogłaby zdradzać np., że ktoś ma dodatkowe imię. Wabiki nie mają disclosures, więc nikt ich nie ujawni.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-md-sdjwt-08",
+      "tresc": "Weryfikator dostaje disclosure, którego skrótu nie ma w _sd. Co robi?",
+      "odpowiedzi": [
+        "odrzuca prezentację"
+      ],
+      "bledne": [
+        "dodaje atrybut do wyniku",
+        "pomija tylko ten atrybut",
+        "pyta użytkownika o zgodę"
+      ],
+      "wyjasnienie": "RFC 9901 wymaga odrzucenia. Inaczej atakujący dopisywałby dowolne atrybuty, np. age_over_18 = true.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-md-sdjwt-09",
+      "tresc": "Czy wystawca może ujawnić wszystkie atrybuty zawsze, bez selektywności?",
+      "odpowiedzi": [
+        "tak, jako zwykłe claims poza _sd"
+      ],
+      "bledne": [
+        "nie, każdy atrybut musi być w _sd",
+        "tak, ale tylko w formacie mdoc",
+        "nie, RFC 9901 tego zabrania"
+      ],
+      "wyjasnienie": "Np. iss, vct, exp, cnf są jawne. Wystawca decyduje, które atrybuty są selektywne — w PID dane osobowe zawsze są.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-md-sdjwt-10",
+      "tresc": "Co ustala pole _sd_alg?",
+      "odpowiedzi": [
+        "algorytm skrótu dla disclosures, np. sha-256"
+      ],
+      "bledne": [
+        "algorytm podpisu JWT wystawcy",
+        "algorytm szyfrowania odpowiedzi",
+        "algorytm kompresji listy statusów"
+      ],
+      "wyjasnienie": "Domyślnie sha-256. Podpis JWT ma osobny parametr alg w nagłówku.",
+      "trudnosc": 36
+    },
+    {
+      "id": "it-md-sdjwt-11",
+      "tresc": "Disclosure zawiera nazwę atrybutu _sd albo \"...\". Co robi weryfikator?",
+      "odpowiedzi": [
+        "odrzuca — to próba nadpisania struktury"
+      ],
+      "bledne": [
+        "traktuje to jako zwykły atrybut",
+        "ignoruje tylko nazwę",
+        "zamienia na pusty obiekt"
+      ],
+      "wyjasnienie": "Nazwy zastrzeżone nie mogą być w disclosures. Weryfikator odrzuca też duplikaty nazw w jednym obiekcie.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-md-sdjwt-12",
+      "tresc": "Dwa różne disclosures mają ten sam skrót w JWT. Co to oznacza?",
+      "odpowiedzi": [
+        "błąd lub atak — weryfikator odrzuca SD-JWT"
+      ],
+      "bledne": [
+        "oba atrybuty mają tę samą wartość",
+        "to normalne przy wabikach",
+        "wystawca użył SHA-512"
+      ],
+      "wyjasnienie": "Każdy skrót może wystąpić najwyżej raz. Duplikaty mogłyby posłużyć do podmiany wartości.",
+      "trudnosc": 46
+    }
+  ]
+}

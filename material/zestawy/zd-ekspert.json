@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "zd-ekspert",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "8 · Architektura i incydenty",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-zd-ekspert-01",
+      "tresc": "Projektujesz podpisywanie umów w aplikacji banku przez QTSP. Gdzie budować PAdES?",
+      "odpowiedzi": [
+        "u siebie z DSS, z signHash u QTSP"
+      ],
+      "bledne": [
+        "w przeglądarce klienta",
+        "w module SAM",
+        "w bazie danych banku"
+      ],
+      "wyjasnienie": "Dokument zostaje w banku, QTSP widzi tylko skrót. signDoc jest wygodniejszy, ale wysyła dokument lub wymaga zaufania do formatu QTSP.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-zd-ekspert-02",
+      "tresc": "Twoja usługa liczy skrót z PDF przed podpisem i wysyła go użytkownikowi do akceptacji. Co jeszcze zapewnić?",
+      "odpowiedzi": [
+        "by widział te same bajty, które hashujesz"
+      ],
+      "bledne": [
+        "by skrót był zapisany w formacie hex",
+        "by PDF miał jak najmniej stron",
+        "by użyć szybszego skrótu MD5"
+      ],
+      "wyjasnienie": "WYSIWYS: pokazujesz plik, liczysz skrót z tych samych bajtów i wiążesz SAD z tym skrótem. Rozjazd = podpis pod czymś innym.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-zd-ekspert-03",
+      "tresc": "HSM zwraca od czasu do czasu podpis, którego nie da się zweryfikować. Najpierw sprawdzisz…",
+      "odpowiedzi": [
+        "format DER czy R||S i podwójne hashowanie"
+      ],
+      "bledne": [
+        "czy serwer ma jeszcze wolny dysk",
+        "czy użytkownik niedawno zmienił hasło",
+        "czy plik zawiera polskie znaki"
+      ],
+      "wyjasnienie": "Klasyczne błędy integracji: zły format podpisu i podwójne hashowanie. „Od czasu do czasu” bywa też efektem złego paddingu DER przy wiodących zerach.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-zd-ekspert-04",
+      "tresc": "Podpis zdalny działa w teście, a w produkcji DSS odrzuca podpisy z „certificate is not related to the signature”. Przyczyna?",
+      "odpowiedzi": [
+        "certyfikat w parametrach nie pasuje do klucza"
+      ],
+      "bledne": [
+        "za długi PIN użytkownika",
+        "brak internetu u klienta banku",
+        "błąd w strukturze samego PDF"
+      ],
+      "wyjasnienie": "Często po odnowieniu certyfikatu: aplikacja trzyma stary certyfikat w cache, a HSM używa nowego klucza. Zawsze pobieraj z credentials/info.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-zd-ekspert-05",
+      "tresc": "Atakujący przechwycił token OAuth z SAD dla 1 skrótu. Co może zrobić przy poprawnej implementacji?",
+      "odpowiedzi": [
+        "najwyżej podpisać ten jeden skrót"
+      ],
+      "bledne": [
+        "podpisać dowolne inne dokumenty",
+        "zmienić certyfikat użytkownika",
+        "wyciągnąć klucz prywatny z HSM"
+      ],
+      "wyjasnienie": "Wiązanie z DTBS/R i jednorazowość ograniczają szkody. Dodatkowo krótka ważność i DPoP/mTLS dla klienta.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-zd-ekspert-06",
+      "tresc": "Masz 50 000 podpisów pieczęcią firmy dziennie. Czy potrzebny jest SAD od człowieka przy każdym?",
+      "odpowiedzi": [
+        "nie — pieczęć może mieć autoryzację automatyczną systemu"
+      ],
+      "bledne": [
+        "tak, każdy wymaga SMS",
+        "nie, pieczęć nie wymaga certyfikatu",
+        "tak, ale tylko w nocy"
+      ],
+      "wyjasnienie": "Pieczęć należy do osoby prawnej. Kontrolę zapewnia uwierzytelnienie systemu (np. mTLS, klucz API w HSM), polityka i logi.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-zd-ekspert-07",
+      "tresc": "QTSP zgłasza kompromitację jednego HSM. Co z podpisami złożonymi wcześniej?",
+      "odpowiedzi": [
+        "zależy od POE — wcześniejsze znaczniki je chronią"
+      ],
+      "bledne": [
+        "wszystkie podpisy są od razu nieważne",
+        "wszystkie są ważne bez żadnych warunków",
+        "trzeba je wszystkie wydrukować"
+      ],
+      "wyjasnienie": "Certyfikaty zostaną cofnięte z datą. Podpisy z dowodem istnienia sprzed tej daty pozostają ważne (B-T, B-LT, B-LTA).",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-zd-ekspert-08",
+      "tresc": "Dlaczego warto podpisywać przez CSC zamiast własnego API QTSP?",
+      "odpowiedzi": [
+        "przenośność między dostawcami i gotowe biblioteki"
+      ],
+      "bledne": [
+        "CSC jest zawsze tańszy",
+        "CSC nie wymaga uwierzytelnienia",
+        "CSC daje podpis bez certyfikatu"
+      ],
+      "wyjasnienie": "Wspólny interfejs ułatwia zmianę dostawcy i integrację z portfelami i walidatorami. Wiele bibliotek (w tym DSS) ma adaptery CSC.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-zd-ekspert-09",
+      "tresc": "Zespół proponuje: „przechowujmy PIN użytkownika, by nie pytać go przy każdym podpisie”. Odpowiedź?",
+      "odpowiedzi": [
+        "łamie wyłączną kontrolę — nie dla podpisu QES"
+      ],
+      "bledne": [
+        "dobry pomysł, bo zwiększa wygodę",
+        "tak, jeśli PIN będzie zaszyfrowany",
+        "tak, ale najwyżej przez 30 dni"
+      ],
+      "wyjasnienie": "Aplikacja z PIN-em może podpisać bez wiedzy użytkownika. Dla wygody — partie (multisign) z jedną świadomą zgodą.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-zd-ekspert-10",
+      "tresc": "Planujesz przejście usług podpisu na ML-DSA. Od czego zacząć w kontekście zdalnego podpisu?",
+      "odpowiedzi": [
+        "od wsparcia ML-DSA w HSM, CSC i formatach AdES"
+      ],
+      "bledne": [
+        "od zmiany kolorystyki interfejsu",
+        "od natychmiastowego usunięcia ECDSA",
+        "od zaprojektowania własnego algorytmu"
+      ],
+      "wyjasnienie": "Potrzebne: HSM z ML-DSA, OID-y w CSC (signAlgo), profile CAdES/PAdES z ML-DSA i walidatory. ETSI TS 119 312 v2.1.1 już je obejmuje.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-zd-ekspert-11",
+      "tresc": "Twój system nie ma prawdziwego HSM w CI. Jak testować przepływ podpisu?",
+      "odpowiedzi": [
+        "SoftHSM w CI i testy kontraktowe z sandboxem QTSP"
+      ],
+      "bledne": [
+        "wyłączyć testy podpisu",
+        "testować tylko ręcznie",
+        "podpisywać kluczami z pliku w produkcji"
+      ],
+      "wyjasnienie": "SoftHSM odwzorowuje PKCS#11 (jak w tym temacie), a sandbox QTSP — CSC. Do tego monitoring produkcji.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-zd-ekspert-12",
+      "tresc": "Podsumuj: trzy filary bezpiecznego podpisu zdalnego kwalifikowanego to…",
+      "odpowiedzi": [
+        "HSM z SAM, SCAL2 z WYSIWYS i wiarygodne logi"
+      ],
+      "bledne": [
+        "szybki serwer, ładny UI i niska cena",
+        "RSA 8192, skrót SHA-512 i format XML",
+        "karta, czytnik i aktualny sterownik"
+      ],
+      "wyjasnienie": "Do tego procedury QTSP, audyt i nadzór. Technologia + organizacja tworzą zaufanie.",
+      "trudnosc": 76
+    }
+  ]
+}

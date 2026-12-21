@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "o4-podstawy",
+  "temat": "it-openid4vc",
+  "nazwa": "1 · Wydawanie i prezentacja — obraz całości",
+  "kolejnosc": 10,
+  "pytania": [
+    {
+      "id": "it-o4-podstawy-01",
+      "tresc": "Do czego służy OpenID4VCI?",
+      "odpowiedzi": [
+        "do wydawania atestacji do portfela"
+      ],
+      "bledne": [
+        "do prezentacji atestacji stronie ufającej",
+        "do logowania się do panelu wystawcy",
+        "do szyfrowania kopii zapasowej portfela"
+      ],
+      "wyjasnienie": "VCI = Verifiable Credential Issuance. Portfel jest klientem OAuth, a wystawca serwerem zasobów, który zamiast danych zwraca podpisaną atestację. [obraz sha256:aea6ec2716157c88fb9dae4737d209c0b6dfaacb0333e2377eb348eaf422b8e6.svg]",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-o4-podstawy-02",
+      "tresc": "Do czego służy OpenID4VP?",
+      "odpowiedzi": [
+        "do prezentacji atestacji z portfela weryfikatorowi"
+      ],
+      "bledne": [
+        "do wydawania nowych atestacji przez urząd",
+        "do aktualizacji aplikacji portfela",
+        "do wymiany kluczy między wystawcami"
+      ],
+      "wyjasnienie": "VP = Verifiable Presentations. Weryfikator (RP) wysyła żądanie, portfel odpowiada tokenem vp_token z wybranymi danymi. [obraz sha256:b7ad47ae480b87ff51f9fc0d6a5d23646e90cd359b413aadf3e2dcd66997ffb8.svg]",
+      "trudnosc": 8
+    },
+    {
+      "id": "it-o4-podstawy-03",
+      "tresc": "Na jakim protokole zbudowano OpenID4VCI?",
+      "odpowiedzi": [
+        "na OAuth 2.0"
+      ],
+      "bledne": [
+        "na SAML 2.0",
+        "na Kerberosie",
+        "na LDAP"
+      ],
+      "wyjasnienie": "OpenID4VCI to profil OAuth 2.0: serwer autoryzacji wydaje access token, a endpoint credential wydaje za niego atestację. Pasują tu PKCE, PAR i DPoP.",
+      "trudnosc": 10
+    },
+    {
+      "id": "it-o4-podstawy-04",
+      "tresc": "Jaki jest status OpenID4VP 1.0 i OpenID4VCI 1.0 (stan na grudzień 2026)?",
+      "odpowiedzi": [
+        "obie to finalne specyfikacje OpenID Foundation"
+      ],
+      "bledne": [
+        "obie są nadal wczesnymi szkicami",
+        "VP jest RFC, VCI jest normą ISO",
+        "zostały wycofane na rzecz SAML"
+      ],
+      "wyjasnienie": "OpenID4VP 1.0 final — 9 lipca 2025, OpenID4VCI 1.0 final — 16 września 2025. HAIP 1.0 został zatwierdzony w grudniu 2025.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-o4-podstawy-05",
+      "tresc": "Co oznacza skrót HAIP?",
+      "odpowiedzi": [
+        "profil dla wysokiego poziomu zapewnienia"
+      ],
+      "bledne": [
+        "protokół wymiany kluczy dla modułów HSM",
+        "format atestacji dla telefonów z Androidem",
+        "standard szyfrowania baz danych wystawcy"
+      ],
+      "wyjasnienie": "High Assurance Interoperability Profile: zawęża opcje OpenID4VCI/VP (algorytmy, formaty, metody uwierzytelnienia), by różne portfele i RP działały ze sobą od razu.",
+      "trudnosc": 14
+    },
+    {
+      "id": "it-o4-podstawy-06",
+      "tresc": "Kim jest „weryfikator” w OpenID4VP?",
+      "odpowiedzi": [
+        "stroną ufającą, która prosi o dane"
+      ],
+      "bledne": [
+        "wystawcą, który podpisuje atestację",
+        "dostawcą systemu operacyjnego",
+        "urzędem, który certyfikuje portfele"
+      ],
+      "wyjasnienie": "Verifier = RP. W OpenID4VP pełni rolę klienta OAuth, a portfel — serwera autoryzacji, który zwraca vp_token.",
+      "trudnosc": 12
+    },
+    {
+      "id": "it-o4-podstawy-07",
+      "tresc": "Co zwraca portfel weryfikatorowi w OpenID4VP?",
+      "odpowiedzi": [
+        "vp_token z prezentacjami atestacji"
+      ],
+      "bledne": [
+        "access_token do konta w banku",
+        "plik PDF ze skanem dowodu",
+        "klucz prywatny użytkownika"
+      ],
+      "wyjasnienie": "vp_token zawiera prezentacje (np. SD-JWT z wybranymi disclosures i KB-JWT albo DeviceResponse mdoc), pogrupowane według identyfikatorów z zapytania.",
+      "trudnosc": 15
+    },
+    {
+      "id": "it-o4-podstawy-08",
+      "tresc": "Gdzie portfel znajdzie informacje o tym, jakie atestacje wydaje dany wystawca?",
+      "odpowiedzi": [
+        "w /.well-known/openid-credential-issuer"
+      ],
+      "bledne": [
+        "w pliku robots.txt na serwerze wystawcy",
+        "w rekordzie MX domeny wystawcy",
+        "w opisie aplikacji w sklepie Google Play"
+      ],
+      "wyjasnienie": "Metadane wystawcy opisują endpointy, obsługiwane formaty, algorytmy i typy dowodów posiadania klucza.",
+      "trudnosc": 18,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "GET /.well-known/openid-credential-issuer\n{\n  \"credential_issuer\": \"https://pid.gov.example\",\n  \"credential_endpoint\": \"https://pid.gov.example/credential\",\n  \"nonce_endpoint\": \"https://pid.gov.example/nonce\",\n  \"credential_configurations_supported\": {\n    \"eu.europa.ec.eudi.pid_vc_sd_jwt\": {\n      \"format\": \"dc+sd-jwt\",\n      \"vct\": \"urn:eudi:pid:1\",\n      \"cryptographic_binding_methods_supported\": [\"jwk\"],\n      \"credential_signing_alg_values_supported\": [\"ES256\"],\n      \"proof_types_supported\": {\n        \"jwt\": { \"proof_signing_alg_values_supported\": [\"ES256\"] }\n      }\n    },\n    \"eu.europa.ec.eudi.pid_mdoc\": { \"format\": \"mso_mdoc\",\n      \"doctype\": \"eu.europa.ec.eudi.pid.1\" }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-podstawy-09",
+      "tresc": "Ile konfiguracji atestacji ogłasza wystawca w kodzie?",
+      "odpowiedzi": [
+        "dwie: PID w SD-JWT VC i PID w mdoc"
+      ],
+      "bledne": [
+        "jedną: PID w SD-JWT VC",
+        "trzy: PID, mDL i paszport",
+        "żadnej, to metadane serwera OAuth"
+      ],
+      "wyjasnienie": "credential_configurations_supported ma dwa klucze. Format dc+sd-jwt to SD-JWT VC, mso_mdoc to ISO mdoc.",
+      "trudnosc": 20,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "GET /.well-known/openid-credential-issuer\n{\n  \"credential_issuer\": \"https://pid.gov.example\",\n  \"credential_endpoint\": \"https://pid.gov.example/credential\",\n  \"nonce_endpoint\": \"https://pid.gov.example/nonce\",\n  \"credential_configurations_supported\": {\n    \"eu.europa.ec.eudi.pid_vc_sd_jwt\": {\n      \"format\": \"dc+sd-jwt\",\n      \"vct\": \"urn:eudi:pid:1\",\n      \"cryptographic_binding_methods_supported\": [\"jwk\"],\n      \"credential_signing_alg_values_supported\": [\"ES256\"],\n      \"proof_types_supported\": {\n        \"jwt\": { \"proof_signing_alg_values_supported\": [\"ES256\"] }\n      }\n    },\n    \"eu.europa.ec.eudi.pid_mdoc\": { \"format\": \"mso_mdoc\",\n      \"doctype\": \"eu.europa.ec.eudi.pid.1\" }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-podstawy-10",
+      "tresc": "Czym różni się prezentacja zdalna od prezentacji z bliska?",
+      "odpowiedzi": [
+        "zdalna idzie przez internet, z bliska przez NFC lub BLE"
+      ],
+      "bledne": [
+        "zdalna jest zawsze płatna",
+        "z bliska nie wymaga zgody użytkownika",
+        "nie ma różnicy technicznej"
+      ],
+      "wyjasnienie": "Zdalnie: OpenID4VP (przeglądarka, aplikacja). Z bliska: ISO/IEC 18013-5 (np. kontrola drogowa, bramka na lotnisku). Oba korzystają z tych samych atestacji.",
+      "trudnosc": 18
+    },
+    {
+      "id": "it-o4-podstawy-11",
+      "tresc": "Który format atestacji oznacza w OpenID4VCI identyfikator dc+sd-jwt?",
+      "odpowiedzi": [
+        "SD-JWT VC"
+      ],
+      "bledne": [
+        "ISO mdoc",
+        "W3C VC z JSON-LD",
+        "certyfikat X.509"
+      ],
+      "wyjasnienie": "„dc” = digital credential. Format mdoc ma identyfikator mso_mdoc (od Mobile Security Object).",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-o4-podstawy-12",
+      "tresc": "Dlaczego portfel w OpenID4VCI musi przesłać „proof”?",
+      "odpowiedzi": [
+        "by udowodnić, że ma klucz wiązany z atestacją"
+      ],
+      "bledne": [
+        "by zapłacić wystawcy za wydanie atestacji",
+        "by przekazać wystawcy numer seryjny telefonu",
+        "by zgłosić wystawcy błąd w poprzedniej atestacji"
+      ],
+      "wyjasnienie": "Wystawca wpisuje klucz publiczny do atestacji (cnf). Proof JWT podpisany tym kluczem pokazuje, że portfel ma klucz prywatny.",
+      "trudnosc": 25
+    }
+  ]
+}

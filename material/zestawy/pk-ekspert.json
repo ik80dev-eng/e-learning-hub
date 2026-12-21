@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "pk-ekspert",
+  "temat": "it-pki-asn1",
+  "nazwa": "8 · Incydenty i projektowanie PKI",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-pk-ekspert-01",
+      "tresc": "Serwer TLS działa w przeglądarce, ale aplikacja Java zgłasza „unable to find valid certification path”. Najczęstsza przyczyna?",
+      "odpowiedzi": [
+        "serwer nie wysyła certyfikatu pośredniego"
+      ],
+      "bledne": [
+        "Java ma za stary AES",
+        "DNS zwraca zły adres",
+        "certyfikat ma zły kolor"
+      ],
+      "wyjasnienie": "Przeglądarki dociągają brakujące CA (AIA, cache), Java zwykle nie. Rozwiązanie: wysyłać pełny łańcuch z serwera.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-pk-ekspert-02",
+      "tresc": "CA wydała certyfikat z numerem seryjnym o 63 bitach losowości zamiast 64. Co zrobiono w podobnych incydentach?",
+      "odpowiedzi": [
+        "masowo cofnięto i wymieniono certyfikaty"
+      ],
+      "bledne": [
+        "całkowicie zignorowano problem",
+        "zmieniono normę na 63 bity",
+        "przedłużono ważność certyfikatów"
+      ],
+      "wyjasnienie": "W 2019 r. kilka CA musiało cofnąć miliony certyfikatów TLS z powodu 63-bitowych numerów. Zgodność z regułami jest egzekwowana.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-pk-ekspert-03",
+      "tresc": "Twoje CA wewnętrzne ma root ważny 30 lat na RSA-2048. Co planować?",
+      "odpowiedzi": [
+        "migrację do silniejszych kluczy i PQC"
+      ],
+      "bledne": [
+        "nic, certyfikat root jest wieczny",
+        "wydłużenie ważności do 50 lat",
+        "usunięcie roota bez zastępstwa"
+      ],
+      "wyjasnienie": "RSA-2048 jest akceptowany do ok. 2030 (NIST IR 8547), potem wycofywany. Nowy root (np. ML-DSA lub hybryda) wymaga lat wdrażania.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-pk-ekspert-04",
+      "tresc": "Przejęto klucz CA pośredniego bez Name Constraints. Co w pierwszej kolejności?",
+      "odpowiedzi": [
+        "cofnąć je u wystawcy i opublikować CRL/OCSP"
+      ],
+      "bledne": [
+        "zmienić hasło administratora",
+        "poczekać na wygaśnięcie",
+        "wyłączyć logi"
+      ],
+      "wyjasnienie": "Potem: inwentaryzacja wydanych certyfikatów, nowe CA, komunikacja. Name Constraints ograniczyłyby szkody.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-pk-ekspert-05",
+      "tresc": "Dlaczego certyfikat końcowy nie powinien mieć CA:TRUE „na wszelki wypadek”?",
+      "odpowiedzi": [
+        "właściciel mógłby wydawać zaufane certyfikaty"
+      ],
+      "bledne": [
+        "bo certyfikat będzie za duży",
+        "bo kodowanie DER tego zabrania",
+        "bo spowolni to połączenia TLS"
+      ],
+      "wyjasnienie": "Historyczne błędy CA (np. certyfikaty z CA:TRUE dla klientów) pozwalały wydawać certyfikaty dla dowolnych domen.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-pk-ekspert-06",
+      "tresc": "Parser ASN.1 Twojej aplikacji alokuje pamięć według pola długości bez limitu. Atak?",
+      "odpowiedzi": [
+        "ogromna alokacja pamięci (DoS)"
+      ],
+      "bledne": [
+        "podsłuch klucza prywatnego",
+        "zmiana podpisu certyfikatu",
+        "brak ryzyka dla aplikacji"
+      ],
+      "wyjasnienie": "Zawsze sprawdzaj długość względem pozostałych danych i limitów. Fuzzing parserów ASN.1 regularnie znajduje takie błędy.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-pk-ekspert-07",
+      "tresc": "Dwie biblioteki różnie interpretują ten sam certyfikat z zduplikowanym rozszerzeniem. Co mówi RFC 5280?",
+      "odpowiedzi": [
+        "duplikat jest niedozwolony — odrzucić"
+      ],
+      "bledne": [
+        "wziąć pierwsze wystąpienie",
+        "wziąć ostatnie wystąpienie",
+        "połączyć oba w jedno"
+      ],
+      "wyjasnienie": "Duplikaty to klasyczne źródło niejednoznaczności. Ścisłe walidatory odrzucają takie certyfikaty.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-pk-ekspert-08",
+      "tresc": "Projektujesz PKI dla urządzeń IoT na 15 lat. Kluczowa decyzja kryptograficzna?",
+      "odpowiedzi": [
+        "plan zmiany algorytmów (crypto-agility) i wsparcie PQC"
+      ],
+      "bledne": [
+        "jeden klucz dla wszystkich urządzeń",
+        "certyfikaty bez daty ważności",
+        "MD5 dla szybkości"
+      ],
+      "wyjasnienie": "Urządzenia przeżyją RSA/ECDSA. Potrzebny mechanizm aktualizacji kotwic i algorytmów (np. ML-DSA, certyfikaty kompozytowe).",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-pk-ekspert-09",
+      "tresc": "W logach walidatora pojawia się „unhandled critical extension”. Co to znaczy?",
+      "odpowiedzi": [
+        "krytyczne rozszerzenie, którego walidator nie zna"
+      ],
+      "bledne": [
+        "certyfikat został cofnięty przez CA",
+        "brak połączenia z internetem",
+        "podano niepoprawny PIN do tokenu"
+      ],
+      "wyjasnienie": "Zgodnie z RFC 5280 walidator musi odrzucić. Rozwiązanie: aktualizacja biblioteki albo zmiana profilu certyfikatu u wystawcy.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-pk-ekspert-10",
+      "tresc": "Klient prosi o certyfikat kwalifikowany z kluczem RSA-1024 „bo stary system”. Odpowiedź?",
+      "odpowiedzi": [
+        "odmowa — RSA-1024 jest niedopuszczalny"
+      ],
+      "bledne": [
+        "wydać certyfikat bez uwag",
+        "wydać z dłuższą ważnością",
+        "wydać go jako certyfikat root"
+      ],
+      "wyjasnienie": "ETSI TS 119 312 i polityki CA wykluczają RSA-1024. Stary system trzeba zaktualizować albo użyć bramki.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-pk-ekspert-11",
+      "tresc": "Twoja aplikacja przypina (pinning) certyfikat liścia serwera. Co się stanie przy odnowieniu?",
+      "odpowiedzi": [
+        "aplikacja przestanie działać do aktualizacji"
+      ],
+      "bledne": [
+        "nic, pinning ignoruje odnowienia",
+        "aplikacja zaufa każdemu",
+        "odnowienie się nie uda"
+      ],
+      "wyjasnienie": "Lepiej przypinać klucz CA pośredniego lub SPKI z zapasowym kluczem. Pinning liścia to częsta przyczyna awarii.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-pk-ekspert-12",
+      "tresc": "Podsumuj: co walidator ścieżki musi sprawdzić dla certyfikatu pośredniego?",
+      "odpowiedzi": [
+        "podpis, daty, status, CA:TRUE, keyCertSign, limity"
+      ],
+      "bledne": [
+        "tylko daty ważności certyfikatu",
+        "tylko nazwę wystawcy i podmiotu",
+        "tylko numer seryjny certyfikatu"
+      ],
+      "wyjasnienie": "To dokładnie zestaw, który testowały prawdziwe przypadki w tym temacie: brak łańcucha, nazwy, pathlen, keyUsage, ważność.",
+      "trudnosc": 76
+    }
+  ]
+}

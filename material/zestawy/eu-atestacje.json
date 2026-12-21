@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "eu-atestacje",
+  "temat": "it-eudi-arf",
+  "nazwa": "3 · PID, QEAA, PuB-EAA i EAA",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-eu-atestacje-01",
+      "tresc": "Czym jest QEAA? [obraz sha256:22e10603ba8b9af7ffe8afd5c800d47e34243b07595295067e9c69bdeb532c91.svg]",
+      "odpowiedzi": [
+        "kwalifikowaną atestacją atrybutów od QTSP"
+      ],
+      "bledne": [
+        "kodem QR z atestacją w portfelu",
+        "zapytaniem RP o konkretne atrybuty",
+        "kluczem prywatnym zapisanym w portfelu"
+      ],
+      "wyjasnienie": "QEAA wystawia kwalifikowany dostawca usług zaufania. Ma taki sam skutek prawny jak atestacja na papierze, np. dyplom czy uprawnienia.",
+      "trudnosc": 22
+    },
+    {
+      "id": "it-eu-atestacje-02",
+      "tresc": "Kto wystawia PuB-EAA?",
+      "odpowiedzi": [
+        "organ publiczny odpowiedzialny za źródło autentyczne"
+      ],
+      "bledne": [
+        "dowolna firma z certyfikatem TLS",
+        "dostawca portfela na życzenie użytkownika",
+        "Komisja Europejska centralnie"
+      ],
+      "wyjasnienie": "PuB-EAA (art. 45f) wydaje organ publiczny, który prowadzi rejestr źródłowy, np. uczelnia państwowa o dyplomie albo urząd o prawie jazdy.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-eu-atestacje-03",
+      "tresc": "Klub fitness wydaje w portfelu kartę członkowską. Jaki to rodzaj atestacji?",
+      "odpowiedzi": [
+        "zwykła EAA"
+      ],
+      "bledne": [
+        "PID",
+        "QEAA",
+        "PuB-EAA"
+      ],
+      "wyjasnienie": "Każdy dostawca może wydać EAA bez statusu kwalifikowanego. Jej moc prawna wynika z umowy stron, a nie wprost z rozporządzenia.",
+      "trudnosc": 20
+    },
+    {
+      "id": "it-eu-atestacje-04",
+      "tresc": "Które dane są obowiązkowe w PID osoby fizycznej według aktu 2024/2977?",
+      "odpowiedzi": [
+        "nazwisko, imię, data i miejsce urodzenia, obywatelstwo"
+      ],
+      "bledne": [
+        "nazwisko, imię, PESEL, adres i numer telefonu",
+        "imię, e-mail, numer dowodu i zdjęcie",
+        "tylko imię i nazwisko"
+      ],
+      "wyjasnienie": "Obowiązkowe: family_name, given_name, birth_date, birth_place, nationality, plus metadane (data ważności, organ i państwo wydania). Adres, PESEL czy zdjęcie są opcjonalne.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"vct\": \"urn:eudi:pid:1\",\n  \"iss\": \"https://pid.gov.example\",\n  \"iat\": 1766300000,\n  \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd\": [\"Qm9…\", \"c2Q…\", \"dGVz…\", \"YWJj…\", \"eHl6…\"],\n  \"issuing_authority\": \"Ministerstwo Cyfryzacji\",\n  \"issuing_country\": \"PL\",\n  \"_sd_alg\": \"sha-256\"\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-atestacje-05",
+      "tresc": "W kodzie jest ładunek PID w SD-JWT VC. Gdzie są imię i nazwisko?",
+      "odpowiedzi": [
+        "jako skróty w tablicy _sd"
+      ],
+      "bledne": [
+        "w polu issuing_authority",
+        "w kluczu cnf.jwk",
+        "nie ma ich w tym PID"
+      ],
+      "wyjasnienie": "W SD-JWT dane ujawniane selektywnie są zastąpione skrótami (_sd). Wartości przychodzą w osobnych disclosures, które portfel dołącza tylko na życzenie.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"vct\": \"urn:eudi:pid:1\",\n  \"iss\": \"https://pid.gov.example\",\n  \"iat\": 1766300000,\n  \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd\": [\"Qm9…\", \"c2Q…\", \"dGVz…\", \"YWJj…\", \"eHl6…\"],\n  \"issuing_authority\": \"Ministerstwo Cyfryzacji\",\n  \"issuing_country\": \"PL\",\n  \"_sd_alg\": \"sha-256\"\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-atestacje-06",
+      "tresc": "Po co w PID z kodu jest pole status?",
+      "odpowiedzi": [
+        "wskazuje listę, na której wystawca może cofnąć PID"
+      ],
+      "bledne": [
+        "podaje stan zdrowia użytkownika",
+        "mówi, czy portfel jest włączony",
+        "zawiera liczbę użyć atestacji"
+      ],
+      "wyjasnienie": "status_list (Token Status List) to skompresowana tablica bitów pod adresem uri. RP sprawdza bit nr idx; gdy wystawca cofnie PID, bit się zmienia.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"vct\": \"urn:eudi:pid:1\",\n  \"iss\": \"https://pid.gov.example\",\n  \"iat\": 1766300000,\n  \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd\": [\"Qm9…\", \"c2Q…\", \"dGVz…\", \"YWJj…\", \"eHl6…\"],\n  \"issuing_authority\": \"Ministerstwo Cyfryzacji\",\n  \"issuing_country\": \"PL\",\n  \"_sd_alg\": \"sha-256\"\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-eu-atestacje-07",
+      "tresc": "Dlaczego krótko ważna atestacja (np. 24 godziny) może obyć się bez listy statusów?",
+      "odpowiedzi": [
+        "wygasa szybciej, niż trwałoby jej cofnięcie"
+      ],
+      "bledne": [
+        "bo krótkich atestacji nie da się ukraść",
+        "bo RP nie sprawdza daty ważności",
+        "bo lista statusów jest płatna"
+      ],
+      "wyjasnienie": "Zamiast cofać, wystawca nie przedłuża. Okno nadużycia jest krótkie, a RP nie musi pobierać listy — co też chroni prywatność.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-eu-atestacje-08",
+      "tresc": "Czy RP może wymagać QEAA zamiast zwykłej EAA, np. przy dyplomie lekarza?",
+      "odpowiedzi": [
+        "tak, gdy potrzebuje skutku prawnego kwalifikowanej atestacji"
+      ],
+      "bledne": [
+        "nie, wszystkie atestacje są zawsze równoważne",
+        "nie, QEAA jest dostępna tylko dla urzędów",
+        "tak, ale tylko w kraju wystawcy"
+      ],
+      "wyjasnienie": "QEAA daje domniemanie prawdziwości i transgraniczne uznanie. Przy zawodach regulowanych RP może tego wymagać.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-eu-atestacje-09",
+      "tresc": "Co oznacza, że PID ma „metadane”?",
+      "odpowiedzi": [
+        "zawiera dane o atestacji: wystawcę i ważność"
+      ],
+      "bledne": [
+        "ma dołączone zdjęcie użytkownika",
+        "jest zapisany w chmurze dostawcy",
+        "można go edytować w portfelu"
+      ],
+      "wyjasnienie": "Metadane to m.in. issuing_authority, issuing_country, data ważności, status. Pomagają RP ocenić atestację niezależnie od danych osobowych.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-eu-atestacje-10",
+      "tresc": "Czym różni się PID dla osoby prawnej od PID osoby fizycznej?",
+      "odpowiedzi": [
+        "zawiera nazwę i identyfikator podmiotu"
+      ],
+      "bledne": [
+        "niczym, to ten sam zestaw atrybutów",
+        "jest wydawany wyłącznie w formacie PDF",
+        "zawiera dane wszystkich pracowników"
+      ],
+      "wyjasnienie": "Akt 2024/2977 ma osobny zestaw dla osób prawnych: obowiązkowo nazwa i unikalny identyfikator. Portfele dla firm to osobny wątek wdrożeń.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-eu-atestacje-11",
+      "tresc": "Użytkownik zgubił telefon z portfelem. Co powinien móc zrobić dostawca PID?",
+      "odpowiedzi": [
+        "cofnąć PID przez listę statusów"
+      ],
+      "bledne": [
+        "zdalnie odczytać dane z telefonu",
+        "nic, atestacja żyje do końca ważności",
+        "przenieść PID na inny numer telefonu"
+      ],
+      "wyjasnienie": "Dostawca PID i dostawca portfela muszą umieć unieważnić atestacje i instancję. Nowy telefon wymaga nowego wydania z nowymi kluczami.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-eu-atestacje-12",
+      "tresc": "Bank chce sprawdzić tożsamość przy zakładaniu konta. Dlaczego PID wystarcza, a zwykła EAA z danymi osobowymi — nie?",
+      "odpowiedzi": [
+        "PID wydaje się po identyfikacji na poziomie wysokim"
+      ],
+      "bledne": [
+        "EAA z zasady nie może zawierać imienia i nazwiska",
+        "bank nie umie technicznie czytać formatu EAA",
+        "PID jest szybszy w przesyłaniu przez sieć komórkową"
+      ],
+      "wyjasnienie": "PID wydaje się po identyfikacji na poziomie wysokim (LoA high) przez podmiot wskazany przez państwo. EAA nie daje takiej gwarancji tożsamości.",
+      "trudnosc": 50
+    }
+  ]
+}

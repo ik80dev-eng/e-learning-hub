@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "zd-sam",
+  "temat": "it-podpis-zdalny",
+  "nazwa": "3 · SAM, SAD i SCAL2",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-zd-sam-01",
+      "tresc": "Co to jest SAM? [obraz sha256:7989bbbe00018827096be08c3a118d9ad9fee0b9d662dfc2e4cda7a5992efb40.svg]",
+      "odpowiedzi": [
+        "modułem aktywacji podpisu sprawdzającym SAD"
+      ],
+      "bledne": [
+        "systemem archiwizacji metadanych",
+        "skrótem od Secure Archive Media",
+        "aplikacją mobilną dostawcy QTSP"
+      ],
+      "wyjasnienie": "Signature Activation Module działa w środowisku odpornym na manipulację i odblokowuje klucz tylko po poprawnych SAD.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-zd-sam-02",
+      "tresc": "Co to jest SAD?",
+      "odpowiedzi": [
+        "dane aktywacji: kto podpisuje i co podpisuje"
+      ],
+      "bledne": [
+        "system archiwizacji dokumentów",
+        "certyfikat urzędu certyfikacji CA",
+        "skrót pliku PDF razem z podpisem"
+      ],
+      "wyjasnienie": "Signature Activation Data wiąże podpisującego, klucz i konkretne skróty (DTBS/R). Bez nich SAM nie aktywuje klucza.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-zd-sam-03",
+      "tresc": "Co oznacza DTBS/R?",
+      "odpowiedzi": [
+        "reprezentację danych do podpisu — zwykle skrót"
+      ],
+      "bledne": [
+        "datę i czas złożenia podpisu",
+        "dokument w formacie RTF",
+        "listę cofniętych certyfikatów"
+      ],
+      "wyjasnienie": "Data To Be Signed Representation. SAD musi zawierać lub wskazywać DTBS/R, by autoryzacja dotyczyła tych danych, a nie innych.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-zd-sam-04",
+      "tresc": "Na czym polega różnica między SCAL1 a SCAL2? [obraz sha256:1332cadc4122f955e0926d2b093cc78937ea1e195eccd6acfafff5a4f369acbb.svg]",
+      "odpowiedzi": [
+        "w SCAL2 SAD weryfikuje SAM w module odpornym"
+      ],
+      "bledne": [
+        "SCAL2 używa dłuższych kluczy RSA",
+        "SCAL1 jest dla pieczęci, SCAL2 dla podpisów",
+        "nie ma różnicy, to aliasy"
+      ],
+      "wyjasnienie": "SCAL1 opiera się na zaufaniu do serwera. SCAL2 zapewnia „wyłączną kontrolę” podpisującego — wymagane dla zdalnego QSCD.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-zd-sam-05",
+      "tresc": "Dlaczego SAD musi zawierać skróty dokumentów?",
+      "odpowiedzi": [
+        "by administrator nie podmienił danych do podpisu"
+      ],
+      "bledne": [
+        "by podpis był wyraźnie krótszy",
+        "by HSM działał dwa razy szybciej",
+        "by spełnić wymagania formatu PDF"
+      ],
+      "wyjasnienie": "Jeśli SAD tylko uwierzytelnia, złośliwy serwer może podsunąć inny skrót. Wiązanie z DTBS/R uniemożliwia to.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-zd-sam-06",
+      "tresc": "Użytkownik zatwierdza 10 umów naraz jednym kodem SMS. Czy SCAL2 to dopuszcza?",
+      "odpowiedzi": [
+        "tak, jeśli SAD obejmuje skróty wszystkich 10 umów"
+      ],
+      "bledne": [
+        "nie, każdy podpis wymaga osobnego SMS",
+        "tak, bez żadnych warunków",
+        "tylko dla pieczęci firmowych"
+      ],
+      "wyjasnienie": "Podpis wielokrotny (multisign) jest dozwolony, gdy autoryzacja wskazuje dokładnie zestaw skrótów. Limit podaje credentials/info.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "POST /csc/v2/credentials/info\n{ \"credentialID\": \"GX0112348\", \"certificates\": \"chain\", \"certInfo\": true, \"authInfo\": true }\n\n200 OK\n{ \"key\": { \"status\": \"enabled\", \"algo\": [\"1.2.840.10045.4.3.2\"], \"len\": 256 },\n  \"cert\": { \"status\": \"valid\", \"certificates\": [\"MIIF…\", \"MIIE…\"],\n            \"subjectDN\": \"CN=Jan Kowalski,C=PL\", \"validTo\": \"20281221120000Z\" },\n  \"authMode\": \"oauth2code\",\n  \"SCAL\": \"2\",\n  \"multisign\": 10,\n  \"lang\": \"pl-PL\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-zd-sam-07",
+      "tresc": "Czym jest SAP (Signature Activation Protocol)?",
+      "odpowiedzi": [
+        "protokołem przekazania SAD od użytkownika do SAM"
+      ],
+      "bledne": [
+        "protokołem drukowania podpisów",
+        "programem do edycji PDF",
+        "listą dozwolonych algorytmów"
+      ],
+      "wyjasnienie": "Musi chronić SAD przed przechwyceniem i odtworzeniem (szyfrowanie end-to-end do SAM, nonce, wiązanie z sesją).",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-zd-sam-08",
+      "tresc": "Gdzie powinien być weryfikowany PIN użytkownika w SCAL2?",
+      "odpowiedzi": [
+        "w SAM, a nie w aplikacji webowej"
+      ],
+      "bledne": [
+        "w przeglądarce użytkownika",
+        "w bazie danych CRM",
+        "w logach serwera"
+      ],
+      "wyjasnienie": "Jeśli PIN sprawdza zwykły serwer aplikacji, każdy z dostępem do serwera mógłby go pominąć. SAM jest w module odpornym na manipulację.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-zd-sam-09",
+      "tresc": "Jak portfel EUDI może posłużyć przy podpisie zdalnym?",
+      "odpowiedzi": [
+        "jako czynnik uwierzytelnienia i zgody dla SAD"
+      ],
+      "bledne": [
+        "jako miejsce przechowania klucza QTSP",
+        "jako zamiennik certyfikatu",
+        "jako drukarka podpisów"
+      ],
+      "wyjasnienie": "Prezentacja PID z transaction_data (skrót dokumentu) może zasilić SAD. To kierunek opisany w ARF i protokołach CSC/ETSI.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-zd-sam-10",
+      "tresc": "Co SAM robi po użyciu SAD do podpisu?",
+      "odpowiedzi": [
+        "unieważnia go — SAD jest jednorazowy"
+      ],
+      "bledne": [
+        "zapisuje go na kolejne użycia",
+        "wysyła go mailem do użytkownika",
+        "drukuje go w raporcie"
+      ],
+      "wyjasnienie": "Jednorazowość chroni przed odtworzeniem przechwyconego SAD.",
+      "trudnosc": 46
+    },
+    {
+      "id": "it-zd-sam-11",
+      "tresc": "Atakujący przejął serwer aplikacji podpisu (SSA), ale nie SAM. Co może zrobić przy SCAL2?",
+      "odpowiedzi": [
+        "zablokować usługę, ale nie podpisać bez SAD"
+      ],
+      "bledne": [
+        "podpisać dowolny dokument",
+        "wyciągnąć klucze z HSM",
+        "wydać nowe certyfikaty"
+      ],
+      "wyjasnienie": "Może przerwać działanie lub podsunąć użytkownikowi inny dokument do zatwierdzenia — dlatego ważne jest WYSIWYS po stronie użytkownika.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-zd-sam-12",
+      "tresc": "Jaki standard ETSI opisuje polityki dla TSP obsługujących aplikację podpisu na serwerze (SSASC)?",
+      "odpowiedzi": [
+        "ETSI TS 119 431-1"
+      ],
+      "bledne": [
+        "ETSI TS 119 612",
+        "ETSI EN 319 132-1",
+        "ETSI TS 119 182-1"
+      ],
+      "wyjasnienie": "Akt 2025/1567 wskazuje TS 119 431-1 v1.3.1 do oceny zgodności usługi zarządzania zdalnym QSCD.",
+      "trudnosc": 52
+    }
+  ]
+}

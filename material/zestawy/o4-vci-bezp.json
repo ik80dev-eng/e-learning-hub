@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "o4-vci-bezp",
+  "temat": "it-openid4vc",
+  "nazwa": "3 · OpenID4VCI: bezpieczeństwo",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-o4-vci-bezp-01",
+      "tresc": "Po co w HAIP wymagane jest PKCE przy przepływie z kodem autoryzacji?",
+      "odpowiedzi": [
+        "by przechwycony kod nie dał się wymienić na token"
+      ],
+      "bledne": [
+        "by skrócić czas wydania atestacji",
+        "by zaszyfrować atestację w drodze",
+        "by sprawdzić wiek użytkownika"
+      ],
+      "wyjasnienie": "Portfel wysyła code_challenge (S256), a przy wymianie kodu — code_verifier. Złośliwa aplikacja, która przechwyciła kod, nie zna weryfikatora.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-o4-vci-bezp-02",
+      "tresc": "Co daje PAR (Pushed Authorization Requests)?",
+      "odpowiedzi": [
+        "parametry żądania idą POST-em, nie przez URL"
+      ],
+      "bledne": [
+        "szybsze ładowanie strony logowania wystawcy",
+        "szyfrowanie całej bazy danych wystawcy",
+        "automatyczne odnowienie atestacji co tydzień"
+      ],
+      "wyjasnienie": "Portfel wysyła żądanie POST-em, dostaje request_uri i tylko je przekazuje w przeglądarce. Parametry nie wyciekają i nie da się ich podmienić.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-o4-vci-bezp-03",
+      "tresc": "Do czego służy DPoP?",
+      "odpowiedzi": [
+        "wiąże access token z kluczem portfela"
+      ],
+      "bledne": [
+        "dzieli atestację na części",
+        "kompresuje atestację mdoc",
+        "wydaje PIN dla użytkownika"
+      ],
+      "wyjasnienie": "Każde żądanie ma nagłówek DPoP — JWT podpisany kluczem klienta. Skradziony token bez tego klucza jest bezużyteczny (sender-constrained token).",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "http",
+        "tekst": "POST /credential HTTP/1.1\nAuthorization: DPoP Kz~8mXK1EalYznwH-LC-1fBAo.4Ljp~zsPE_NeO.gxU\nDPoP: eyJ0eXAiOiJkcG9wK2p3dCIs…\nContent-Type: application/json\n\n{ \"credential_configuration_id\": \"eu.europa.ec.eudi.pid_vc_sd_jwt\",\n  \"proofs\": { \"jwt\": [\"eyJ0eXAiOiJvcGVuaWQ0dmNpLXByb29mK2p3dCIs…\",\n                      \"eyJ0eXAiOiJvcGVuaWQ0dmNpLXByb29mK2p3dCIs…\"] } }\n\nHTTP/1.1 200 OK\n{ \"credentials\": [ { \"credential\": \"eyJhbGciOiJFUzI1NiIs…~WyJ…~\" },\n                   { \"credential\": \"eyJhbGciOiJFUzI1NiIs…~WyJ…~\" } ],\n  \"notification_id\": \"3fwe98js\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-bezp-04",
+      "tresc": "Jak wystawca sprawdza, że rozmawia z certyfikowanym portfelem, a nie ze skryptem?",
+      "odpowiedzi": [
+        "przez atestację portfela od jego dostawcy"
+      ],
+      "bledne": [
+        "przez nagłówek User-Agent wysyłany przez aplikację",
+        "przez sprawdzenie adresu IP i kraju połączenia",
+        "przez CAPTCHA wyświetlaną w aplikacji portfela"
+      ],
+      "wyjasnienie": "HAIP używa OAuth Attestation-Based Client Authentication: portfel przesyła atestację klienta podpisaną przez dostawcę portfela i dowód posiadania jej klucza.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-o4-vci-bezp-05",
+      "tresc": "Czym różni się atestacja portfela od atestacji klucza w HAIP?",
+      "odpowiedzi": [
+        "pierwsza dotyczy aplikacji, druga — ochrony konkretnych kluczy"
+      ],
+      "bledne": [
+        "to dwie nazwy tej samej atestacji",
+        "pierwsza jest dla RP, druga dla użytkownika",
+        "pierwsza to JWT, druga to plik PDF"
+      ],
+      "wyjasnienie": "Wallet attestation uwierzytelnia instancję portfela wobec serwera autoryzacji. Key attestation (np. w nagłówku proof) mówi, że klucze są w WSCD o danym poziomie odporności.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-o4-vci-bezp-06",
+      "tresc": "Atakujący przechwycił QR z ofertą bez tx_code. Co może zrobić?",
+      "odpowiedzi": [
+        "odebrać atestację zamiast ofiary"
+      ],
+      "bledne": [
+        "nic, oferta jest zaszyfrowana",
+        "tylko obejrzeć nazwę wystawcy",
+        "zablokować telefon ofiary"
+      ],
+      "wyjasnienie": "Kod wstępnie autoryzowany działa jak hasło jednorazowe. Dlatego dla wrażliwych atestacji tx_code jest konieczny, a oferty krótko żyją.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "{\n  \"credential_issuer\": \"https://pid.gov.example\",\n  \"credential_configuration_ids\": [\"eu.europa.ec.eudi.pid_vc_sd_jwt\"],\n  \"grants\": {\n    \"urn:ietf:params:oauth:grant-type:pre-authorized_code\": {\n      \"pre-authorized_code\": \"oaKazRN8I0IbtZ0C7JuMn5\",\n      \"tx_code\": { \"length\": 6, \"input_mode\": \"numeric\",\n                   \"description\": \"Kod z SMS-a\" }\n    }\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-vci-bezp-07",
+      "tresc": "Dlaczego c_nonce musi być świeży i jednorazowy?",
+      "odpowiedzi": [
+        "by nikt nie odtworzył starego proof"
+      ],
+      "bledne": [
+        "by atestacja była mniejsza",
+        "by portfel działał offline",
+        "by wydłużyć ważność tokenu"
+      ],
+      "wyjasnienie": "Gdyby nonce był stały, przechwycony proof dałoby się wysłać ponownie, by dostać atestację związaną z kluczem ofiary.",
+      "trudnosc": 46
+    },
+    {
+      "id": "it-o4-vci-bezp-08",
+      "tresc": "Wystawca akceptuje proof JWT z alg=none. Jaki jest skutek?",
+      "odpowiedzi": [
+        "każdy może związać atestację z dowolnym kluczem"
+      ],
+      "bledne": [
+        "atestacja będzie wydana szybciej",
+        "portfel odrzuci odpowiedź wystawcy",
+        "nic, alg jest ignorowany"
+      ],
+      "wyjasnienie": "Bez podpisu proof nic nie dowodzi. Wystawca musi przyjmować tylko algorytmy z proof_signing_alg_values_supported (w HAIP przynajmniej ES256).",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-o4-vci-bezp-09",
+      "tresc": "Jaki algorytm podpisu musi obsługiwać każda strona zgodna z HAIP?",
+      "odpowiedzi": [
+        "ES256 (ECDSA na P-256 z SHA-256)"
+      ],
+      "bledne": [
+        "RS256 (RSA 2048)",
+        "HS256 (HMAC)",
+        "EdDSA na Ed448"
+      ],
+      "wyjasnienie": "HAIP ustala ES256 jako wspólne minimum dla atestacji, proofów i podpisanych żądań. Inne algorytmy można dodać, ale tego nie można pominąć.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-o4-vci-bezp-10",
+      "tresc": "Skąd portfel bierze klucz publiczny wystawcy do sprawdzenia podpisu SD-JWT VC w HAIP?",
+      "odpowiedzi": [
+        "z łańcucha x5c w nagłówku, zakotwiczonego na liście zaufania"
+      ],
+      "bledne": [
+        "z pliku .well-known/jwks.json bez kontroli",
+        "z pola iss w treści atestacji",
+        "z ustawień użytkownika w portfelu"
+      ],
+      "wyjasnienie": "HAIP wymaga certyfikatu X.509 wystawcy w nagłówku (x5c). Kotwicę zaufania daje lista zaufania (np. dostawcy PID w ekosystemie EUDI).",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-o4-vci-bezp-11",
+      "tresc": "Dlaczego metadane wystawcy mogą być podpisane (signed_metadata)?",
+      "odpowiedzi": [
+        "by portfel wykrył podmianę metadanych"
+      ],
+      "bledne": [
+        "by zmniejszyć ich rozmiar przy przesyłaniu",
+        "by ukryć je przed wyszukiwarkami internetowymi",
+        "by mogły zawierać dane osobowe użytkownika"
+      ],
+      "wyjasnienie": "Podpisane metadane (JWT) chronią przed podmianą endpointów, np. przy przejęciu CDN. Portfel weryfikuje podpis względem zaufanego certyfikatu wystawcy.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-o4-vci-bezp-12",
+      "tresc": "Portfel otrzymał atestację, ale jej klucz cnf różni się od klucza z proof. Co powinien zrobić?",
+      "odpowiedzi": [
+        "odrzucić atestację i zgłosić błąd"
+      ],
+      "bledne": [
+        "zapisać ją i używać normalnie",
+        "podmienić klucz cnf na własny",
+        "zaczekać, aż klucz się zsynchronizuje"
+      ],
+      "wyjasnienie": "Atestacja bez kontroli nad kluczem cnf jest bezużyteczna (nie przejdzie KB-JWT), a może też świadczyć o ataku. Portfel weryfikuje wynik wydania.",
+      "trudnosc": 60
+    }
+  ]
+}

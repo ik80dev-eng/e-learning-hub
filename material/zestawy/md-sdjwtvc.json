@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "md-sdjwtvc",
+  "temat": "it-mdoc-sdjwt",
+  "nazwa": "3 · SD-JWT VC: typ, status, metadane",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-md-sdjwtvc-01",
+      "tresc": "Jaki typ (typ) ma nagłówek SD-JWT VC w aktualnych wersjach?",
+      "odpowiedzi": [
+        "dc+sd-jwt"
+      ],
+      "bledne": [
+        "vc+ld+json",
+        "JWT",
+        "application/cbor"
+      ],
+      "wyjasnienie": "Wcześniej używano vc+sd-jwt; zmieniono, by uniknąć konfliktu z typami W3C. Weryfikator może przez okres przejściowy przyjmować oba.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"dc+sd-jwt\", \"alg\": \"ES256\", \"x5c\": [\"MIIC…\", \"MIIB…\"] }\n// ładunek\n{ \"iss\": \"https://pid.gov.example\",\n  \"vct\": \"urn:eudi:pid:1\",\n  \"vct#integrity\": \"sha256-WRL5ca_xGgX3c1VLmXfh-9cLlJNXN-TsMk-PmKjZ5t0\",\n  \"iat\": 1766300000, \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd_alg\": \"sha-256\",\n  \"_sd\": [\"v_2YrJb_S1HT…\", \"Pe4eDE3zE9xH…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwtvc-02",
+      "tresc": "Jaki jest status specyfikacji SD-JWT VC (stan na grudzień 2026)?",
+      "odpowiedzi": [
+        "szkic IETF w kolejce do publikacji jako RFC"
+      ],
+      "bledne": [
+        "finalny standard ISO od 2021",
+        "porzucony szkic zastąpiony przez mdoc",
+        "standard W3C od 2019"
+      ],
+      "wyjasnienie": "SD-JWT (RFC 9901) jest opublikowany w listopadzie 2025. SD-JWT VC (draft-ietf-oauth-sd-jwt-vc) przeszedł IESG i czeka u RFC Editora.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-md-sdjwtvc-03",
+      "tresc": "Po co pole vct#integrity w kodzie?",
+      "odpowiedzi": [
+        "chroni metadane typu przed podmianą"
+      ],
+      "bledne": [
+        "to podpis wystawcy nad samym typem",
+        "to numer wersji aplikacji portfela",
+        "to data ostatniej zmiany typu atestacji"
+      ],
+      "wyjasnienie": "Metadane typu (schemat, wyświetlanie) pobiera się z sieci. Skrót SRI w atestacji gwarantuje, że to dokładnie te, które wybrał wystawca.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"dc+sd-jwt\", \"alg\": \"ES256\", \"x5c\": [\"MIIC…\", \"MIIB…\"] }\n// ładunek\n{ \"iss\": \"https://pid.gov.example\",\n  \"vct\": \"urn:eudi:pid:1\",\n  \"vct#integrity\": \"sha256-WRL5ca_xGgX3c1VLmXfh-9cLlJNXN-TsMk-PmKjZ5t0\",\n  \"iat\": 1766300000, \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd_alg\": \"sha-256\",\n  \"_sd\": [\"v_2YrJb_S1HT…\", \"Pe4eDE3zE9xH…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwtvc-04",
+      "tresc": "Co oznacza pole cnf w SD-JWT VC?",
+      "odpowiedzi": [
+        "klucz, którym posiadacz podpisuje KB-JWT"
+      ],
+      "bledne": [
+        "certyfikat wystawcy przeznaczony dla RP",
+        "numer wersji formatu SD-JWT VC",
+        "konfigurację wyświetlania w portfelu"
+      ],
+      "wyjasnienie": "cnf (confirmation, RFC 7800) zawiera JWK portfela. KB-JWT musi być podpisany odpowiadającym kluczem prywatnym.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"dc+sd-jwt\", \"alg\": \"ES256\", \"x5c\": [\"MIIC…\", \"MIIB…\"] }\n// ładunek\n{ \"iss\": \"https://pid.gov.example\",\n  \"vct\": \"urn:eudi:pid:1\",\n  \"vct#integrity\": \"sha256-WRL5ca_xGgX3c1VLmXfh-9cLlJNXN-TsMk-PmKjZ5t0\",\n  \"iat\": 1766300000, \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd_alg\": \"sha-256\",\n  \"_sd\": [\"v_2YrJb_S1HT…\", \"Pe4eDE3zE9xH…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwtvc-05",
+      "tresc": "Do czego służy pole status w kodzie?",
+      "odpowiedzi": [
+        "wskazuje bit na liście statusów wystawcy"
+      ],
+      "bledne": [
+        "określa, czy atestacja jest szyfrowana",
+        "podaje liczbę użyć atestacji",
+        "mówi, czy portfel jest online"
+      ],
+      "wyjasnienie": "Token Status List: skompresowana tablica bitów (1, 2, 4 lub 8 bitów na wpis), podpisana przez wystawcę. Status 0 = ważny, 1 = cofnięty, 2 = zawieszony.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"dc+sd-jwt\", \"alg\": \"ES256\", \"x5c\": [\"MIIC…\", \"MIIB…\"] }\n// ładunek\n{ \"iss\": \"https://pid.gov.example\",\n  \"vct\": \"urn:eudi:pid:1\",\n  \"vct#integrity\": \"sha256-WRL5ca_xGgX3c1VLmXfh-9cLlJNXN-TsMk-PmKjZ5t0\",\n  \"iat\": 1766300000, \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd_alg\": \"sha-256\",\n  \"_sd\": [\"v_2YrJb_S1HT…\", \"Pe4eDE3zE9xH…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwtvc-06",
+      "tresc": "Skąd weryfikator może wziąć klucz wystawcy SD-JWT VC, gdy w nagłówku brak x5c?",
+      "odpowiedzi": [
+        "z /.well-known/jwt-vc-issuer pod adresem iss"
+      ],
+      "bledne": [
+        "z pola vct zapisanego w atestacji",
+        "z klucza cnf umieszczonego w ładunku",
+        "nie może, x5c jest jedyną możliwą drogą"
+      ],
+      "wyjasnienie": "Specyfikacja przewiduje metadane wystawcy JWT VC (jwks lub jwks_uri). W EUDI i HAIP preferuje się x5c z kotwicą na liście zaufania.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// nagłówek\n{ \"typ\": \"dc+sd-jwt\", \"alg\": \"ES256\", \"x5c\": [\"MIIC…\", \"MIIB…\"] }\n// ładunek\n{ \"iss\": \"https://pid.gov.example\",\n  \"vct\": \"urn:eudi:pid:1\",\n  \"vct#integrity\": \"sha256-WRL5ca_xGgX3c1VLmXfh-9cLlJNXN-TsMk-PmKjZ5t0\",\n  \"iat\": 1766300000, \"exp\": 1774076000,\n  \"cnf\": { \"jwk\": { \"kty\": \"EC\", \"crv\": \"P-256\", \"x\": \"…\", \"y\": \"…\" } },\n  \"status\": { \"status_list\": { \"idx\": 4711, \"uri\": \"https://pid.gov.example/sl/7\" } },\n  \"_sd_alg\": \"sha-256\",\n  \"_sd\": [\"v_2YrJb_S1HT…\", \"Pe4eDE3zE9xH…\"] }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-md-sdjwtvc-07",
+      "tresc": "Które pola SD-JWT VC nie mogą być selektywnie ujawniane?",
+      "odpowiedzi": [
+        "m.in. iss, vct, cnf, status i daty ważności"
+      ],
+      "bledne": [
+        "tylko imię i nazwisko",
+        "wszystkie pola mogą być selektywne",
+        "tylko pola w tablicach"
+      ],
+      "wyjasnienie": "Weryfikator potrzebuje ich zawsze do oceny atestacji. Ukrycie np. exp pozwoliłoby pokazywać wygasłe dane.",
+      "trudnosc": 46
+    },
+    {
+      "id": "it-md-sdjwtvc-08",
+      "tresc": "Czym są metadane typu (type metadata) w SD-JWT VC?",
+      "odpowiedzi": [
+        "opisem atestacji: nazwy, sposób wyświetlania, schemat"
+      ],
+      "bledne": [
+        "listą wszystkich posiadaczy atestacji",
+        "kluczami prywatnymi wystawcy",
+        "historią zmian w portfelu"
+      ],
+      "wyjasnienie": "Pozwalają portfelowi ładnie pokazać atestację (np. „Imię”, logo, kolory) i sprawdzić strukturę. Mogą dziedziczyć z innego typu (extends).",
+      "trudnosc": 44
+    },
+    {
+      "id": "it-md-sdjwtvc-09",
+      "tresc": "Lista statusów ma 100 000 wpisów po 1 bicie. Ile to bajtów przed kompresją?",
+      "odpowiedzi": [
+        "12 500"
+      ],
+      "bledne": [
+        "100 000",
+        "800 000",
+        "1 250"
+      ],
+      "wyjasnienie": "100 000 bitów / 8 = 12 500 bajtów. Po kompresji DEFLATE lista prawie samych zer jest jeszcze dużo mniejsza.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-md-sdjwtvc-10",
+      "tresc": "Dlaczego lista statusów ma ograniczony czas życia (exp, ttl)?",
+      "odpowiedzi": [
+        "by RP wiedziała, kiedy pobrać świeżą wersję"
+      ],
+      "bledne": [
+        "by wystawca mógł ją sprzedać ponownie",
+        "by zmniejszyć liczbę cofnięć",
+        "by atestacje wygasały szybciej"
+      ],
+      "wyjasnienie": "ttl podpowiada cache. Przy wysokim ryzyku RP pobiera listę częściej; nieaktualna lista może przegapić świeże cofnięcie.",
+      "trudnosc": 44
+    },
+    {
+      "id": "it-md-sdjwtvc-11",
+      "tresc": "SD-JWT VC jest ważny, ale status list zwraca wartość 2. Co to znaczy?",
+      "odpowiedzi": [
+        "atestacja jest zawieszona"
+      ],
+      "bledne": [
+        "atestacja jest ważna",
+        "atestacja jest cofnięta na stałe",
+        "lista jest uszkodzona"
+      ],
+      "wyjasnienie": "Wartości: 0 VALID, 1 INVALID, 2 SUSPENDED (zawieszona, może wrócić). Wyższe wartości mogą mieć znaczenie zależne od zastosowania.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-md-sdjwtvc-12",
+      "tresc": "Twoja biblioteka JWT weryfikuje SD-JWT VC jak zwykły JWT i zwraca ładunek. Czego brakuje?",
+      "odpowiedzi": [
+        "rozwinięcia disclosures i kontroli skrótów"
+      ],
+      "bledne": [
+        "obsługi strefy czasowej UTC",
+        "konwersji do formatu XML",
+        "sprawdzenia długości tokenu"
+      ],
+      "wyjasnienie": "Zwykły JWT da _sd i skróty, ale bez sprawdzenia disclosures i KB-JWT. Potrzebna jest biblioteka SD-JWT, która zrobi to według RFC 9901.",
+      "trudnosc": 50
+    }
+  ]
+}

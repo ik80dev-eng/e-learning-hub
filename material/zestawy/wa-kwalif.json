@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "wa-kwalif",
+  "temat": "it-walidacja",
+  "nazwa": "5 · Czy podpis jest kwalifikowany?",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-wa-kwalif-01",
+      "tresc": "Co oznacza QcCompliance w certyfikacie z kodu?",
+      "odpowiedzi": [
+        "CA deklaruje, że to certyfikat kwalifikowany"
+      ],
+      "bledne": [
+        "certyfikat jest na liście cofniętych",
+        "certyfikat służy do szyfrowania",
+        "certyfikat wystawiono poza UE"
+      ],
+      "wyjasnienie": "Deklaracja musi potwierdzić się z listą zaufania (usługa CA/QC, status granted w chwili wydania).",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in podpis_kwalifikowany.crt -noout -text | grep -A12 \"qcStatements\"\n    1.3.6.1.5.5.7.1.3 (qcStatements):\n        id-etsi-qcs-QcCompliance      (0.4.0.1862.1.1)\n        id-etsi-qcs-QcSSCD            (0.4.0.1862.1.4)\n        id-etsi-qcs-QcType: esign     (0.4.0.1862.1.6.1)\n        id-etsi-qcs-QcPDS: https://cuz-a.example/pds_pl.pdf\n    X509v3 Certificate Policies:\n        Policy: 0.4.0.194112.1.2      (QCP-n-qscd)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-kwalif-02",
+      "tresc": "Co oznacza QcSSCD w certyfikacie z kodu?",
+      "odpowiedzi": [
+        "klucz prywatny jest w urządzeniu QSCD"
+      ],
+      "bledne": [
+        "certyfikat ma podpis z SHA-256",
+        "certyfikat jest obecnie zawieszony",
+        "certyfikat ma krótki okres ważności"
+      ],
+      "wyjasnienie": "To warunek podpisu kwalifikowanego (a nie tylko zaawansowanego z certyfikatem kwalifikowanym).",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in podpis_kwalifikowany.crt -noout -text | grep -A12 \"qcStatements\"\n    1.3.6.1.5.5.7.1.3 (qcStatements):\n        id-etsi-qcs-QcCompliance      (0.4.0.1862.1.1)\n        id-etsi-qcs-QcSSCD            (0.4.0.1862.1.4)\n        id-etsi-qcs-QcType: esign     (0.4.0.1862.1.6.1)\n        id-etsi-qcs-QcPDS: https://cuz-a.example/pds_pl.pdf\n    X509v3 Certificate Policies:\n        Policy: 0.4.0.194112.1.2      (QCP-n-qscd)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-kwalif-03",
+      "tresc": "Co oznacza QcType esign?",
+      "odpowiedzi": [
+        "certyfikat do podpisu osoby fizycznej"
+      ],
+      "bledne": [
+        "certyfikat do pieczęci firmy",
+        "certyfikat do serwerów stron WWW",
+        "certyfikat do szyfrowania poczty"
+      ],
+      "wyjasnienie": "Typy: esign (podpis), eseal (pieczęć), web (QWAC). Walidator na tej podstawie zwraca QESig albo QESeal.",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in podpis_kwalifikowany.crt -noout -text | grep -A12 \"qcStatements\"\n    1.3.6.1.5.5.7.1.3 (qcStatements):\n        id-etsi-qcs-QcCompliance      (0.4.0.1862.1.1)\n        id-etsi-qcs-QcSSCD            (0.4.0.1862.1.4)\n        id-etsi-qcs-QcType: esign     (0.4.0.1862.1.6.1)\n        id-etsi-qcs-QcPDS: https://cuz-a.example/pds_pl.pdf\n    X509v3 Certificate Policies:\n        Policy: 0.4.0.194112.1.2      (QCP-n-qscd)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-kwalif-04",
+      "tresc": "Co to jest QcPDS?",
+      "odpowiedzi": [
+        "adres oświadczenia PKI Disclosure Statement dostawcy"
+      ],
+      "bledne": [
+        "kod PIN do karty kryptograficznej",
+        "skrót dokumentu w certyfikacie",
+        "numer polisy ubezpieczeniowej CA"
+      ],
+      "wyjasnienie": "PDS to krótki dokument z warunkami usługi, w różnych językach. Wymagany w certyfikatach kwalifikowanych.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in podpis_kwalifikowany.crt -noout -text | grep -A12 \"qcStatements\"\n    1.3.6.1.5.5.7.1.3 (qcStatements):\n        id-etsi-qcs-QcCompliance      (0.4.0.1862.1.1)\n        id-etsi-qcs-QcSSCD            (0.4.0.1862.1.4)\n        id-etsi-qcs-QcType: esign     (0.4.0.1862.1.6.1)\n        id-etsi-qcs-QcPDS: https://cuz-a.example/pds_pl.pdf\n    X509v3 Certificate Policies:\n        Policy: 0.4.0.194112.1.2      (QCP-n-qscd)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-kwalif-05",
+      "tresc": "Co mówi polityka 0.4.0.194112.1.2 (QCP-n-qscd) w kodzie?",
+      "odpowiedzi": [
+        "certyfikat kwalifikowany osoby fizycznej z QSCD"
+      ],
+      "bledne": [
+        "certyfikat dla serwera stron WWW",
+        "certyfikat testowy bez żadnych gwarancji",
+        "certyfikat dla urządzenia IoT w fabryce"
+      ],
+      "wyjasnienie": "Polityki z EN 319 411-2: QCP-n (osoba fizyczna), QCP-l (osoba prawna), wersje -qscd, QCP-w (strony WWW).",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in podpis_kwalifikowany.crt -noout -text | grep -A12 \"qcStatements\"\n    1.3.6.1.5.5.7.1.3 (qcStatements):\n        id-etsi-qcs-QcCompliance      (0.4.0.1862.1.1)\n        id-etsi-qcs-QcSSCD            (0.4.0.1862.1.4)\n        id-etsi-qcs-QcType: esign     (0.4.0.1862.1.6.1)\n        id-etsi-qcs-QcPDS: https://cuz-a.example/pds_pl.pdf\n    X509v3 Certificate Policies:\n        Policy: 0.4.0.194112.1.2      (QCP-n-qscd)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-kwalif-06",
+      "tresc": "Jakie poziomy zwraca walidator DSS dla podpisów z certyfikatami UE?",
+      "odpowiedzi": [
+        "m.in. QESig, AdESig-QC, AdESig, NA"
+      ],
+      "bledne": [
+        "tylko VALID i INVALID",
+        "A, B, C i D",
+        "zielony, żółty i czerwony"
+      ],
+      "wyjasnienie": "Plus odpowiedniki dla pieczęci (QESeal, AdESeal-QC…) i wyniki pośrednie, gdy brak danych (np. INDETERMINATE_QESig).",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-wa-kwalif-07",
+      "tresc": "Certyfikat ma QcCompliance, ale nie ma QcSSCD, a TL nie dodaje QCWithQSCD. Jaki poziom?",
+      "odpowiedzi": [
+        "AdESig-QC (zaawansowany z certyfikatem QC)"
+      ],
+      "bledne": [
+        "kwalifikowany podpis QESig",
+        "zwykły podpis zupełnie bez poziomu",
+        "kwalifikowana pieczęć QESeal"
+      ],
+      "wyjasnienie": "Certyfikat kwalifikowany jest, ale nie ma dowodu klucza w QSCD. To nie jest podpis kwalifikowany.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-wa-kwalif-08",
+      "tresc": "Usługa CA/QC miała status granted do 2022, potem withdrawn. Podpis z 2021 r. ze znacznikiem z 2021. Ocena?",
+      "odpowiedzi": [
+        "może być QESig — liczy się status z tamtej chwili"
+      ],
+      "bledne": [
+        "zawsze nieważny po wycofaniu usługi",
+        "zawsze ważny bez żadnego sprawdzania",
+        "AdESig, bo dziś usługa jest withdrawn"
+      ],
+      "wyjasnienie": "ETSI TS 119 615 opisuje użycie historii statusu. Znacznik z 2021 daje dowód czasu.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-wa-kwalif-09",
+      "tresc": "Lista zaufania ma kwalifikator QCForESeal, a certyfikat QcType esign. Co z tego wynika?",
+      "odpowiedzi": [
+        "konflikt — walidator może nie potwierdzić typu i statusu"
+      ],
+      "bledne": [
+        "podpis jest automatycznie pieczęcią",
+        "kwalifikator jest ignorowany",
+        "certyfikat staje się QWAC"
+      ],
+      "wyjasnienie": "Informacje z TL mają pierwszeństwo, ale niezgodność typów prowadzi do wyniku niepewnego. To sygnał błędu u dostawcy.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-wa-kwalif-10",
+      "tresc": "Jaką procedurę opisuje ETSI TS 119 615?",
+      "odpowiedzi": [
+        "ustalanie statusu kwalifikowanego z list zaufania"
+      ],
+      "bledne": [
+        "format plików PDF z podpisem PAdES",
+        "protokół zdalnego podpisu przez API",
+        "szyfrowanie kopii zapasowych archiwów"
+      ],
+      "wyjasnienie": "Opisuje m.in. łączenie danych z certyfikatu i z TL (z historią) w ocenę „kwalifikowany / nie”.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-wa-kwalif-11",
+      "tresc": "Podpis kwalifikowany z Hiszpanii trafia do polskiego urzędu. Czy urząd musi go uznać?",
+      "odpowiedzi": [
+        "tak, eIDAS wymaga uznania w całej UE"
+      ],
+      "bledne": [
+        "nie, tylko polskie podpisy",
+        "tylko z tłumaczeniem przysięgłym",
+        "tylko jeśli ma pieczątkę"
+      ],
+      "wyjasnienie": "Art. 25 eIDAS: podpis kwalifikowany z jednego państwa jest uznawany we wszystkich. Walidacja opiera się na LOTL i TL Hiszpanii.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-wa-kwalif-12",
+      "tresc": "Twoja usługa zwraca klientowi tylko „ważny / nieważny”. Czego brakuje dla podpisów kwalifikowanych?",
+      "odpowiedzi": [
+        "poziomu (QESig, AdESig-QC) i podwskazania"
+      ],
+      "bledne": [
+        "koloru podpisu w czytniku PDF",
+        "nazwy przeglądarki użytkownika",
+        "rozmiaru pliku z podpisem"
+      ],
+      "wyjasnienie": "Klient prawnie potrzebuje wiedzieć, czy to podpis kwalifikowany. INDETERMINATE z podwskazaniem mówi, czego brakuje.",
+      "trudnosc": 58
+    }
+  ]
+}

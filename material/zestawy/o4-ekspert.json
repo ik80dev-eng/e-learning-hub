@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "o4-ekspert",
+  "temat": "it-openid4vc",
+  "nazwa": "8 · Ataki i incydenty",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-o4-ekspert-01",
+      "tresc": "Logi RP pokazują KB-JWT z aud innej RP. Co się prawdopodobnie dzieje?",
+      "odpowiedzi": [
+        "przekazywanie cudzych prezentacji — odrzucać"
+      ],
+      "bledne": [
+        "portfel ma ustawioną złą strefę czasową",
+        "wystawca zmienił klucz podpisu atestacji",
+        "to normalne zjawisko przy użyciu CDN"
+      ],
+      "wyjasnienie": "Prezentacja wyłudzona u jednej RP jest wysyłana do drugiej. Poprawna weryfikacja aud zatrzymuje atak; warto zaalarmować.",
+      "trudnosc": 76,
+      "kod": {
+        "jezyk": "json",
+        "tekst": "// KB-JWT na końcu prezentacji SD-JWT\n{ \"typ\": \"kb+jwt\", \"alg\": \"ES256\" }\n{ \"iat\": 1766313700,\n  \"aud\": \"x509_san_dns:bank.example\",\n  \"nonce\": \"n-0S6_WzA2Mj\",\n  \"sd_hash\": \"Dy-RYwZfaaoC3inJbLslgPvMp09bH-clYP_3qbRqtW4\" }",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-o4-ekspert-02",
+      "tresc": "Weryfikator sprawdza podpis SD-JWT, ale nie liczy skrótów disclosures. Jaki atak to otwiera?",
+      "odpowiedzi": [
+        "dopisanie fałszywych disclosures z dowolnymi danymi"
+      ],
+      "bledne": [
+        "kradzież klucza prywatnego wystawcy",
+        "opóźnienie odpowiedzi portfela",
+        "nic, podpis wystarcza"
+      ],
+      "wyjasnienie": "Disclosure jest wiarygodne tylko wtedy, gdy jego skrót jest w podpisanym _sd. Bez tego można dopisać np. age_over_18=true.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-o4-ekspert-03",
+      "tresc": "Wystawca zwraca tę samą atestację każdemu, kto zna pre-authorized_code, bez limitu użyć. Ryzyko?",
+      "odpowiedzi": [
+        "wyciek kodu = wiele kopii atestacji dla atakującego"
+      ],
+      "bledne": [
+        "spowolnienie serwera przy dużym ruchu",
+        "zbyt duże atestacje dla portfela",
+        "brak ryzyka, kod jest długi"
+      ],
+      "wyjasnienie": "Kod wstępnie autoryzowany musi być jednorazowy i krótko ważny, a dla danych osobowych chroniony tx_code.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-o4-ekspert-04",
+      "tresc": "Zespół testowy wyłączył weryfikację certyfikatu RP w portfelu „na chwilę”. Co się stanie w produkcji, jeśli zostanie?",
+      "odpowiedzi": [
+        "każdy może podszyć się pod bank i wyłudzić PID"
+      ],
+      "bledne": [
+        "portfel będzie działał szybciej",
+        "RP przestaną wysyłać żądania",
+        "tylko logi będą większe"
+      ],
+      "wyjasnienie": "Uwierzytelnienie RP to podstawa decyzji użytkownika. Przełączniki testowe muszą być niedostępne w buildach produkcyjnych.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-o4-ekspert-05",
+      "tresc": "RP przyjmuje odpowiedź na response_uri bez sprawdzenia state ani transakcji. Atak?",
+      "odpowiedzi": [
+        "wstrzyknięcie odpowiedzi z innej sesji"
+      ],
+      "bledne": [
+        "przepełnienie bufora w portfelu",
+        "zmiana nazwy RP w certyfikacie",
+        "odczyt klucza szyfrującego"
+      ],
+      "wyjasnienie": "Atakujący może wysłać swoją ważną prezentację do sesji ofiary. Każda odpowiedź musi pasować do oczekującej transakcji i jej nonce.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-o4-ekspert-06",
+      "tresc": "Wystawca loguje pełne odpowiedzi z endpointu credential. Dlaczego to problem?",
+      "odpowiedzi": [
+        "w logach leżą gotowe atestacje z danymi osobowymi"
+      ],
+      "bledne": [
+        "logi będą miały zły format daty",
+        "atestacje stracą ważność",
+        "portfel odrzuci atestację"
+      ],
+      "wyjasnienie": "Atestacja jest związana z kluczem portfela, ale ujawnia dane i podpisy, które można korelować. Loguj metadane, nie treść.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-o4-ekspert-07",
+      "tresc": "Klient skarży się, że po zmianie telefonu bank nie przyjmuje jego PID. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "stary PID był związany z kluczem w starym WSCD"
+      ],
+      "bledne": [
+        "bank zmienił algorytm na RS256",
+        "nowy telefon ma inną strefę czasową",
+        "PID wygasa przy każdej aktualizacji"
+      ],
+      "wyjasnienie": "Kluczy z WSCD nie przenosi się. Po zmianie telefonu trzeba ponownie wydać atestacje (z nowymi kluczami i WUA).",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-o4-ekspert-08",
+      "tresc": "W przepływie cross-device chcesz ograniczyć phishing QR. Co jest najskuteczniejsze?",
+      "odpowiedzi": [
+        "przejść na DC API z wiązaniem do origin i bliskością"
+      ],
+      "bledne": [
+        "wydłużyć ważność kodu QR do doby",
+        "pokazywać QR w większym rozmiarze",
+        "wyłączyć nonce w żądaniu"
+      ],
+      "wyjasnienie": "DC API daje wiązanie origin i kontrolę bliskości. Gdy to niemożliwe: krótkie sesje, dobra prezentacja RP w portfelu i edukacja.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-o4-ekspert-09",
+      "tresc": "RP odrzuca wszystkie odpowiedzi direct_post.jwt z błędem deszyfrowania po rotacji kluczy. Gdzie szukać?",
+      "odpowiedzi": [
+        "żądania wciąż mają stary klucz w client_metadata.jwks"
+      ],
+      "bledne": [
+        "portfele mają złą wersję systemu",
+        "wystawcy zmienili algorytm podpisu",
+        "certyfikat TLS RP wygasł"
+      ],
+      "wyjasnienie": "Portfel szyfruje kluczem z żądania. Jeśli serwer żądań i serwer odpowiedzi mają różne klucze (np. po rotacji), deszyfrowanie zawodzi.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-o4-ekspert-10",
+      "tresc": "Jak bezpiecznie dobrać czas życia nonce w żądaniu OpenID4VP?",
+      "odpowiedzi": [
+        "kilka minut, jednorazowo, powiązany z transakcją"
+      ],
+      "bledne": [
+        "bez limitu, by nie frustrować użytkowników",
+        "jeden dzień, wspólny dla wszystkich",
+        "nonce nie potrzebuje czasu życia"
+      ],
+      "wyjasnienie": "Krótko i jednorazowo — wystarczy na zgodę użytkownika, a ogranicza okno odtworzenia.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-o4-ekspert-11",
+      "tresc": "Wystawca przyjmuje proof bez key attestation i wydaje PID do „portfela” na emulatorze. Co poszło nie tak?",
+      "odpowiedzi": [
+        "brak kontroli, że klucz jest w certyfikowanym WSCD"
+      ],
+      "bledne": [
+        "zła strefa czasowa ustawiona w proof",
+        "zbyt długi nonce umieszczony w proof",
+        "nic, emulator jest w pełni dozwolony"
+      ],
+      "wyjasnienie": "Dla PID na poziomie wysokim wystawca musi wymagać atestacji portfela i klucza zgodnie z HAIP i polityką ekosystemu.",
+      "trudnosc": 84
+    },
+    {
+      "id": "it-o4-ekspert-12",
+      "tresc": "Projektujesz RP dla e-sklepu z weryfikacją wieku. Jaki zestaw technologii wybierzesz?",
+      "odpowiedzi": [
+        "DC API, OpenID4VP z DCQL o age_over_18, szyfrowana odpowiedź"
+      ],
+      "bledne": [
+        "QR z niepodpisanym żądaniem i pełnym PID",
+        "formularz z PESEL i zdjęciem dowodu",
+        "SAML z przekierowaniem do urzędu"
+      ],
+      "wyjasnienie": "Minimalne dane, wiązanie z origin, ochrona odpowiedzi i zgodność z HAIP. Plus rejestracja RP z celem „weryfikacja wieku”.",
+      "trudnosc": 86
+    }
+  ]
+}

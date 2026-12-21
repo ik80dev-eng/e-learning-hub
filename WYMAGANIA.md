@@ -121,6 +121,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-105](#r-105) | Platforma | Progi sprzętowe w monitoringu | MOŻE | E2 | zatwierdzone |
 | [R-106](#r-106) | Rodzic | Wygodny wybór zestawów przy ustawianiu celu | POWINNA | E2 | zrobione |
 | [R-107](#r-107) | Rodzic | Cel wg trudności z pytań z paczek | MUSI | E2 | zrobione |
+| [R-108](#r-108) | Materiał | Nowa grupa „Tożsamość i podpis” (7 tematów, 672 pytania): eIDAS 2.0 i ARF, OpenID4VCI/VP i HAIP, mdoc/SD-JWT VC/BBS, formaty ETSI, walidacja i listy zaufania, podpis zdalny, PKI i ASN.1 | MOŻE | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1914,6 +1915,31 @@ Zestaw z paczki materiału (R-96) nie ma tekstu w panelu, ale nie jest zestawem 
 
 Historia:
 - 2026-12-21: utworzone po zrzucie ekranu rodzica: w „Inżynierii oprogramowania” tryb wg trudności nie pokazywał żadnego tematu i „Żadne pytanie nie pasuje”. Przyczyna: zestawy z paczek (source_text = NULL) traktowane jak generowane. Zrobione w wersji 1.45.0; test e2e `[R-107]`.
+
+### R-108
+
+**Grupa IT „Tożsamość i podpis”**
+
+- Obszar: Materiał (R-74, R-89), nowa grupa *Tożsamość i podpis* w „Inżynierii oprogramowania”
+- Priorytet: MOŻE
+- Etap: E2
+- Status: zrobione
+- Zależy od: A-03 (format kanoniczny i import paczek)
+
+Samokształcenie rodzica w jego obszarze zawodowym (portfel EUDI, podpis kwalifikowany od strony CUZ). Siedem tematów po 8 zestawów i 96 pytań, od podstaw do eksperta, z diagramami i kodem:
+
+- `it-eudi-arf` — eIDAS 2.0 i ARF: role, PID/QEAA/PuB-EAA/EAA, WSCD i atestacje, prywatność, podpis w portfelu, akty wykonawcze;
+- `it-openid4vc` — OpenID4VCI, OpenID4VP, DCQL, DC API, HAIP 1.0, ataki;
+- `it-mdoc-sdjwt` — SD-JWT (RFC 9901) i SD-JWT VC, mdoc (CBOR, MSO, prezentacja z bliska), porównanie, BBS i ZKP;
+- `it-etsi-ades` — CAdES, PAdES, XAdES, JAdES, poziomy B-B…B-LTA, DSS w Javie, ASiC, akt 2026/248;
+- `it-walidacja` — CRL, OCSP, RFC 3161, LOTL/TL, status kwalifikowany, EN 319 102-1, POE;
+- `it-podpis-zdalny` — QSCD, HSM, SAM/SAD/SCAL2, CSC API v2.2, PKCS#11, SunPKCS11 i DSS;
+- `it-pki-asn1` — ASN.1/DER bajt po bajcie, pola i rozszerzenia X.509, walidacja ścieżki RFC 5280, ograniczenia, PKIX w Javie.
+
+Fakty ze stanem na grudzień 2026 sprawdzone w źródłach (OpenID4VP/VCI 1.0 final, HAIP 1.0, RFC 9901, SD-JWT VC i Token Status List jako szkice, akty 2024/2977, 2025/848 z 2026/1730, 2025/1567, 2025/1945, 2026/248, CSC API v2.2, JAdES v1.2.1 z iat). Przykłady liczone prawdziwym kodem: disclosures SD-JWT i skróty mdoc (Python, cbor2), CAdES i PAdES (OpenSSL, pyHanko), CRL/OCSP/znacznik czasu z testowego CA (OpenSSL), PKCS#11 (SoftHSM 2, pkcs11-tool, OpenJDK 25), walidacja ścieżek (openssl verify, Java PKIX).
+
+Historia:
+- 2026-12-21: utworzone i zrobione na prośbę rodzica („Dodaj” do listy proponowanych obszarów samokształcenia). 33 diagramy, 0 flag długości odpowiedzi.
 
 ## Analizy
 

@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "pk-ogranicz",
+  "temat": "it-pki-asn1",
+  "nazwa": "6 · Ograniczenia: pathlen, nazwy, polityki",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-pk-ogranicz-01",
+      "tresc": "Co oznacza pathlen:0 w certyfikacie pośrednim z kodu?",
+      "odpowiedzi": [
+        "pod nim mogą być tylko certyfikaty końcowe"
+      ],
+      "bledne": [
+        "może wydać 0 certyfikatów",
+        "jest ostatni w łańcuchu",
+        "brak ograniczeń"
+      ],
+      "wyjasnienie": "pathLenConstraint liczy CA pośrednie poniżej. 0 = żadne kolejne CA. Stąd błąd przy pod-pośrednim.",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in int.crt -noout -ext basicConstraints,nameConstraints\nX509v3 Basic Constraints: critical\n    CA:TRUE, pathlen:0\nX509v3 Name Constraints: critical\n    Permitted:\n      DirName:C = PL, O = Nauka",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-ogranicz-02",
+      "tresc": "Co oznacza Name Constraints z DirName C=PL, O=Nauka w kodzie?",
+      "odpowiedzi": [
+        "nazwy poniżej muszą zaczynać się od C=PL, O=Nauka"
+      ],
+      "bledne": [
+        "CA może działać tylko na terenie Polski",
+        "tylko organizacja Nauka może go używać",
+        "ograniczenie dotyczy wyłącznie domen DNS"
+      ],
+      "wyjasnienie": "Dla nazw katalogowych liczy się prefiks RDN. Eve z O=Obca dostała błąd „permitted subtree violation”.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl x509 -in int.crt -noout -ext basicConstraints,nameConstraints\nX509v3 Basic Constraints: critical\n    CA:TRUE, pathlen:0\nX509v3 Name Constraints: critical\n    Permitted:\n      DirName:C = PL, O = Nauka",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-ogranicz-03",
+      "tresc": "Pierwsza wersja testu dała błąd nazw nawet dla poprawnego Jana. Dlaczego?",
+      "odpowiedzi": [
+        "kolejność RDN CN, O, C nie pasowała do prefiksu"
+      ],
+      "bledne": [
+        "OpenSSL w ogóle nie obsługuje ograniczeń",
+        "certyfikat Jana miał niepoprawny klucz",
+        "certyfikat Jana już wtedy wygasł"
+      ],
+      "wyjasnienie": "/CN=Jan/O=Nauka/C=PL zaczyna się od CN. Dopiero /C=PL/O=Nauka/CN=Jan pasuje do poddrzewa. Kolejność RDN ma znaczenie.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-pk-ogranicz-04",
+      "tresc": "Do czego firmy używają Name Constraints?",
+      "odpowiedzi": [
+        "by ograniczyć CA pośrednie do swoich nazw"
+      ],
+      "bledne": [
+        "by skrócić certyfikaty w łańcuchu",
+        "by przyspieszyć zestawianie TLS",
+        "by wymusić użycie kluczy RSA"
+      ],
+      "wyjasnienie": "Np. CA dla firmy.pl może wydawać tylko *.firma.pl. Nawet przejęte CA nie wyda wtedy certyfikatu dla obcego banku.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-pk-ogranicz-05",
+      "tresc": "Ograniczenie excludedSubtrees zawiera .gov.pl. Co z certyfikatem dla urzad.gov.pl?",
+      "odpowiedzi": [
+        "zostanie odrzucony"
+      ],
+      "bledne": [
+        "zostanie przyjęty",
+        "zostanie przyjęty z ostrzeżeniem",
+        "zależy od daty"
+      ],
+      "wyjasnienie": "excludedSubtrees ma pierwszeństwo nad permittedSubtrees.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-pk-ogranicz-06",
+      "tresc": "Co oznacza inhibitAnyPolicy?",
+      "odpowiedzi": [
+        "zakazuje uznawania anyPolicy za dowolną"
+      ],
+      "bledne": [
+        "wyłącza całą walidację polityk",
+        "dopuszcza każdą możliwą politykę",
+        "usuwa polityki z certyfikatu"
+      ],
+      "wyjasnienie": "anyPolicy (2.5.29.32.0) zwykle pasuje do wszystkiego. inhibitAnyPolicy blokuje to od określonego miejsca w łańcuchu.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-pk-ogranicz-07",
+      "tresc": "Do czego służy mapowanie polityk (policyMappings)?",
+      "odpowiedzi": [
+        "uznanie, że polityka jednej domeny odpowiada polityce drugiej"
+      ],
+      "bledne": [
+        "zamiana kluczy między CA",
+        "tłumaczenie certyfikatów na język polski",
+        "kopiowanie certyfikatów"
+      ],
+      "wyjasnienie": "Przydatne przy cross-certyfikacji między organizacjami z różnymi OID-ami polityk.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-pk-ogranicz-08",
+      "tresc": "Java w kodzie zwróciła dla leafdeep indeks 1 i PATH_TOO_LONG. Którego certyfikatu dotyczy indeks 1?",
+      "odpowiedzi": [
+        "pod-pośredniego CA (drugi od liścia)"
+      ],
+      "bledne": [
+        "certyfikatu końcowego Anny",
+        "certyfikatu głównego root",
+        "pośredniego CA z pathlen:0"
+      ],
+      "wyjasnienie": "Lista CertPath jest od liścia (0) w górę. Problemem jest CA pod certyfikatem z pathlen:0 — to on „nie powinien istnieć”.",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-ogranicz-09",
+      "tresc": "Jaki powód zwróciła Java dla Eve (O=Obca)?",
+      "odpowiedzi": [
+        "INVALID_NAME — naruszenie ograniczeń nazw"
+      ],
+      "bledne": [
+        "EXPIRED",
+        "INVALID_SIGNATURE",
+        "UNDETERMINED_REVOCATION_STATUS"
+      ],
+      "wyjasnienie": "PKIXReason.INVALID_NAME. Komunikat: „name constraints check failed”. To ten sam wynik co error 47 w OpenSSL.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "var params = new PKIXParameters(Set.of(new TrustAnchor(root, null)));\nparams.setRevocationEnabled(false);\nvar v = CertPathValidator.getInstance(\"PKIX\");\ntry {\n    v.validate(cf.generateCertPath(lista), params);\n} catch (CertPathValidatorException e) {\n    System.out.println(e.getMessage() + \" [indeks \" + e.getIndex() + \", powód \" + e.getReason() + \"]\");\n}\n// wyniki (OpenJDK 25), lista od liścia do korzenia:\n// leafok.crt:   OK, kotwica C=PL, O=Nauka, CN=Root\n// leafbad.crt:  name constraints check failed [indeks 0, powód INVALID_NAME]\n// leafdeep.crt: basic constraints check failed: pathLenConstraint violated -\n//               this cert must be the last cert in the certification path [indeks 1, powód PATH_TOO_LONG]\n// victim.crt:   CA key usage check failed: keyCertSign bit is not set [indeks 1, powód INVALID_KEY_USAGE]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-ogranicz-10",
+      "tresc": "Dlaczego Name Constraints powinny być krytyczne?",
+      "odpowiedzi": [
+        "walidator bez ich obsługi musi odrzucić"
+      ],
+      "bledne": [
+        "by zajmowały mniej miejsca",
+        "bo tak wymaga kodowanie DER",
+        "by przyspieszyć walidację ścieżki"
+      ],
+      "wyjasnienie": "Niekrytyczne ograniczenia stary klient mógłby zignorować — wtedy nie dają żadnej ochrony.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-pk-ogranicz-11",
+      "tresc": "Root dla wielu firm, ale bez Name Constraints na CA pośrednich klientów. Jakie ryzyko?",
+      "odpowiedzi": [
+        "każde CA klienta wyda certyfikat dla dowolnej nazwy"
+      ],
+      "bledne": [
+        "certyfikaty w łańcuchu będą zbyt długie",
+        "walidacja ścieżki będzie bardzo wolna",
+        "brak ryzyka przy dobrym haśle"
+      ],
+      "wyjasnienie": "Klasyczne incydenty z CA pośrednimi do „inspekcji TLS” pokazały, że bez ograniczeń kompromitacja jednego CA dotyka wszystkich.",
+      "trudnosc": 64
+    },
+    {
+      "id": "it-pk-ogranicz-12",
+      "tresc": "Jaki maksymalny pathlen ma sens dla CA wydającej tylko certyfikaty użytkowników?",
+      "odpowiedzi": [
+        "0"
+      ],
+      "bledne": [
+        "1",
+        "10",
+        "nieograniczony"
+      ],
+      "wyjasnienie": "Zasada najmniejszych uprawnień: CA bez potrzeby wydawania kolejnych CA dostaje pathlen:0.",
+      "trudnosc": 55
+    }
+  ]
+}

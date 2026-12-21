@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "et-dss",
+  "temat": "it-etsi-ades",
+  "nazwa": "7 · Biblioteka DSS w Javie",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-et-dss-01",
+      "tresc": "Dlaczego DSS dzieli podpis na getDataToSign i signDocument?",
+      "odpowiedzi": [
+        "klucz może być poza aplikacją, np. w zdalnym HSM"
+      ],
+      "bledne": [
+        "bo Java nie obsługuje ECDSA",
+        "by podpis był dwa razy szybszy",
+        "bo tak wymaga format PDF"
+      ],
+      "wyjasnienie": "getDataToSign zwraca bajty do podpisu (np. signedAttrs). Podpisuje je token, karta lub zdalny QSCD, a signDocument składa wynik.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "CommonCertificateVerifier cv = new CommonCertificateVerifier();\nPAdESService service = new PAdESService(cv);\n\nPAdESSignatureParameters p = new PAdESSignatureParameters();\np.setSignatureLevel(SignatureLevel.PAdES_BASELINE_B);\np.setDigestAlgorithm(DigestAlgorithm.SHA256);\np.setSigningCertificate(key.getCertificate());\np.setCertificateChain(key.getCertificateChain());\n\nToBeSigned tbs = service.getDataToSign(doc, p);\nSignatureValue sv = token.sign(tbs, p.getDigestAlgorithm(), key);\nDSSDocument signed = service.signDocument(doc, p, sv);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-dss-02",
+      "tresc": "Do czego służy CommonCertificateVerifier w kodzie?",
+      "odpowiedzi": [
+        "dostarcza certyfikaty, OCSP, CRL i kotwice zaufania"
+      ],
+      "bledne": [
+        "podpisuje dokument kluczem prywatnym",
+        "sprawdza poprawność struktury pliku PDF",
+        "generuje znaczniki czasu dla podpisów"
+      ],
+      "wyjasnienie": "Przy B-B wystarczy pusty; przy LT/LTA DSS pobiera przez niego dane walidacyjne i sprawdza łańcuchy.",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "cv.setOcspSource(new OnlineOCSPSource());\ncv.setCrlSource(new OnlineCRLSource());\ncv.setAIASource(new DefaultAIASource());\ncv.setTrustedCertSources(zaufaneZListyZaufania);\n\nservice.setTspSource(new OnlineTSPSource(\"https://tsa.example/tsa\"));\n\nPAdESSignatureParameters ext = new PAdESSignatureParameters();\next.setSignatureLevel(SignatureLevel.PAdES_BASELINE_LTA);\nDSSDocument lta = service.extendDocument(signed, ext);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-dss-03",
+      "tresc": "Co robi service.extendDocument w kodzie?",
+      "odpowiedzi": [
+        "rozszerza podpis do B-LTA bez ponownego podpisu"
+      ],
+      "bledne": [
+        "podpisuje dokument drugi raz tym samym kluczem",
+        "zmienia format podpisu z PAdES na CAdES",
+        "usuwa stare znaczniki czasu z dokumentu"
+      ],
+      "wyjasnienie": "Dodaje znacznik, DSS z danymi walidacyjnymi i znacznik dokumentu. Działa też dla podpisów złożonych wcześniej innym narzędziem.",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "cv.setOcspSource(new OnlineOCSPSource());\ncv.setCrlSource(new OnlineCRLSource());\ncv.setAIASource(new DefaultAIASource());\ncv.setTrustedCertSources(zaufaneZListyZaufania);\n\nservice.setTspSource(new OnlineTSPSource(\"https://tsa.example/tsa\"));\n\nPAdESSignatureParameters ext = new PAdESSignatureParameters();\next.setSignatureLevel(SignatureLevel.PAdES_BASELINE_LTA);\nDSSDocument lta = service.extendDocument(signed, ext);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-dss-04",
+      "tresc": "Skąd brać zaufane certyfikaty (zaufaneZListyZaufania) dla podpisów kwalifikowanych z UE?",
+      "odpowiedzi": [
+        "z LOTL i krajowych list zaufania przez TLValidationJob"
+      ],
+      "bledne": [
+        "z magazynu certyfikatów przeglądarki",
+        "z pliku cacerts JVM",
+        "z certyfikatu podpisującego"
+      ],
+      "wyjasnienie": "DSS ma TLValidationJob, który pobiera LOTL, sprawdza jej podpis i wczytuje krajowe TL z certyfikatami usług kwalifikowanych.",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "cv.setOcspSource(new OnlineOCSPSource());\ncv.setCrlSource(new OnlineCRLSource());\ncv.setAIASource(new DefaultAIASource());\ncv.setTrustedCertSources(zaufaneZListyZaufania);\n\nservice.setTspSource(new OnlineTSPSource(\"https://tsa.example/tsa\"));\n\nPAdESSignatureParameters ext = new PAdESSignatureParameters();\next.setSignatureLevel(SignatureLevel.PAdES_BASELINE_LTA);\nDSSDocument lta = service.extendDocument(signed, ext);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-dss-05",
+      "tresc": "W kodzie zdalnego podpisu liczysz skrót z tbs i wysyłasz go do HSM. Na co uważać przy ECDSA?",
+      "odpowiedzi": [
+        "HSM ma podpisać skrót, nie liczyć go drugi raz"
+      ],
+      "bledne": [
+        "HSM musi dostać cały dokument PDF",
+        "ECDSA nie działa ze skrótami",
+        "trzeba użyć MD5 dla zgodności"
+      ],
+      "wyjasnienie": "Jeśli HSM dostanie skrót i potraktuje go jak dane (ECDSA_SHA256), policzy skrót ze skrótu — podpis będzie niepoprawny.",
+      "trudnosc": 72,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// klucz w zdalnym HSM: podpisujemy tylko skrót\nToBeSigned tbs = service.getDataToSign(doc, p);\nDigest d = new Digest(DigestAlgorithm.SHA256,\n                      DSSUtils.digest(DigestAlgorithm.SHA256, tbs.getBytes()));\nbyte[] raw = zdalnyHsm.signHash(d.getValue(), \"ECDSA_SHA256\");   // CSC signatures/signHash\nSignatureValue sv = new SignatureValue(SignatureAlgorithm.ECDSA_SHA256, raw);\nDSSDocument signed = service.signDocument(doc, p, sv);",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-et-dss-06",
+      "tresc": "W jakim formacie musi być wartość podpisu ECDSA dla DSS przy SignatureValue?",
+      "odpowiedzi": [
+        "zwykle DER — DSS sam zamienia go na R||S dla XAdES i JAdES"
+      ],
+      "bledne": [
+        "zawsze tylko surowe R||S dla każdego formatu",
+        "PEM z nagłówkiem BEGIN SIGNATURE",
+        "base64 z prefiksem ecdsa: na początku"
+      ],
+      "wyjasnienie": "CMS (CAdES, PAdES) używa DER (SEQUENCE r, s), a XMLDSig i JWS — konkatenacji R||S. Zdalny HSM może zwracać jedno albo drugie, trzeba to sprawdzić.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-et-dss-07",
+      "tresc": "Ile bajtów ma podpis ECDSA P-256 w formacie R||S dla JWS?",
+      "odpowiedzi": [
+        "64"
+      ],
+      "bledne": [
+        "32",
+        "72",
+        "256"
+      ],
+      "wyjasnienie": "R i S mają po 32 bajty. W DER jest zwykle 70–72 bajty, bo dochodzą znaczniki i ewentualny bajt zera.",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-et-dss-08",
+      "tresc": "Podpis PAdES-B-T z DSS kończy się błędem „not enough space for the signature”. Przyczyna?",
+      "odpowiedzi": [
+        "luka /Contents jest za mała na CMS ze znacznikiem"
+      ],
+      "bledne": [
+        "PDF jest zaszyfrowany hasłem właściciela",
+        "certyfikat podpisującego już wygasł",
+        "TSA działa w innej strefie czasowej"
+      ],
+      "wyjasnienie": "Znacznik czasu i łańcuch zwiększają CMS. W DSS ustawia się setContentSize w parametrach PAdES (np. 16–32 kB).",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-et-dss-09",
+      "tresc": "Jakim parametrem DSS ustawiasz kanonikalizację w XAdES?",
+      "odpowiedzi": [
+        "setSignedInfoCanonicalizationMethod"
+      ],
+      "bledne": [
+        "setDigestAlgorithm",
+        "setSignatureLevel",
+        "setEncryptionAlgorithm"
+      ],
+      "wyjasnienie": "Są też setSignedPropertiesCanonicalizationMethod i transformacje referencji. Domyślnie DSS używa exclusive c14n.",
+      "trudnosc": 68
+    },
+    {
+      "id": "it-et-dss-10",
+      "tresc": "Do czego służy SignedDocumentValidator w DSS?",
+      "odpowiedzi": [
+        "do walidacji i raportów według EN 319 102-1"
+      ],
+      "bledne": [
+        "do podpisywania dokumentów kluczem",
+        "do konwersji plików PDF na PDF/A",
+        "do wydawania certyfikatów kwalifikowanych"
+      ],
+      "wyjasnienie": "fromDocument(...) wybiera walidator formatu, validateDocument() zwraca raporty: Simple, Detailed, Diagnostic i ETSI Validation Report.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-et-dss-11",
+      "tresc": "Twoja usługa podpisuje 1000 dokumentów na minutę i każdy podpis pobiera CRL z sieci. Co poprawisz?",
+      "odpowiedzi": [
+        "cache OCSP/CRL i AIA w CommonCertificateVerifier"
+      ],
+      "bledne": [
+        "całkowite wyłączenie sprawdzania statusu",
+        "zmianę algorytmu podpisu z ECDSA na RSA",
+        "podpisywanie tylko co drugiego dokumentu"
+      ],
+      "wyjasnienie": "DSS ma źródła z pamięcią podręczną (np. FileCacheDataLoader, JdbcCacheOCSPSource). Mniej ruchu i odporność na chwilowe awarie CA.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-et-dss-12",
+      "tresc": "Klient przesyła w żądaniu „PAdES-LTA, ENVELOPED”. Co sprawdzisz po stronie usługi przed podpisem?",
+      "odpowiedzi": [
+        "zgodność formatu i opakowania z typem dokumentu"
+      ],
+      "bledne": [
+        "czy klient ma najnowszą przeglądarkę",
+        "czy dokument ma mniej niż 1 kB",
+        "nic, DSS to zrobi"
+      ],
+      "wyjasnienie": "Np. PAdES tylko dla PDF, JAdES COMPACT tylko dla B-B, XAdES ENVELOPED tylko dla XML. Odrzucaj złe kombinacje z czytelnym błędem.",
+      "trudnosc": 72
+    }
+  ]
+}

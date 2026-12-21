@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "eu-prywatnosc",
+  "temat": "it-eudi-arf",
+  "nazwa": "5 · Prywatność i niepowiązywalność",
+  "kolejnosc": 50,
+  "pytania": [
+    {
+      "id": "it-eu-prywatnosc-01",
+      "tresc": "Co oznacza selektywne ujawnianie (selective disclosure)?",
+      "odpowiedzi": [
+        "przekazanie tylko wybranych atrybutów z atestacji"
+      ],
+      "bledne": [
+        "szyfrowanie wszystkich atrybutów naraz",
+        "ukrycie nazwy wystawcy przed RP",
+        "wysłanie atestacji tylko w nocy"
+      ],
+      "wyjasnienie": "Z PID można pokazać np. tylko imię i wiek. Format (SD-JWT, mdoc) pozwala na to bez łamania podpisu wystawcy.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-eu-prywatnosc-02",
+      "tresc": "Co to jest niepowiązywalność (unlinkability)?",
+      "odpowiedzi": [
+        "RP nie mogą rozpoznać, że rozmawiały z tą samą osobą"
+      ],
+      "bledne": [
+        "portfel nie ma linków do stron WWW",
+        "atestacji nie można skopiować do schowka",
+        "wystawca nie zna adresu e-mail użytkownika"
+      ],
+      "wyjasnienie": "Jeśli dwie RP porównają dane techniczne (podpisy, klucze, identyfikatory), nie powinny móc skojarzyć prezentacji — chyba że użytkownik sam ujawnił dane, które go identyfikują. [obraz sha256:5a1e37986f8c4cc5f5463760cf5f81f8a5c72db8b8b4c7b58594fdd0bfae72d2.svg]",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-eu-prywatnosc-03",
+      "tresc": "Dlaczego ta sama atestacja SD-JWT pokazana w banku i w sklepie pozwala je powiązać? [obraz sha256:5a1e37986f8c4cc5f5463760cf5f81f8a5c72db8b8b4c7b58594fdd0bfae72d2.svg]",
+      "odpowiedzi": [
+        "obie RP widzą ten sam podpis wystawcy i klucz"
+      ],
+      "bledne": [
+        "bo SD-JWT zawiera numer telefonu",
+        "bo bank wysyła dane do sklepu",
+        "nie pozwala, SD-JWT to wyklucza"
+      ],
+      "wyjasnienie": "Podpis i klucz cnf są stałe. Wystarczy porównać je w bazach, by wiedzieć, że to ten sam portfel — nawet bez imienia.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-eu-prywatnosc-04",
+      "tresc": "Jak ARF ogranicza powiązywanie przy formatach SD-JWT VC i mdoc?",
+      "odpowiedzi": [
+        "wydaje partie atestacji jednorazowych"
+      ],
+      "bledne": [
+        "szyfruje podpis wystawcy kluczem RP",
+        "zmienia nazwisko w każdej kopii",
+        "wyłącza podpis przy prezentacji"
+      ],
+      "wyjasnienie": "Batch issuance: wystawca wydaje np. kilkadziesiąt kopii z różnymi kluczami i podpisami. Każda RP dostaje inną kopię. [obraz sha256:5a1e37986f8c4cc5f5463760cf5f81f8a5c72db8b8b4c7b58594fdd0bfae72d2.svg]",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-eu-prywatnosc-05",
+      "tresc": "Czy partie atestacji chronią przed zmową wystawcy z RP?",
+      "odpowiedzi": [
+        "nie, wystawca zna wszystkie podpisy, które wydał"
+      ],
+      "bledne": [
+        "tak, całkowicie i w każdym przypadku",
+        "tak, bo wystawca usuwa swoje logi",
+        "nie dotyczy, wystawca nie zna RP"
+      ],
+      "wyjasnienie": "Wystawca może zapamiętać skróty lub podpisy i porównać z RP. Dlatego trwają prace nad podpisami ZKP (np. BBS, dowody na ECDSA), które dają prawdziwą niepowiązywalność.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-eu-prywatnosc-06",
+      "tresc": "Co pokazuje pulpit (dashboard) w portfelu EUDI?",
+      "odpowiedzi": [
+        "historię transakcji: komu i co udostępniono"
+      ],
+      "bledne": [
+        "reklamy dopasowane do użytkownika",
+        "listę wszystkich RP w UE",
+        "stan konta bankowego użytkownika"
+      ],
+      "wyjasnienie": "Rozporządzenie wymaga dziennika transakcji widocznego dla użytkownika. Z pulpitu można też poprosić RP o usunięcie danych i zgłosić ją do organu ochrony danych.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-eu-prywatnosc-07",
+      "tresc": "Użytkownik uważa, że RP poprosiła o zbyt wiele danych. Co przewiduje eIDAS 2.0?",
+      "odpowiedzi": [
+        "łatwe zgłoszenie RP do organu ochrony danych z portfela"
+      ],
+      "bledne": [
+        "automatyczną grzywnę naliczaną przez portfel",
+        "zablokowanie RP przez dostawcę portfela",
+        "nic, to sprawa między stronami"
+      ],
+      "wyjasnienie": "Art. 5a: portfel ma umożliwiać zgłoszenie RP do krajowego organu ochrony danych (w Polsce UODO) oraz żądanie usunięcia danych na podstawie RODO.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-eu-prywatnosc-08",
+      "tresc": "Czy dostawca portfela może zbierać informacje o tym, gdzie użytkownik pokazywał dane?",
+      "odpowiedzi": [
+        "nie, chyba że użytkownik wyraźnie się zgodzi"
+      ],
+      "bledne": [
+        "tak, by doskonalić swoją usługę",
+        "tak, ale tylko anonimowo i zbiorczo",
+        "tak, by przekazać je do RP"
+      ],
+      "wyjasnienie": "Rozporządzenie zabrania dostawcy portfela zbierania informacji o użyciu, które nie są niezbędne do świadczenia usługi, i wymaga rozdzielenia danych osobowych od innych.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-eu-prywatnosc-09",
+      "tresc": "Dlaczego RP sprawdzająca listę statusów pobiera całą listę, a nie pyta o jeden wpis?",
+      "odpowiedzi": [
+        "by wystawca nie wiedział, którą atestację sprawdzano"
+      ],
+      "bledne": [
+        "bo cała lista jest mniejsza od jednego wpisu",
+        "bo zapytanie o wpis jest zabronione prawem",
+        "bo lista jest zawsze w pamięci RP"
+      ],
+      "wyjasnienie": "Pytanie „czy PID nr 4711 jest ważny?” zdradza wystawcy, gdzie i kiedy go użyto. Pobranie listy tysięcy bitów ukrywa to w tłumie.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-prywatnosc-10",
+      "tresc": "Jaki atrybut najlepiej chroni prywatność przy weryfikacji wieku na stronie z alkoholem?",
+      "odpowiedzi": [
+        "age_over_18 bez ujawniania daty urodzenia"
+      ],
+      "bledne": [
+        "birthdate z rokiem, miesiącem i dniem",
+        "pełny PID z miejscem urodzenia",
+        "numer dokumentu i jego data ważności"
+      ],
+      "wyjasnienie": "Najmniej danych, które wystarczają do celu — zasada minimalizacji z RODO. PID w formacie mdoc i SD-JWT VC przewiduje atrybuty age_over_NN.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-eu-prywatnosc-11",
+      "tresc": "Co ARF mówi o pseudonimach w portfelu?",
+      "odpowiedzi": [
+        "portfel może tworzyć pseudonimy dla poszczególnych RP"
+      ],
+      "bledne": [
+        "pseudonimy są zakazane w portfelu",
+        "pseudonim nadaje centralnie Komisja",
+        "pseudonim musi zawierać PESEL"
+      ],
+      "wyjasnienie": "Użytkownik może logować się do RP pseudonimem (np. passkey lub klucz na RP), gdy RP nie potrzebuje tożsamości. Różne RP dostają różne pseudonimy.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-prywatnosc-12",
+      "tresc": "RP nagrywa w logach całe prezentacje SD-JWT z disclosures. Dlaczego to ryzyko?",
+      "odpowiedzi": [
+        "logi zawierają dane osobowe i dowód podpisany przez wystawcę"
+      ],
+      "bledne": [
+        "logi będą za krótkie do analizy",
+        "disclosures są szyfrowane i bezużyteczne",
+        "to nie jest żadne ryzyko"
+      ],
+      "wyjasnienie": "Prezentacja to przenośny, podpisany dowód o osobie. Wyciek logów to wyciek zweryfikowanych danych. Zasada: przechowuj tylko wynik weryfikacji i niezbędne atrybuty.",
+      "trudnosc": 60
+    }
+  ]
+}

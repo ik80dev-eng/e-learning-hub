@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "pk-pola",
+  "temat": "it-pki-asn1",
+  "nazwa": "3 · Pola certyfikatu od środka",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-pk-pola-01",
+      "tresc": "Którą część certyfikatu podpisuje CA? [obraz sha256:5fd1cac8d34b0476e28d4689068b41216c38250c70d92140babb9851bf34682f.svg]",
+      "odpowiedzi": [
+        "tbsCertificate"
+      ],
+      "bledne": [
+        "cały plik z podpisem",
+        "tylko klucz publiczny",
+        "tylko rozszerzenia"
+      ],
+      "wyjasnienie": "tbs = to be signed. Podpis i algorytm podpisu leżą obok, poza tbsCertificate.",
+      "trudnosc": 32
+    },
+    {
+      "id": "it-pk-pola-02",
+      "tresc": "Dlaczego algorytm podpisu występuje w certyfikacie dwa razy?",
+      "odpowiedzi": [
+        "kopia w tbsCertificate jest chroniona podpisem"
+      ],
+      "bledne": [
+        "dla zgodności z systemem Windows",
+        "to znany błąd OpenSSL",
+        "bo podpisują dwa różne CA"
+      ],
+      "wyjasnienie": "Kopia w tbsCertificate jest chroniona podpisem. Walidator musi sprawdzić, że obie są identyczne — inaczej możliwa podmiana algorytmu.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-pola-03",
+      "tresc": "Jaki typ czasu jest używany w polach validity w kodzie?",
+      "odpowiedzi": [
+        "UTCTime (RRMMDDGGMMSSZ)"
+      ],
+      "bledne": [
+        "GeneralizedTime z rokiem 4-cyfrowym",
+        "Unix timestamp",
+        "tekst ISO 8601"
+      ],
+      "wyjasnienie": "261221185245Z = 21.12.2026 18:52:45 UTC. Rok jest dwucyfrowy.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-pola-04",
+      "tresc": "Dlaczego w kodzie certyfikat ważny do 2052 roku ma notAfter jako GeneralizedTime?",
+      "odpowiedzi": [
+        "RFC 5280: od 2050 r. tylko GeneralizedTime"
+      ],
+      "bledne": [
+        "bo OpenSSL ma błąd w datach",
+        "bo klucz certyfikatu jest dłuższy",
+        "bo to certyfikat typu root"
+      ],
+      "wyjasnienie": "UTCTime ma rok dwucyfrowy: 50–99 to 19xx, 00–49 to 20xx. Daty od 2050 muszą być w GeneralizedTime.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl req -x509 ... -days 9500 -out long.crt\n$ openssl asn1parse -in long.crt | grep -E \"UTCTIME|GENERALIZEDTIME\"\n   67:d=3  hl=2 l=  13 prim: UTCTIME           :261221190304Z\n   82:d=3  hl=2 l=  15 prim: GENERALIZEDTIME   :20521224190304Z",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-pola-05",
+      "tresc": "Co zawiera subjectPublicKeyInfo w kodzie?",
+      "odpowiedzi": [
+        "algorytm (EC, P-256) i klucz w BIT STRING"
+      ],
+      "bledne": [
+        "klucz prywatny w OCTET STRING",
+        "skrót całego certyfikatu",
+        "nazwę właściciela certyfikatu"
+      ],
+      "wyjasnienie": "66 bajtów BIT STRING to bajt nieużytych bitów + punkt EC (04 + 32 B x + 32 B y).",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-pola-06",
+      "tresc": "Ile bajtów ma nieskompresowany klucz publiczny P-256 w certyfikacie?",
+      "odpowiedzi": [
+        "65 — bajt 04 i dwie współrzędne po 32"
+      ],
+      "bledne": [
+        "32 — tylko x",
+        "64 — x i y bez prefiksu",
+        "256 — jak RSA"
+      ],
+      "wyjasnienie": "04 oznacza punkt nieskompresowany. W BIT STRING dochodzi bajt nieużytych bitów, stąd l=66 w kodzie.",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-pola-07",
+      "tresc": "Jak zakodowany jest Subject „CN=Testowe CA, O=Nauka, C=PL”?",
+      "odpowiedzi": [
+        "SEQUENCE zbiorów SET z parami OID–wartość"
+      ],
+      "bledne": [
+        "jeden ciąg tekstu z przecinkami",
+        "obiekt JSON z polami nazwy",
+        "lista adresów e-mail właściciela"
+      ],
+      "wyjasnienie": "Name to SEQUENCE OF RelativeDistinguishedName (SET OF AttributeTypeAndValue). Kolejność ma znaczenie przy porównaniach.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-pk-pola-08",
+      "tresc": "Po co rozróżnia się UTF8String i PrintableString w nazwach?",
+      "odpowiedzi": [
+        "PrintableString ma ograniczony alfabet (bez ą, ł…)"
+      ],
+      "bledne": [
+        "UTF8String jest szyfrowany",
+        "PrintableString jest krótszy o połowę",
+        "nie ma żadnej różnicy"
+      ],
+      "wyjasnienie": "W kodzie C=PL jest PrintableString (wymagane dla kodu kraju), a nazwy — UTF8String, by zmieścić polskie litery.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-pk-pola-09",
+      "tresc": "Dwa certyfikaty mają tę samą nazwę wystawcy, ale różne klucze CA. Jak walidator wybierze właściwego wystawcę?",
+      "odpowiedzi": [
+        "po AKI i sprawdzeniu podpisu"
+      ],
+      "bledne": [
+        "po kolejności plików na dysku",
+        "po długości certyfikatu w bajtach",
+        "losowo, pierwszy z brzegu"
+      ],
+      "wyjasnienie": "AKI wskazuje SKI klucza wystawcy. Ostatecznie decyduje podpis — tylko właściwy klucz go zweryfikuje.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-pk-pola-10",
+      "tresc": "Co oznacza numer seryjny 1000 w certyfikacie z kodu?",
+      "odpowiedzi": [
+        "0x1000 = 4096 dziesiętnie, nadany przez testowe CA"
+      ],
+      "bledne": [
+        "tysięczny certyfikat na świecie",
+        "rok wydania 1000",
+        "długość klucza w bitach"
+      ],
+      "wyjasnienie": "asn1parse pokazuje wartość szesnastkowo. W prawdziwych CA numery muszą zawierać co najmniej 64 bity losowości (wymóg CA/B Forum dla TLS).",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl asn1parse -inform DER -in jan.der -i\n    0:d=0  hl=4 l= 535 cons: SEQUENCE\n    4:d=1  hl=4 l= 445 cons:  SEQUENCE\n    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]\n   10:d=3  hl=2 l=   1 prim:    INTEGER           :02\n   13:d=2  hl=2 l=   2 prim:   INTEGER           :1000\n   17:d=2  hl=2 l=  10 cons:   SEQUENCE\n   19:d=3  hl=2 l=   8 prim:    OBJECT            :ecdsa-with-SHA256\n   29:d=2  hl=2 l=  50 cons:   SEQUENCE\n   ...                                            :Testowe CA, Nauka, PL\n   81:d=2  hl=2 l=  30 cons:   SEQUENCE\n   83:d=3  hl=2 l=  13 prim:    UTCTIME           :261221185245Z\n   98:d=3  hl=2 l=  13 prim:    UTCTIME           :271221185245Z\n  113:d=2  hl=2 l=  14 cons:   SEQUENCE\n  124:d=5  hl=2 l=   3 prim:      UTF8STRING        :jan\n  129:d=2  hl=2 l=  89 cons:   SEQUENCE\n  133:d=4  hl=2 l=   7 prim:     OBJECT            :id-ecPublicKey\n  142:d=4  hl=2 l=   8 prim:     OBJECT            :prime256v1\n  152:d=3  hl=2 l=  66 prim:    BIT STRING\n  220:d=2  hl=3 l= 230 cons:   cont [ 3 ]\n  ...\n  453:d=1  hl=2 l=  10 cons:  SEQUENCE\n  455:d=2  hl=2 l=   8 prim:   OBJECT            :ecdsa-with-SHA256\n  465:d=1  hl=2 l=  72 prim:  BIT STRING\n$ ls -l jan.der\n-rw-r--r-- 1 root root 539 Dec 21 20:02 jan.der\n$ od -An -tx1 -N12 jan.der\n 30 82 02 17 30 82 01 bd a0 03 02 01",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-pola-11",
+      "tresc": "Czy można zmienić datę ważności w certyfikacie hex-edytorem?",
+      "odpowiedzi": [
+        "można zmienić bajty, ale podpis CA przestanie się zgadzać"
+      ],
+      "bledne": [
+        "tak, i certyfikat będzie ważny dłużej",
+        "nie, DER jest tylko do odczytu",
+        "tak, jeśli zmieni się też nazwę"
+      ],
+      "wyjasnienie": "Daty są w tbsCertificate, objętym podpisem. Każda zmiana daje błąd weryfikacji podpisu.",
+      "trudnosc": 36
+    },
+    {
+      "id": "it-pk-pola-12",
+      "tresc": "W jakim polu certyfikatu TLS są nazwy domen?",
+      "odpowiedzi": [
+        "w rozszerzeniu subjectAltName (SAN)"
+      ],
+      "bledne": [
+        "w polu issuer",
+        "w numerze seryjnym",
+        "w polu validity"
+      ],
+      "wyjasnienie": "Przeglądarki od lat ignorują CN przy dopasowaniu domeny. Dla osób — SAN może zawierać e-mail.",
+      "trudnosc": 38
+    }
+  ]
+}

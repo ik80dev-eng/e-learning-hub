@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "wa-czas",
+  "temat": "it-walidacja",
+  "nazwa": "3 · Znaczniki czasu (RFC 3161)",
+  "kolejnosc": 30,
+  "pytania": [
+    {
+      "id": "it-wa-czas-01",
+      "tresc": "Co klient wysyła do TSA w kodzie? [obraz sha256:0df13b3dcb6052feca1a6453f2ae5db5f3504b81b9bc5b3778d1bcf4f3a35dc5.svg]",
+      "odpowiedzi": [
+        "skrót SHA-256 dokumentu i nonce"
+      ],
+      "bledne": [
+        "cały dokument umowa.txt",
+        "swój klucz prywatny",
+        "hasło do konta w TSA"
+      ],
+      "wyjasnienie": "Message data c4 0b d9… to SHA-256 pliku. TSA nie widzi treści — tylko skrót.",
+      "trudnosc": 30,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -query -data umowa.txt -sha256 -cert -out req.tsq\n$ openssl ts -reply -config tsa.cnf -queryfile req.tsq -out resp.tsr\n$ openssl ts -reply -in resp.tsr -text\nStatus: Granted.\nTST info:\nVersion: 1\nPolicy OID: 1.2.3.4.1\nHash Algorithm: sha256\nMessage data:\n    0000 - c4 0b d9 ec 34 98 3b b4-5d 95 0b ea 9a e1 4d 1c\n    0010 - 34 de 93 6b b3 55 22 a3-b0 c7 74 3f 3e 56 25 df\nSerial number: 0x02\nTime stamp: Dec 21 18:52:54 2026 GMT\nAccuracy: 0x01 seconds, unspecified millis, unspecified micros\nOrdering: no\nNonce: 0xBC3EB684FB1FB272\nTSA: DirName:/CN=tsa",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-czas-02",
+      "tresc": "Po co nonce w żądaniu i odpowiedzi znacznika?",
+      "odpowiedzi": [
+        "wiąże odpowiedź z tym jednym, świeżym żądaniem"
+      ],
+      "bledne": [
+        "szyfruje skrót dokumentu w żądaniu",
+        "wyznacza czas, który wpisze TSA",
+        "pozwala podpisać skrót drugi raz"
+      ],
+      "wyjasnienie": "Nonce 0xBC3EB684FB1FB272 jest i w żądaniu, i w TSTInfo. Chroni przed podsunięciem starej odpowiedzi.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -query -data umowa.txt -sha256 -cert -out req.tsq\n$ openssl ts -reply -config tsa.cnf -queryfile req.tsq -out resp.tsr\n$ openssl ts -reply -in resp.tsr -text\nStatus: Granted.\nTST info:\nVersion: 1\nPolicy OID: 1.2.3.4.1\nHash Algorithm: sha256\nMessage data:\n    0000 - c4 0b d9 ec 34 98 3b b4-5d 95 0b ea 9a e1 4d 1c\n    0010 - 34 de 93 6b b3 55 22 a3-b0 c7 74 3f 3e 56 25 df\nSerial number: 0x02\nTime stamp: Dec 21 18:52:54 2026 GMT\nAccuracy: 0x01 seconds, unspecified millis, unspecified micros\nOrdering: no\nNonce: 0xBC3EB684FB1FB272\nTSA: DirName:/CN=tsa",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-czas-03",
+      "tresc": "Co mówi pole Accuracy w znaczniku z kodu?",
+      "odpowiedzi": [
+        "czas jest dokładny do 1 sekundy"
+      ],
+      "bledne": [
+        "znacznik jest ważny 1 sekundę",
+        "TSA wydaje 1 znacznik na sekundę",
+        "dokument ma 1 sekundę na podpis"
+      ],
+      "wyjasnienie": "Dokładność opisuje niepewność genTime. Kwalifikowane znaczniki wymagają synchronizacji z UTC i podanej dokładności.",
+      "trudnosc": 38,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -query -data umowa.txt -sha256 -cert -out req.tsq\n$ openssl ts -reply -config tsa.cnf -queryfile req.tsq -out resp.tsr\n$ openssl ts -reply -in resp.tsr -text\nStatus: Granted.\nTST info:\nVersion: 1\nPolicy OID: 1.2.3.4.1\nHash Algorithm: sha256\nMessage data:\n    0000 - c4 0b d9 ec 34 98 3b b4-5d 95 0b ea 9a e1 4d 1c\n    0010 - 34 de 93 6b b3 55 22 a3-b0 c7 74 3f 3e 56 25 df\nSerial number: 0x02\nTime stamp: Dec 21 18:52:54 2026 GMT\nAccuracy: 0x01 seconds, unspecified millis, unspecified micros\nOrdering: no\nNonce: 0xBC3EB684FB1FB272\nTSA: DirName:/CN=tsa",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-czas-04",
+      "tresc": "Dlaczego weryfikacja umowa2.txt w kodzie się nie powiodła?",
+      "odpowiedzi": [
+        "skrót zmienionego pliku nie pasuje do znacznika"
+      ],
+      "bledne": [
+        "TSA w międzyczasie odwołała swój certyfikat",
+        "znacznik wygasł po upływie jednej minuty",
+        "plik umowa2.txt jest całkowicie pusty"
+      ],
+      "wyjasnienie": "Dodany wykrzyknik zmienia SHA-256. Znacznik dotyczy tylko dokładnie tych bajtów.",
+      "trudnosc": 32,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -verify -data umowa.txt -in resp.tsr -CAfile ca.crt\nVerification: OK\n$ echo \"Umowa najmu!\" > umowa2.txt\n$ openssl ts -verify -data umowa2.txt -in resp.tsr -CAfile ca.crt\n...:ts_check_imprints:message imprint mismatch:...\nVerification: FAILED",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-czas-05",
+      "tresc": "Jakie EKU musi mieć certyfikat TSA?",
+      "odpowiedzi": [
+        "id-kp-timeStamping, jako krytyczne"
+      ],
+      "bledne": [
+        "id-kp-serverAuth jak dla serwera TLS",
+        "id-kp-codeSigning do podpisu kodu",
+        "id-kp-emailProtection do poczty"
+      ],
+      "wyjasnienie": "RFC 3161 wymaga EKU timeStamping jako jedynego i krytycznego. To blokuje użycie zwykłych certyfikatów do znaczników.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-wa-czas-06",
+      "tresc": "Czym jest Policy OID w znaczniku?",
+      "odpowiedzi": [
+        "identyfikatorem polityki działania TSA"
+      ],
+      "bledne": [
+        "numerem seryjnym znakowanego dokumentu",
+        "kluczem publicznym urzędu TSA",
+        "identyfikatorem klienta w systemie TSA"
+      ],
+      "wyjasnienie": "Polityka określa np. dokładność zegara i procedury. W kodzie testowe 1.2.3.4.1; prawdziwe kwalifikowane TSA mają własne OID-y (np. zgodne z ETSI EN 319 421).",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -query -data umowa.txt -sha256 -cert -out req.tsq\n$ openssl ts -reply -config tsa.cnf -queryfile req.tsq -out resp.tsr\n$ openssl ts -reply -in resp.tsr -text\nStatus: Granted.\nTST info:\nVersion: 1\nPolicy OID: 1.2.3.4.1\nHash Algorithm: sha256\nMessage data:\n    0000 - c4 0b d9 ec 34 98 3b b4-5d 95 0b ea 9a e1 4d 1c\n    0010 - 34 de 93 6b b3 55 22 a3-b0 c7 74 3f 3e 56 25 df\nSerial number: 0x02\nTime stamp: Dec 21 18:52:54 2026 GMT\nAccuracy: 0x01 seconds, unspecified millis, unspecified micros\nOrdering: no\nNonce: 0xBC3EB684FB1FB272\nTSA: DirName:/CN=tsa",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-czas-07",
+      "tresc": "Czym różni się kwalifikowany znacznik czasu od zwykłego?",
+      "odpowiedzi": [
+        "ma domniemanie dokładności czasu i integralności danych"
+      ],
+      "bledne": [
+        "jest zawsze dokładniejszy o godzinę",
+        "nie wymaga certyfikatu TSA",
+        "zawiera pełny dokument"
+      ],
+      "wyjasnienie": "Art. 41 eIDAS: kwalifikowany znacznik od kwalifikowanego dostawcy (usługa TSA/QTST na liście zaufania) ma domniemanie prawne.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-wa-czas-08",
+      "tresc": "Znacznik jest podpisany certyfikatem TSA, który wygaśnie za 3 lata. Co potem?",
+      "odpowiedzi": [
+        "chroni go kolejny znacznik archiwalny dodany wcześniej"
+      ],
+      "bledne": [
+        "znacznik zostaje ważny bez żadnych działań",
+        "trzeba podpisać dokument jeszcze raz",
+        "nic się nie da zrobić"
+      ],
+      "wyjasnienie": "Dlatego poziom LTA dodaje nowe znaczniki przed wygaśnięciem certyfikatu TSA lub osłabieniem algorytmu.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-wa-czas-09",
+      "tresc": "Co oznacza Ordering: no w znaczniku z kodu?",
+      "odpowiedzi": [
+        "kolejności nie gwarantuje się w ramach dokładności"
+      ],
+      "bledne": [
+        "znaczniki są wydawane całkiem bez numerów",
+        "TSA nie przyjmuje zamówień od klientów",
+        "znaczniki są zawsze w złej kolejności"
+      ],
+      "wyjasnienie": "Przy ordering=true TSA gwarantuje kolejność według numerów seryjnych nawet w obrębie dokładności. Rzadko używane.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -query -data umowa.txt -sha256 -cert -out req.tsq\n$ openssl ts -reply -config tsa.cnf -queryfile req.tsq -out resp.tsr\n$ openssl ts -reply -in resp.tsr -text\nStatus: Granted.\nTST info:\nVersion: 1\nPolicy OID: 1.2.3.4.1\nHash Algorithm: sha256\nMessage data:\n    0000 - c4 0b d9 ec 34 98 3b b4-5d 95 0b ea 9a e1 4d 1c\n    0010 - 34 de 93 6b b3 55 22 a3-b0 c7 74 3f 3e 56 25 df\nSerial number: 0x02\nTime stamp: Dec 21 18:52:54 2026 GMT\nAccuracy: 0x01 seconds, unspecified millis, unspecified micros\nOrdering: no\nNonce: 0xBC3EB684FB1FB272\nTSA: DirName:/CN=tsa",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-czas-10",
+      "tresc": "Dlaczego znacznik czasu podpisu (B-T) obejmuje wartość podpisu, a nie dokument?",
+      "odpowiedzi": [
+        "dowodzi istnienia tego podpisu przed czasem T"
+      ],
+      "bledne": [
+        "bo TSA w ogóle nie przyjmuje dokumentów",
+        "bo treść dokumentu może być tajna",
+        "bo tak jest szybciej przy dużych plikach"
+      ],
+      "wyjasnienie": "Podpis zawiera już skrót dokumentu, więc pośrednio czas obejmuje też dokument.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-wa-czas-11",
+      "tresc": "Twój serwer prosi TSA o znacznik przy każdym podpisie i TSA ma limit 10 żądań/s. Co zrobić przy dużym ruchu?",
+      "odpowiedzi": [
+        "kolejkować i ponawiać, lub mieć zapasowe TSA"
+      ],
+      "bledne": [
+        "pominąć znacznik i wpisać czas serwera",
+        "podpisywać bez certyfikatu",
+        "zmienić format na XML"
+      ],
+      "wyjasnienie": "Znacznik serwera nie jest niezależnym dowodem. Lepiej obsłużyć limit, a krytycznie — mieć umowę z dwoma kwalifikowanymi TSA.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-wa-czas-12",
+      "tresc": "Jaki status w odpowiedzi TSA oznacza sukces?",
+      "odpowiedzi": [
+        "granted (0)"
+      ],
+      "bledne": [
+        "rejection (2)",
+        "waiting (3)",
+        "revocationWarning (4)"
+      ],
+      "wyjasnienie": "PKIStatus: granted lub grantedWithMods oznacza wydanie znacznika. Kod pokazuje Status: Granted.",
+      "trudnosc": 36,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ openssl ts -query -data umowa.txt -sha256 -cert -out req.tsq\n$ openssl ts -reply -config tsa.cnf -queryfile req.tsq -out resp.tsr\n$ openssl ts -reply -in resp.tsr -text\nStatus: Granted.\nTST info:\nVersion: 1\nPolicy OID: 1.2.3.4.1\nHash Algorithm: sha256\nMessage data:\n    0000 - c4 0b d9 ec 34 98 3b b4-5d 95 0b ea 9a e1 4d 1c\n    0010 - 34 de 93 6b b3 55 22 a3-b0 c7 74 3f 3e 56 25 df\nSerial number: 0x02\nTime stamp: Dec 21 18:52:54 2026 GMT\nAccuracy: 0x01 seconds, unspecified millis, unspecified micros\nOrdering: no\nNonce: 0xBC3EB684FB1FB272\nTSA: DirName:/CN=tsa",
+        "kompiluj": false
+      }
+    }
+  ]
+}

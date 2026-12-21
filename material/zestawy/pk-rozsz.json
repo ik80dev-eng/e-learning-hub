@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "id": "pk-rozsz",
+  "temat": "it-pki-asn1",
+  "nazwa": "4 · Rozszerzenia: BC, KU, EKU, SKI/AKI",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-pk-rozsz-01",
+      "tresc": "Co oznacza BOOLEAN :255 przy Basic Constraints w kodzie?",
+      "odpowiedzi": [
+        "rozszerzenie jest krytyczne"
+      ],
+      "bledne": [
+        "certyfikat jest CA",
+        "pathlen wynosi 255",
+        "rozszerzenie jest wyłączone"
+      ],
+      "wyjasnienie": "critical = TRUE (0xFF). Walidator, który nie rozumie krytycznego rozszerzenia, musi odrzucić certyfikat.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "  226:d=4  hl=2 l=  12 cons:     SEQUENCE\n  228:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Basic Constraints\n  233:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  236:d=5  hl=2 l=   2 prim:      OCTET STRING      [HEX DUMP]:3000\n  240:d=4  hl=2 l=  14 cons:     SEQUENCE\n  242:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Key Usage\n  247:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  250:d=5  hl=2 l=   4 prim:      OCTET STRING      [HEX DUMP]:03020640\n  ...\n  389:d=4  hl=2 l=  29 cons:     SEQUENCE\n  391:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Key Identifier\n  396:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:0414F0540DF2F7742922BC6128BEDBEB2BE493433508\n  420:d=4  hl=2 l=  31 cons:     SEQUENCE\n  422:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Authority Key Identifier\n  427:d=5  hl=2 l=  24 prim:      OCTET STRING      [HEX DUMP]:301680143995A7E0B32CC51B88151173E31030FCCAF33BFA",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-rozsz-02",
+      "tresc": "Wartość Basic Constraints to 3000 (pusty SEQUENCE). Co to oznacza?",
+      "odpowiedzi": [
+        "cA = FALSE — DER pomija wartości domyślne"
+      ],
+      "bledne": [
+        "cA = TRUE bez żadnego limitu",
+        "rozszerzenie jest uszkodzone",
+        "brak jakiejkolwiek informacji"
+      ],
+      "wyjasnienie": "W DER pola z wartością domyślną (cA DEFAULT FALSE) się pomija. Stąd pusta sekwencja dla certyfikatu końcowego.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "  226:d=4  hl=2 l=  12 cons:     SEQUENCE\n  228:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Basic Constraints\n  233:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  236:d=5  hl=2 l=   2 prim:      OCTET STRING      [HEX DUMP]:3000\n  240:d=4  hl=2 l=  14 cons:     SEQUENCE\n  242:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Key Usage\n  247:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  250:d=5  hl=2 l=   4 prim:      OCTET STRING      [HEX DUMP]:03020640\n  ...\n  389:d=4  hl=2 l=  29 cons:     SEQUENCE\n  391:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Key Identifier\n  396:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:0414F0540DF2F7742922BC6128BEDBEB2BE493433508\n  420:d=4  hl=2 l=  31 cons:     SEQUENCE\n  422:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Authority Key Identifier\n  427:d=5  hl=2 l=  24 prim:      OCTET STRING      [HEX DUMP]:301680143995A7E0B32CC51B88151173E31030FCCAF33BFA",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-rozsz-03",
+      "tresc": "Jaki bit keyUsage ustawia wartość 03 02 06 40 z kodu?",
+      "odpowiedzi": [
+        "bit 1 — nonRepudiation (contentCommitment)"
+      ],
+      "bledne": [
+        "bit 0 — digitalSignature",
+        "bit 5 — keyCertSign",
+        "bit 6 — cRLSign"
+      ],
+      "wyjasnienie": "03 = BIT STRING, 02 = długość, 06 = nieużyte bity, 40 = 0100 0000 → bit 1. To typowe dla kwalifikowanego podpisu. [obraz sha256:9372bf839ae60e348af295a16dcffc8868b9425c55e6a1e1e23c170b7958cf74.svg]",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "  226:d=4  hl=2 l=  12 cons:     SEQUENCE\n  228:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Basic Constraints\n  233:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  236:d=5  hl=2 l=   2 prim:      OCTET STRING      [HEX DUMP]:3000\n  240:d=4  hl=2 l=  14 cons:     SEQUENCE\n  242:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Key Usage\n  247:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  250:d=5  hl=2 l=   4 prim:      OCTET STRING      [HEX DUMP]:03020640\n  ...\n  389:d=4  hl=2 l=  29 cons:     SEQUENCE\n  391:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Key Identifier\n  396:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:0414F0540DF2F7742922BC6128BEDBEB2BE493433508\n  420:d=4  hl=2 l=  31 cons:     SEQUENCE\n  422:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Authority Key Identifier\n  427:d=5  hl=2 l=  24 prim:      OCTET STRING      [HEX DUMP]:301680143995A7E0B32CC51B88151173E31030FCCAF33BFA",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-rozsz-04",
+      "tresc": "Jaki bit keyUsage musi mieć certyfikat CA, by podpisywać certyfikaty? [obraz sha256:9372bf839ae60e348af295a16dcffc8868b9425c55e6a1e1e23c170b7958cf74.svg]",
+      "odpowiedzi": [
+        "keyCertSign"
+      ],
+      "bledne": [
+        "digitalSignature",
+        "keyEncipherment",
+        "nonRepudiation"
+      ],
+      "wyjasnienie": "Do podpisywania CRL — cRLSign. Brak keyCertSign przy CA = błąd walidacji (sprawdzone w teście „fałszywego CA”).",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-pk-rozsz-05",
+      "tresc": "Do czego służy Subject Key Identifier?",
+      "odpowiedzi": [
+        "identyfikuje klucz publiczny certyfikatu"
+      ],
+      "bledne": [
+        "zawiera klucz prywatny",
+        "jest podpisem CA",
+        "zawiera nazwę właściciela"
+      ],
+      "wyjasnienie": "Zwykle skrót SHA-1 klucza publicznego (20 bajtów). W kodzie: 04 14 F054… — OCTET STRING o długości 20.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "  226:d=4  hl=2 l=  12 cons:     SEQUENCE\n  228:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Basic Constraints\n  233:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  236:d=5  hl=2 l=   2 prim:      OCTET STRING      [HEX DUMP]:3000\n  240:d=4  hl=2 l=  14 cons:     SEQUENCE\n  242:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Key Usage\n  247:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  250:d=5  hl=2 l=   4 prim:      OCTET STRING      [HEX DUMP]:03020640\n  ...\n  389:d=4  hl=2 l=  29 cons:     SEQUENCE\n  391:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Key Identifier\n  396:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:0414F0540DF2F7742922BC6128BEDBEB2BE493433508\n  420:d=4  hl=2 l=  31 cons:     SEQUENCE\n  422:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Authority Key Identifier\n  427:d=5  hl=2 l=  24 prim:      OCTET STRING      [HEX DUMP]:301680143995A7E0B32CC51B88151173E31030FCCAF33BFA",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-rozsz-06",
+      "tresc": "Do czego służy Authority Key Identifier?",
+      "odpowiedzi": [
+        "wskazuje klucz wystawcy (jego SKI)"
+      ],
+      "bledne": [
+        "zawiera klucz prywatny CA",
+        "jest listą cofnięć",
+        "podaje adres OCSP"
+      ],
+      "wyjasnienie": "W kodzie 3016 8014 3995A7E0… — keyIdentifier [0]. Pomaga zbudować ścieżkę, gdy CA ma kilka kluczy.",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "  226:d=4  hl=2 l=  12 cons:     SEQUENCE\n  228:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Basic Constraints\n  233:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  236:d=5  hl=2 l=   2 prim:      OCTET STRING      [HEX DUMP]:3000\n  240:d=4  hl=2 l=  14 cons:     SEQUENCE\n  242:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Key Usage\n  247:d=5  hl=2 l=   1 prim:      BOOLEAN           :255\n  250:d=5  hl=2 l=   4 prim:      OCTET STRING      [HEX DUMP]:03020640\n  ...\n  389:d=4  hl=2 l=  29 cons:     SEQUENCE\n  391:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Key Identifier\n  396:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:0414F0540DF2F7742922BC6128BEDBEB2BE493433508\n  420:d=4  hl=2 l=  31 cons:     SEQUENCE\n  422:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Authority Key Identifier\n  427:d=5  hl=2 l=  24 prim:      OCTET STRING      [HEX DUMP]:301680143995A7E0B32CC51B88151173E31030FCCAF33BFA",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-rozsz-07",
+      "tresc": "Czym różni się keyUsage od extendedKeyUsage?",
+      "odpowiedzi": [
+        "KU — operacje klucza, EKU — zastosowania"
+      ],
+      "bledne": [
+        "KU jest dla CA, a EKU dla ludzi",
+        "EKU jest zawsze rozszerzeniem krytycznym",
+        "nie ma między nimi różnicy"
+      ],
+      "wyjasnienie": "EKU: serverAuth, clientAuth, codeSigning, timeStamping, OCSPSigning. TSA musi mieć timeStamping (krytyczne).",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-pk-rozsz-08",
+      "tresc": "Walidator nie zna rozszerzenia oznaczonego jako niekrytyczne. Co robi?",
+      "odpowiedzi": [
+        "ignoruje je i kontynuuje walidację"
+      ],
+      "bledne": [
+        "odrzuca certyfikat",
+        "pyta użytkownika",
+        "uznaje certyfikat za CA"
+      ],
+      "wyjasnienie": "Niekrytyczne rozszerzenia można pominąć. Krytyczne — trzeba rozumieć albo odrzucić.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-pk-rozsz-09",
+      "tresc": "Gdzie certyfikat kwalifikowany ma informacje o kwalifikacji (QcCompliance, QcSSCD)?",
+      "odpowiedzi": [
+        "w rozszerzeniu qcStatements"
+      ],
+      "bledne": [
+        "w polu Subject certyfikatu",
+        "w numerze seryjnym certyfikatu",
+        "w bitach rozszerzenia keyUsage"
+      ],
+      "wyjasnienie": "Profil ETSI EN 319 412-5. OID QcSSCD to 0.4.0.1862.1.4 (kodowanie 06 06 04 00 8e 46 01 04).",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "# OID 1.2.840.10045.4.3.2 (ecdsa-with-SHA256)\n06 08 2a 86 48 ce 3d 04 03 02\n# OID 2.5.29.19 (basicConstraints)\n06 03 55 1d 13\n# OID 0.4.0.1862.1.4 (QcSSCD)\n06 06 04 00 8e 46 01 04\n\n# INTEGER\n0x1000 -> 02 02 10 00\n0x7f   -> 02 01 7f\n0x80   -> 02 02 00 80\n-1     -> 02 01 ff",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-pk-rozsz-10",
+      "tresc": "Do czego służy rozszerzenie Certificate Policies?",
+      "odpowiedzi": [
+        "wskazuje politykę wydania certyfikatu"
+      ],
+      "bledne": [
+        "zawiera pełny regulamin w treści",
+        "określa hasło do klucza prywatnego",
+        "podaje cenę wydania certyfikatu"
+      ],
+      "wyjasnienie": "Np. QCP-n-qscd (0.4.0.194112.1.2). Walidator może wymagać konkretnej polityki.",
+      "trudnosc": 46
+    },
+    {
+      "id": "it-pk-rozsz-11",
+      "tresc": "Certyfikat użytkownika ma keyUsage = keyEncipherment, a ktoś nim podpisał PDF. Co powinien zrobić walidator?",
+      "odpowiedzi": [
+        "zgłosić niezgodność keyUsage z podpisem"
+      ],
+      "bledne": [
+        "przyjąć podpis bez uwag",
+        "zmienić keyUsage",
+        "uznać za podpis kwalifikowany"
+      ],
+      "wyjasnienie": "Do podpisu potrzebny jest digitalSignature lub nonRepudiation. DSS raportuje to jako błąd lub ostrzeżenie (zależnie od polityki).",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-pk-rozsz-12",
+      "tresc": "Po co AIA zawiera adres caIssuers?",
+      "odpowiedzi": [
+        "by pobrać brakujący certyfikat wystawcy"
+      ],
+      "bledne": [
+        "by zgłosić błąd bezpośrednio do CA",
+        "by pobrać klucz prywatny wystawcy",
+        "by sprawdzić status w serwerze OCSP"
+      ],
+      "wyjasnienie": "Pomaga zbudować ścieżkę (AIA fetching). Walidator powinien ograniczać takie pobierania (rozmiar, adresy) — ryzyko SSRF.",
+      "trudnosc": 50
+    }
+  ]
+}

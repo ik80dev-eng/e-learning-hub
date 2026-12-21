@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "wa-ekspert",
+  "temat": "it-walidacja",
+  "nazwa": "8 · Incydenty walidacji",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-wa-ekspert-01",
+      "tresc": "Walidacja zaczęła zwracać NO_CERTIFICATE_CHAIN_FOUND dla podpisów jednego CUZ po aktualizacji TL. Co sprawdzisz najpierw?",
+      "odpowiedzi": [
+        "czy CUZ nie zmienił certyfikatu usługi na TL"
+      ],
+      "bledne": [
+        "czy klienci zmienili przeglądarki",
+        "czy serwer ma dość RAM",
+        "czy dokumenty nie są za długie"
+      ],
+      "wyjasnienie": "Nowy certyfikat usługi (np. nowa CA pośrednia) bez pobrania odświeżonej TL lub z błędem po stronie dostawcy.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-wa-ekspert-02",
+      "tresc": "Serwis walidacji odświeża LOTL tylko przy starcie aplikacji, a działa miesiącami. Ryzyko?",
+      "odpowiedzi": [
+        "nieaktualne statusy usług i brak nowych kotwic"
+      ],
+      "bledne": [
+        "zbyt częste zapytania do sieci",
+        "za duże zużycie dysku",
+        "brak ryzyka"
+      ],
+      "wyjasnienie": "TLValidationJob uruchamia się okresowo (np. co kilka godzin) z cache i alarmem, gdy odświeżenie się nie powiedzie.",
+      "trudnosc": 74
+    },
+    {
+      "id": "it-wa-ekspert-03",
+      "tresc": "Napastnik podsuwa walidatorowi starą CRL, na której nie ma świeżego cofnięcia. Co go zatrzyma?",
+      "odpowiedzi": [
+        "sprawdzenie nextUpdate i numeru CRL"
+      ],
+      "bledne": [
+        "sprawdzenie rozmiaru pliku",
+        "sprawdzenie nazwy pliku",
+        "nic, CRL jest podpisana"
+      ],
+      "wyjasnienie": "CRL jest podpisana, ale może być nieaktualna. Walidator wymaga listy aktualnej względem czasu walidacji lub podpisu.",
+      "trudnosc": 76
+    },
+    {
+      "id": "it-wa-ekspert-04",
+      "tresc": "Walidator przyjmuje odpowiedzi OCSP podpisane jakimkolwiek certyfikatem z łańcuchem do zaufanej kotwicy. Błąd?",
+      "odpowiedzi": [
+        "tak — responder musi mieć upoważnienie tej CA"
+      ],
+      "bledne": [
+        "nie, każda zaufana kotwica wystarczy",
+        "tylko jeśli responder używa RSA",
+        "nie, OCSP w ogóle nie wymaga podpisu"
+      ],
+      "wyjasnienie": "Odpowiedź od innego CA o Twoim certyfikacie nic nie znaczy. Wymagane: CA wystawca albo jej delegowany responder z EKU OCSPSigning.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-wa-ekspert-05",
+      "tresc": "Zegar serwera walidacji spóźnia się o 2 dni. Jaki skutek?",
+      "odpowiedzi": [
+        "błędne oceny ważności OCSP, CRL i certyfikatów"
+      ],
+      "bledne": [
+        "wyraźnie szybsza walidacja podpisów",
+        "tylko złe daty w plikach logów",
+        "żadnego, czas nie ma tu znaczenia"
+      ],
+      "wyjasnienie": "Czas walidacji wpływa na każdą decyzję o ważności. Serwer musi mieć NTP i monitoring zegara.",
+      "trudnosc": 72
+    },
+    {
+      "id": "it-wa-ekspert-06",
+      "tresc": "Klient pyta, czemu podpis jest „ważny” w Acrobacie, a Twoje API zwraca AdESig zamiast QESig. Co mu wyjaśnisz?",
+      "odpowiedzi": [
+        "Acrobat mówi o ważności, API też o kwalifikacji"
+      ],
+      "bledne": [
+        "Acrobat zawsze się myli w tej kwestii",
+        "API ma błąd i trzeba je wyłączyć",
+        "poziom QESig w ogóle nie istnieje"
+      ],
+      "wyjasnienie": "Pokaż szczegóły: brak QcSSCD lub kwalifikatora z TL, typ certyfikatu. Ważny podpis nie zawsze jest kwalifikowany.",
+      "trudnosc": 78
+    },
+    {
+      "id": "it-wa-ekspert-07",
+      "tresc": "Walidujesz podpisy z PDF przesyłane przez użytkowników. Jakie ryzyko bezpieczeństwa samego walidatora?",
+      "odpowiedzi": [
+        "złośliwe pliki: ogromne CRL, pętle AIA, XXE"
+      ],
+      "bledne": [
+        "zbyt mało podpisów do sprawdzenia",
+        "brak obsługi polskich znaków w PDF",
+        "zbyt szybkie odpowiedzi walidatora"
+      ],
+      "wyjasnienie": "Ustaw limity rozmiaru i czasu, wyłącz DTD, ogranicz pobieranie po adresach z certyfikatów (SSRF) do zaufanych źródeł.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-wa-ekspert-08",
+      "tresc": "Walidator pobiera certyfikaty z adresów AIA w certyfikatach od użytkowników. Jaki atak to umożliwia?",
+      "odpowiedzi": [
+        "SSRF — żądania do sieci wewnętrznej z serwera"
+      ],
+      "bledne": [
+        "kradzież klucza prywatnego TSA",
+        "zmianę treści dokumentu",
+        "przyspieszenie walidacji"
+      ],
+      "wyjasnienie": "Atakujący wpisuje AIA = http://10.0.0.5/admin. Ogranicz protokoły, adresy i używaj proxy z listą dozwolonych hostów.",
+      "trudnosc": 82
+    },
+    {
+      "id": "it-wa-ekspert-09",
+      "tresc": "Raport pokazuje TOTAL-PASSED, ale dokument ma po podpisie dopisaną stronę w aktualizacji PDF. Co zrobić?",
+      "odpowiedzi": [
+        "przeczytać ostrzeżenia o zmianach i je ocenić"
+      ],
+      "bledne": [
+        "nic, wynik TOTAL-PASSED wystarcza",
+        "odrzucać wszystkie pliki PDF w ogóle",
+        "zmienić walidator na inny produkt"
+      ],
+      "wyjasnienie": "Podpis dotyczy swojej wersji. Raport DSS ma sekcję modyfikacji PDF — trzeba ją czytać.",
+      "trudnosc": 80
+    },
+    {
+      "id": "it-wa-ekspert-10",
+      "tresc": "Masz zbudować usługę walidacji dla urzędu. Jaki zestaw wymagań jest kluczowy?",
+      "odpowiedzi": [
+        "LOTL z odświeżaniem, polityka ETSI, raport 119 102-2"
+      ],
+      "bledne": [
+        "szybki i ładny interfejs graficzny",
+        "obsługa wyłącznie dokumentów PDF",
+        "prosty wynik tak/nie bez szczegółów"
+      ],
+      "wyjasnienie": "Zgodność z aktem 2025/1945, raporty do archiwizacji, odporność na awarie źródeł i ataki przez pliki.",
+      "trudnosc": 84
+    },
+    {
+      "id": "it-wa-ekspert-11",
+      "tresc": "Podpis ma znacznik czasu od TSA, której certyfikat cofnięto z powodu kompromitacji klucza. Co z POE?",
+      "odpowiedzi": [
+        "znacznik traci moc dowodową bez własnego POE"
+      ],
+      "bledne": [
+        "POE pozostaje bez żadnych zmian",
+        "podpis staje się od razu TOTAL-FAILED",
+        "stan certyfikatu TSA nie ma znaczenia"
+      ],
+      "wyjasnienie": "Napastnik z kluczem TSA mógł wystawić znacznik z dowolną datą. Ratunkiem jest wcześniejszy znacznik archiwalny nad nim.",
+      "trudnosc": 86
+    },
+    {
+      "id": "it-wa-ekspert-12",
+      "tresc": "Podsumuj: czego potrzeba, by po 20 latach wykazać ważność podpisu kwalifikowanego?",
+      "odpowiedzi": [
+        "LTA z ciągiem znaczników i historią TL"
+      ],
+      "bledne": [
+        "dobrej kopii pliku PDF i hasła",
+        "wydruku umowy z pieczątką firmy",
+        "certyfikatu ważnego przez 20 lat"
+      ],
+      "wyjasnienie": "Plus polityki i algorytmy z danego czasu. To dlatego istnieją kwalifikowane usługi przechowywania.",
+      "trudnosc": 80
+    }
+  ]
+}

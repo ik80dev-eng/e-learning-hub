@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "wa-listy",
+  "temat": "it-walidacja",
+  "nazwa": "4 · Listy zaufania: TL i LOTL",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-wa-listy-01",
+      "tresc": "Jaka norma opisuje format list zaufania (TL)? [obraz sha256:e9fa43fb235c8e622a272afb6b08eb9f436dd550b8eddf72b96124d3bc9fa649.svg]",
+      "odpowiedzi": [
+        "ETSI TS 119 612"
+      ],
+      "bledne": [
+        "ETSI EN 319 142",
+        "RFC 5280",
+        "ISO 27001"
+      ],
+      "wyjasnienie": "Akt wykonawczy 2025/1945 wskazuje TS 119 612 v2.3.1. TL to podpisany XAdES-em plik XML.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-wa-listy-02",
+      "tresc": "Co oznacza ServiceTypeIdentifier …/Svctype/CA/QC w kodzie?",
+      "odpowiedzi": [
+        "usługę wydawania certyfikatów kwalifikowanych"
+      ],
+      "bledne": [
+        "usługę znakowania czasem",
+        "usługę walidacji podpisów",
+        "usługę doręczeń elektronicznych"
+      ],
+      "wyjasnienie": "Inne typy: TSA/QTST (kwalifikowane znaczniki), QESValidation/Q, EDS/REM/Q itd.",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<tsl:TSPService>\n  <tsl:ServiceInformation>\n    <tsl:ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</tsl:ServiceTypeIdentifier>\n    <tsl:ServiceName><tsl:Name xml:lang=\"pl\">CUZ A — certyfikaty kwalifikowane</tsl:Name></tsl:ServiceName>\n    <tsl:ServiceDigitalIdentity><tsl:DigitalId><tsl:X509Certificate>MIIF…</tsl:X509Certificate></tsl:DigitalId></tsl:ServiceDigitalIdentity>\n    <tsl:ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</tsl:ServiceStatus>\n    <tsl:StatusStartingTime>2016-07-01T00:00:00Z</tsl:StatusStartingTime>\n    <tsl:ServiceInformationExtensions>\n      … <tsl:Qualifier uri=\"http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/QCWithQSCD\"/> …\n      <tsl:AdditionalServiceInformation>\n        <tsl:URI>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</tsl:URI>\n      </tsl:AdditionalServiceInformation>\n    </tsl:ServiceInformationExtensions>\n  </tsl:ServiceInformation>\n  <tsl:ServiceHistory>…</tsl:ServiceHistory>\n</tsl:TSPService>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-listy-03",
+      "tresc": "Co oznacza ServiceStatus granted w kodzie?",
+      "odpowiedzi": [
+        "usługa ma status kwalifikowany od 1.07.2016"
+      ],
+      "bledne": [
+        "usługa została wycofana",
+        "usługa czeka na kontrolę",
+        "usługa jest płatna"
+      ],
+      "wyjasnienie": "Status ma czas początku. Historia (ServiceHistory) mówi, jaki był status w przeszłości — to ważne przy walidacji starych podpisów.",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<tsl:TSPService>\n  <tsl:ServiceInformation>\n    <tsl:ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</tsl:ServiceTypeIdentifier>\n    <tsl:ServiceName><tsl:Name xml:lang=\"pl\">CUZ A — certyfikaty kwalifikowane</tsl:Name></tsl:ServiceName>\n    <tsl:ServiceDigitalIdentity><tsl:DigitalId><tsl:X509Certificate>MIIF…</tsl:X509Certificate></tsl:DigitalId></tsl:ServiceDigitalIdentity>\n    <tsl:ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</tsl:ServiceStatus>\n    <tsl:StatusStartingTime>2016-07-01T00:00:00Z</tsl:StatusStartingTime>\n    <tsl:ServiceInformationExtensions>\n      … <tsl:Qualifier uri=\"http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/QCWithQSCD\"/> …\n      <tsl:AdditionalServiceInformation>\n        <tsl:URI>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</tsl:URI>\n      </tsl:AdditionalServiceInformation>\n    </tsl:ServiceInformationExtensions>\n  </tsl:ServiceInformation>\n  <tsl:ServiceHistory>…</tsl:ServiceHistory>\n</tsl:TSPService>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-listy-04",
+      "tresc": "Po co ServiceHistory w liście zaufania?",
+      "odpowiedzi": [
+        "by ocenić status usługi w chwili złożenia podpisu"
+      ],
+      "bledne": [
+        "by pokazać ceny usług w czasie",
+        "by zachować stare loga dostawcy",
+        "by liczyć wydane certyfikaty"
+      ],
+      "wyjasnienie": "Podpis z 2019 ocenia się według statusu z 2019, nawet jeśli dziś usługa jest wycofana (withdrawn).",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-wa-listy-05",
+      "tresc": "Co oznacza kwalifikator QCWithQSCD na liście zaufania?",
+      "odpowiedzi": [
+        "certyfikaty usługi mają klucze w QSCD"
+      ],
+      "bledne": [
+        "usługa wydaje certyfikaty tylko dla stron WWW",
+        "certyfikaty są bez klucza prywatnego",
+        "usługa działa poza UE"
+      ],
+      "wyjasnienie": "Kwalifikatory z TL mogą uzupełniać lub nadpisywać informacje z certyfikatu (np. gdy CA zapomniała QcSSCD).",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "text",
+        "tekst": "<tsl:TSPService>\n  <tsl:ServiceInformation>\n    <tsl:ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</tsl:ServiceTypeIdentifier>\n    <tsl:ServiceName><tsl:Name xml:lang=\"pl\">CUZ A — certyfikaty kwalifikowane</tsl:Name></tsl:ServiceName>\n    <tsl:ServiceDigitalIdentity><tsl:DigitalId><tsl:X509Certificate>MIIF…</tsl:X509Certificate></tsl:DigitalId></tsl:ServiceDigitalIdentity>\n    <tsl:ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</tsl:ServiceStatus>\n    <tsl:StatusStartingTime>2016-07-01T00:00:00Z</tsl:StatusStartingTime>\n    <tsl:ServiceInformationExtensions>\n      … <tsl:Qualifier uri=\"http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/QCWithQSCD\"/> …\n      <tsl:AdditionalServiceInformation>\n        <tsl:URI>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</tsl:URI>\n      </tsl:AdditionalServiceInformation>\n    </tsl:ServiceInformationExtensions>\n  </tsl:ServiceInformation>\n  <tsl:ServiceHistory>…</tsl:ServiceHistory>\n</tsl:TSPService>",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-listy-06",
+      "tresc": "Kto prowadzi polską listę zaufania?",
+      "odpowiedzi": [
+        "NCCert (Narodowe Centrum Certyfikacji przy NBP)"
+      ],
+      "bledne": [
+        "Ministerstwo Cyfryzacji bezpośrednio",
+        "UODO",
+        "Urząd Komunikacji Elektronicznej"
+      ],
+      "wyjasnienie": "NCCert działa w NBP na mocy ustawy o usługach zaufania. Nadzór nad usługami zaufania sprawuje minister właściwy do spraw informatyzacji.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-wa-listy-07",
+      "tresc": "Jak walidator ufa samej LOTL, skoro wszystko od niej zależy?",
+      "odpowiedzi": [
+        "zna certyfikaty podpisujących z Dziennika Urzędowego UE"
+      ],
+      "bledne": [
+        "ufa każdej LOTL pobranej przez HTTPS",
+        "sprawdza ją w wyszukiwarce internetowej",
+        "pyta o nią użytkownika przy każdym starcie"
+      ],
+      "wyjasnienie": "Komisja publikuje certyfikaty podpisujących LOTL w OJ UE. Przy zmianie DSS obsługuje tzw. pivot LOTL — łańcuch zmian certyfikatów.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "TLValidationJob job = new TLValidationJob();\njob.setListOfTrustedListSources(new LOTLSource() {{\n    setUrl(\"https://ec.europa.eu/tools/lotl/eu-lotl.xml\");\n    setCertificateSource(certyfikatyPodpisujacychLOTL);   // z OJ UE\n    setPivotSupport(true);\n}});\njob.setOnlineDataLoader(onlineLoaderZCache);\njob.setTrustedListCertificateSource(zaufane);\njob.onlineRefresh();\n\nCommonCertificateVerifier cv = new CommonCertificateVerifier();\ncv.setTrustedCertSources(zaufane);\ncv.setOcspSource(new OnlineOCSPSource());\ncv.setCrlSource(new OnlineCRLSource());\n\nSignedDocumentValidator v = SignedDocumentValidator.fromDocument(podpisany);\nv.setCertificateVerifier(cv);\nReports r = v.validateDocument();\nSystem.out.println(r.getSimpleReport().getIndication(r.getSimpleReport().getFirstSignatureId()));",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-listy-08",
+      "tresc": "Co robi setPivotSupport(true) w kodzie?",
+      "odpowiedzi": [
+        "pozwala przejść przez zmiany certyfikatów LOTL"
+      ],
+      "bledne": [
+        "wyłącza sprawdzanie podpisu samej LOTL",
+        "obraca listę zaufania o 90 stopni",
+        "pobiera wyłącznie polską listę zaufania"
+      ],
+      "wyjasnienie": "Pivot LOTL zawiera nowe certyfikaty podpisujących. Walidator przechodzi od zaufanego punktu startowego do aktualnej listy.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "TLValidationJob job = new TLValidationJob();\njob.setListOfTrustedListSources(new LOTLSource() {{\n    setUrl(\"https://ec.europa.eu/tools/lotl/eu-lotl.xml\");\n    setCertificateSource(certyfikatyPodpisujacychLOTL);   // z OJ UE\n    setPivotSupport(true);\n}});\njob.setOnlineDataLoader(onlineLoaderZCache);\njob.setTrustedListCertificateSource(zaufane);\njob.onlineRefresh();\n\nCommonCertificateVerifier cv = new CommonCertificateVerifier();\ncv.setTrustedCertSources(zaufane);\ncv.setOcspSource(new OnlineOCSPSource());\ncv.setCrlSource(new OnlineCRLSource());\n\nSignedDocumentValidator v = SignedDocumentValidator.fromDocument(podpisany);\nv.setCertificateVerifier(cv);\nReports r = v.validateDocument();\nSystem.out.println(r.getSimpleReport().getIndication(r.getSimpleReport().getFirstSignatureId()));",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-wa-listy-09",
+      "tresc": "Jak często musi być wydawana nowa lista zaufania?",
+      "odpowiedzi": [
+        "co najwyżej co 6 miesięcy (NextUpdate)"
+      ],
+      "bledne": [
+        "raz na 10 lat",
+        "codziennie o północy",
+        "tylko przy zmianie rządu"
+      ],
+      "wyjasnienie": "Lista ma NextUpdate nie dalszy niż 6 miesięcy. Zmiana statusu usługi powoduje szybszą publikację.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-wa-listy-10",
+      "tresc": "Certyfikat deklaruje QcCompliance, ale jego CA nie ma na żadnej TL. Czy podpis jest kwalifikowany?",
+      "odpowiedzi": [
+        "nie — o statusie decyduje wpis na liście zaufania"
+      ],
+      "bledne": [
+        "tak, certyfikat sam to deklaruje",
+        "tak, jeśli CA jest z UE",
+        "tak, przy poziomie LTA"
+      ],
+      "wyjasnienie": "Każdy może wpisać QcStatements. Bez wpisu na TL z odpowiednim typem i statusem walidator zwróci najwyżej AdES.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-wa-listy-11",
+      "tresc": "Po co lista zaufania jest podpisana?",
+      "odpowiedzi": [
+        "by nikt nie wstawił na nią fałszywej usługi"
+      ],
+      "bledne": [
+        "by zmniejszyć rozmiar pliku",
+        "by była czytelna dla ludzi",
+        "bo XML wymaga podpisu"
+      ],
+      "wyjasnienie": "Podpis XAdES operatora TL, a ten — weryfikowany certyfikatami z LOTL. Cały łańcuch zaufania wraca do OJ UE.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-wa-listy-12",
+      "tresc": "Czy listy zaufania obejmują też podmioty spoza UE?",
+      "odpowiedzi": [
+        "tak, po porozumieniu z UE (art. 14)"
+      ],
+      "bledne": [
+        "tak, zawsze i ze wszystkich krajów świata",
+        "nie, nigdy i z żadnego kraju",
+        "tylko z krajów należących do Schengen"
+      ],
+      "wyjasnienie": "Art. 14 eIDAS: porozumienia o uznawaniu. Przykładem są pilotaże i umowy (np. Ukraina) wpisane do LOTL jako osobne listy.",
+      "trudnosc": 60
+    }
+  ]
+}

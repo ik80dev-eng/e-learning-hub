@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "eu-podpis",
+  "temat": "it-eudi-arf",
+  "nazwa": "6 · Podpis kwalifikowany w portfelu",
+  "kolejnosc": 60,
+  "pytania": [
+    {
+      "id": "it-eu-podpis-01",
+      "tresc": "Czy portfel EUDI ma umożliwiać złożenie kwalifikowanego podpisu elektronicznego?",
+      "odpowiedzi": [
+        "tak, darmowo do celów nieprofesjonalnych"
+      ],
+      "bledne": [
+        "nie, portfel służy tylko do identyfikacji",
+        "tak, ale za opłatą za każdy podpis",
+        "tylko przedsiębiorcom z NIP"
+      ],
+      "wyjasnienie": "Art. 5a(5)(g): użytkownik może podpisywać podpisem kwalifikowanym; dla osób fizycznych do celów nieprofesjonalnych bezpłatnie (państwo może wprowadzić środki, by darmowość dotyczyła tylko celów nieprofesjonalnych).",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-eu-podpis-02",
+      "tresc": "Kto wystawia certyfikat kwalifikowany do podpisu w portfelu?",
+      "odpowiedzi": [
+        "kwalifikowany dostawca usług zaufania (CUZ)"
+      ],
+      "bledne": [
+        "dostawca PID przy wydaniu PID",
+        "sam użytkownik w aplikacji",
+        "każda RP, która przyjmuje podpis"
+      ],
+      "wyjasnienie": "Certyfikat kwalifikowany zawsze wydaje QTSP. PID może posłużyć do zdalnej identyfikacji przy jego wydaniu.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-eu-podpis-03",
+      "tresc": "Jakie dwa modele podpisu kwalifikowanego opisuje ARF?",
+      "odpowiedzi": [
+        "lokalny w WSCD oraz zdalny u QTSP"
+      ],
+      "bledne": [
+        "mailowy i SMS-owy",
+        "papierowy i cyfrowy",
+        "jednorazowy i abonamentowy"
+      ],
+      "wyjasnienie": "Lokalnie: klucz w certyfikowanym QSCD w urządzeniu. Zdalnie: klucz w zdalnym QSCD (HSM) zarządzanym przez QTSP, a portfel służy do uwierzytelnienia i zgody.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-eu-podpis-04",
+      "tresc": "Do czego portfel przydaje się w podpisie zdalnym, skoro klucz jest u QTSP?",
+      "odpowiedzi": [
+        "uwierzytelnia użytkownika i autoryzuje konkretny podpis"
+      ],
+      "bledne": [
+        "przechowuje kopię klucza na wypadek awarii",
+        "oblicza skrót dokumentu dla QTSP",
+        "wysyła dokument do RP pocztą"
+      ],
+      "wyjasnienie": "Portfel prezentuje PID lub inną atestację, a użytkownik zatwierdza podpis konkretnego dokumentu. To pokrywa wymaganie, by klucz był pod wyłączną kontrolą podpisującego (SCAL2).",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-podpis-05",
+      "tresc": "Jak w OpenID4VP przekazać do portfela informację, co dokładnie użytkownik podpisuje?",
+      "odpowiedzi": [
+        "przez transaction_data w żądaniu prezentacji"
+      ],
+      "bledne": [
+        "w nazwie pliku przesłanego z RP",
+        "w nagłówku User-Agent przeglądarki",
+        "nie da się, portfel tego nie widzi"
+      ],
+      "wyjasnienie": "transaction_data wiąże prezentację z konkretną transakcją (np. skrótem dokumentu). Portfel pokazuje to użytkownikowi i dołącza skrót do podpisu (np. w KB-JWT).",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-eu-podpis-06",
+      "tresc": "Który standard ETSI opisuje profil protokołów zdalnego podpisu, zgodny z CSC API?",
+      "odpowiedzi": [
+        "ETSI TS 119 432"
+      ],
+      "bledne": [
+        "ETSI EN 319 142",
+        "ETSI TS 119 612",
+        "ETSI EN 319 411-2"
+      ],
+      "wyjasnienie": "TS 119 432 opisuje protokoły tworzenia podpisu zdalnego. 319 142 to PAdES, 119 612 to listy zaufania, 319 411-2 to polityka wydawania certyfikatów kwalifikowanych.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-eu-podpis-07",
+      "tresc": "Co oznacza skrót QSCD?",
+      "odpowiedzi": [
+        "kwalifikowane urządzenie do składania podpisu"
+      ],
+      "bledne": [
+        "kwalifikowany standard certyfikatów danych",
+        "szybki serwer kryptograficzny dostawcy",
+        "kod QR z danymi podpisującego"
+      ],
+      "wyjasnienie": "Qualified Signature Creation Device. Musi być certyfikowany, a lista certyfikowanych urządzeń jest publikowana. Podpis kwalifikowany = podpis zaawansowany + certyfikat kwalifikowany + QSCD.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-eu-podpis-08",
+      "tresc": "Jakim formatem najczęściej podpisuje się PDF z portfela?",
+      "odpowiedzi": [
+        "PAdES"
+      ],
+      "bledne": [
+        "CAdES detached",
+        "XAdES enveloped",
+        "JAdES compact"
+      ],
+      "wyjasnienie": "PDF ma wbudowane miejsce na podpis — PAdES. Dla JSON-a pasuje JAdES, dla XML-a XAdES, dla dowolnych plików CAdES lub kontener ASiC.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-eu-podpis-09",
+      "tresc": "Użytkownik ma zatwierdzić podpis umowy kredytowej, ale portfel pokazuje tylko „Podpisz dokument”. Co jest nie tak?",
+      "odpowiedzi": [
+        "brak informacji, co dokładnie się podpisuje"
+      ],
+      "bledne": [
+        "dokument jest za krótki do podpisu",
+        "podpis jest wtedy szybszy niż zwykle",
+        "nic, tak powinno być"
+      ],
+      "wyjasnienie": "Zasada WYSIWYS (what you see is what you sign): użytkownik musi widzieć przynajmniej nazwę i skrót dokumentu. Inaczej łatwo podsunąć inny plik.",
+      "trudnosc": 58
+    },
+    {
+      "id": "it-eu-podpis-10",
+      "tresc": "Firma chce podpisywać faktury pieczęcią w imieniu spółki. Co jest potrzebne?",
+      "odpowiedzi": [
+        "kwalifikowany certyfikat do pieczęci elektronicznej"
+      ],
+      "bledne": [
+        "kwalifikowany podpis prezesa z PID",
+        "PID osoby prawnej w portfelu",
+        "zwykły certyfikat TLS domeny"
+      ],
+      "wyjasnienie": "Pieczęć elektroniczna należy do osoby prawnej i potwierdza pochodzenie i integralność. Podpis jest dla osób fizycznych.",
+      "trudnosc": 52
+    },
+    {
+      "id": "it-eu-podpis-11",
+      "tresc": "Czym jest „podpis zaawansowany oparty na certyfikacie kwalifikowanym” (AdES/QC)?",
+      "odpowiedzi": [
+        "podpisem z certyfikatem kwalifikowanym, ale bez QSCD"
+      ],
+      "bledne": [
+        "podpisem kwalifikowanym w innej nazwie",
+        "podpisem złożonym ręcznie na tablecie",
+        "podpisem bez żadnego certyfikatu"
+      ],
+      "wyjasnienie": "Brakuje mu QSCD, więc nie jest kwalifikowany i nie ma automatycznie mocy podpisu własnoręcznego. Walidator raportuje to jako osobny poziom.",
+      "trudnosc": 62
+    },
+    {
+      "id": "it-eu-podpis-12",
+      "tresc": "Portfel ma podpisać lokalnie w WSCD. Co musi wiedzieć RP, by uznać podpis za kwalifikowany?",
+      "odpowiedzi": [
+        "że klucz jest w certyfikowanym QSCD, a certyfikat kwalifikowany"
+      ],
+      "bledne": [
+        "że portfel ma zainstalowaną najnowszą wersję aplikacji",
+        "że użytkownik zatwierdził podpis odciskiem palca",
+        "że podpisany dokument ma mniej niż 10 MB"
+      ],
+      "wyjasnienie": "Status kwalifikowany wynika z certyfikatu (QcStatement, lista zaufania) i z tego, że klucz jest w QSCD (QcSSCD w certyfikacie). Walidator sprawdza oba.",
+      "trudnosc": 68
+    }
+  ]
+}

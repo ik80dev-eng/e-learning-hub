@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "eu-urzadzenie",
+  "temat": "it-eudi-arf",
+  "nazwa": "4 · Jednostka portfela, WSCD i atestacje",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-eu-urzadzenie-01",
+      "tresc": "Czym jest WSCD w architekturze portfela? [obraz sha256:b32d957ccfd449f0a7342b5b5e29b229b04e71f2434b7cd56496b04b49286d33.svg]",
+      "odpowiedzi": [
+        "bezpiecznym urządzeniem przechowującym klucze portfela"
+      ],
+      "bledne": [
+        "serwerem, na którym Komisja trzyma dane",
+        "formatem pliku z atestacją",
+        "protokołem łączności przez Bluetooth"
+      ],
+      "wyjasnienie": "Wallet Secure Cryptographic Device: chip w telefonie (secure element), eSIM/eUICC, karta zewnętrzna albo zdalny HSM. Klucze prywatne nie opuszczają WSCD.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-eu-urzadzenie-02",
+      "tresc": "Czym różni się WSCA od WSCD?",
+      "odpowiedzi": [
+        "WSCA to aplikacja kryptograficzna działająca w WSCD"
+      ],
+      "bledne": [
+        "WSCA to klucz, a WSCD to certyfikat",
+        "WSCA to wersja WSCD dla tabletów",
+        "nie ma różnicy, to synonimy"
+      ],
+      "wyjasnienie": "WSCD to sprzęt (lub zdalny HSM), a WSCA to oprogramowanie w nim, które tworzy klucze i podpisuje. Portfel rozmawia z WSCA.",
+      "trudnosc": 38
+    },
+    {
+      "id": "it-eu-urzadzenie-03",
+      "tresc": "Po co dostawca portfela wystawia atestację jednostki portfela (WUA)? [obraz sha256:b32d957ccfd449f0a7342b5b5e29b229b04e71f2434b7cd56496b04b49286d33.svg]",
+      "odpowiedzi": [
+        "by wystawca wiedział, że klucz jest w certyfikowanym portfelu"
+      ],
+      "bledne": [
+        "by użytkownik mógł zmienić kolor aplikacji",
+        "by sklep z aplikacjami ją opublikował",
+        "by RP mogła wysłać reklamę do portfela"
+      ],
+      "wyjasnienie": "Wystawca PID przed wydaniem sprawdza WUA: czy portfel jest zaufany i nieodwołany, i że klucz do atestacji powstał w WSCD o odpowiednim poziomie odporności.",
+      "trudnosc": 42
+    },
+    {
+      "id": "it-eu-urzadzenie-04",
+      "tresc": "Czym jest atestacja klucza (key attestation) przy wydawaniu PID?",
+      "odpowiedzi": [
+        "dowodem, w jakim urządzeniu i jak chroniony jest klucz"
+      ],
+      "bledne": [
+        "kopią klucza prywatnego dla wystawcy",
+        "podpisem użytkownika pod regulaminem",
+        "listą wszystkich kluczy w telefonie"
+      ],
+      "wyjasnienie": "W profilu HAIP portfel przesyła atestację klucza podpisaną przez dostawcę portfela. Wystawca nie widzi klucza prywatnego, tylko wiarygodne informacje o jego ochronie.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-eu-urzadzenie-05",
+      "tresc": "Dlaczego klucz do PID nie może leżeć zwykłym plikiem w pamięci aplikacji?",
+      "odpowiedzi": [
+        "złośliwe oprogramowanie mogłoby go skopiować"
+      ],
+      "bledne": [
+        "bo plik zajmowałby za dużo miejsca",
+        "bo pliki nie obsługują krzywych eliptycznych",
+        "bo system zabrania zapisu plików"
+      ],
+      "wyjasnienie": "Poziom wysoki wymaga odporności na atakującego o wysokim potencjale. Klucz w WSCD nie da się wyeksportować — nawet z uprawnieniami roota.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-eu-urzadzenie-06",
+      "tresc": "Co oznacza „instancja portfela” w porównaniu z „rozwiązaniem portfela”?",
+      "odpowiedzi": [
+        "konkretna instalacja u użytkownika kontra produkt"
+      ],
+      "bledne": [
+        "wersja testowa kontra wersja produkcyjna",
+        "wersja na iOS kontra wersja na Androida",
+        "to dwie nazwy tego samego"
+      ],
+      "wyjasnienie": "Rozwiązanie portfela (wallet solution) jest certyfikowane jako produkt. Instancja (wallet instance) to jego kopia na Twoim telefonie, z własnymi kluczami i atestacjami.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-eu-urzadzenie-07",
+      "tresc": "Telefon nie ma secure elementu. Jaką opcję WSCD przewiduje ARF?",
+      "odpowiedzi": [
+        "zdalny HSM u dostawcy portfela"
+      ],
+      "bledne": [
+        "zapis klucza w chmurze użytkownika",
+        "rezygnację z kluczy w ogóle",
+        "klucz w pliku chronionym hasłem"
+      ],
+      "wyjasnienie": "Zdalny WSCD to HSM, do którego portfel uwierzytelnia się (np. PIN-em i kluczem urządzenia). Kontrola nad kluczem zostaje przy użytkowniku.",
+      "trudnosc": 48
+    },
+    {
+      "id": "it-eu-urzadzenie-08",
+      "tresc": "Dostawca portfela unieważnia atestację jednostki (WUA). Co to oznacza dla użytkownika?",
+      "odpowiedzi": [
+        "wystawcy przestaną wydawać mu nowe atestacje"
+      ],
+      "bledne": [
+        "traci on obywatelstwo w rejestrze",
+        "wszystkie dane w portfelu znikają od razu",
+        "nic, WUA nie ma żadnego znaczenia"
+      ],
+      "wyjasnienie": "Unieważnienie zwykle wynika z wykrytej podatności lub kradzieży. Wystawcy sprawdzają status WUA; wydane PID mogą zostać też cofnięte przez dostawcę PID.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-eu-urzadzenie-09",
+      "tresc": "Po co portfel wymaga PIN-u lub biometrii przy podpisywaniu prezentacji?",
+      "odpowiedzi": [
+        "by potwierdzić, że klucza używa właściciel"
+      ],
+      "bledne": [
+        "by przyspieszyć działanie kryptografii",
+        "by RP mogła zapisać odcisk palca",
+        "by naładować baterię telefonu"
+      ],
+      "wyjasnienie": "To drugi czynnik obok posiadania telefonu. Biometria zostaje lokalnie — RP nie dostaje odcisku ani twarzy.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-eu-urzadzenie-10",
+      "tresc": "Co sprawdza certyfikacja rozwiązania portfela (CIR 2024/2981)?",
+      "odpowiedzi": [
+        "zgodność z wymaganiami bezpieczeństwa i funkcjonalnymi"
+      ],
+      "bledne": [
+        "szybkość działania na starych telefonach",
+        "kolorystykę i dostępność interfejsu",
+        "liczbę pobrań w sklepie z aplikacjami"
+      ],
+      "wyjasnienie": "Portfele są certyfikowane przez akredytowane jednostki w krajowych schematach certyfikacji. ARF 3.0 (lipiec 2026) dodał wspólne przypadki testowe zgodności funkcjonalnej.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-urzadzenie-11",
+      "tresc": "Ktoś wgrał zmodyfikowaną aplikację portfela. Co powinno zablokować wydanie jej PID?",
+      "odpowiedzi": [
+        "brak ważnej atestacji jednostki od dostawcy"
+      ],
+      "bledne": [
+        "brak połączenia z internetem",
+        "zbyt stary system operacyjny",
+        "nieprawidłowy numer telefonu"
+      ],
+      "wyjasnienie": "Dostawca portfela wystawia WUA tylko po sprawdzeniu integralności aplikacji (atestacja platformy, np. Play Integrity / App Attest). Podróbka nie uzyska WUA.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-eu-urzadzenie-12",
+      "tresc": "Dlaczego WUA powinna być prezentowana wystawcy, ale zwykle nie RP?",
+      "odpowiedzi": [
+        "WUA identyfikuje instancję i ułatwia śledzenie"
+      ],
+      "bledne": [
+        "RP nie umie zweryfikować podpisu na WUA",
+        "WUA jest zbyt duża dla zapytań od RP",
+        "RP mają prawny zakaz sprawdzania podpisów"
+      ],
+      "wyjasnienie": "WUA identyfikuje instancję. Gdyby trafiała do każdej RP, ułatwiałaby korelację. RP ufa wystawcy atestacji, a ten sprawdził WUA przy wydaniu.",
+      "trudnosc": 62
+    }
+  ]
+}
