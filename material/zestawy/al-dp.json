@@ -23,14 +23,14 @@
       "id": "Memoizacja a tabulacja — różnica?→memoizacja: rekurencja + pamięć wyników (z góry), tabulacja: tabela wypełniana od małych przypadków (z dołu)",
       "tresc": "Memoizacja a tabulacja — różnica?",
       "odpowiedzi": [
-        "memoizacja"
+        "memoizacja: z góry z pamięcią, tabulacja: z dołu"
       ],
       "bledne": [
-        "to to samo",
-        "tabulacja jest wolniejsza zawsze",
-        "memoizacja nie używa pamięci"
+        "to dwie nazwy tej samej techniki",
+        "tabulacja zawsze wymaga rekurencji",
+        "memoizacja nie zużywa pamięci"
       ],
-      "wyjasnienie": "Rekurencja + pamięć wyników (z góry), tabulacja: tabela wypełniana od małych przypadków (z dołu). Tabulacja nie grozi przepełnieniem stosu",
+      "wyjasnienie": "Memoizacja to rekurencja, która zapamiętuje wyniki (od góry). Tabulacja wypełnia tabelę od najmniejszych przypadków (od dołu), bez rekurencji.",
       "trudnosc": 44
     },
     {

@@ -42,14 +42,14 @@
       "id": "[obraz it/kr-os-czasu.svg] Jaka jest historia MD5?→Rivest 1991 — kolizje od 2004 (Wang), w 2008 fałszywy certyfikat CA, w 2012 malware Flame",
       "tresc": "[obraz it/kr-os-czasu.svg] Jaka jest historia MD5?",
       "odpowiedzi": [
-        "Rivest 1991"
+        "Rivest 1991, kolizje od 2004, dziś niebezpieczny"
       ],
       "bledne": [
-        "nadal bezpieczny do podpisów",
-        "to następca SHA-3",
-        "złamany dopiero kwantowo"
+        "nadal bezpieczny do podpisów cyfrowych",
+        "następca SHA-3 wydany w 2015",
+        "złamany dopiero komputerem kwantowym"
       ],
-      "wyjasnienie": "Kolizje od 2004 (Wang), w 2008 fałszywy certyfikat CA, w 2012 malware Flame. MD5 tylko jako suma kontrolna tam, gdzie nie ma przeciwnika",
+      "wyjasnienie": "Zaprojektował go Rivest w 1991. Kolizje od 2004 (Wang), w 2008 fałszywy certyfikat CA, w 2012 malware Flame. MD5 tylko jako suma kontrolna tam, gdzie nie ma przeciwnika.",
       "trudnosc": 56
     },
     {

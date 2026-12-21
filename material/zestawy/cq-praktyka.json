@@ -65,14 +65,14 @@
       "id": "Testowanie agregatu z event sourcingiem w stylu given–when–then?→given: wcześniejsze zdarzenia, when: polecenie, then: oczekiwane nowe zdarzenia albo wyjątek",
       "tresc": "Testowanie agregatu z event sourcingiem w stylu given–when–then?",
       "odpowiedzi": [
-        "given"
+        "given: zdarzenia, when: polecenie, then: nowe zdarzenia"
       ],
       "bledne": [
-        "given baza when SQL then logi",
-        "tylko testy E2E",
-        "testy z mockami Kafki"
+        "given: stan bazy, when: zapytanie SQL, then: logi",
+        "wyłącznie testy end-to-end całego systemu",
+        "testy z atrapami brokera Kafki zamiast agregatu"
       ],
-      "wyjasnienie": "Wcześniejsze zdarzenia, when: polecenie, then: oczekiwane nowe zdarzenia albo wyjątek. Czytelne i bez bazy",
+      "wyjasnienie": "Given — wcześniejsze zdarzenia, when — polecenie, then — oczekiwane nowe zdarzenia albo wyjątek. Czytelne i bez bazy.",
       "trudnosc": 58
     },
     {

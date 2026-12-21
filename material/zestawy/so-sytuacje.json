@@ -30,8 +30,13 @@
         "LSP",
         "ISP"
       ],
-      "wyjasnienie": "strategia per państwo albo tabela stawek w konfiguracji",
-      "trudnosc": 46
+      "wyjasnienie": "Open–Closed: kod otwarty na rozszerzenie, zamknięty na modyfikację. Proste stawki trzymaj w tabeli lub konfiguracji, a złożone reguły (np. progi dla USA) jako osobne strategie RegulaCla.",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// Źle — każde nowe państwo to zmiana działającej metody:\nclass KalkulatorCla {\n    BigDecimal oblicz(Paczka p) {\n        switch (p.kraj()) {\n            case \"DE\": return p.wartosc().multiply(new BigDecimal(\"0.00\"));\n            case \"US\": return p.wartosc().multiply(new BigDecimal(\"0.05\"));\n            case \"GB\": return p.wartosc().multiply(new BigDecimal(\"0.04\"));\n            // … i tak dla każdego nowego kraju\n            default: throw new IllegalArgumentException(p.kraj());\n        }\n    }\n}\n\n// Lepiej — nowe państwo to nowa konfiguracja albo nowa klasa:\ninterface RegulaCla { BigDecimal clo(Paczka p); }\nclass KalkulatorCla {\n    private final Map<String, RegulaCla> reguly;   // z konfiguracji lub beanów\n    BigDecimal oblicz(Paczka p) { return reguly.get(p.kraj()).clo(p); }\n}",
+        "kompiluj": false
+      }
     },
     {
       "id": "Interfejs Repozytorium ma 25 metod, a większość klientów używa dwóch. Naruszona zasada?→ISP",
@@ -170,8 +175,13 @@
         "kopiowanie klas",
         "statyczne metody"
       ],
-      "wyjasnienie": "rola jako obiekt — pracownik może pełnić kilka ról naraz",
-      "trudnosc": 64
+      "wyjasnienie": "Rola jako obiekt — pracownik może pełnić kilka ról naraz, a awans to zmiana listy ról, nie zmiana klasy obiektu. Głębokie dziedziczenie wiąże zachowania na stałe i łatwo łamie LSP.",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// Źle — głębokie dziedziczenie, każdy poziom nadpisuje 5 metod:\nclass Pracownik { Pieniadze premia() {…} boolean mozeZatwierdzic(Wydatek w) {…} … }\nclass Kierownik extends Pracownik { @Override … ×5 }\nclass Dyrektor  extends Kierownik { @Override … ×5 }\nclass Prezes    extends Dyrektor  { @Override … ×5 }\n// A co, gdy kierownik jest też mentorem albo pełni zastępstwo dyrektora?\n\n// Lepiej — role jako obiekty, pracownik może mieć kilka naraz:\ninterface Rola { boolean mozeZatwierdzic(Wydatek w); Pieniadze premia(Pensja p); }\nrecord Kierowanie(Pieniadze limit) implements Rola { … }\nrecord Zarzad() implements Rola { … }\nclass Pracownik {\n    private final List<Rola> role = new ArrayList<>();\n    boolean mozeZatwierdzic(Wydatek w) {\n        return role.stream().anyMatch(r -> r.mozeZatwierdzic(w));\n    }\n}",
+        "kompiluj": false
+      }
     }
   ]
 }

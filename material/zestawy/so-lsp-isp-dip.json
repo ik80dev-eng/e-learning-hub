@@ -7,7 +7,7 @@
   "pytania": [
     {
       "id": "Klasyczny przykład naruszenia LSP: Kwadrat dziedziczy po Prostokącie. Dlaczego problem?→ustawienie szerokości kwadratu zmienia też wysokość — kod oczekujący prostokąta dostaje błędne pole",
-      "tresc": "Klasyczny przykład naruszenia LSP: Kwadrat dziedziczy po Prostokącie. Dlaczego problem?",
+      "tresc": "Klasyczny przykład naruszenia LSP: Kwadrat dziedziczy po Prostokącie. Dlaczego to problem?",
       "odpowiedzi": [
         "zmiana szerokości kwadratu zmienia też wysokość"
       ],
@@ -16,8 +16,13 @@
         "Java nie skompiluje takiego dziedziczenia",
         "prostokąt liczy pole wolniej niż kwadrat"
       ],
-      "wyjasnienie": "Kod oczekujący prostokąta dostaje błędne pole. Po setSzerokosc(5), setWysokosc(4) prostokąt ma pole 20, „kwadrat” — 16",
-      "trudnosc": 40
+      "wyjasnienie": "Kod oczekujący prostokąta dostaje błędne pole: dla Prostokata 20, dla Kwadratu 16 (sprawdzone na JDK 25). Kwadrat nie dotrzymuje kontraktu „szerokość i wysokość ustawia się osobno”. Lepiej: wspólny interfejs Figura z metodą pole() i dwie niezależne klasy.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Prostokat {\n    protected int szer, wys;\n    void setSzerokosc(int s) { szer = s; }\n    void setWysokosc(int w)  { wys = w; }\n    int pole() { return szer * wys; }\n}\nclass Kwadrat extends Prostokat {\n    @Override void setSzerokosc(int s) { szer = s; wys = s; }\n    @Override void setWysokosc(int w)  { szer = w; wys = w; }\n}\nstatic int test(Prostokat p) {\n    p.setSzerokosc(5);\n    p.setWysokosc(4);\n    return p.pole();          // oczekujemy 20\n}\n// uruchomione: test(new Prostokat()) = 20, test(new Kwadrat()) = 16",
+        "kompiluj": false
+      }
     },
     {
       "id": "[obraz it/so-kod-lsp.svg] Która zasada jest naruszona?→LSP — podklasa rzuca wyjątek tam, gdzie klasa bazowa działa",
@@ -143,8 +148,13 @@
         "dziedziczyć po klasie MySqlRepo",
         "dodać if na typ bazy danych"
       ],
-      "wyjasnienie": "Serwis zna interfejs repozytorium, a implementację dostaje z zewnątrz. W Springu: wstrzyknięcie przez konstruktor",
-      "trudnosc": 56
+      "wyjasnienie": "Serwis zna tylko interfejs, a implementację dostaje z zewnątrz:\ninterface ZamowieniaRepo { void zapisz(Zamowienie z); }\nclass ZamowienieService {\n    private final ZamowieniaRepo repo;\n    ZamowienieService(ZamowieniaRepo repo) { this.repo = repo; }\n}\nW Springu MySqlZamowieniaRepo to bean implementujący interfejs, a w teście podasz implementację w pamięci.",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class ZamowienieService {\n    private final MySqlZamowieniaRepo repo\n        = new MySqlZamowieniaRepo(\"jdbc:mysql://prod…\");\n\n    void zloz(Zamowienie z) {\n        repo.insert(z);\n    }\n}",
+        "kompiluj": false
+      }
     },
     {
       "id": "Odwrócenie zależności (DIP) a wstrzykiwanie zależności (DI) — różnica?→DIP to zasada (zależ od abstrakcji), DI to technika dostarczania zależności z zewnątrz",
@@ -157,8 +167,13 @@
         "DI to zasada, a DIP to framework",
         "DIP dotyczy tylko baz danych"
       ],
-      "wyjasnienie": "DIP: zależ od abstrakcji. DI: zależności przychodzą z zewnątrz. Spring to kontener IoC realizujący DI",
-      "trudnosc": 58
+      "wyjasnienie": "DIP to zasada projektu: moduł wysokiego poziomu (Zamowienia) i niskiego (SMTP) zależą od abstrakcji, którą definiuje domena. DI to technika: zależność przychodzi z zewnątrz — ręcznie, w teście lambdą albo przez kontener Springa. Można mieć DI bez DIP (wstrzykujesz konkretną klasę) i DIP bez kontenera.",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// DIP bez żadnego frameworka — tylko kierunek zależności:\ninterface Powiadomienia { void wyslij(String do_, String tekst); }   // należy do domeny\nclass Zamowienia {\n    private final Powiadomienia powiadomienia;\n    Zamowienia(Powiadomienia p) { this.powiadomienia = p; }       // DI przez konstruktor\n}\nclass SmtpPowiadomienia implements Powiadomienia { … }             // infrastruktura\n\n// DI ręcznie (np. w main albo w teście):\nvar zamowienia = new Zamowienia(new SmtpPowiadomienia());\nvar wTescie    = new Zamowienia((d, t) -> wyslane.add(t));\n\n// DI przez kontener Springa: Spring sam znajdzie bean Powiadomienia\n@Service class Zamowienia { Zamowienia(Powiadomienia p) { … } }",
+        "kompiluj": false
+      }
     },
     {
       "id": "Kto „posiada” interfejs w DIP — domena czy infrastruktura?→domena (warstwa wyższa) definiuje interfejs, infrastruktura go implementuje",

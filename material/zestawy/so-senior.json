@@ -86,8 +86,13 @@
         "dwie klasy w jednym pliku",
         "zależność od zegara systemowego"
       ],
-      "wyjasnienie": "Łatwo zapomnieć. Lepiej: poprawny obiekt od razu z konstruktora albo budowniczego",
-      "trudnosc": 70
+      "wyjasnienie": "Łatwo zapomnieć o init() albo pomylić kolejność. Lepiej: poprawny obiekt od razu z konstruktora albo budowniczego, który pilnuje kompletności.",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// Źle — kolejność wywołań to ukryta reguła:\nvar klient = new KlientHttp();\nklient.init();                 // zapomnisz → NullPointerException\nklient.ustawToken(token);      // zapomnisz → 401\nklient.pobierz(\"/cele\");\n\n// Lepiej — obiekt poprawny od razu po utworzeniu:\nvar klient = KlientHttp.builder()\n        .adres(adres)\n        .token(token)\n        .build();              // build() sprawdza komplet\nklient.pobierz(\"/cele\");",
+        "kompiluj": false
+      }
     },
     {
       "id": "Co to „connascence” i dlaczego bywa lepszą miarą niż SOLID?→rodzaje i siła powiązań między fragmentami kodu — od nazwy (słaba) po kolejność i wartość (silna)",
@@ -170,8 +175,13 @@
         "każda wersja to nowy serwis",
         "LSP nie dotyczy API"
       ],
-      "wyjasnienie": "Klienci nie mogą się zepsuć. Dodawać pola można, usuwać i zmieniać znaczenie — nie",
-      "trudnosc": 82
+      "wyjasnienie": "Nowa wersja ma dać się „podstawić” w miejsce starej, tak jak podtyp w miejsce typu bazowego. Dodawać pola opcjonalne można. Usuwać pola, zmieniać typy, nazwy i znaczenie — nie; to wymaga nowej wersji API.",
+      "trudnosc": 82,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "// v1 — kontrakt, na którym polegają klienci:\nGET /api/cele/7  →  { \"id\": 7, \"nazwa\": \"Angielski\", \"postep\": 0.4 }\n\n// v1 po zmianie ZGODNEJ (jak poprawny podtyp):\n{ \"id\": 7, \"nazwa\": \"Angielski\", \"postep\": 0.4, \"termin\": \"2027-01-15\" }\n// nowe pole opcjonalne — stary klient je zignoruje\n\n// v1 po zmianie ŁAMIĄCEJ (jak zły podtyp):\n{ \"id\": \"7\", \"tytul\": \"Angielski\", \"postep\": 40 }\n// zmieniony typ id, nazwa pola i skala postępu — stary klient się wywróci\n// → to wymaga nowej wersji /api/v2",
+        "kompiluj": false
+      }
     }
   ]
 }

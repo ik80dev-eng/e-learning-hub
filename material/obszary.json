@@ -114,6 +114,30 @@
       "obszar": "it",
       "nazwa": "Obliczenia kwantowe · Komputery kwantowe",
       "app": "cwicz"
+    },
+    {
+      "id": "it-cqrs",
+      "obszar": "it",
+      "nazwa": "Architektura · CQRS i event sourcing",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-ddd",
+      "obszar": "it",
+      "nazwa": "Architektura · DDD (Domain-Driven Design)",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-solid",
+      "obszar": "it",
+      "nazwa": "Architektura · SOLID i czysty kod",
+      "app": "cwicz"
+    },
+    {
+      "id": "it-wzorce",
+      "obszar": "it",
+      "nazwa": "Architektura · Wzorce projektowe",
+      "app": "cwicz"
     }
   ]
 }

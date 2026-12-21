@@ -9,14 +9,14 @@
       "id": "Czym różni się liveness od readiness w Actuatorze?→liveness — czy proces żyje (restart), readiness — czy przyjmować ruch",
       "tresc": "Czym różni się liveness od readiness w Actuatorze?",
       "odpowiedzi": [
-        "liveness"
+        "liveness: czy żyje, readiness: czy przyjmować ruch"
       ],
       "bledne": [
-        "to synonimy",
-        "liveness dla bazy i readiness dla dysku",
+        "to dwie nazwy tej samej sondy",
+        "liveness dla bazy, readiness dla dysku",
         "readiness restartuje kontener"
       ],
-      "wyjasnienie": "Czy proces żyje (restart), readiness — czy przyjmować ruch. baza niedostępna → readiness DOWN, ale nie restart",
+      "wyjasnienie": "Nieudany liveness kończy się restartem. Nieudany readiness tylko wyłącza instancję z ruchu, np. na czas rozgrzewania albo awarii bazy.",
       "trudnosc": 60
     },
     {

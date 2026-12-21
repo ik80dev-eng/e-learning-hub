@@ -93,14 +93,14 @@
       "id": "Co to sprzężenie (coupling) i spójność (cohesion)?→sprzężenie — jak bardzo moduły zależą od siebie (chcemy niskie), spójność — jak bardzo elementy modułu pasują do siebie (chcemy wysoką)",
       "tresc": "Co to sprzężenie (coupling) i spójność (cohesion)?",
       "odpowiedzi": [
-        "sprzężenie"
+        "sprzężenie (zależność modułów) niskie, spójność wysoka"
       ],
       "bledne": [
-        "to synonimy",
-        "oba chcemy wysokie",
-        "oba chcemy niskie"
+        "to dwie nazwy tego samego zjawiska w kodzie",
+        "oba chcemy mieć jak najwyższe w projekcie",
+        "oba chcemy mieć jak najniższe w projekcie"
       ],
-      "wyjasnienie": "Jak bardzo moduły zależą od siebie (chcemy niskie), spójność — jak bardzo elementy modułu pasują do siebie (chcemy wysoką). SOLID to w dużej mierze sposoby na niskie sprzężenie i wysoką spójność",
+      "wyjasnienie": "Sprzężenie mówi, jak bardzo moduły zależą od siebie — chcemy niskie. Spójność mówi, jak bardzo elementy jednego modułu do siebie pasują — chcemy wysoką.",
       "trudnosc": 24
     },
     {

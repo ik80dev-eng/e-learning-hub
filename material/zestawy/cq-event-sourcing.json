@@ -163,14 +163,14 @@
       "id": "Zdarzenie domenowe a zdarzenie integracyjne — różnica?→domenowe — wewnątrz kontekstu, bogate w szczegóły — integracyjne — publiczny, stabilny kontrakt dla innych systemów",
       "tresc": "Zdarzenie domenowe a zdarzenie integracyjne — różnica?",
       "odpowiedzi": [
-        "domenowe"
+        "domenowe wewnątrz kontekstu, integracyjne dla innych"
       ],
       "bledne": [
-        "to synonimy",
-        "integracyjne jest prywatne",
-        "domenowe idzie do Kafki zawsze"
+        "to dwie nazwy tego samego zdarzenia",
+        "integracyjne jest prywatne dla kontekstu",
+        "domenowe zawsze trafia do Kafki"
       ],
-      "wyjasnienie": "Wewnątrz kontekstu, bogate w szczegóły — integracyjne — publiczny, stabilny kontrakt dla innych systemów. Nie wystawiaj wewnętrznych zdarzeń na zewnątrz",
+      "wyjasnienie": "Domenowe żyje wewnątrz kontekstu i może mieć dużo szczegółów. Integracyjne to publiczny, stabilny kontrakt dla innych systemów — zmienia się ostrożnie, z wersjonowaniem.",
       "trudnosc": 68
     },
     {
