@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "jv-jit",
+  "temat": "it-jvm",
+  "nazwa": "7 · JIT: kompilacja w locie",
+  "kolejnosc": 70,
+  "pytania": [
+    {
+      "id": "it-jv-jit-01",
+      "tresc": "Co oznaczają poziomy 3 i 4 w kompilacji warstwowej?",
+      "odpowiedzi": [
+        "3 — C1 z profilowaniem, 4 — C2 z optymalizacjami"
+      ],
+      "bledne": [
+        "3 — interpreter, 4 — kompilacja AOT",
+        "3 — GC, 4 — JIT",
+        "3 i 4 to numery wątków"
+      ],
+      "wyjasnienie": "Poziom 0 to interpreter, 1–3 to szybki kompilator C1 (3 zbiera profil), 4 to C2, który używa profilu do agresywnych optymalizacji. [obraz sha256:68258c84b923c0786d36435b57cbfd1cf4e58f79d66d8f5f8b24b200fa3fa250.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-jit-02",
+      "tresc": "Co oznacza „%” w wyniku -XX:+PrintCompilation?",
+      "odpowiedzi": [
+        "kompilację OSR w trakcie pętli"
+      ],
+      "bledne": [
+        "procent zużycia CPU",
+        "metodę synchronized",
+        "metodę natywną JNI"
+      ],
+      "wyjasnienie": "On-Stack Replacement. On-Stack Replacement: main wykonuje się raz, ale ma długą pętlę. JVM kompiluje ją „w locie” i przeskakuje do skompilowanego kodu w środku pętli (@ 4 to indeks bajtkodu).",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "public class Goracy {\n  static int kwadrat(int x) { return x * x; }\n  public static void main(String[] a) {\n    long s = 0;\n    for (int i = 0; i < 2_000_000; i++) s += kwadrat(i & 1023);\n    System.out.println(s);\n  }\n}\n// java -XX:+PrintCompilation Goracy | grep Goracy\n27    9 %     3       Goracy::main @ 4 (36 bytes)\n27    8       2       Goracy::kwadrat (4 bytes)\n27   10       3       Goracy::main (36 bytes)\n28   11 %     4       Goracy::main @ 4 (36 bytes)\n31    9 %     3       Goracy::main @ 4 (36 bytes)   made not entrant: OSR invalidation of lower level\n32   11 %     4       Goracy::main @ 4 (36 bytes)   made not entrant: uncommon trap",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-jit-03",
+      "tresc": "Co znaczy „made not entrant: uncommon trap” w tym logu?",
+      "odpowiedzi": [
+        "deoptymalizację — założenie C2 padło"
+      ],
+      "bledne": [
+        "metoda ma błąd kompilacji",
+        "wątek został zabity",
+        "klasa została usunięta"
+      ],
+      "wyjasnienie": "C2 kompiluje „pod profil” (np. zakłada, że gałąź nigdy nie wystąpi). Gdy wystąpi, kod jest unieważniany, wykonanie wraca do interpretera, a metoda może być skompilowana ponownie.",
+      "trudnosc": 65,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "public class Goracy {\n  static int kwadrat(int x) { return x * x; }\n  public static void main(String[] a) {\n    long s = 0;\n    for (int i = 0; i < 2_000_000; i++) s += kwadrat(i & 1023);\n    System.out.println(s);\n  }\n}\n// java -XX:+PrintCompilation Goracy | grep Goracy\n27    9 %     3       Goracy::main @ 4 (36 bytes)\n27    8       2       Goracy::kwadrat (4 bytes)\n27   10       3       Goracy::main (36 bytes)\n28   11 %     4       Goracy::main @ 4 (36 bytes)\n31    9 %     3       Goracy::main @ 4 (36 bytes)   made not entrant: OSR invalidation of lower level\n32   11 %     4       Goracy::main @ 4 (36 bytes)   made not entrant: uncommon trap",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-jit-04",
+      "tresc": "Co to jest inlining?",
+      "odpowiedzi": [
+        "wklejenie ciała małej metody w miejsce wywołania"
+      ],
+      "bledne": [
+        "kompresja kodu metody",
+        "usunięcie nieużywanych klas",
+        "wywołanie metody w nowym wątku"
+      ],
+      "wyjasnienie": "Usuwa koszt wywołania i otwiera drogę innym optymalizacjom. Małe metody (do 35 B bajtkodu — MaxInlineSize) są wklejane zawsze, gorące — do 325 B (FreqInlineSize).",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-jit-05",
+      "tresc": "Co pokazuje ten pomiar analizy ucieczki (escape analysis)?",
+      "odpowiedzi": [
+        "JIT w ogóle nie tworzy obiektów P"
+      ],
+      "bledne": [
+        "rekordy są zawsze wolne",
+        "GC działa szybciej bez JIT",
+        "pętla jest źle napisana"
+      ],
+      "wyjasnienie": "Obiekty nie uciekają z metody. Zmierzyłem: z analizą 201 ms i 0 pauz GC, bez niej 2414 ms i 71 pauz. Pola P stały się zwykłymi zmiennymi w rejestrach (scalar replacement).",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "record P(int x, int y) {}\nstatic long licz(int n) {\n  long s = 0;\n  for (int i = 0; i < n; i++) { P p = new P(i, i + 1); s += p.x() + p.y(); }\n  return s;\n}\n// 50 × licz(10_000_000), JDK 25, G1:\n// domyślnie:              201 ms, 0 pauz GC\n// -XX:-DoEscapeAnalysis: 2414 ms, 71 pauz GC",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-jit-06",
+      "tresc": "Dlaczego pierwsze żądania po starcie aplikacji są wolniejsze?",
+      "odpowiedzi": [
+        "kod jest jeszcze interpretowany"
+      ],
+      "bledne": [
+        "bo GC czyści stare dane",
+        "bo sieć dopiero się łączy",
+        "bo JVM sprawdza licencję"
+      ],
+      "wyjasnienie": "I nie ma jeszcze profilu dla C2. Rozgrzewanie (warm-up): klasy się ładują, profil się zbiera, C2 kompiluje. Pomaga ruch rozgrzewający przed wpuszczeniem użytkowników albo pamięć podręczna AOT z JDK 24–25.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-jit-07",
+      "tresc": "Co to jest intrinsic w JIT?",
+      "odpowiedzi": [
+        "ręcznie przygotowany kod maszynowy dla metody"
+      ],
+      "bledne": [
+        "metoda z modyfikatorem native",
+        "metoda wywoływana przez refleksję",
+        "metoda z adnotacją @Override"
+      ],
+      "wyjasnienie": "Np. System.arraycopy, Math.sqrt, String.equals, operacje AES czy CRC32 — JIT podmienia je na instrukcje procesora (SIMD, AES-NI) zamiast kompilować bajtkod.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-jit-08",
+      "tresc": "Kod mierzony pętlą z System.nanoTime() daje dziwnie niskie czasy. Co mogło się stać?",
+      "odpowiedzi": [
+        "JIT usunął nieużywane obliczenia"
+      ],
+      "bledne": [
+        "zegar systemowy się cofnął",
+        "GC przyspieszył procesor",
+        "wątek dostał wyższy priorytet"
+      ],
+      "wyjasnienie": "Eliminacja martwego kodu: jeśli wynik nie wychodzi z pętli, C2 może ją wyrzucić. Dlatego mikrobenchmarki pisze się w JMH (Blackhole, rozgrzewka, wiele powtórzeń).",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-jit-09",
+      "tresc": "Gdzie trafia kod wygenerowany przez JIT?",
+      "odpowiedzi": [
+        "do Code Cache poza stertą"
+      ],
+      "bledne": [
+        "na stertę jako obiekty",
+        "do plików .class",
+        "do Metaspace"
+      ],
+      "wyjasnienie": "ReservedCodeCacheSize to w JDK 25 domyślnie 240 MB. Gdy się zapełni, JIT przestaje kompilować („CodeCache is full. Compiler has been disabled”) i aplikacja zwalnia. [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-jit-10",
+      "tresc": "Co robi -XX:TieredStopAtLevel=1?",
+      "odpowiedzi": [
+        "używa tylko C1 — szybszy start, słabszy kod"
+      ],
+      "bledne": [
+        "wyłącza całkowicie JIT",
+        "używa tylko C2",
+        "zostawia tylko jeden wątek"
+      ],
+      "wyjasnienie": "Przydatne w krótkich narzędziach CLI i testach: mniej czasu na kompilację. Dla długo działających serwerów zwykle się nie opłaca. [obraz sha256:68258c84b923c0786d36435b57cbfd1cf4e58f79d66d8f5f8b24b200fa3fa250.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-jit-11",
+      "tresc": "Czym jest kompilacja AOT w GraalVM Native Image w porównaniu z JIT?",
+      "odpowiedzi": [
+        "kod maszynowy przed startem, bez rozgrzewania"
+      ],
+      "bledne": [
+        "szybszy JIT w tej samej JVM",
+        "interpreter bajtkodu w przeglądarce",
+        "inny format plików JAR"
+      ],
+      "wyjasnienie": "Native Image daje start w milisekundach i mało RAM, ale wymaga „zamkniętego świata” (refleksja i dynamiczne klasy trzeba opisać) i nie ma optymalizacji z profilu w trakcie działania.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-jit-12",
+      "tresc": "Ile wywołań metody potrzeba domyślnie, by trafiła do C2 (Tier4InvocationThreshold)?",
+      "odpowiedzi": [
+        "ok. 5000"
+      ],
+      "bledne": [
+        "1",
+        "ok. 50",
+        "ok. milion"
+      ],
+      "wyjasnienie": "Wartości z JDK 25: Tier3InvocationThreshold = 200, Tier4InvocationThreshold = 5000. Rzeczywiste progi zależą też od pętli i obciążenia kolejek kompilacji.",
+      "trudnosc": 60
+    }
+  ]
+}

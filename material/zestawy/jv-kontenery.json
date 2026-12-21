@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "jv-kontenery",
+  "temat": "it-jvm",
+  "nazwa": "11 · JVM w kontenerze i szybki start",
+  "kolejnosc": 110,
+  "pytania": [
+    {
+      "id": "it-jv-kontenery-01",
+      "tresc": "Skąd JVM w kontenerze wie, ile ma pamięci i CPU?",
+      "odpowiedzi": [
+        "czyta limity cgroups"
+      ],
+      "bledne": [
+        "pyta Dockera przez API",
+        "liczy z pliku /etc/hosts",
+        "nie wie, bierze z hosta"
+      ],
+      "wyjasnienie": "Od JDK 10 (i 8u191) JVM jest świadoma kontenerów. -XshowSettings:system pokazuje dostawcę (cgroupv1 albo cgroupv2), liczbę CPU i limity.",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java -XshowSettings:system -version\nOperating System Metrics:\n    Provider: cgroupv1\n    Effective CPU Count: 2\n    CPU Period: 100000us\n    CPU Quota: -1\n    CPU Shares: -1",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-kontenery-02",
+      "tresc": "Kontener ma limit 2 GB. Ile wyniesie domyślna maksymalna sterta?",
+      "odpowiedzi": [
+        "ok. 512 MB"
+      ],
+      "bledne": [
+        "2 GB",
+        "ok. 1,5 GB",
+        "ok. 256 MB"
+      ],
+      "wyjasnienie": "25% limitu. Dla wielu aplikacji to za mało — ustaw -XX:MaxRAMPercentage=70 (zostaw miejsce na Metaspace, wątki, kod i bufory).",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-kontenery-03",
+      "tresc": "Dlaczego ustawienie -Xmx równe limitowi kontenera kończy się zabiciem procesu (OOMKilled)?",
+      "odpowiedzi": [
+        "JVM zużywa też pamięć poza stertą"
+      ],
+      "bledne": [
+        "Docker nie pozwala na -Xmx",
+        "JVM ignoruje limit cgroups",
+        "GC przestaje działać"
+      ],
+      "wyjasnienie": "Sterta 2 GB + Metaspace + kod + stosy wątków + bufory > 2 GB. Jądro zabija proces bez wyjątku Javy — w logach kontenera widać tylko kod 137.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-kontenery-04",
+      "tresc": "Kontener ma limit CPU 0,5 rdzenia. Ile wątków GC i JIT ustawi JVM?",
+      "odpowiedzi": [
+        "tyle co dla 1 CPU — i wybierze Serial GC"
+      ],
+      "bledne": [
+        "tyle co rdzeni hosta, np. 64",
+        "zero — GC się wyłączy",
+        "zawsze 8"
+      ],
+      "wyjasnienie": "JVM zaokrągla limit w górę do 1 CPU. Przy 1 CPU wybiera Serial GC. Jeśli to nie pasuje, ustaw jawnie -XX:ActiveProcessorCount albo -XX:+UseG1GC.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-kontenery-05",
+      "tresc": "Co daje pamięć podręczna AOT z JDK 24–25 (-XX:AOTCache)?",
+      "odpowiedzi": [
+        "szybszy start dzięki wczytanym klasom"
+      ],
+      "bledne": [
+        "kompilację aplikacji do pliku .exe",
+        "mniejsze zużycie pamięci sterty",
+        "całkowite wyłączenie GC"
+      ],
+      "wyjasnienie": "Klasy są wczytane i zlinkowane wcześniej. Zmierzyłem dla małej aplikacji (XML, strumienie, daty, regex): domyślnie 116 ms, z AOTCache 57 ms, bez CDS 170 ms. JDK 25 (JEP 514, 515) upraszcza tworzenie i zapisuje też profile metod.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "$ java -XX:AOTCacheOutput=app.aot -jar start.jar     # przebieg treningowy\n$ java -XX:AOTCache=app.aot -jar start.jar          # kolejne starty\n# średnio z 10 startów (JDK 25):\n#   -Xshare:off             170 ms\n#   domyślnie (CDS JDK)     116 ms\n#   -XX:AOTCache=app.aot     57 ms",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-kontenery-06",
+      "tresc": "Jak w JDK 25 utworzyć pamięć podręczną AOT jednym poleceniem?",
+      "odpowiedzi": [
+        "java -XX:AOTCacheOutput=app.aot -jar app.jar"
+      ],
+      "bledne": [
+        "javac -aot app.jar",
+        "jlink --aot app.jar",
+        "java -Xshare:dump app.aot"
+      ],
+      "wyjasnienie": "JEP 514 połączył nagranie i utworzenie w jeden przebieg treningowy. Ważne: przebieg ma wykonać typowe ścieżki aplikacji i musi być ta sama wersja JDK i ten sam classpath.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-kontenery-07",
+      "tresc": "Do czego w obrazie Dockera służy jlink?",
+      "odpowiedzi": [
+        "buduje okrojone środowisko z potrzebnych modułów"
+      ],
+      "bledne": [
+        "kompiluje aplikację do natywnego pliku",
+        "podpisuje obraz Dockera",
+        "łączy wiele JAR w jeden"
+      ],
+      "wyjasnienie": "jdeps wyznacza potrzebne moduły, a jlink składa z nich JRE. Obraz bywa kilka razy mniejszy niż z pełnym JDK.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-kontenery-08",
+      "tresc": "Kiedy GraalVM Native Image jest lepszy niż JVM z JIT?",
+      "odpowiedzi": [
+        "dla krótkich procesów, CLI i funkcji serverless"
+      ],
+      "bledne": [
+        "dla długich serwerów z dużym ruchem",
+        "zawsze, w każdym przypadku",
+        "gdy dużo używasz refleksji"
+      ],
+      "wyjasnienie": "Start w milisekundach i mało RAM. Dla długo działających serwerów JIT z profilem często daje wyższą przepustowość szczytową.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-kontenery-09",
+      "tresc": "Aplikacja Spring Boot startuje 8 s w Kubernetesie i pod pada na sondzie liveness. Co sprawdzasz?",
+      "odpowiedzi": [
+        "startupProbe i czas startu, potem CDS/AOT"
+      ],
+      "bledne": [
+        "zwiększenie liczby replik",
+        "wyłączenie GC",
+        "usunięcie logów"
+      ],
+      "wyjasnienie": "Liveness sprawdzana przed końcem startu zabija pod w pętli. startupProbe daje czas na start. Skrócić start pomaga: CDS/AOT, leniwa inicjalizacja, mniej skanowania klas.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-kontenery-10",
+      "tresc": "Dlaczego CPU limit (quota) w kontenerze potrafi dawać skoki opóźnień w Javie?",
+      "odpowiedzi": [
+        "wątki GC i JIT wyczerpują limit"
+      ],
+      "bledne": [
+        "Java nie umie używać CPU",
+        "kontener ma za mało RAM",
+        "limit dotyczy tylko I/O"
+      ],
+      "wyjasnienie": "Gdy wiele wątków zużyje przydział w okresie 100 ms, jądro wstrzymuje proces do końca okresu (throttling). Widać to w metrykach cgroup nr_throttled. Pomaga mniej wątków albo wyższy limit.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-jv-kontenery-11",
+      "tresc": "Co pokazuje wartość „Provider: cgroupv1” w -XshowSettings:system?",
+      "odpowiedzi": [
+        "wersję mechanizmu limitów w systemie"
+      ],
+      "bledne": [
+        "wersję JVM",
+        "nazwę dostawcy chmury",
+        "typ procesora"
+      ],
+      "wyjasnienie": "Nowe dystrybucje Linuksa używają cgroupv2. JVM obsługuje obie wersje; stare JDK (np. 8 sprzed 8u372) cgroupv2 nie rozumiały i widziały cały host.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java -XshowSettings:system -version\nOperating System Metrics:\n    Provider: cgroupv1\n    Effective CPU Count: 2\n    CPU Period: 100000us\n    CPU Quota: -1\n    CPU Shares: -1",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-kontenery-12",
+      "tresc": "Co jest typowym zestawem flag JVM dla serwisu w kontenerze z limitem 2 GB?",
+      "odpowiedzi": [
+        "-XX:MaxRAMPercentage=70 i log GC do pliku"
+      ],
+      "bledne": [
+        "-Xmx2g -Xms2g -XX:+UseSerialGC",
+        "-Xint -XX:-UseCompressedOops",
+        "brak flag, bo ich nie potrzeba"
+      ],
+      "wyjasnienie": "Procentowy limit sam dopasuje się do kontenera. Log GC i HeapDumpOnOutOfMemoryError ułatwią diagnozę. Wybór GC zostaw domyślny, dopóki pomiary nie pokażą potrzeby zmiany.",
+      "trudnosc": 50
+    }
+  ]
+}

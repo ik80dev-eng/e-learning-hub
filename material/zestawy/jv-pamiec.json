@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "jv-pamiec",
+  "temat": "it-jvm",
+  "nazwa": "4 · Pamięć: sterta, Metaspace, nagłówki obiektów",
+  "kolejnosc": 40,
+  "pytania": [
+    {
+      "id": "it-jv-pamiec-01",
+      "tresc": "Ile bajtów zajmuje pusty new Object() na 64-bitowym JDK 25 z domyślnymi ustawieniami?",
+      "odpowiedzi": [
+        "16"
+      ],
+      "bledne": [
+        "0",
+        "8",
+        "64"
+      ],
+      "wyjasnienie": "Zmierzyłem 5 mln obiektów: 16,2 B na obiekt. 12 B to nagłówek (znacznik + skompresowany wskaźnik klasy), a całość wyrównuje się do 8 B. [obraz sha256:347f84f83e8a2c881c440e4440832a9cdd688701f0ac853e97c77a52d4a634ea.svg]",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-pamiec-02",
+      "tresc": "Co daje opcja -XX:+UseCompactObjectHeaders w JDK 25? [obraz sha256:347f84f83e8a2c881c440e4440832a9cdd688701f0ac853e97c77a52d4a634ea.svg]",
+      "odpowiedzi": [
+        "nagłówek 8 zamiast 12 bajtów"
+      ],
+      "bledne": [
+        "szybsze uruchamianie JVM",
+        "kompresję tablic bajtów",
+        "mniejszy stos wątków"
+      ],
+      "wyjasnienie": "JEP 519 (produkcyjny od JDK 25, domyślnie wyłączony). Zmierzone: new Object() 16 → 8 B, int[1] 24 → 16 B. Przy milionach małych obiektów oszczędza to sporo sterty.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-pamiec-03",
+      "tresc": "Co jest w Metaspace?",
+      "odpowiedzi": [
+        "opisy klas i metod"
+      ],
+      "bledne": [
+        "obiekty utworzone przez new",
+        "ramki stosu wątków",
+        "skompilowany kod JIT"
+      ],
+      "wyjasnienie": "Metaspace jest w pamięci natywnej, poza stertą. Domyślnie bez limitu (MaxMetaspaceSize to „nieskończoność”). Kod z JIT siedzi osobno — w Code Cache. [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-pamiec-04",
+      "tresc": "Proces Javy z -Xmx256m zajmuje 400 MB RAM. Czy to błąd?",
+      "odpowiedzi": [
+        "nie — poza stertą jest pamięć natywna"
+      ],
+      "bledne": [
+        "tak, JVM łamie limit -Xmx",
+        "tak, to na pewno wyciek",
+        "nie, bo -Xmx jest ignorowane"
+      ],
+      "wyjasnienie": "NMT dla Hello World z -Xmx256m: łącznie ok. 160 MB zatwierdzonej pamięci, z czego sterta ok. 98 MB. Reszta: klasy, kod JIT, GC, wątki, archiwum CDS, bufory. [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-pamiec-05",
+      "tresc": "Co wypisze porównanie Integer a = 127, b = 127, c = 128, d = 128: a == b oraz c == d?",
+      "odpowiedzi": [
+        "true i false"
+      ],
+      "bledne": [
+        "true i true",
+        "false i false",
+        "false i true"
+      ],
+      "wyjasnienie": "Uruchomiłem: true false. Integer.valueOf ma pamięć podręczną od −128 do 127, więc dla 127 to ten sam obiekt. Obiekty porównuje się przez equals.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-pamiec-06",
+      "tresc": "Co da \"nauka\" == (\"nau\" + \"ka\") oraz \"nauka\" == (zmienna + \"ka\"), gdzie zmienna = \"nau\"?",
+      "odpowiedzi": [
+        "true i false"
+      ],
+      "bledne": [
+        "true i true",
+        "false i false",
+        "false i true"
+      ],
+      "wyjasnienie": "Stałe są sklejone przez javac i trafiają do puli Stringów. Sklejenie ze zmienną tworzy nowy obiekt w czasie działania. Sprawdzone: true, false, a po .intern() — znów true.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-pamiec-07",
+      "tresc": "Kiedy obiekt ze SoftReference zostanie zwolniony?",
+      "odpowiedzi": [
+        "gdy zaczyna brakować pamięci"
+      ],
+      "bledne": [
+        "od razu przy najbliższym GC",
+        "nigdy",
+        "po 60 sekundach"
+      ],
+      "wyjasnienie": "SoftReference — zwalniany pod presją pamięci (prosta pamięć podręczna). WeakReference — przy najbliższym GC, gdy nie ma silnych odwołań. PhantomReference — do sprzątania po obiekcie (Cleaner).",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-pamiec-08",
+      "tresc": "Czym zastąpiono finalize() do sprzątania zasobów natywnych?",
+      "odpowiedzi": [
+        "Cleaner i try-with-resources"
+      ],
+      "bledne": [
+        "metodą Object.dispose()",
+        "blokiem static",
+        "wywołaniem System.gc()"
+      ],
+      "wyjasnienie": "finalize() jest przestarzałe do usunięcia — niepewne, wolne i spowalnia GC. Zasoby zamyka się jawnie (AutoCloseable), a Cleaner działa jako siatka bezpieczeństwa.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-pamiec-09",
+      "tresc": "Co ogranicza pamięć buforów ByteBuffer.allocateDirect?",
+      "odpowiedzi": [
+        "MaxDirectMemorySize, poza stertą"
+      ],
+      "bledne": [
+        "rozmiar sterty -Xmx",
+        "rozmiar Metaspace",
+        "rozmiar stosu -Xss"
+      ],
+      "wyjasnienie": "Sprawdziłem z -XX:MaxDirectMemorySize=32m: OutOfMemoryError: Cannot reserve 1048576 bytes of direct buffer memory (allocated: 33554432, limit: 33554432). Domyślnie limit równa się -Xmx.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-pamiec-10",
+      "tresc": "Jak skompresowane wskaźniki (compressed oops) oszczędzają pamięć?",
+      "odpowiedzi": [
+        "referencje mają 4 zamiast 8 bajtów"
+      ],
+      "bledne": [
+        "kompresują zawartość obiektów",
+        "usuwają puste pola",
+        "przenoszą obiekty na dysk"
+      ],
+      "wyjasnienie": "Przy stercie do ok. 32 GB JVM zapisuje referencje w 32 bitach (przesunięte o 3 bity). Powyżej tej granicy referencje mają 8 B — sterta 33 GB może pomieścić mniej niż 31 GB.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-pamiec-11",
+      "tresc": "Ile mniej więcej zajmuje tablica int[1] w domyślnym JDK 25?",
+      "odpowiedzi": [
+        "24 bajty"
+      ],
+      "bledne": [
+        "4 bajty",
+        "8 bajtów",
+        "64 bajty"
+      ],
+      "wyjasnienie": "12 B nagłówka + 4 B długości + 4 B danych = 20 B, wyrównane do 24 B (zmierzone: 24,3). Z UseCompactObjectHeaders: 16 B. [obraz sha256:347f84f83e8a2c881c440e4440832a9cdd688701f0ac853e97c77a52d4a634ea.svg]",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-pamiec-12",
+      "tresc": "Co oznacza „sterta jest wspólna, stosy są prywatne”? [obraz sha256:b75a25bcdc78ec2abb69b1ed9329359f496d5ecd68d308d441a41b3711be049b.svg]",
+      "odpowiedzi": [
+        "obiekty widzą wszystkie wątki, zmienne lokalne nie"
+      ],
+      "bledne": [
+        "każdy wątek ma osobną stertę",
+        "stos dzielą wszystkie wątki",
+        "obiekty są tylko w jednym wątku"
+      ],
+      "wyjasnienie": "Dlatego zmienne lokalne są bezpieczne wątkowo, a współdzielone obiekty wymagają synchronizacji albo niezmienności.",
+      "trudnosc": 25
+    }
+  ]
+}

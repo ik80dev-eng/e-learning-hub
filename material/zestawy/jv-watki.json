@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "jv-watki",
+  "temat": "it-jvm",
+  "nazwa": "8 · Wątki platformowe i wirtualne",
+  "kolejnosc": 80,
+  "pytania": [
+    {
+      "id": "it-jv-watki-01",
+      "tresc": "Czym różni się wątek wirtualny od platformowego?",
+      "odpowiedzi": [
+        "jest lekki i działa na wątkach nośnych JVM"
+      ],
+      "bledne": [
+        "ma osobną stertę i GC",
+        "działa tylko w przeglądarce",
+        "jest szybszy w obliczeniach"
+      ],
+      "wyjasnienie": "Wątek platformowy to wątek systemu (ok. 1 MB stosu). Wirtualny to obiekt Javy, który JVM „montuje” na kilku wątkach nośnych. Gdy czeka na I/O, zwalnia nośnik. [obraz sha256:2d0eb2e07224494639d2d57d44d0fbd0e58c5337b20ba7033d7f0c92158ddb08.svg]",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-jv-watki-02",
+      "tresc": "10 000 zadań po 1 s oczekiwania: wątki wirtualne vs pula 200 wątków. Ile trwało każde (zmierzone)?",
+      "odpowiedzi": [
+        "ok. 1,1 s i ok. 50 s"
+      ],
+      "bledne": [
+        "po ok. 1 s",
+        "ok. 50 s i ok. 1,1 s",
+        "po ok. 50 s"
+      ],
+      "wyjasnienie": "Wirtualne: 1136 ms — wszystkie czekają naraz. Pula 200: 50 056 ms — 10 000 / 200 = 50 tur po 1 s. Wątki wirtualne pomagają przy czekaniu, nie przy liczeniu. [obraz sha256:2d0eb2e07224494639d2d57d44d0fbd0e58c5337b20ba7033d7f0c92158ddb08.svg]",
+      "trudnosc": 40,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "try (ExecutorService ex = wirtualne\n        ? Executors.newVirtualThreadPerTaskExecutor()\n        : Executors.newFixedThreadPool(200)) {\n  for (int i = 0; i < 10_000; i++)\n    ex.submit(() -> { Thread.sleep(Duration.ofSeconds(1)); return 0; });\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-watki-03",
+      "tresc": "Czy wątki wirtualne przyspieszą zadanie, które liczy na CPU (np. kompresję)?",
+      "odpowiedzi": [
+        "nie — liczba rdzeni się nie zmienia"
+      ],
+      "bledne": [
+        "tak, 100 razy",
+        "tak, ale tylko na Linuksie",
+        "tak, jeśli wątków jest milion"
+      ],
+      "wyjasnienie": "Zysk to tania obsługa tysięcy czekających zadań (HTTP, baza danych). Obliczenia nadal ogranicza liczba rdzeni — tu lepsza zwykła pula wielkości CPU.",
+      "trudnosc": 30
+    },
+    {
+      "id": "it-jv-watki-04",
+      "tresc": "Co zmienił JEP 491 w JDK 24 dla wątków wirtualnych?",
+      "odpowiedzi": [
+        "synchronized nie przypina ich już"
+      ],
+      "bledne": [
+        "usunął wątki platformowe",
+        "wyłączył je na Windowsie",
+        "dodał im własną stertę"
+      ],
+      "wyjasnienie": "Mowa o przypinaniu do wątku nośnego. Wcześniej czekanie wewnątrz synchronized blokowało wątek nośny (pinning) i potrafiło zablokować aplikację. Od JDK 24 monitor jest zwalniany jak przy ReentrantLock. Przypinanie zostaje m.in. przy kodzie natywnym.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-watki-05",
+      "tresc": "Dlaczego nie robi się puli wątków wirtualnych?",
+      "odpowiedzi": [
+        "są tanie — tworzy się nowy na każde zadanie"
+      ],
+      "bledne": [
+        "bo pula nie działa z Javą 25",
+        "bo wirtualne nie mają nazw",
+        "bo pula zużywa za dużo GC"
+      ],
+      "wyjasnienie": "Pula służyła do ograniczania drogich zasobów. Wątek wirtualny kosztuje mało, więc newVirtualThreadPerTaskExecutor tworzy nowy. Do limitowania dostępu do bazy używa się semafora.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-watki-06",
+      "tresc": "Co dają wartości zakresowe (ScopedValue), finalne w JDK 25?",
+      "odpowiedzi": [
+        "niezmienne dane widoczne w zakresie wywołań"
+      ],
+      "bledne": [
+        "szybsze zmienne lokalne",
+        "globalne zmienne bez synchronizacji",
+        "zastępstwo dla pól statycznych"
+      ],
+      "wyjasnienie": "Zastępują ThreadLocal tam, gdzie dane mają być przekazane w dół (np. zalogowany użytkownik). Są tańsze przy milionach wątków wirtualnych i nie da się ich nadpisać po drodze (JEP 506).",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-watki-07",
+      "tresc": "Jaki jest status Structured Concurrency w JDK 25?",
+      "odpowiedzi": [
+        "wersja zapoznawcza (preview)"
+      ],
+      "bledne": [
+        "standard od JDK 21",
+        "usunięte z JDK",
+        "dostępne tylko w GraalVM"
+      ],
+      "wyjasnienie": "JEP 505 to piąta wersja preview — wymaga --enable-preview. Idea: zadania podrzędne żyją w zakresie try, błąd jednego anuluje pozostałe.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-watki-08",
+      "tresc": "Co pokazuje ten fragment zrzutu wątków (jcmd Thread.print)?",
+      "odpowiedzi": [
+        "zakleszczenie dwóch wątków na monitorach"
+      ],
+      "bledne": [
+        "wyciek pamięci w wątkach",
+        "zbyt dużo wątków wirtualnych",
+        "błąd kompilacji JIT"
+      ],
+      "wyjasnienie": "Wywołałem celowo: przelew-1 trzyma A i czeka na B, przelew-2 trzyma B i czeka na A. JVM sama wykrywa takie cykle i wypisuje je w zrzucie. Rozwiązanie: stała kolejność blokad.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Found one Java-level deadlock:\n=============================\n\"przelew-1\":\n  waiting to lock monitor 0x00007f5740061010 (object 0x00000000a5f16bb0, a java.lang.Object),\n  which is held by \"przelew-2\"\n\n\"przelew-2\":\n  waiting to lock monitor 0x00007f574c001430 (object 0x00000000a5f16ba0, a java.lang.Object),\n  which is held by \"przelew-1\"",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-watki-09",
+      "tresc": "Ile mniej więcej zajmuje stos wątku platformowego domyślnie na Linuksie x64?",
+      "odpowiedzi": [
+        "1 MB (ThreadStackSize = 1024 KB)"
+      ],
+      "bledne": [
+        "4 KB",
+        "64 MB",
+        "tyle co sterta"
+      ],
+      "wyjasnienie": "To rezerwacja przestrzeni adresowej — fizycznie zużywana jest tylko używana część. 10 000 wątków platformowych to jednak sporo pamięci i przełączeń w systemie.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-watki-10",
+      "tresc": "Rekurencja f() bez warunku stopu: ile poziomów zmieściło się w stosie (JDK 25, -Xint)?",
+      "odpowiedzi": [
+        "ok. 10 700 przy 1 MB stosu"
+      ],
+      "bledne": [
+        "zawsze dokładnie 1000",
+        "nieskończenie wiele",
+        "ok. 100 przy 1 MB stosu"
+      ],
+      "wyjasnienie": "Przy -Xss256k — ok. 1800. Zmierzyłem StackOverflowError: domyślnie 10 733, -Xss256k — 1796, -Xss4m — 46 479. Z JIT (bez -Xint) 23 306, bo skompilowane ramki są mniejsze.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-watki-11",
+      "tresc": "Wątek wirtualny wywołuje metodę natywną, która blokuje na 10 s. Co się dzieje?",
+      "odpowiedzi": [
+        "wątek nośny jest zajęty przez cały czas"
+      ],
+      "bledne": [
+        "JVM automatycznie odpina wątek",
+        "wątek zostaje przerwany",
+        "nic, wirtualne nie blokują"
+      ],
+      "wyjasnienie": "Przy kodzie natywnym (JNI, FFM) JVM nie może zdjąć wątku z nośnika. Wiele takich wywołań wyczerpie nośniki. Liczbę nośników ustawia jdk.virtualThreadScheduler.parallelism.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-jv-watki-12",
+      "tresc": "Jak przekazać dane z wątku nadrzędnego do tysięcy wątków wirtualnych bez ThreadLocal?",
+      "odpowiedzi": [
+        "przez ScopedValue.where(...).run(...)"
+      ],
+      "bledne": [
+        "przez pole statyczne bez synchronizacji",
+        "przez System.setProperty",
+        "przez plik tymczasowy na dysku"
+      ],
+      "wyjasnienie": "ScopedValue jest niezmienne i ma jasny zakres życia — znika po wyjściu z run. ThreadLocal przy milionach wątków to dużo kopii i ryzyko wycieków.",
+      "trudnosc": 60
+    }
+  ]
+}

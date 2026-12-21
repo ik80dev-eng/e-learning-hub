@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "jv-jmm",
+  "temat": "it-jvm",
+  "nazwa": "9 · Model pamięci Javy (JMM)",
+  "kolejnosc": 90,
+  "pytania": [
+    {
+      "id": "it-jv-jmm-01",
+      "tresc": "Co pokazał ten program po uruchomieniu (JDK 25)?",
+      "odpowiedzi": [
+        "WĄTEK DALEJ DZIAŁA — nie widzi zmiany stop"
+      ],
+      "bledne": [
+        "wątek zakończony po 1 s",
+        "błąd kompilacji",
+        "wyjątek InterruptedException"
+      ],
+      "wyjasnienie": "Uruchomiłem: zwykłe pole stop nie gwarantuje widoczności. JIT wyciągnął odczyt przed pętlę i wątek kręci się w nieskończoność. Z volatile wynik to „wątek zakończony”. [obraz sha256:9df952e738f063cb9c59f8e00f937d67c265f9e617f83eab37f81a7888aefd62.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "public class Flaga {\n  static boolean stop = false;\n  public static void main(String[] a) throws Exception {\n    Thread t = new Thread(() -> { long i = 0; while (!stop) i++; });\n    t.start();\n    Thread.sleep(1000);\n    stop = true;\n    t.join(3000);\n    System.out.println(t.isAlive() ? \"WĄTEK DALEJ DZIAŁA\" : \"wątek zakończony\");\n    System.exit(0);\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-jmm-02",
+      "tresc": "Co gwarantuje volatile?",
+      "odpowiedzi": [
+        "widoczność i kolejność zapisów, nie atomowość"
+      ],
+      "bledne": [
+        "atomowość operacji n++",
+        "wyłączność dostępu jak synchronized",
+        "szybsze działanie zmiennej"
+      ],
+      "wyjasnienie": "Zapis volatile „dzieje się przed” każdym późniejszym odczytem tej zmiennej. Ale n++ na volatile to nadal trzy kroki (odczyt, dodanie, zapis) — dwa wątki zgubią część zwiększeń. [obraz sha256:9df952e738f063cb9c59f8e00f937d67c265f9e617f83eab37f81a7888aefd62.svg]",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-jmm-03",
+      "tresc": "Dwa wątki wywołują po milion razy dodaj() na tym liczniku. Jaki jest wynik?",
+      "odpowiedzi": [
+        "zwykle mniej niż 2 000 000"
+      ],
+      "bledne": [
+        "zawsze dokładnie 2 000 000",
+        "zawsze 1 000 000",
+        "zawsze błąd kompilacji"
+      ],
+      "wyjasnienie": "n++ to wyścig: oba wątki czytają tę samą wartość i zapisują to samo. Naprawa: AtomicInteger, LongAdder albo synchronized.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Licznik {\n  private int n = 0;\n  void dodaj() { n++; }\n  int ile() { return n; }\n}\n// 2 wątki × 1 000 000 wywołań dodaj()",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-jmm-04",
+      "tresc": "Co oznacza relacja happens-before? [obraz sha256:9df952e738f063cb9c59f8e00f937d67c265f9e617f83eab37f81a7888aefd62.svg]",
+      "odpowiedzi": [
+        "zmiany z akcji A są widoczne dla akcji B"
+      ],
+      "bledne": [
+        "A zawsze wykona się szybciej od B",
+        "A i B są w tym samym wątku",
+        "B jest wywołane przez A"
+      ],
+      "wyjasnienie": "Tworzą ją m.in.: zwolnienie i późniejsze przejęcie tego samego monitora, zapis i odczyt volatile, Thread.start i join. Bez niej kompilator i procesor mogą przestawiać operacje.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-jmm-05",
+      "tresc": "Czego brakuje w tym podwójnie sprawdzanym singletonie?",
+      "odpowiedzi": [
+        "volatile przy polu instancja"
+      ],
+      "bledne": [
+        "drugiego bloku synchronized",
+        "modyfikatora final przy metodzie",
+        "niczego, kod jest poprawny"
+      ],
+      "wyjasnienie": "Bez volatile inny wątek może zobaczyć referencję do obiektu, którego konstruktor jeszcze nie zakończył zapisów. Prościej: klasa-holder albo enum.",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "java",
+        "tekst": "class Konfig {\n  private static Konfig instancja;\n  static Konfig get() {\n    if (instancja == null) {\n      synchronized (Konfig.class) {\n        if (instancja == null) instancja = new Konfig();\n      }\n    }\n    return instancja;\n  }\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-jmm-06",
+      "tresc": "Co gwarantują pola final dla innych wątków?",
+      "odpowiedzi": [
+        "widzą wartość ustawioną w konstruktorze"
+      ],
+      "bledne": [
+        "że obiekt nigdy się nie zmieni",
+        "że pole jest w rejestrze CPU",
+        "że obiekt nie trafi do GC"
+      ],
+      "wyjasnienie": "Jeśli referencja nie „ucieknie” z konstruktora, każdy wątek zobaczy poprawne wartości pól final bez synchronizacji. Na tym opiera się bezpieczeństwo obiektów niezmiennych.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-jmm-07",
+      "tresc": "Kiedy LongAdder jest lepszy niż AtomicLong?",
+      "odpowiedzi": [
+        "przy wielu wątkach często dodających"
+      ],
+      "bledne": [
+        "gdy liczba ma 128 bitów",
+        "gdy jest tylko jeden wątek",
+        "do porównań compareAndSet"
+      ],
+      "wyjasnienie": "AtomicLong to jedna komórka — wątki walczą o nią. LongAdder rozkłada zwiększenia na kilka komórek i sumuje przy odczycie. Do statystyk i liczników żądań.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-jmm-08",
+      "tresc": "Co to jest false sharing?",
+      "odpowiedzi": [
+        "dwa wątki piszą do pól w tej samej linii cache"
+      ],
+      "bledne": [
+        "dzielenie obiektu bez synchronizacji",
+        "fałszywe dane w pamięci podręcznej",
+        "kopiowanie obiektów między stertami"
+      ],
+      "wyjasnienie": "Pola są różne, ale leżą w tej samej 64-bajtowej linii — każdy zapis unieważnia ją u drugiego rdzenia. JDK rozdziela gorące pola adnotacją @Contended (wewnętrzną).",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-jv-jmm-09",
+      "tresc": "Czy kompilator i procesor mogą zmienić kolejność zwykłych zapisów w jednym wątku?",
+      "odpowiedzi": [
+        "tak, jeśli ten wątek tego nie zauważy"
+      ],
+      "bledne": [
+        "nie, nigdy",
+        "tylko w trybie -Xint",
+        "tylko na procesorach ARM"
+      ],
+      "wyjasnienie": "Zasada „as-if-serial”: w obrębie wątku wynik musi być taki jak przy kolejności z kodu. Inne wątki mogą zobaczyć inną kolejność — chyba że użyjesz synchronizacji.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-jmm-10",
+      "tresc": "Co dają VarHandle i metody getAcquire / setRelease?",
+      "odpowiedzi": [
+        "precyzyjne słabsze gwarancje kolejności niż volatile"
+      ],
+      "bledne": [
+        "dostęp do pól prywatnych innych klas",
+        "zapisywanie zmiennych na dysku",
+        "szyfrowanie wartości w pamięci"
+      ],
+      "wyjasnienie": "To narzędzia dla autorów struktur bez blokad: można zamówić dokładnie taką barierę, jaka jest potrzebna. W zwykłym kodzie wystarczą volatile, Atomic* i java.util.concurrent.",
+      "trudnosc": 75
+    },
+    {
+      "id": "it-jv-jmm-11",
+      "tresc": "Czy sama klasa ConcurrentHashMap zabezpiecza sekwencję: if (!map.containsKey(k)) map.put(k, v)?",
+      "odpowiedzi": [
+        "nie — użyj putIfAbsent albo computeIfAbsent"
+      ],
+      "bledne": [
+        "tak, każda metoda jest synchronizowana",
+        "tak, od JDK 21",
+        "nie, mapa w ogóle nie jest bezpieczna"
+      ],
+      "wyjasnienie": "Każda operacja z osobna jest bezpieczna, ale dwie po kolei to już wyścig (sprawdź-potem-zrób). Metody złożone wykonują to atomowo.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-jmm-12",
+      "tresc": "Program działa poprawnie z -Xint, a po JIT czasem źle. Co podejrzewasz najpierw?",
+      "odpowiedzi": [
+        "wyścig danych bez synchronizacji"
+      ],
+      "bledne": [
+        "błąd w kompilatorze C2",
+        "za małą stertę",
+        "zły kod w JDK"
+      ],
+      "wyjasnienie": "Interpreter rzadziej przestawia operacje i nie wyciąga odczytów z pętli, więc ukrywa błędy współbieżności. Błąd JIT jest możliwy, ale dużo rzadszy niż brak happens-before w kodzie.",
+      "trudnosc": 60
+    }
+  ]
+}

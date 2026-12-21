@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "id": "jv-diagnostyka",
+  "temat": "it-jvm",
+  "nazwa": "10 · Diagnostyka: jcmd, JFR, NMT, zrzuty",
+  "kolejnosc": 100,
+  "pytania": [
+    {
+      "id": "it-jv-diagnostyka-01",
+      "tresc": "Które narzędzie JDK jest „szwajcarskim scyzorykiem” do działającej JVM?",
+      "odpowiedzi": [
+        "jcmd"
+      ],
+      "bledne": [
+        "javac",
+        "jar",
+        "jshell"
+      ],
+      "wyjasnienie": "jcmd <pid> help pokaże polecenia: Thread.print, GC.heap_info, GC.class_histogram, VM.flags, VM.native_memory, JFR.start, GC.heap_dump i wiele innych.",
+      "trudnosc": 25
+    },
+    {
+      "id": "it-jv-diagnostyka-02",
+      "tresc": "Ten histogram pochodzi z aplikacji z wyciekiem sesji. Co jest najbardziej podejrzane?",
+      "odpowiedzi": [
+        "200 000 obiektów Sesje$Sesja z danymi"
+      ],
+      "bledne": [
+        "608 624 tablice bajtów to normalne",
+        "Stringi są zawsze największe",
+        "HashMap$Node to błąd JDK"
+      ],
+      "wyjasnienie": "Tablice bajtów i Stringi są zwykle na górze, bo każdy obiekt ich używa. Szukaj klas aplikacji z liczbą rosnącą w czasie — porównaj dwa histogramy w odstępie kilku minut.",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ jcmd 3062 GC.class_histogram | head\n num     #instances         #bytes  class name (module)\n-------------------------------------------------------\n   1:        608624       53185952  [B (java.base@25.0.5.1)\n   2:        408546        9805104  java.lang.String (java.base@25.0.5.1)\n   3:        201012        6432384  java.util.HashMap$Node (java.base@25.0.5.1)\n   4:        200000        4800000  Sesje$Sesja",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-diagnostyka-03",
+      "tresc": "Co to jest JFR (JDK Flight Recorder)?",
+      "odpowiedzi": [
+        "rejestrator zdarzeń JVM o niskim narzucie"
+      ],
+      "bledne": [
+        "zewnętrzny profiler płatny",
+        "format plików JAR",
+        "narzędzie do testów jednostkowych"
+      ],
+      "wyjasnienie": "Zbiera zdarzenia GC, JIT, blokad, alokacji, I/O i próbki CPU, z narzutem zwykle ok. 1%. Można go włączyć na produkcji i analizować w JDK Mission Control albo poleceniem jfr.",
+      "trudnosc": 35,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java -XX:StartFlightRecording=filename=rec.jfr,settings=profile -jar app.jar\n$ jfr print --events jdk.GarbageCollection rec.jfr\njdk.GarbageCollection {\n  startTime = 16:51:46.857 (2026-12-21)\n  duration = 7.67 ms\n  name = \"G1New\"\n  cause = \"G1 Evacuation Pause\"\n  longestPause = 7.67 ms\n}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-diagnostyka-04",
+      "tresc": "Do czego służy Native Memory Tracking?",
+      "odpowiedzi": [
+        "pokazuje, na co JVM zużywa pamięć poza stertą"
+      ],
+      "bledne": [
+        "śledzi pamięć innych procesów",
+        "zwiększa limit sterty",
+        "naprawia wycieki automatycznie"
+      ],
+      "wyjasnienie": "W moim teście: sterta zatwierdzona ok. 98 MB, a cała JVM ok. 160 MB — reszta to GC, kod, klasy, wątki, CDS. Pomaga, gdy kontener zabija proces mimo małej sterty.",
+      "trudnosc": 45,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ java -XX:NativeMemoryTracking=summary -Xmx256m ...\nTotal: reserved=1738871536, committed=167981808\n-                 Java Heap (reserved=268435456, committed=102760448)\n-                     Class (reserved=1073799463, committed=188711)\n-                    Thread (reserved=13687880, committed=687176)\n-                      Code (reserved=253690144, committed=7782688)\n-                        GC (reserved=43193618, committed=39957778)\n-        Shared class space (reserved=16777312, committed=14229600)",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "it-jv-diagnostyka-05",
+      "tresc": "Jak bezpiecznie zrobić zrzut sterty działającej aplikacji?",
+      "odpowiedzi": [
+        "jcmd <pid> GC.heap_dump /ścieżka/plik.hprof"
+      ],
+      "bledne": [
+        "kill -9 <pid>",
+        "restart serwera aplikacji",
+        "skopiować katalog /proc"
+      ],
+      "wyjasnienie": "Zrzut zatrzymuje aplikację na czas zapisu (przy dużej stercie — sekundy). Zawiera wszystkie dane z pamięci, w tym hasła i dane osobowe — traktuj plik jak tajny.",
+      "trudnosc": 40
+    },
+    {
+      "id": "it-jv-diagnostyka-06",
+      "tresc": "Aplikacja „wisi”, CPU jest na 0%. Co robisz najpierw?",
+      "odpowiedzi": [
+        "kilka zrzutów wątków w odstępie paru sekund"
+      ],
+      "bledne": [
+        "zwiększasz -Xmx dwa razy",
+        "restartujesz bez zbierania danych",
+        "dodajesz więcej rdzeni"
+      ],
+      "wyjasnienie": "Porównanie zrzutów pokaże, na czym wątki czekają: blokada, pula połączeń do bazy, zakleszczenie, wywołanie sieciowe bez timeoutu.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-diagnostyka-07",
+      "tresc": "CPU na 100%, aplikacja wolna. Co da najszybciej odpowiedź?",
+      "odpowiedzi": [
+        "profil CPU z JFR lub async-profilera"
+      ],
+      "bledne": [
+        "zrzut sterty",
+        "histogram klas",
+        "lista otwartych plików"
+      ],
+      "wyjasnienie": "Próbkowanie pokaże, w których metodach (i czy w GC lub JIT) zużywany jest czas. Flame graph z async-profilera czyta się w minutę.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-diagnostyka-08",
+      "tresc": "Co zawiera plik hs_err_pid<pid>.log?",
+      "odpowiedzi": [
+        "raport z awarii samej JVM"
+      ],
+      "bledne": [
+        "zwykły log aplikacji",
+        "zrzut sterty Javy",
+        "listę ostrzeżeń kompilatora"
+      ],
+      "wyjasnienie": "Powstaje przy krachu JVM (np. SIGSEGV w kodzie natywnym, brak pamięci natywnej). Zawiera stos wątku, rejestry, mapę pamięci i flagi — pierwszy materiał dla zgłoszenia błędu.",
+      "trudnosc": 50
+    },
+    {
+      "id": "it-jv-diagnostyka-09",
+      "tresc": "Jak sprawdzić, z jakimi flagami naprawdę działa JVM w produkcji?",
+      "odpowiedzi": [
+        "jcmd <pid> VM.flags"
+      ],
+      "bledne": [
+        "cat application.properties",
+        "java -version",
+        "ps aux | grep java"
+      ],
+      "wyjasnienie": "Pokazuje flagi ustawione i wyliczone ergonomicznie (np. -XX:MaxHeapSize=536870912 -XX:+UseG1GC). Linia poleceń nie pokazuje wartości wyliczonych przez JVM.",
+      "trudnosc": 35
+    },
+    {
+      "id": "it-jv-diagnostyka-10",
+      "tresc": "Do czego służy jcmd <pid> VM.native_memory summary.diff?",
+      "odpowiedzi": [
+        "zmianę pamięci natywnej od bazy"
+      ],
+      "bledne": [
+        "porównuje dwie wersje JVM",
+        "liczy różnice w kodzie",
+        "pokazuje zmiany w logach"
+      ],
+      "wyjasnienie": "Najpierw VM.native_memory baseline, potem po czasie summary.diff — rosnąca kategoria (np. Thread, Internal, Other) wskazuje źródło wycieku natywnego.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-jv-diagnostyka-11",
+      "tresc": "Dlaczego nie warto analizować wycieku na podstawie jednego zrzutu sterty?",
+      "odpowiedzi": [
+        "nie widać, co rośnie w czasie"
+      ],
+      "bledne": [
+        "bo zrzut jest zawsze uszkodzony",
+        "bo zrzut nie zawiera obiektów",
+        "bo trwa zbyt krótko"
+      ],
+      "wyjasnienie": "Duża pamięć podręczna wygląda jak wyciek. Dopiero porównanie dwóch zrzutów (albo histogramów) pokazuje obiekty, które przybywają i nie znikają.",
+      "trudnosc": 45
+    },
+    {
+      "id": "it-jv-diagnostyka-12",
+      "tresc": "JFR pokazuje dużo zdarzeń jdk.JavaMonitorEnter z długim czasem. Co to znaczy?",
+      "odpowiedzi": [
+        "wątki długo czekają na wejście do synchronized"
+      ],
+      "bledne": [
+        "GC zabiera dużo czasu",
+        "JIT kompiluje za dużo metod",
+        "sieć ma duże opóźnienia"
+      ],
+      "wyjasnienie": "To rywalizacja o monitor: gorąca blokada, często w kodzie logowania albo puli. Zdarzenie pokazuje klasę monitora i stos — od tego zaczynasz zmianę projektu.",
+      "trudnosc": 60
+    }
+  ]
+}

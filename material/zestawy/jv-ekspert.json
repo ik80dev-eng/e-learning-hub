@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "jv-ekspert",
+  "temat": "it-jvm",
+  "nazwa": "12 · Ekspert: przypadki z produkcji",
+  "kolejnosc": 120,
+  "pytania": [
+    {
+      "id": "it-jv-ekspert-01",
+      "tresc": "Po wdrożeniu p99 opóźnień skoczyło z 50 do 400 ms, średnia bez zmian. Log GC pokazuje humongous allocation co sekundę. Przyczyna?",
+      "odpowiedzi": [
+        "nowy kod alokuje wielkie tablice"
+      ],
+      "bledne": [
+        "za szybka sieć w klastrze",
+        "za dużo rdzeni na serwerze",
+        "zbyt krótkie pliki logów"
+      ],
+      "wyjasnienie": "Np. bufory JSON. Duże alokacje trafiają do regionów humongous i wymuszają cykle. Rozwiązanie: strumieniowe przetwarzanie, mniejsze porcje albo większy G1HeapRegionSize.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-jv-ekspert-02",
+      "tresc": "Serwis ze stertą 512 MB jest zabijany przez Kubernetesa przy limicie 1 GB. NMT pokazuje rosnącą kategorię Thread. Co się dzieje?",
+      "odpowiedzi": [
+        "wyciek wątków platformowych"
+      ],
+      "bledne": [
+        "sterta rośnie ponad -Xmx",
+        "GC przestał działać",
+        "JIT kompiluje za dużo"
+      ],
+      "wyjasnienie": "Każdy wątek platformowy to stos i struktury natywne. Pule tworzone przy każdym żądaniu bez zamykania to częsty błąd. Zrzut wątków pokaże tysiące podobnych nazw.",
+      "trudnosc": 65
+    },
+    {
+      "id": "it-jv-ekspert-03",
+      "tresc": "Aplikacja po kilku dniach zwalnia, a w logu jest „CodeCache is full. Compiler has been disabled”. Co robisz?",
+      "odpowiedzi": [
+        "większy Code Cache i szukanie przyczyny"
+      ],
+      "bledne": [
+        "zwiększasz rozmiar -Xmx",
+        "wyłączasz całkowicie GC",
+        "restartujesz codziennie bez zmian"
+      ],
+      "wyjasnienie": "ReservedCodeCacheSize oraz źródło generowanego kodu. Bez JIT kod nowych gorących ścieżek jest tylko interpretowany. Częste przyczyny: dużo generowanych klas, wielkie aplikacje, deoptymalizacje w pętli.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-jv-ekspert-04",
+      "tresc": "Po migracji na wątki wirtualne w JDK 21 aplikacja czasem się blokowała. W JDK 25 problem zniknął. Dlaczego?",
+      "odpowiedzi": [
+        "JDK 24 usunął przypinanie przy synchronized"
+      ],
+      "bledne": [
+        "JDK 25 usunął wątki wirtualne",
+        "JDK 25 ma domyślny ZGC",
+        "JDK 25 ma większy stos"
+      ],
+      "wyjasnienie": "W JDK 21 czekanie w synchronized przypinało wątek do nośnika; przy małej liczbie nośników całość stawała. JEP 491 (JDK 24) to naprawił.",
+      "trudnosc": 70
+    },
+    {
+      "id": "it-jv-ekspert-05",
+      "tresc": "Pod obciążeniem metoda nagle zwalnia 10 razy, a PrintCompilation pokazuje cykl „made not entrant” i ponowną kompilację. Co to?",
+      "odpowiedzi": [
+        "deoptymalizacja w pętli"
+      ],
+      "bledne": [
+        "wyciek pamięci w metodzie",
+        "zakleszczenie dwóch wątków",
+        "błąd sieci w kontenerze"
+      ],
+      "wyjasnienie": "Profil ciągle się zmienia. Np. rzadko używany typ pojawia się okresowo i łamie założenia C2. Pomaga uproszczenie gorącej ścieżki albo unikanie polimorfizmu megamorficznego.",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-jv-ekspert-06",
+      "tresc": "Mikrobenchmark w JUnit pokazuje, że wersja B jest 100 razy szybsza. Co sprawdzasz?",
+      "odpowiedzi": [
+        "czy JIT nie usunął kodu"
+      ],
+      "bledne": [
+        "czy test ma ładną nazwę",
+        "czy JUnit jest w wersji 5",
+        "czy komputer ma dysk SSD"
+      ],
+      "wyjasnienie": "I czy była rozgrzewka. Bez JMH łatwo zmierzyć martwy kod, interpretację albo OSR. JMH robi rozgrzewkę, forki JVM i używa Blackhole, żeby wynik nie zniknął.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-ekspert-07",
+      "tresc": "Usługa na 64 GB sterty z G1 ma pauzy po 1–2 s. Jakie są rozsądne kroki?",
+      "odpowiedzi": [
+        "analiza logu GC, potem rozważenie ZGC"
+      ],
+      "bledne": [
+        "zwiększenie sterty do 128 GB",
+        "System.gc() co minutę",
+        "przejście na Serial GC"
+      ],
+      "wyjasnienie": "Sprawdź, czy pauzy to młode GC (za duże młode pokolenie), mieszane czy pełne (wyciek, humongous). Przy wymaganiach poniżej 10 ms naturalnym wyborem jest generacyjny ZGC.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-ekspert-08",
+      "tresc": "Od JDK 24 System.setSecurityManager() nie działa. Dlaczego?",
+      "odpowiedzi": [
+        "Security Manager został trwale wyłączony"
+      ],
+      "bledne": [
+        "wymaga flagi --enable-preview",
+        "działa tylko w trybie -Xint",
+        "wymaga uprawnień roota"
+      ],
+      "wyjasnienie": "JEP 486 (JDK 24) wyłączył go na stałe. Izolację robi się dziś kontenerami, modułami i procesami, a nie w jednej JVM.",
+      "trudnosc": 55
+    },
+    {
+      "id": "it-jv-ekspert-09",
+      "tresc": "Biblioteka przy starcie JDK 25 wypisuje ostrzeżenie o sun.misc.Unsafe. Co to oznacza?",
+      "odpowiedzi": [
+        "dostęp do pamięci w Unsafe jest wycofywany"
+      ],
+      "bledne": [
+        "JVM za chwilę się wyłączy",
+        "biblioteka zawiera wirusa",
+        "trzeba zwiększyć rozmiar sterty"
+      ],
+      "wyjasnienie": "JDK zastępuje je bezpiecznymi API (VarHandle, Foreign Function & Memory). Ostrzeżenie to czas na aktualizację biblioteki, zanim metody zostaną usunięte.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-ekspert-10",
+      "tresc": "RSS procesu rośnie wolno przez tygodnie, sterta i NMT są stabilne. Co podejrzewasz?",
+      "odpowiedzi": [
+        "fragmentację malloc lub biblioteki C"
+      ],
+      "bledne": [
+        "wyciek obiektów na stercie",
+        "zbyt mały Metaspace",
+        "za duży Code Cache"
+      ],
+      "wyjasnienie": "NMT nie widzi alokacji bibliotek C spoza JVM. Pomaga sprawdzenie alokatora (np. MALLOC_ARENA_MAX, jemalloc) i narzędzi systemowych.",
+      "trudnosc": 85
+    },
+    {
+      "id": "it-jv-ekspert-11",
+      "tresc": "Podczas testu obciążenia sterta jest w porządku, ale czasy rosną. JFR pokazuje dużo jdk.ThreadPark w puli Hikari. Co to znaczy?",
+      "odpowiedzi": [
+        "wątki czekają na połączenie z bazą"
+      ],
+      "bledne": [
+        "JVM nie ma pamięci",
+        "GC zatrzymał świat",
+        "JIT się wyłączył"
+      ],
+      "wyjasnienie": "Pula połączeń jest za mała albo zapytania za długie. Więcej wątków (także wirtualnych) tego nie naprawi — ograniczeniem jest baza.",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-jv-ekspert-12",
+      "tresc": "Kiedy warto włączyć -XX:+UseCompactObjectHeaders w JDK 25?",
+      "odpowiedzi": [
+        "gdy sterta to miliony małych obiektów"
+      ],
+      "bledne": [
+        "zawsze, bez testów na produkcji",
+        "gdy aplikacja ma mało obiektów",
+        "gdy używasz Serial GC"
+      ],
+      "wyjasnienie": "Zmierzone: pusty obiekt 16 → 8 B. Oszczędność bywa kilkunastoprocentowa i zmniejsza pracę GC. Opcja jest produkcyjna, ale wciąż domyślnie wyłączona — najpierw test obciążeniowy.",
+      "trudnosc": 60
+    }
+  ]
+}
