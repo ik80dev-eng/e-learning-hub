@@ -30,7 +30,13 @@ async function suwak(page, sel, v) {
  */
 async function ustawCel(page, o) {
   await page.selectOption("#gArea", o.obszar);
-  for (const z of o.zestawy) await page.check(`#gSets input[value="${z}"]`);
+  for (const z of o.zestawy) {
+    // R-106: duży obszar startuje zwinięty — zestaw szukam po identyfikatorze
+    const pole = page.locator(`#gSets input[value="${z}"]`);
+    if (!(await pole.count()) && (await page.locator("#gSzukaj").count())) await page.fill("#gSzukaj", z);
+    await pole.check();
+  }
+  if (await page.locator("#gSzukaj").count()) await page.fill("#gSzukaj", "");
   if (o.pytan) await suwak(page, "#gPool", o.pytan);
   if (o.powtorek) await suwak(page, "#gNeed", o.powtorek);
   if (o.nauka) await page.check(`input[name=gAnsLearn][value=${o.nauka}]`);
