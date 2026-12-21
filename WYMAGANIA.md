@@ -1899,6 +1899,7 @@ Kryteria:
 
 Historia:
 - 2026-12-21: utworzone na prośbę rodzica („jest już tego tyle w inżynierii oprogramowania, że niewygodnie ustawia się cel”), wybrane punkty 1–3 (grupy z trójstanem, wyszukiwarka, pasek); zrobione w wersji 1.44.0.
+- 2026-12-21: poprawka po zrzucie rodzica (1.45.1): pod koniec formularza były dwa przyciski „Ustaw cel”, a po zapisie pasek dalej zachęcał do zapisu. Pasek chowa się, gdy widać przycisk pod formularzem, a po zapisie pokazuje „✓ Cel ustawiony” do następnej zmiany zaznaczenia.
 
 ### R-107
 

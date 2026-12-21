@@ -39,10 +39,17 @@ test("[R-106] duży obszar: zwinięte grupy, trójstan tematu, wyszukiwarka i za
   await page.locator("#gBarList li").first().locator("button.x").click();
   await expect(page.locator("#gBarList li")).toHaveCount(przed - 1);
 
+  // gdy widać przycisk pod formularzem, paska nie ma (bez dwóch „Ustaw cel”)
+  await page.locator("#gSave").scrollIntoViewIfNeeded();
+  await expect(page.locator("#gBar")).toHaveCount(0);
+
   // zapis z paska
   await page.fill("#gName", "E2E lista zestawów");
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.click("#gBarSave");
   await expect(page.locator("#gMsg")).toHaveText("Cel ustawiony");
+  await expect(page.locator("#gBarOk")).toHaveText("✓ Cel ustawiony");
+  await expect(page.locator("#gBarSave")).toHaveCount(0);
 });
 
 test("[R-106] mały obszar zostaje rozwinięty i bez wyszukiwarki", async ({ page }) => {
