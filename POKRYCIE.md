@@ -1,23 +1,25 @@
 # Pokrycie testami
 
-Stan z 2026-12-21 11:21 UTC, commit `e6565c3` na main.
+Stan z 2026-12-21 11:35 UTC, commit `02deeb0` na main.
 
-![wymagania z testami: 86/90 (95,6%)](https://img.shields.io/badge/wymagania%20z%20testami-86%2F90%20(95%2C6%25)-brightgreen) ![kod Java: 94,5%](https://img.shields.io/badge/kod%20Java-94%2C5%25-brightgreen) ![kod JavaScript: 96,2%](https://img.shields.io/badge/kod%20JavaScript-96%2C2%25-brightgreen) ![kod razem: 95,4%](https://img.shields.io/badge/kod%20razem-95%2C4%25-brightgreen)
+![wymagania z testami: 80/90 (88,9%)](https://img.shields.io/badge/wymagania%20z%20testami-80%2F90%20(88%2C9%25)-green) ![kod Java: —](https://img.shields.io/badge/kod%20Java-%E2%80%94-lightgrey) ![kod JavaScript: 96,3%](https://img.shields.io/badge/kod%20JavaScript-96%2C3%25-brightgreen) ![kod razem: —](https://img.shields.io/badge/kod%20razem-%E2%80%94-lightgrey)
 
 Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone automatycznie po każdej zmianie (GitHub Actions); wymaganie jest pokryte, gdy ma test, który przeszedł, z jego numerem w nazwie — `@DisplayName("[R-66] …")` w Javie, `test("[R-66] …")` w testach end-to-end. Liczą się wymagania wdrożone (status „zrobione” albo „w toku”, także gdy w historii jest „w toku”).
 
 | Co | Pokrycie | |
 |---|---|---|
-| Wymagania z testami | **86 z 90** (95,6%) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Kod Java (serwer, testy JUnit) — linie | 94,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Kod JavaScript (aplikacje i panel, testy end-to-end) — linie | 96,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Wymagania z testami | **80 z 90** (88,9%) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
+| Kod Java (serwer, testy JUnit) — linie | — |  |
+| Kod JavaScript (aplikacje i panel, testy end-to-end) — linie | 96,3% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 
 <details open><summary><b>Wymagania wg obszaru</b></summary>
 
 | Obszar | Z testami | |
 |---|---|---|
+| Wymowa | 0 z 1 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ |
+| Uczeń | 2 z 4 | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ |
+| Rodzic | 10 z 14 | 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ |
 | Materiał | 11 z 14 | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
-| Nauka | 9 z 10 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | Angielski | 2 z 2 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Aplikacja | 3 z 3 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Dane | 3 z 3 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
@@ -27,15 +29,13 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | Logika | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Matematyka | 8 z 8 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Motywacja | 4 z 4 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| Nauka | 10 z 10 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Panel rodzica | 3 z 3 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Platforma | 7 z 7 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Przyroda | 2 z 2 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Rodzic | 14 z 14 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Scratch | 3 z 3 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | System | 2 z 2 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Technika | 4 z 4 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Uczeń | 4 z 4 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Wymowa | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | Zadania | 1 z 1 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 
 </details>
@@ -63,14 +63,14 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | [R-17](WYMAGANIA.md#r-17) | Powtórka następnego dnia | zrobione |  | 1 | ✅ |
 | [R-18](WYMAGANIA.md#r-18) | Raport dla rodzica | zrobione | 1 | 1 | ✅ |
 | [R-19](WYMAGANIA.md#r-19) | Poziom opanowania 0–5 | zrobione | 1 | 1 | ✅ |
-| [R-20](WYMAGANIA.md#r-20) | Słabe pytania częściej | zrobione |  |  | ❌ 1 nie przechodzi |
+| [R-20](WYMAGANIA.md#r-20) | Słabe pytania częściej | zrobione |  | 1 | ✅ |
 | [R-21](WYMAGANIA.md#r-21) | Tryb „tylko moje błędy” | zrobione |  | 1 | ✅ |
 | [R-22](WYMAGANIA.md#r-22) | Ekran postępów | zrobione |  | 1 | ✅ |
 | [R-23](WYMAGANIA.md#r-23) | Wiele modułów | zrobione |  | 4 | ✅ |
 | [R-24](WYMAGANIA.md#r-24) | Hosting w kontenerze Docker (laptop, potem malinka) | zrobione | 1 |  | ✅ |
 | [R-25](WYMAGANIA.md#r-25) | Wspólny postęp | zrobione | 2 | 1 | ✅ |
 | [R-26](WYMAGANIA.md#r-26) | Panel rodzica | zrobione |  | 1 | ✅ |
-| [R-27](WYMAGANIA.md#r-27) | Sprawdzanie wymowy (rozpoznawanie mowy) | zrobione | 1 | 2 | ✅ |
+| [R-27](WYMAGANIA.md#r-27) | Sprawdzanie wymowy (rozpoznawanie mowy) | zrobione |  | 2 | ❌ 1 nie przechodzi |
 | [R-28](WYMAGANIA.md#r-28) | Punktowa ocena wymowy | zatwierdzone |  |  | ➖ nie wdrożone |
 | [R-29](WYMAGANIA.md#r-29) | Moduł: cechy podzielności | zrobione |  | 1 | ✅ |
 | [R-30](WYMAGANIA.md#r-30) | Wyjaśnienie błędu | zrobione |  | 1 | ✅ |
@@ -80,9 +80,9 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | [R-34](WYMAGANIA.md#r-34) | Logowanie administratora i ustawienia ucznia | w toku | 7 | 1 | ✅ |
 | [R-35](WYMAGANIA.md#r-35) | Tymczasowy tryb rodzica z PIN-em (bez serwera) | wyłączone |  |  | ➖ nie wdrożone |
 | [R-36](WYMAGANIA.md#r-36) | Praca bez serwera i synchronizacja | zrobione | 2 | 1 | ✅ |
-| [R-37](WYMAGANIA.md#r-37) | Cel nauki i wskaźniki | zrobione | 3 | 2 | ✅ |
-| [R-38](WYMAGANIA.md#r-38) | Ekran startowy tylko z bieżącym celem | zrobione | 1 | 1 | ✅ |
-| [R-39](WYMAGANIA.md#r-39) | Najpierw cały materiał w trybie nauki, potem test | zrobione | 3 | 2 | ✅ |
+| [R-37](WYMAGANIA.md#r-37) | Cel nauki i wskaźniki | zrobione | 2 | 2 | ❌ 1 nie przechodzi |
+| [R-38](WYMAGANIA.md#r-38) | Ekran startowy tylko z bieżącym celem | zrobione |  | 1 | ❌ 1 nie przechodzi |
+| [R-39](WYMAGANIA.md#r-39) | Najpierw cały materiał w trybie nauki, potem test | zrobione | 2 | 2 | ❌ 1 nie przechodzi |
 | [R-40](WYMAGANIA.md#r-40) | Zamiana jednostek | zrobione | 1 |  | ✅ |
 | [R-41](WYMAGANIA.md#r-41) | Data i czas: zegar, upływ czasu, kalendarz | zrobione | 1 | 1 | ✅ |
 | [R-42](WYMAGANIA.md#r-42) | Kierunki świata | zrobione | 1 |  | ✅ |
@@ -97,9 +97,9 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | [R-51](WYMAGANIA.md#r-51) | Kilku uczniów | zrobione | 1 | 1 | ✅ |
 | [R-52](WYMAGANIA.md#r-52) | Zadania logiczne jak w testach Mensa | zrobione | 1 | 1 | ✅ |
 | [R-53](WYMAGANIA.md#r-53) | Przerwana runda wraca w tym samym miejscu | zrobione | 2 | 1 | ✅ |
-| [R-54](WYMAGANIA.md#r-54) | Cel ustawiany suwakami; próg opanowania i wymóg nauki przed testem w celu | zrobione | 30 | 1 | ✅ |
-| [R-55](WYMAGANIA.md#r-55) | Kolejność pytań i długość rundy oraz testu w celu | zrobione | 31 | 2 | ✅ |
-| [R-56](WYMAGANIA.md#r-56) | Sposób odpowiadania i zasady sprawdzania wpisanej odpowiedzi w celu | zrobione | 32 | 2 | ✅ |
+| [R-54](WYMAGANIA.md#r-54) | Cel ustawiany suwakami; próg opanowania i wymóg nauki przed testem w celu | zrobione | 29 | 1 | ❌ 1 nie przechodzi |
+| [R-55](WYMAGANIA.md#r-55) | Kolejność pytań i długość rundy oraz testu w celu | zrobione | 30 | 2 | ❌ 1 nie przechodzi |
+| [R-56](WYMAGANIA.md#r-56) | Sposób odpowiadania i zasady sprawdzania wpisanej odpowiedzi w celu | zrobione | 31 | 2 | ❌ 1 nie przechodzi |
 | [R-57](WYMAGANIA.md#r-57) | Testy end-to-end w prawdziwej przeglądarce | zrobione |  | 1 | ✅ |
 | [R-58](WYMAGANIA.md#r-58) | Wspólne moduły frontendu i sprawdzanie typów bez kompilacji | zrobione |  | 2 | ✅ |
 | [R-59](WYMAGANIA.md#r-59) | Panel rodzica na komponentach (Preact + htm, bez budowania) | w toku |  | 2 | ✅ |
@@ -156,23 +156,7 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 
 | Część | Linie | Gałęzie | |
 |---|---|---|---|
-| Java `db.migration` | 81% (17/21) | 55,6% | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
-| Java `token` | 87,4% (174/199) | 75,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `paczka` | 90,1% (354/393) | 63,4% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `resume` | 92,6% (50/54) | 76,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `app` | 93,7% (149/159) | 75,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `(główny)` | 94,5% (104/110) | 72,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| Java `learn` | 95% (383/403) | 70,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `progress` | 95,7% (45/47) | 92,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `material` | 95,9% (256/267) | 81,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `goal` | 96,2% (275/286) | 82,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `images` | 96,8% (92/95) | 54,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `baza` | 97,1% (34/35) | 71,4% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `tutorials` | 99,5% (183/184) | 80,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `zgloszenia` | 100% (51/51) | 68,8% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `difficulty` | 100% (90/90) | 89,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| Java `stats` | 100% (101/101) | 73,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| JS `index.html` | 81,3% (100/123) | 69,7% | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
+| JS `index.html` | 82,9% (102/123) | 72,5% | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ |
 | JS `server/src/main/resources/static/admin/index.html` | 88,9% (265/298) | 72,3% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `apps/info/index.html` | 89,5% (17/19) | 75% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `server/src/main/resources/static/admin/paczki.js` | 92,9% (78/84) | 70,1% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
@@ -181,11 +165,11 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | JS `server/src/main/resources/static/admin/samouczki.js` | 94,2% (81/86) | 83,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `apps/scratch/index.html` | 94,3% (33/35) | 56,3% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
 | JS `server/src/main/resources/static/admin/tokeny.html` | 94,5% (52/55) | 67,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ |
-| JS `apps/podzielnosc/index.html` | 97,6% (283/290) | 86% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `apps/podzielnosc/index.html` | 97,9% (284/290) | 86,6% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/wspolne/sync.js` | 98,1% (104/106) | 69,7% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/cwicz/index.html` | 98,2% (645/657) | 79,5% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `server/src/main/resources/static/admin/formularz-celu.js` | 98,8% (84/85) | 88,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| JS `apps/angielski/index.html` | 99,7% (317/318) | 84,2% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| JS `apps/angielski/index.html` | 99,7% (317/318) | 83,9% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/he-she-it/index.html` | 100% (222/222) | 84% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/tabliczka/index.html` | 100% (168/168) | 81,9% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | JS `apps/wspolne/api.js` | 100% (11/11) | 60% | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
@@ -201,54 +185,16 @@ Cel: **100%** wymagań z testami i 100% kodu wykonanego w testach. Liczone autom
 | `apps/angielski/index.html` | 340 |
 | `apps/cwicz/index.html` | 184–185, 211–213, 301, 303, 461, 487, 854, 927–928 |
 | `apps/info/index.html` | 19, 26 |
-| `apps/podzielnosc/index.html` | 221, 253, 259, 318–320, 374 |
+| `apps/podzielnosc/index.html` | 221, 253, 318–320, 374 |
 | `apps/scratch/index.html` | 62, 68 |
 | `apps/wspolne/skroty.js` | 340 |
 | `apps/wspolne/sync.js` | 94–95 |
-| `index.html` | 63–79, 81–82, 113, 173–174, 180 |
+| `index.html` | 63–79, 81–82, 113, 180 |
 | `server/src/main/resources/static/admin/formularz-celu.js` | 171 |
 | `server/src/main/resources/static/admin/index.html` | 48, 88, 94, 100, 109, 221, 298–302, 308, 349–351, 438, 441–443, 450–454, 457–460, 464–466, 472, 485 |
 | `server/src/main/resources/static/admin/paczki.js` | 29, 111, 122–123, 126, 158 |
 | `server/src/main/resources/static/admin/samouczki.js` | 82, 130, 138, 145, 181 |
 | `server/src/main/resources/static/admin/tokeny.html` | 56, 79, 101 |
 | `server/src/main/resources/static/admin/zgloszenia.js` | 44, 52 |
-| `server/src/main/java/pl/nauka/learn/LearnController.java` | 62 |
-| `server/src/main/java/pl/nauka/learn/AnswerCheck.java` | 71, 116, 121–122, 128, 130 |
-| `server/src/main/java/pl/nauka/learn/LearnService.java` | 112–113, 115, 167, 178, 195, 209, 225–227, 233–236, 266–267, 269, 271–272, 274, 276, 282–283, 309, 327–329, 346, 362, 388, 402–403, 420–421, 423, 425–426, 431–432, 440, 447–448, 452, 454, 479, 493, 499, 544–546, 558, 560–561, 568–569 |
-| `server/src/main/java/pl/nauka/zgloszenia/ZgloszeniaController.java` | 64 |
-| `server/src/main/java/pl/nauka/zgloszenia/ZgloszeniaService.java` | 40–41, 55, 68, 91, 96, 103 |
-| `server/src/main/java/pl/nauka/progress/ProgressController.java` | 63–64 |
-| `server/src/main/java/pl/nauka/material/MaterialService.java` | 27, 99, 104, 163, 168, 173–175, 182–183, 189, 191–195 |
-| `server/src/main/java/pl/nauka/material/SetParser.java` | 33, 64 |
-| `server/src/main/java/pl/nauka/material/SeedLoader.java` | 73, 76, 94, 110 |
-| `server/src/main/java/pl/nauka/material/ItemMatcher.java` | 59, 75, 92, 98 |
-| `server/src/main/java/pl/nauka/material/MaterialController.java` | 51–53, 57 |
-| `server/src/main/java/pl/nauka/paczka/PaczkaController.java` | 61, 64–67, 101 |
-| `server/src/main/java/pl/nauka/paczka/Walidator.java` | 23, 49–52, 54, 56–57, 61–63, 66, 68–69, 79, 81, 83–84, 90–91, 113 |
-| `server/src/main/java/pl/nauka/paczka/PaczkaService.java` | 93, 95, 102, 136, 145, 174–175, 193, 218, 231, 243, 248, 254, 257, 275, 277, 285–286, 293–294, 297, 307–309, 314–315, 320–321, 326, 331–333, 363, 383–384, 390–392 |
-| `server/src/main/java/pl/nauka/paczka/MagazynObrazow.java` | 52, 59–60, 78, 81, 96–97, 99–103, 105, 110, 117–119 |
-| `server/src/main/java/pl/nauka/difficulty/DifficultyService.java` | 43, 69, 124, 141 |
-| `server/src/main/java/pl/nauka/tutorials/TutorialService.java` | 107, 112, 135, 165–166, 183, 190, 199, 227, 232, 242 |
-| `server/src/main/java/pl/nauka/PageController.java` | 13, 18, 23 |
-| `server/src/main/java/pl/nauka/ApiDocs.java` | 23 |
-| `server/src/main/java/pl/nauka/NaukaApplication.java` | 10–11 |
-| `server/src/main/java/pl/nauka/SecurityConfig.java` | 145 |
-| `server/src/main/java/pl/nauka/stats/StatsService.java` | 101, 135, 153, 157, 167, 172, 178, 182, 187, 191 |
-| `server/src/main/java/pl/nauka/app/StudentPins.java` | 83, 85, 103, 106–107, 112–113, 128–129, 160, 163–164, 172–173 |
-| `server/src/main/java/pl/nauka/app/StudentService.java` | 66, 84, 100 |
-| `server/src/main/java/pl/nauka/app/StudentController.java` | 43, 50, 72 |
-| `server/src/main/java/pl/nauka/goal/GoalController.java` | 103 |
-| `server/src/main/java/pl/nauka/goal/GoalService.java` | 104, 116, 130–136, 138, 145, 182, 190, 197, 199, 214, 222, 250, 253, 283, 287, 335, 337, 347, 361, 366, 374, 379–381, 388–389, 396–397, 403–405, 412–413 |
-| `server/src/main/java/pl/nauka/images/MissingImages.java` | 41, 48, 54, 75, 78–79 |
-| `server/src/main/java/pl/nauka/images/ImageResources.java` | 25, 42 |
-| `server/src/main/java/pl/nauka/images/ImageController.java` | 55, 65–67, 69, 79, 88, 90, 97, 104–105, 116, 122–123 |
-| `server/src/main/java/pl/nauka/baza/BazaController.java` | 75, 77, 83–84 |
-| `server/src/main/java/pl/nauka/resume/ResumeController.java` | 49, 52, 58–59 |
-| `server/src/main/java/pl/nauka/resume/ResumeService.java` | 64–65, 76 |
-| `server/src/main/java/pl/nauka/token/JwtKeys.java` | 90–93, 105–106, 117, 122–123 |
-| `server/src/main/java/pl/nauka/token/TokenController.java` | 40 |
-| `server/src/main/java/pl/nauka/token/TokenLab.java` | 88, 98–99, 108–109, 120, 134–135, 144, 148, 151–152, 172–173, 179–180, 198–199, 211–212, 219–220 |
-| `server/src/main/java/pl/nauka/token/TokenService.java` | 79–80 |
-| `server/src/main/java/db/migration/V2__Kolumny_sprzed_Flywaya.java` | 25–26, 29–30, 33–38 |
 
 </details>
