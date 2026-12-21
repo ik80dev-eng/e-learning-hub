@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "dk-konfig",
+  "temat": "it-docker",
+  "nazwa": "Docker — przykłady konfiguracji",
+  "kolejnosc": 44,
+  "pytania": [
+    {
+      "id": "[obraz it/kod-dockerfile-multistage.svg] Ile etapów budowania ma ten Dockerfile?→2",
+      "tresc": "Ile etapów budowania ma ten Dockerfile?",
+      "odpowiedzi": [
+        "2"
+      ],
+      "bledne": [
+        "1",
+        "3",
+        "4"
+      ],
+      "wyjasnienie": "każde FROM zaczyna nowy etap; „AS build” nadaje mu nazwę",
+      "trudnosc": 42,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM maven:3.9-eclipse-temurin-17 AS build\nWORKDIR /src\nCOPY pom.xml .\nRUN mvn -q dependency:go-offline\nCOPY src ./src\nRUN mvn -q package -DskipTests\n\nFROM eclipse-temurin:17-jre\nCOPY --from=build /src/target/app.jar /app.jar\nENTRYPOINT [\"java\", \"-jar\", \"/app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dockerfile-multistage.svg] Co trafi do obrazu końcowego z tego Dockerfile?→tylko JRE i plik app.jar",
+      "tresc": "Co trafi do obrazu końcowego z tego Dockerfile?",
+      "odpowiedzi": [
+        "tylko JRE i plik app.jar"
+      ],
+      "bledne": [
+        "JDK i Maven z kodem źródłowym",
+        "cały katalog target",
+        "wszystko z etapu build"
+      ],
+      "wyjasnienie": "ostatni etap to obraz końcowy; z build bierze tylko to, co skopiuje COPY --from [obraz it/docker-multistage.svg]",
+      "trudnosc": 44,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM maven:3.9-eclipse-temurin-17 AS build\nWORKDIR /src\nCOPY pom.xml .\nRUN mvn -q dependency:go-offline\nCOPY src ./src\nRUN mvn -q package -DskipTests\n\nFROM eclipse-temurin:17-jre\nCOPY --from=build /src/target/app.jar /app.jar\nENTRYPOINT [\"java\", \"-jar\", \"/app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dockerfile-user.svg] Od której linijki aplikacja przestaje działać jako root?→od USER nauka",
+      "tresc": "Od której linijki aplikacja przestaje działać jako root?",
+      "odpowiedzi": [
+        "od USER nauka"
+      ],
+      "bledne": [
+        "od EXPOSE 8080",
+        "od WORKDIR /app",
+        "od ENTRYPOINT"
+      ],
+      "wyjasnienie": "polecenia po USER i sam proces aplikacji działają jako nauka",
+      "trudnosc": 46,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM eclipse-temurin:17-jre\nRUN useradd -u 10001 nauka\nWORKDIR /app\nCOPY app.jar app.jar\nUSER nauka\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-Xmx256m\", \"-jar\", \"app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dockerfile-user.svg] Co naprawdę robi EXPOSE 8080?→tylko opisuje port — nic nie otwiera",
+      "tresc": "Co naprawdę robi EXPOSE 8080?",
+      "odpowiedzi": [
+        "tylko opisuje port — nic nie otwiera"
+      ],
+      "bledne": [
+        "otwiera port na hoście",
+        "przekierowuje 8080 na 80",
+        "blokuje inne porty"
+      ],
+      "wyjasnienie": "port na hoście otwiera dopiero -p albo ports w compose",
+      "trudnosc": 48,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM eclipse-temurin:17-jre\nRUN useradd -u 10001 nauka\nWORKDIR /app\nCOPY app.jar app.jar\nUSER nauka\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-Xmx256m\", \"-jar\", \"app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dockerfile-cache.svg] Dlaczego ten Dockerfile po każdej zmianie kodu pobiera wszystkie zależności od nowa?→COPY . . zmienia warstwę przed budowaniem",
+      "tresc": "Dlaczego ten Dockerfile po każdej zmianie kodu pobiera wszystkie zależności od nowa?",
+      "odpowiedzi": [
+        "COPY . . zmienia warstwę przed budowaniem"
+      ],
+      "bledne": [
+        "brakuje instrukcji EXPOSE 8080",
+        "obraz bazowy ma złą wersję Javy",
+        "builder ma za mało pamięci RAM"
+      ],
+      "wyjasnienie": "najpierw COPY pom.xml i pobranie zależności, potem COPY src [obraz it/docker-warstwy.svg]",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM maven:3.9-eclipse-temurin-17\nWORKDIR /src\nCOPY . .\nRUN mvn -q package -DskipTests\nCMD [\"java\", \"-jar\", \"target/app.jar\"]",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-compose-app.svg] Gdzie ten compose trzyma dane aplikacji?→w nazwanym wolumenie data",
+      "tresc": "Gdzie ten compose trzyma dane aplikacji?",
+      "odpowiedzi": [
+        "w nazwanym wolumenie data"
+      ],
+      "bledne": [
+        "w obrazie aplikacji",
+        "w katalogu tmp hosta",
+        "w kontenerze traefik"
+      ],
+      "wyjasnienie": "usunięcie kontenera ich nie rusza; usunie je dopiero docker compose down -v [obraz it/docker-wolumen.svg]",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  traefik:\n    image: traefik:v3.2\n    ports: [\"443:443\"]\n  app:\n    image: ghcr.io/trustcode-dev/nauka:latest\n    environment:\n      ADMIN_PASSWORD: ${ADMIN_PASSWORD}\n    volumes:\n      - data:/data\n    restart: unless-stopped\nvolumes:\n  data:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-compose-app.svg] Jak traefik w tym compose dosięgnie aplikacji?→po nazwie usługi app",
+      "tresc": "Jak traefik w tym compose dosięgnie aplikacji?",
+      "odpowiedzi": [
+        "po nazwie usługi app"
+      ],
+      "bledne": [
+        "przez localhost",
+        "po adresie IP malinki",
+        "przez Docker Hub"
+      ],
+      "wyjasnienie": "compose tworzy sieć, w której nazwa usługi jest nazwą hosta [obraz it/docker-compose-siec.svg]",
+      "trudnosc": 54,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  traefik:\n    image: traefik:v3.2\n    ports: [\"443:443\"]\n  app:\n    image: ghcr.io/trustcode-dev/nauka:latest\n    environment:\n      ADMIN_PASSWORD: ${ADMIN_PASSWORD}\n    volumes:\n      - data:/data\n    restart: unless-stopped\nvolumes:\n  data:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-compose-app.svg] Skąd compose weźmie wartość ${ADMIN_PASSWORD}?→z pliku .env obok compose.yaml albo ze zmiennej środowiska",
+      "tresc": "Skąd compose weźmie wartość ${ADMIN_PASSWORD}?",
+      "odpowiedzi": [
+        "z pliku .env albo ze zmiennej środowiska"
+      ],
+      "bledne": [
+        "z etykiety w obrazie aplikacji",
+        "z sekretów repozytorium GitHub",
+        "z tabeli ustawień w bazie danych"
+      ],
+      "wyjasnienie": "Plik .env leży obok compose.yaml. Plik .env nie trafia do repozytorium",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  traefik:\n    image: traefik:v3.2\n    ports: [\"443:443\"]\n  app:\n    image: ghcr.io/trustcode-dev/nauka:latest\n    environment:\n      ADMIN_PASSWORD: ${ADMIN_PASSWORD}\n    volumes:\n      - data:/data\n    restart: unless-stopped\nvolumes:\n  data:",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-compose-healthcheck.svg] Kiedy wystartuje usługa app?→gdy db przejdzie healthcheck",
+      "tresc": "Kiedy wystartuje usługa app?",
+      "odpowiedzi": [
+        "gdy db przejdzie healthcheck"
+      ],
+      "bledne": [
+        "od razu razem z db",
+        "po 30 sekundach",
+        "dopiero ręcznie"
+      ],
+      "wyjasnienie": "bez condition depends_on czeka tylko na start kontenera, nie na gotowość bazy",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  db:\n    image: postgres:17\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\"]\n      interval: 5s\n  app:\n    image: moja-aplikacja\n    depends_on:\n      db:\n        condition: service_healthy",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-compose-limity.svg] Po co -Xmx256m przy limicie 512 MB?→żeby JVM zostawiła miejsce na pamięć poza stertą",
+      "tresc": "Po co -Xmx256m przy limicie 512 MB?",
+      "odpowiedzi": [
+        "żeby JVM zostawiła miejsce na pamięć poza stertą"
+      ],
+      "bledne": [
+        "żeby szybciej startowała",
+        "bo limit dotyczy tylko sterty",
+        "bo Docker tego wymaga"
+      ],
+      "wyjasnienie": "metaspace, wątki, bufory i JIT też zajmują RAM — po przekroczeniu limitu OOM killer",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  app:\n    image: nauka\n    environment:\n      JAVA_TOOL_OPTIONS: -Xmx256m\n    deploy:\n      resources:\n        limits:\n          memory: 512m",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-docker-run.svg] Kto połączy się z portem 8080 po tym poleceniu?→tylko sam host (localhost)",
+      "tresc": "Kto połączy się z portem 8080 po tym poleceniu?",
+      "odpowiedzi": [
+        "tylko sam host (localhost)"
+      ],
+      "bledne": [
+        "cały internet",
+        "cała sieć domowa",
+        "nikt"
+      ],
+      "wyjasnienie": "127.0.0.1 przed portem = port widoczny tylko lokalnie [obraz it/docker-porty.svg]",
+      "trudnosc": 62,
+      "kod": {
+        "jezyk": "bash",
+        "tekst": "docker run -d --name app \\\n  -p 127.0.0.1:8080:8080 \\\n  -v dane:/data \\\n  nauka:1.22",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/kod-dockerfile-healthcheck.svg] Co zrobi Docker po 3 nieudanych sprawdzeniach z rzędu?→oznaczy kontener jako unhealthy",
+      "tresc": "Co zrobi Docker po 3 nieudanych sprawdzeniach z rzędu?",
+      "odpowiedzi": [
+        "oznaczy kontener jako unhealthy"
+      ],
+      "bledne": [
+        "usunie kontener",
+        "zrestartuje hosta",
+        "przebuduje obraz"
+      ],
+      "wyjasnienie": "samo unhealthy nie restartuje kontenera — korzysta z tego np. depends_on z service_healthy",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "dockerfile",
+        "tekst": "FROM eclipse-temurin:17-jre\nCOPY app.jar /app.jar\nHEALTHCHECK --interval=30s --retries=3 \\\n  CMD wget -qO- localhost:8080/api/info || exit 1\nENTRYPOINT [\"java\", \"-jar\", \"/app.jar\"]",
+        "kompiluj": false
+      }
+    }
+  ]
+}

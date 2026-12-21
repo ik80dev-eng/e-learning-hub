@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "dk-s-bezp",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — bezpieczeństwo kontenerów",
+  "kolejnosc": 49,
+  "pytania": [
+    {
+      "id": "Dlaczego zamontowanie docker.sock do kontenera jest groźne?→daje kontenerowi pełną kontrolę nad Dockerem, czyli w praktyce roota na hoście",
+      "tresc": "Dlaczego zamontowanie docker.sock do kontenera jest groźne?",
+      "odpowiedzi": [
+        "daje pełną kontrolę nad Dockerem, czyli roota na hoście"
+      ],
+      "bledne": [
+        "spowalnia demona Dockera przy wielu kontenerach",
+        "ujawnia kontenerowi tylko logi innych usług",
+        "nic nie daje, jeśli kontener nie ma internetu"
+      ],
+      "wyjasnienie": "API Dockera przez gniazdo pozwala uruchomić kontener z --privileged i zamontowanym / hosta. Uwaga: :ro na docker.sock nic nie chroni — ogranicza tylko plik, a nie wywołania API. Jeśli usługa (Traefik, Portainer) musi czytać Dockera, daj jej proxy gniazda, które przepuszcza tylko potrzebne zapytania.",
+      "trudnosc": 72
+    },
+    {
+      "id": "Co robi --cap-drop ALL?→odbiera procesowi wszystkie uprawnienia jądra (capabilities)",
+      "tresc": "Co robi --cap-drop ALL?",
+      "odpowiedzi": [
+        "odbiera procesowi wszystkie capabilities jądra"
+      ],
+      "bledne": [
+        "usuwa z obrazu użytkownika root",
+        "blokuje kontenerowi dostęp do sieci",
+        "wyłącza zbieranie logów kontenera"
+      ],
+      "wyjasnienie": "potem dodaj tylko potrzebne, np. --cap-add NET_BIND_SERVICE dla portu poniżej 1024",
+      "trudnosc": 66
+    },
+    {
+      "id": "Co daje --privileged?→prawie wszystkie uprawnienia hosta — wszystkie capabilities i dostęp do urządzeń",
+      "tresc": "Co daje --privileged?",
+      "odpowiedzi": [
+        "prawie wszystkie uprawnienia hosta"
+      ],
+      "bledne": [
+        "szybszy start",
+        "wyższy priorytet CPU",
+        "dostęp tylko do GPU"
+      ],
+      "wyjasnienie": "Wszystkie capabilities i dostęp do urządzeń. Ucieczka z takiego kontenera jest trywialna",
+      "trudnosc": 55
+    },
+    {
+      "id": "Co robi profil seccomp?→blokuje niebezpieczne wywołania systemowe jądra",
+      "tresc": "Co robi profil seccomp?",
+      "odpowiedzi": [
+        "blokuje groźne wywołania systemowe jądra"
+      ],
+      "bledne": [
+        "szyfruje dysk kontenera kluczem hosta",
+        "skanuje obraz w poszukiwaniu CVE",
+        "ogranicza ilość pamięci RAM procesu"
+      ],
+      "wyjasnienie": "domyślny profil Dockera blokuje kilkadziesiąt wywołań, np. reboot i ładowanie modułów",
+      "trudnosc": 70
+    },
+    {
+      "id": "Co daje no-new-privileges?→proces nie zyska nowych uprawnień przez pliki setuid i setgid",
+      "tresc": "Co daje no-new-privileges?",
+      "odpowiedzi": [
+        "proces nie zyska uprawnień przez setuid i setgid"
+      ],
+      "bledne": [
+        "blokuje tworzenie kolejnych kontenerów",
+        "zabrania używania sudo na samym hoście",
+        "wyłącza dodawanie nowych użytkowników"
+      ],
+      "wyjasnienie": "security_opt: [no-new-privileges:true]",
+      "trudnosc": 68
+    },
+    {
+      "id": "Po co read_only: true w compose?→system plików kontenera tylko do odczytu — atakujący nie zapisze swoich narzędzi",
+      "tresc": "Po co read_only: true w compose?",
+      "odpowiedzi": [
+        "system plików kontenera tylko do odczytu"
+      ],
+      "bledne": [
+        "szybsze operacje wejścia-wyjścia",
+        "mniejszy rozmiar obrazu na dysku",
+        "wyłączenie zapisu logów kontenera"
+      ],
+      "wyjasnienie": "Atakujący nie zapisze swoich narzędzi. Zapis zostaje tylko do wolumenów i tmpfs",
+      "trudnosc": 58
+    },
+    {
+      "id": "Czym różni się userns-remap od USER w Dockerfile?→userns-remap mapuje roota z kontenera na zwykłego użytkownika hosta",
+      "tresc": "Czym różni się userns-remap od USER w Dockerfile?",
+      "odpowiedzi": [
+        "userns-remap mapuje roota kontenera na zwykły UID hosta"
+      ],
+      "bledne": [
+        "to dwie nazwy tego samego mechanizmu w Dockerze",
+        "USER działa wyłącznie w plikach compose, nie w run",
+        "userns-remap usuwa konto root z warstw obrazu"
+      ],
+      "wyjasnienie": "nawet root w kontenerze nie jest wtedy rootem hosta",
+      "trudnosc": 80
+    },
+    {
+      "id": "Co znajdzie skaner obrazów (Trivy, Docker Scout)?→znane podatności CVE w pakietach i bibliotekach obrazu",
+      "tresc": "Co znajdzie skaner obrazów (Trivy, Docker Scout)?",
+      "odpowiedzi": [
+        "znane podatności CVE w pakietach obrazu"
+      ],
+      "bledne": [
+        "błędy w logice biznesowej aplikacji",
+        "słabe hasła użytkowników w bazie",
+        "wszystkie przyszłe ataki na obraz"
+      ],
+      "wyjasnienie": "skanuj w CI i regularnie — nowe CVE pojawiają się też dla starych obrazów",
+      "trudnosc": 55
+    },
+    {
+      "id": "Dlaczego obraz distroless jest bezpieczniejszy?→nie ma powłoki ani menedżera pakietów — mniej narzędzi dla atakującego i mniej CVE",
+      "tresc": "Dlaczego obraz distroless jest bezpieczniejszy?",
+      "odpowiedzi": [
+        "nie ma powłoki ani menedżera pakietów"
+      ],
+      "bledne": [
+        "jest szyfrowany",
+        "działa bez jądra",
+        "ma wbudowany firewall"
+      ],
+      "wyjasnienie": "Mniej narzędzi dla atakującego i mniej CVE. Minus: debugujesz przez docker debug albo kontener obok",
+      "trudnosc": 62
+    },
+    {
+      "id": "Co jest główną barierą między kontenerem a hostem?→mechanizmy wspólnego jądra (namespaces, capabilities, seccomp)",
+      "tresc": "Co jest główną barierą między kontenerem a hostem?",
+      "odpowiedzi": [
+        "mechanizmy wspólnego jądra: namespaces, seccomp"
+      ],
+      "bledne": [
+        "osobne jądro systemu, tak jak w VM",
+        "sprzętowe szyfrowanie pamięci RAM",
+        "sam program Docker Desktop na hoście"
+      ],
+      "wyjasnienie": "podatność jądra może oznaczać ucieczkę — VM ma osobne jądro [obraz it/docker-vs-vm.svg]",
+      "trudnosc": 76
+    },
+    {
+      "id": "Które ustawienie compose zatrzyma fork bombę w kontenerze?→pids_limit",
+      "tresc": "Które ustawienie compose zatrzyma fork bombę w kontenerze?",
+      "odpowiedzi": [
+        "pids_limit"
+      ],
+      "bledne": [
+        "mem_limit",
+        "cpu_shares",
+        "ulimits nofile"
+      ],
+      "wyjasnienie": "ogranicza liczbę procesów przez cgroups",
+      "trudnosc": 64
+    },
+    {
+      "id": "Port bazy opublikowany jako 5432:5432 na serwerze w internecie ___.→jest dostępny z całego internetu, mimo włączonego ufw",
+      "tresc": "Port bazy opublikowany jako 5432:5432 na serwerze w internecie ___.",
+      "odpowiedzi": [
+        "jest dostępny z internetu mimo włączonego ufw"
+      ],
+      "bledne": [
+        "jest dostępny tylko z innych kontenerów",
+        "jest automatycznie szyfrowany przez TLS",
+        "jest dostępny tylko z samego hosta"
+      ],
+      "wyjasnienie": "aplikacja łączy się z bazą siecią compose — portu bazy nie publikuj [obraz it/dks-siec-pakiet.svg]",
+      "trudnosc": 60
+    },
+    {
+      "id": "it-docker-nowe-01",
+      "tresc": "Ten fragment jest w compose malinki. Czy :ro chroni hosta przed przejętym Traefikiem?",
+      "odpowiedzi": [
+        "nie — :ro nie ogranicza wywołań API Dockera"
+      ],
+      "bledne": [
+        "tak — Traefik może tylko czytać listę kontenerów",
+        "tak — bez :rw nie da się uruchomić kontenera",
+        "nie — bo Traefik działa jako użytkownik root"
+      ],
+      "wyjasnienie": "Przez gniazdo idą zapytania HTTP do API, a :ro blokuje tylko zmiany samego pliku gniazda. Ograniczenie daje proxy gniazda (np. docker-socket-proxy), które przepuszcza tylko odczyt kontenerów.",
+      "trudnosc": 78,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "services:\n  traefik:\n    image: traefik:v3.6\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro",
+        "kompiluj": false
+      }
+    }
+  ]
+}

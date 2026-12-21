@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "dk-s-compose",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — compose w praktyce",
+  "kolejnosc": 51,
+  "pytania": [
+    {
+      "id": "Która wartość wygra przy podstawianiu ${TAG} w compose.yaml?→zmienna ustawiona w powłoce przed docker compose",
+      "tresc": "Która wartość wygra przy podstawianiu ${TAG} w compose.yaml?",
+      "odpowiedzi": [
+        "zmienna ustawiona w powłoce przed compose"
+      ],
+      "bledne": [
+        "wartość zapisana w pliku .env",
+        "wartość z etykiety w obrazie",
+        "wartość z ENV w Dockerfile"
+      ],
+      "wyjasnienie": "plik .env to tylko wartości domyślne dla podstawiania",
+      "trudnosc": 64
+    },
+    {
+      "id": "Czym różni się env_file od pliku .env obok compose.yaml?→env_file przekazuje zmienne do kontenera, a .env służy do podstawiania w samym compose.yaml",
+      "tresc": "Czym różni się env_file od pliku .env obok compose.yaml?",
+      "odpowiedzi": [
+        "env_file trafia do kontenera, .env do podstawiania w pliku"
+      ],
+      "bledne": [
+        "to dwie nazwy tego samego mechanizmu compose",
+        ".env działa wyłącznie w trybie Docker Swarm",
+        "env_file ustawia zmienne podczas budowania obrazu"
+      ],
+      "wyjasnienie": "częste źródło nieporozumień: zmienna z .env nie trafi do kontenera, jeśli jej nie podstawisz",
+      "trudnosc": 66
+    },
+    {
+      "id": "Do czego służy compose.override.yaml?→uzupełnia i nadpisuje compose.yaml — wczytywany automatycznie",
+      "tresc": "Do czego służy compose.override.yaml?",
+      "odpowiedzi": [
+        "uzupełnia i nadpisuje compose.yaml"
+      ],
+      "bledne": [
+        "zastępuje Dockerfile",
+        "jest kopią zapasową",
+        "działa tylko w CI"
+      ],
+      "wyjasnienie": "Wczytywany automatycznie. Na malince wyłącza Traefika z repozytorium",
+      "trudnosc": 50
+    },
+    {
+      "id": "Co robią profiles w usłudze compose?→usługa startuje tylko po włączeniu jej profilu",
+      "tresc": "Co robią profiles w usłudze compose?",
+      "odpowiedzi": [
+        "usługa startuje tylko z włączonym profilem"
+      ],
+      "bledne": [
+        "dzielą czas procesora między usługi",
+        "ustawiają priorytet startu usług",
+        "wybierają obraz dla danej platformy"
+      ],
+      "wyjasnienie": "docker compose --profile debug up",
+      "trudnosc": 58
+    },
+    {
+      "id": "restart: unless-stopped oznacza ___.→restartuj zawsze, chyba że zatrzymałem kontener ręcznie",
+      "tresc": "restart: unless-stopped oznacza ___.",
+      "odpowiedzi": [
+        "restartuj zawsze, chyba że zatrzymam ręcznie"
+      ],
+      "bledne": [
+        "nigdy nie restartuj kontenera",
+        "restartuj tylko po błędzie",
+        "restartuj co godzinę na wszelki wypadek"
+      ],
+      "wyjasnienie": "po restarcie hosta ręcznie zatrzymany kontener zostaje zatrzymany",
+      "trudnosc": 45
+    },
+    {
+      "id": "Czym różni się restart: on-failure od always?→on-failure restartuje tylko przy kodzie wyjścia różnym od zera",
+      "tresc": "Czym różni się restart: on-failure od always?",
+      "odpowiedzi": [
+        "on-failure restartuje tylko przy kodzie wyjścia różnym od zera"
+      ],
+      "bledne": [
+        "to to samo",
+        "on-failure restartuje też ręcznie zatrzymane",
+        "always restartuje tylko po błędzie"
+      ],
+      "wyjasnienie": "dla zadań jednorazowych (migracje) wybierz on-failure albo no",
+      "trudnosc": 52
+    },
+    {
+      "id": "Co zrobi docker compose up -d, gdy zmieniłeś tylko obraz jednej usługi?→odtworzy tylko zmienione kontenery",
+      "tresc": "Co zrobi docker compose up -d, gdy zmieniłeś tylko obraz jednej usługi?",
+      "odpowiedzi": [
+        "odtworzy tylko zmienione kontenery"
+      ],
+      "bledne": [
+        "zrestartuje wszystkie usługi",
+        "nic — trzeba najpierw down",
+        "usunie wolumeny"
+      ],
+      "wyjasnienie": "porównuje konfigurację; nowy obraz z rejestru pobierze dopiero pull",
+      "trudnosc": 60
+    },
+    {
+      "id": "Do czego służy depends_on z condition: service_completed_successfully?→do uruchomienia usługi po zakończonym sukcesem zadaniu, np. migracji",
+      "tresc": "Do czego służy depends_on z condition: service_completed_successfully?",
+      "odpowiedzi": [
+        "do startu po udanym zadaniu, np. migracji"
+      ],
+      "bledne": [
+        "do czekania na healthcheck bazy danych",
+        "do restartu usługi po każdym błędzie",
+        "do ustalenia kolejności zatrzymania"
+      ],
+      "wyjasnienie": "np. migracja bazy przed startem aplikacji",
+      "trudnosc": 72
+    },
+    {
+      "id": "Jak ograniczyć logi usługi w compose?→sekcją logging ze sterownikiem json-file i opcjami max-size i max-file",
+      "tresc": "Jak ograniczyć logi usługi w compose?",
+      "odpowiedzi": [
+        "sekcją logging z max-size i max-file"
+      ],
+      "bledne": [
+        "kluczem log_limit: 10m w usłudze",
+        "ustawieniem stdout: false w usłudze",
+        "instrukcją LOGLIMIT w Dockerfile"
+      ],
+      "wyjasnienie": "Sterownik json-file. Np. max-size 10m, max-file 3 — razem do 30 MB",
+      "trudnosc": 55
+    },
+    {
+      "id": "Co robi docker compose config?→pokazuje końcowy plik po scaleniu wszystkich plików i podstawieniu zmiennych",
+      "tresc": "Co robi docker compose config?",
+      "odpowiedzi": [
+        "pokazuje plik po scaleniu i podstawieniu zmiennych"
+      ],
+      "bledne": [
+        "sprawdza stan zdrowia wszystkich kontenerów",
+        "otwiera plik compose do edycji w edytorze",
+        "pobiera z rejestru obrazy wszystkich usług"
+      ],
+      "wyjasnienie": "najlepsze narzędzie do debugowania .env i override",
+      "trudnosc": 56
+    },
+    {
+      "id": "Jak uruchomić jednorazowe polecenie w środowisku usługi, która nie działa?→docker compose run --rm usługa polecenie",
+      "tresc": "Jak uruchomić jednorazowe polecenie w środowisku usługi, która nie działa?",
+      "odpowiedzi": [
+        "docker compose run --rm usługa polecenie"
+      ],
+      "bledne": [
+        "docker compose exec usługa polecenie",
+        "docker start usługa polecenie",
+        "docker attach usługa polecenie"
+      ],
+      "wyjasnienie": "exec działa tylko w już działającym kontenerze",
+      "trudnosc": 60
+    },
+    {
+      "id": "Co wyznacza nazwa projektu compose (opcja -p albo nazwa katalogu)?→przedrostek kontenerów, sieci i wolumenów — projekty się nie mieszają",
+      "tresc": "Co wyznacza nazwa projektu compose (opcja -p albo nazwa katalogu)?",
+      "odpowiedzi": [
+        "przedrostek kontenerów, sieci i wolumenów"
+      ],
+      "bledne": [
+        "nazwę obrazu budowanego z kodu",
+        "nazwę hosta w sieci kontenerów",
+        "nazwę użytkownika w kontenerach"
+      ],
+      "wyjasnienie": "Projekty się nie mieszają. Ten sam compose w dwóch katalogach = dwa osobne komplety wolumenów",
+      "trudnosc": 66
+    },
+    {
+      "id": "it-docker-nowe-04",
+      "tresc": "Co zrobi docker compose (v2) z pierwszą linią tego pliku?",
+      "odpowiedzi": [
+        "zignoruje ją i ostrzeże, że jest przestarzała"
+      ],
+      "bledne": [
+        "przełączy się na stary format pliku 3.8",
+        "przerwie start z błędem składni pliku",
+        "pobierze compose w wersji 3.8 z internetu"
+      ],
+      "wyjasnienie": "Compose v2 stosuje wspólną specyfikację Compose i nie używa klucza version — wypisze ostrzeżenie, że atrybut jest przestarzały. Linię można po prostu usunąć.",
+      "trudnosc": 52,
+      "kod": {
+        "jezyk": "yaml",
+        "tekst": "version: \"3.8\"\nservices:\n  app:\n    image: ghcr.io/trustcode-dev/nauka-server:1.43.0",
+        "kompiluj": false
+      }
+    }
+  ]
+}

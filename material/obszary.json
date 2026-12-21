@@ -66,6 +66,12 @@
       "obszar": "it",
       "nazwa": "Java i Spring · 5 najważniejszych modułów Springa",
       "app": "cwicz"
+    },
+    {
+      "id": "it-docker",
+      "obszar": "it",
+      "nazwa": "Infrastruktura · Docker",
+      "app": "cwicz"
     }
   ]
 }

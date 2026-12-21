@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "dk-s-incydenty",
+  "temat": "it-docker",
+  "nazwa": "Docker senior — incydenty z logami",
+  "kolejnosc": 52,
+  "pytania": [
+    {
+      "id": "[obraz it/dks-log-exec-format.svg] Kontener na malince kończy się od razu tym błędem. Przyczyna?→obraz zbudowany dla innej architektury procesora (amd64 zamiast ARM)",
+      "tresc": "Kontener na malince kończy się od razu tym błędem. Przyczyna?",
+      "odpowiedzi": [
+        "obraz zbudowany dla innej architektury procesora"
+      ],
+      "bledne": [
+        "brak uprawnień do uruchomienia pliku java",
+        "uszkodzony sektor na dysku SSD malinki",
+        "za mało pamięci RAM na start maszyny JVM"
+      ],
+      "wyjasnienie": "amd64 zamiast ARM. Buduj wieloarchitekturowo z buildx; docker image inspect pokaże Architecture",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ docker compose up app\n[+] Running 1/1\n ✔ Container nauka-app-1  Created\nAttaching to app-1\napp-1  | exec /opt/java/openjdk/bin/java:\napp-1  |   exec format error\napp-1 exited with code 1\n$ uname -m\narmv7l",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-port.svg] docker compose up kończy się tym błędem. Pierwszy krok?→sprawdzam, kto zajmuje port na hoście (ss -ltnp)",
+      "tresc": "docker compose up kończy się tym błędem. Pierwszy krok?",
+      "odpowiedzi": [
+        "sprawdzam, kto zajmuje port (ss -ltnp)"
+      ],
+      "bledne": [
+        "restartuję usługę Dockera na hoście",
+        "usuwam obraz i pobieram go od nowa",
+        "zwiększam limit pamięci kontenera"
+      ],
+      "wyjasnienie": "zwykle stary kontener albo nginx hosta na tym samym porcie",
+      "trudnosc": 55,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ docker compose up -d\n[+] Running 2/2\n ✔ Network nauka_default  Created\n ✘ Container nauka-app-1  Error\nError response from daemon: driver failed\n programming external connectivity on endpoint\n nauka-app-1: Bind for 0.0.0.0:8090 failed:\n port is already allocated",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-nospace.svg] Budowanie przerywa ten błąd. Od czego zaczynasz?→od docker system df — co zajmuje miejsce: obrazy, cache budowania, wolumeny czy logi",
+      "tresc": "Budowanie przerywa ten błąd. Od czego zaczynasz?",
+      "odpowiedzi": [
+        "od docker system df"
+      ],
+      "bledne": [
+        "od reinstalacji Dockera",
+        "od ręcznego kasowania /var/lib/docker",
+        "od zmiany obrazu bazowego"
+      ],
+      "wyjasnienie": "Co zajmuje miejsce: obrazy, cache budowania, wolumeny czy logi. Potem docker builder prune, image prune i rotacja logów",
+      "trudnosc": 60,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ docker build -t nauka:1.35.0 .\n => [build 4/5] RUN mvn -q package -DskipTests\nERROR: failed to solve: failed to copy files:\n write /var/lib/docker/overlay2/k3x…/diff/\n root/.m2/…/spring-core-6.2.jar:\n no space left on device\n$ df -h /var/lib/docker\n/dev/sda2   469G  469G     0 100% /",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-dns.svg] Aplikacja nie łączy się z bazą. Najbardziej prawdopodobna przyczyna?→zła nazwa hosta — w URL jest baza, a usługa nazywa się db",
+      "tresc": "Aplikacja nie łączy się z bazą. Najbardziej prawdopodobna przyczyna?",
+      "odpowiedzi": [
+        "zła nazwa hosta"
+      ],
+      "bledne": [
+        "złe hasło do bazy",
+        "port zamknięty w firewallu",
+        "za mało pamięci"
+      ],
+      "wyjasnienie": "W URL jest baza, a usługa nazywa się db. UnknownHostException to problem DNS, nie logowania [obraz it/docker-compose-siec.svg]",
+      "trudnosc": 58,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Starting NaukaApplication using Java 21\nHikariPool-1 - Starting...\nHikariPool-1 - Exception during pool\n  initialization.\norg.postgresql.util.PSQLException: The\n  connection attempt failed.\nCaused by: java.net.UnknownHostException:\n  baza\ncompose: usługa bazy nazywa się „db”",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-refused.svg] Tym razem Connection refused zamiast UnknownHost. Co to zmienia?→nazwa działa — baza jeszcze nie słucha albo słucha na innym porcie",
+      "tresc": "Tym razem Connection refused zamiast UnknownHost. Co to zmienia?",
+      "odpowiedzi": [
+        "nazwa działa"
+      ],
+      "bledne": [
+        "DNS nie działa",
+        "złe hasło",
+        "brak sieci"
+      ],
+      "wyjasnienie": "Baza jeszcze nie słucha albo słucha na innym porcie. Typowo: brak healthchecku bazy i depends_on z service_healthy",
+      "trudnosc": 66,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Starting NaukaApplication using Java 21\nHikariPool-1 - Starting...\norg.postgresql.util.PSQLException:\n  Connection to db:5432 refused. Check that\n  the hostname and port are correct and\n  that the postmaster is accepting TCP/IP\n  connections.\nCaused by: java.net.ConnectException:\n  Connection refused",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-perm.svg] Kontener z USER nauka pada przy otwarciu bazy. Właściwa naprawa?→nadać katalogowi właściciela 10001 (chown) albo przygotować go z tym UID",
+      "tresc": "Kontener z USER nauka pada przy otwarciu bazy. Właściwa naprawa?",
+      "odpowiedzi": [
+        "nadać katalogowi właściciela 10001 (chown)"
+      ],
+      "bledne": [
+        "uruchomić kontener jako użytkownik root",
+        "ustawić chmod 777 na całym katalogu",
+        "usunąć wolumen i założyć go od nowa"
+      ],
+      "wyjasnienie": "Albo przygotować katalog z tym UID. Root i 777 też zadziałają, ale pogarszają bezpieczeństwo",
+      "trudnosc": 68,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Started NaukaApplication in 41.2 seconds\nSQLITE_CANTOPEN: unable to open database\n  file (/data/nauka.db)\n$ docker compose exec app id\nuid=10001(nauka) gid=10001(nauka)\n$ ls -ln /srv/nauka-data\ndrwxr-xr-x 2 0 0 4096 gru 12 /srv/nauka-data",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-oom.svg] Aplikacja restartuje się co kilka godzin. Diagnoza?→OOM kill — za mało pamięci dla całej JVM, nie tylko sterty",
+      "tresc": "Aplikacja restartuje się co kilka godzin. Diagnoza?",
+      "odpowiedzi": [
+        "OOM kill"
+      ],
+      "bledne": [
+        "wyciek miejsca na dysku",
+        "błąd sieci",
+        "wygasły certyfikat"
+      ],
+      "wyjasnienie": "Za mało pamięci dla całej JVM, nie tylko sterty. Podnieś limit albo obniż MaxRAMPercentage — i sprawdź NMT, czy pamięć rośnie",
+      "trudnosc": 70,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ docker ps -a --format '{{.Status}}'\nExited (137) 3 minutes ago\n$ docker inspect -f '{{json .State}}' app\n  \"Status\": \"exited\",\n\"OOMKilled\": true,\n\"ExitCode\": 137,\n$ dmesg | tail -1\nMemory cgroup out of memory: Killed process\n 2817 (java) total-vm:2.1G, anon-rss:510M",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-unhealthy.svg] Kontener jest unhealthy, a aplikacja odpowiada z przeglądarki. Przyczyna?→w obrazie nie ma curl, więc polecenie healthchecku kończy się kodem 127",
+      "tresc": "Kontener jest unhealthy, a aplikacja odpowiada z przeglądarki. Przyczyna?",
+      "odpowiedzi": [
+        "w obrazie nie ma curl, polecenie zwraca kod 127"
+      ],
+      "bledne": [
+        "aplikacja w kontenerze jest uszkodzona",
+        "DNS na hoście przestał odpowiadać",
+        "certyfikat TLS aplikacji już wygasł"
+      ],
+      "wyjasnienie": "127 = polecenie nie znalezione; sprawdzaj czymś, co jest w obrazie",
+      "trudnosc": 64,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ docker ps\nnauka-app-1  Up 6 minutes (unhealthy)\n$ docker inspect -f '{{json .State.Health}}' app\n  \"Status\": \"unhealthy\",\n  \"FailingStreak\": 12,\n  \"Log\": [ { \"ExitCode\": 127,\n  \"Output\": \"/bin/sh: 1: curl: not found\" } ]\n$ curl -s https://nauka-seb.duckdns.org/api/health\n{\"status\":\"UP\"}",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "[obraz it/dks-log-pull.svg] CI przestało pobierać obrazy z tym błędem. Co się stało?→przekroczony limit pobrań Docker Hub dla anonimowych klientów",
+      "tresc": "CI przestało pobierać obrazy z tym błędem. Co się stało?",
+      "odpowiedzi": [
+        "przekroczony limit pobrań Docker Hub"
+      ],
+      "bledne": [
+        "Docker Hub usunął ten obraz",
+        "w CI podano zły tag obrazu",
+        "wygasł certyfikat rejestru"
+      ],
+      "wyjasnienie": "Dla anonimowych klientów. Zaloguj CI do Docker Hub albo użyj kopii w swoim rejestrze",
+      "trudnosc": 56,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "Step 3/9 : FROM eclipse-temurin:21-jre\ntoomanyrequests: You have reached your\n  unauthenticated pull rate limit.\n  https://www.docker.com/increase-rate-limit\nError: Process completed with exit code 1.",
+        "kompiluj": false
+      }
+    },
+    {
+      "id": "Kontener jest w pętli restartów z kodem 1. Jak zobaczyć przyczynę?→docker logs kontenera — zawiera wyjście także poprzednich uruchomień",
+      "tresc": "Kontener jest w pętli restartów z kodem 1. Jak zobaczyć przyczynę?",
+      "odpowiedzi": [
+        "docker logs kontenera"
+      ],
+      "bledne": [
+        "docker ps wystarczy",
+        "restart hosta",
+        "docker pull"
+      ],
+      "wyjasnienie": "Zawiera wyjście także poprzednich uruchomień. Do tego docker inspect: ExitCode, RestartCount i State.Error",
+      "trudnosc": 62
+    },
+    {
+      "id": "Po aktualizacji tagu bazowego Java na malince startuje kilka razy wolniej. Co sprawdzasz najpierw?→czy obraz nie działa w emulacji innej architektury",
+      "tresc": "Po aktualizacji tagu bazowego Java na malince startuje kilka razy wolniej. Co sprawdzasz najpierw?",
+      "odpowiedzi": [
+        "czy obraz nie działa w emulacji innej architektury"
+      ],
+      "bledne": [
+        "czy nowy obraz zmienił kolory w logach",
+        "czy aplikacja słucha teraz na innym porcie",
+        "czy wolumen z danymi zapełnił się do końca"
+      ],
+      "wyjasnienie": "brak wariantu ARM w nowym tagu + zainstalowany QEMU (binfmt) = cicha emulacja",
+      "trudnosc": 82
+    },
+    {
+      "id": "[obraz it/dks-log-time.svg] Czasy w logach aplikacji różnią się o godzinę od zegara hosta. Przyczyna?→kontener działa w strefie UTC, a host w czasie polskim",
+      "tresc": "Czasy w logach aplikacji różnią się o godzinę od zegara hosta. Przyczyna?",
+      "odpowiedzi": [
+        "kontener działa w UTC, a host w czasie polskim"
+      ],
+      "bledne": [
+        "zegar kontenera spieszy się o godzinę",
+        "NTP nie działa w kontenerach Dockera",
+        "Java źle liczy czas letni w logach"
+      ],
+      "wyjasnienie": "ustaw TZ=Europe/Warsaw albo świadomie loguj w UTC z oznaczeniem Z",
+      "trudnosc": 50,
+      "kod": {
+        "jezyk": "log",
+        "tekst": "$ date\nsob, 12 gru 2026, 21:14:03 CET\n$ docker compose exec app date\nSat Dec 12 20:14:03 UTC 2026\n$ docker compose logs app | tail -1\n  2026-12-12T20:14:02Z INFO Runda zakończona",
+        "kompiluj": false
+      }
+    }
+  ]
+}
