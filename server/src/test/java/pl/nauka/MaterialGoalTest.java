@@ -31,7 +31,7 @@ class MaterialGoalTest {
     MockMvc mvc;
 
     @Test
-    @DisplayName("[R-40][R-41][R-42][R-44][R-45][R-46][R-52][R-67] materiał startowy: wszystkie tematy i zestawy")
+    @DisplayName("[R-40][R-41][R-42][R-44][R-45][R-46][R-52][R-67][R-112] materiał startowy: wszystkie tematy i zestawy")
     void seedContainsExistingMaterial() throws Exception {
         mvc.perform(get("/api/areas"))
             .andExpect(status().isOk())
@@ -45,6 +45,15 @@ class MaterialGoalTest {
             .andExpect(jsonPath("$.items", hasSize(9)))
             .andExpect(jsonPath("$.set.generated").value(true));
         mvc.perform(get("/api/sets/zw")).andExpect(jsonPath("$.items", hasSize(16)));
+        // R-112: dodawanie sposobami — 3 sposoby z książki i sam wynik
+        mvc.perform(get("/api/sets/ds-sposob1")).andExpect(jsonPath("$.items", hasSize(24)))
+            .andExpect(jsonPath("$.set.topicId").value("dodawanie"))
+            .andExpect(jsonPath("$.items[0].question").value("Sposób 1 · 25 + 47. Dziesiątki: 20 + 40 → ___"))
+            .andExpect(jsonPath("$.items[0].answers[0]").value("60"));
+        mvc.perform(get("/api/sets/ds-sposob2")).andExpect(jsonPath("$.items", hasSize(16)));
+        mvc.perform(get("/api/sets/ds-sposob3")).andExpect(jsonPath("$.items", hasSize(24)))
+            .andExpect(jsonPath("$.items[2].answers[0]").value("72"));
+        mvc.perform(get("/api/sets/ds-wynik")).andExpect(jsonPath("$.items", hasSize(10)));
         // zamiana jednostek, data i czas, kierunki świata
         mvc.perform(get("/api/areas")).andExpect(jsonPath("$[*].id", hasItem("przyroda")));
         mvc.perform(get("/api/sets/jd-dlugosc")).andExpect(jsonPath("$.items", hasSize(18)));
