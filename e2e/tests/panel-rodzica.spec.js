@@ -71,6 +71,7 @@ test("[R-01][R-03][R-04][R-26] rodzic dodaje zestaw w panelu: zapis, pominięte 
   await page.locator("#setTree button", { hasText: "E2E kolory" }).click();
   await expect(page.locator("#seId")).toBeDisabled();
   await expect(page.locator("#seText")).toHaveValue(/niebieski = blue/);
+  await page.fill("#setSzukaj", "pdz");   // R-109: obszar zwinięty — zestaw przez wyszukiwarkę
   await page.locator('#setTree button[data-set="pdz"]').click();
   await expect(page.locator("#seText")).toHaveAttribute("readonly", "");
   await expect(page.locator("#seGen")).toBeVisible();
@@ -204,7 +205,7 @@ test("[R-83] rodzic zmienia ustawienia istniejącego celu: powtórki, runda, tes
   await expect(nowy).toContainText("runda 25");
   await expect(nowy).toContainText("literówka dozwolona");
   // błędna wartość: komunikat, nic się nie zmienia
-  await nowy.locator("summary").click();
+  await nowy.locator("summary", { hasText: "Zmień ustawienia celu" }).click();
   await nowy.locator('input[name="roundSize"]').fill("40");
   await nowy.getByRole("button", { name: "Zapisz ustawienia" }).click();
   await expect(nowy.locator(".ust-msg")).toContainText("Pytań w rundzie: 2–30");

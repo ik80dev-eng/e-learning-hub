@@ -122,6 +122,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-106](#r-106) | Rodzic | Wygodny wybór zestawów przy ustawianiu celu | POWINNA | E2 | zrobione |
 | [R-107](#r-107) | Rodzic | Cel wg trudności z pytań z paczek | MUSI | E2 | zrobione |
 | [R-108](#r-108) | Materiał | Nowa grupa „Tożsamość i podpis” (7 tematów, 672 pytania): eIDAS 2.0 i ARF, OpenID4VCI/VP i HAIP, mdoc/SD-JWT VC/BBS, formaty ETSI, walidacja i listy zaufania, podpis zdalny, PKI i ASN.1 | MOŻE | E2 | zrobione |
+| [R-109](#r-109) | Rodzic | Panel rodzica czytelny na co dzień: „Przegląd” na start, zwięzła karta celu, wyszukiwarka zestawów, zakładka w adresie | POWINNO | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1940,6 +1941,25 @@ Fakty ze stanem na grudzień 2026 sprawdzone w źródłach (OpenID4VP/VCI 1.0 fi
 
 Historia:
 - 2026-12-21: utworzone i zrobione na prośbę rodzica („Dodaj” do listy proponowanych obszarów samokształcenia). 33 diagramy, 0 flag długości odpowiedzi.
+
+### R-109
+
+**Panel rodzica czytelny na co dzień**
+
+- Obszar: Rodzic (R-37, R-50, R-51)
+- Priorytet: POWINNO
+- Etap: E2
+- Status: zrobione
+
+Rodzic zagląda do panelu głównie po to, żeby zobaczyć, jak idzie nauka; konfiguracja jest rzadziej. Dlatego:
+
+- panel startuje od zakładki **Przegląd** wybranego ucznia: dziś, ostatnie 7 dni, ostatnia nauka, opanowanie, słupki 14 dni z podpisami (czytelne także na telefonie), lista **Do zrobienia** (nowe zgłoszenia pytań, osiągnięty cel, bliski termin, przerwa w nauce, zestawy do powtórki i do odświeżenia — każdy wiersz z przyciskiem prowadzącym tam, gdzie się to załatwia), bieżące cele z paskiem postępu i najczęstsze błędy;
+- **karta celu** pokazuje na wierzchu nazwę, stan, obszar, liczbę zestawów i pytań, termin, pasek postępu i przyciski stanu; parametry, lista zestawów, wskaźniki, wymowa i sposób odpowiadania są w zwijanych „Szczegółach” — rozwinięcie zostaje po przerysowaniu listy; „Szczegóły celu →” z Przeglądu otwiera i podświetla ten cel;
+- **lista zestawów** w „Materiale” ma wyszukiwarkę (nazwa, temat, obszar, identyfikator, bez polskich znaków) i zwinięte obszary z liczbą tematów i zestawów; rozwinięcie jest zapamiętane, a obszar właśnie zapisanego zestawu rozwija się sam;
+- **zakładka jest w adresie** (`#przeglad`, `#cele`, `#statystyki`, `#material`, `#samouczki`) — odświeżenie strony i link prowadzą do tej samej zakładki; na wąskim ekranie pasek zakładek przewija się w poziomie zamiast łamać na kilka wierszy.
+
+Historia:
+- 2026-12-22: utworzone po przeglądzie UX panelu (część 1 z 2: Przegląd, karta celu, lista zestawów, zakładka w adresie). Zrobione w wersji 1.46.0; testy e2e `[R-109]`. Dalej: zakładka „Uczniowie” (uczniowie, PIN we własnym okienku, apka), podpowiedzi wykresów dotykiem, zapis zmian w celu bez przerysowania listy, podgląd pytań w edytorze zestawu.
 
 ## Analizy
 

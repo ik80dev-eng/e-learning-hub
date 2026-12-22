@@ -177,6 +177,35 @@ details.ust summary{cursor:pointer;font-weight:600}
 .zbar ul{list-style:none;margin:0 0 8px;padding:0;max-height:40vh;overflow:auto}
 .zbar li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
 .zbar button.x{min-height:32px;padding:2px 10px;background:transparent;border:1px solid var(--line)}
+/* R-109: przegląd, zwięzła karta celu, lista zestawów z wyszukiwarką, zakładki na telefonie */
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav>*{flex:none}header h1{font-size:23px}}
+button.lnk{background:transparent;color:var(--blu);padding:4px 0;min-height:0;font-weight:700}
+.tile .p{font-size:13px;margin-top:2px}
+.pzdni{display:flex;gap:4px;align-items:flex-end;height:96px;margin:14px 0 4px}
+.pzd{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+.pzs{flex:1;width:100%;max-width:26px;display:flex;flex-direction:column-reverse;background:var(--s-none);border-radius:4px;overflow:hidden}
+.pzs i{display:block;width:100%}.pzs .g{background:var(--s-good)}.pzs .b{background:var(--s-bad)}
+.pzd span{font-size:11px;color:var(--soft)}
+.legend .lnk{margin-left:auto}
+.pzz{list-style:none;margin:0;padding:0}
+.pzz li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pzz li:last-child{border-bottom:0}
+.pzz .i{font-size:20px;width:26px;text-align:center}.pzz .t{flex:1}
+.pzz button{min-height:36px;padding:4px 12px}
+.pzc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.pzb{margin:0 0 6px;padding-left:18px}.pzb li{margin:4px 0}
+.goal .krotko{margin-top:2px}
+details.szcz{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+details.szcz>summary,details.ust>summary{cursor:pointer;font-weight:600;padding:4px 0}
+details.szcz table{margin-top:8px}
+.goal.wskaz{box-shadow:0 0 0 3px var(--blu)}
+#setSzukaj{margin:0 0 8px}
+.setlist details{border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:0 10px}
+.setlist summary{cursor:pointer;padding:10px 2px;display:flex;gap:8px;align-items:baseline}
+.setlist summary b{flex:1;font-size:17px}
+.setlist .tem{margin:8px 0 2px;font-weight:700;color:var(--soft)}
+.setlist .tem+button,.setlist button+button{margin-top:4px}
+.setlist details>:last-child{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -185,7 +214,8 @@ details.ust summary{cursor:pointer;font-weight:600}
     <h1>Panel rodzica <small class="soft" id="appVer" style="font-size:14px;font-weight:500"></small></h1>
     <label class="who">Uczeń <select id="who" aria-label="Uczeń, którego cele i statystyki widzisz"></select></label>
     <nav>
-      <button data-tab="goals" aria-pressed="true">Cele</button>
+      <button data-tab="przeglad" aria-pressed="true">Przegląd</button>
+      <button data-tab="goals" aria-pressed="false">Cele</button>
       <button data-tab="stats" aria-pressed="false">Statystyki</button>
       <button data-tab="material" aria-pressed="false">Materiał <span class="badge hide" id="zglLicznik" title="Nowe zgłoszenia pytań"></span></button>
       <button data-tab="samouczki" aria-pressed="false">Samouczki</button>
@@ -194,8 +224,10 @@ details.ust summary{cursor:pointer;font-weight:600}
     </nav>
   </header>
 
+  <!-- R-109: przegląd — jak idzie wybranemu uczniowi (admin/przeglad.js) -->
+  <div id="tab-przeglad"></div>
   <!-- R-37: cele i wskaźniki -->
-  <div id="tab-goals">
+  <div id="tab-goals" class="hide">
     <!-- R-51: uczniowie -->
     <section class="card">
       <h2>Uczniowie</h2>
@@ -281,6 +313,8 @@ details.ust summary{cursor:pointer;font-weight:600}
     <div id="paczki"></div>
     <section class="card">
       <h2>Zestawy</h2>
+      <input id="setSzukaj" type="search" placeholder="🔍 Szukaj zestawu: nazwa, temat, identyfikator…" aria-label="Szukaj zestawu">
+      <div class="soft" id="setLicz" aria-live="polite"></div>
       <div id="setTree" class="setlist"></div>
       <div class="row"><button id="newSet">+ Nowy zestaw</button></div>
     </section>
@@ -331,20 +365,36 @@ import { pokazFormularzCelu } from "/admin/formularz-celu.js";
 import { pokazSamouczki } from "/admin/samouczki.js";
 import { pokazPaczki } from "/admin/paczki.js";
 import { pokazZgloszenia } from "/admin/zgloszenia.js";
+import { pokazPrzeglad } from "/admin/przeglad.js";
 {
 const msg = (el, t, ok) => { $(el).textContent = t; $(el).className = "msg " + (ok ? "ok" : "err"); };
 const api = adminApi;
 
 let tree = [];
 
-/* ---------- zakładki ---------- */
-document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav [data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  ["goals", "stats", "material", "samouczki"].forEach(t => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab));
-  if (b.dataset.tab === "stats") loadStats();
-  if (b.dataset.tab === "samouczki") pokazSamouczki($("tab-samouczki"), api);
-  if (b.dataset.tab === "material") { showZgloszenia(); showPaczki(); }
-});
+/* ---------- zakładki (R-109: bieżąca zakładka w adresie, np. /admin/#statystyki — odświeżenie jej nie gubi) ---------- */
+const TABS = ["przeglad", "goals", "stats", "material", "samouczki"];
+const HASH = { przeglad: "przeglad", goals: "cele", stats: "statystyki", material: "material", samouczki: "samouczki" };
+const tabZHasha = () => TABS.find(t => "#" + HASH[t] === location.hash) || "przeglad";
+const biezacaZakladka = () => TABS.find(t => !$("tab-" + t).classList.contains("hide"));
+/** Pokazuje zakładkę; arg: przy „goals” — id celu do pokazania, przy „stats” — filtr tabeli opanowania. */
+function pokazZakladke(tab, arg) {
+  document.querySelectorAll("nav [data-tab]").forEach(x => x.setAttribute("aria-pressed", x.dataset.tab === tab));
+  TABS.forEach(t => $("tab-" + t).classList.toggle("hide", t !== tab));
+  if (location.hash !== "#" + HASH[tab]) history.replaceState(null, "", "#" + HASH[tab]);
+  if (tab === "przeglad") showPrzeglad();
+  if (tab === "stats") loadStats().then(() => { if (arg) { const f = $("stFilter").querySelector(`[data-f="${arg}"]`); if (f) { f.click(); $("stTable").scrollIntoView({ block: "start" }); } } });
+  if (tab === "samouczki") pokazSamouczki($("tab-samouczki"), api);
+  if (tab === "material") { showZgloszenia(); showPaczki(); }
+  if (tab === "goals" && arg) pokazCel(arg);
+  else window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => pokazZakladke(b.dataset.tab));
+window.addEventListener("hashchange", () => { if (tabZHasha() !== biezacaZakladka()) pokazZakladke(tabZHasha()); });
+
+/* ---------- przegląd (R-109): admin/przeglad.js ---------- */
+const showPrzeglad = () => pokazPrzeglad($("tab-przeglad"), { api, studentId: curStudent, studentName: whoName, nazwaObszaru: id => areaName(id),
+  pytanie: q => prettyQ(q), idz: (tab, arg) => pokazZakladke(tab, arg) });
 
 /* ---------- paczki materiału i raport braków (R-96, R-99): admin/paczki.js ---------- */
 /* ---------- zgłoszenia pytań (R-103): admin/zgloszenia.js; znaczek przy zakładce „Materiał” ---------- */
@@ -394,23 +444,46 @@ function renderGoals() {
     $("goalList").innerHTML = !goalsAll.length ? '<p class="soft">Nie ma jeszcze żadnego celu. Uczeń zobaczy prośbę o ustawienie materiału.</p>'
       : !goals.length ? `<p class="soft">Żaden cel nie pasuje do wyszukiwania. ${st ? "Spróbuj „Wszystkie stany”." : ""}</p>`
       : goals.map(v => {
-      const g = v.goal;
-      return `<div class="goal ${g.status === "aktywny" ? "aktywny" : ""}">
+      const g = v.goal, n = g.setIds.length;
+      // R-109: na wierzchu to, co ważne na co dzień; parametry, wskaźniki i odpowiadanie — w zwijanych „Szczegółach”
+      return `<div class="goal ${g.status === "aktywny" ? "aktywny" : ""}" data-goal="${g.id}">
         <div class="row" style="margin:0;justify-content:space-between"><h3>${hl(g.name)}</h3><span class="badge ${g.status === "aktywny" ? "aktywny" : ""}">${esc(g.status)}</span></div>
-        <div class="soft">${hl(areaName(g.areaId))}${g.selection ? ` · trudność ${g.selection.minDifficulty}–${g.selection.maxDifficulty} (od najłatwiejszych)` : ""} · zestawy: ${g.setIds.map(id => hl(setName(id))).join(", ")} · pytań: ${v.poolSize} · powtórki: ${g.need} · opanowane od ${"★".repeat(g.masteredLevel || 3)}${optSummary(g.options)}${g.areaId === "angielski" ? " · wymowa: " + (g.sayTries ? "wymagana (maks. " + g.sayTries + " prób)" : "nie wymagana") : ""}${g.dueDate ? " · termin: " + esc(g.dueDate) : ""}</div>
+        <div class="soft krotko">${hl(areaName(g.areaId))} · ${n} ${n === 1 ? "zestaw" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "zestawy" : "zestawów"} · pytań: ${v.poolSize}${g.selection ? ` · trudność ${g.selection.minDifficulty}–${g.selection.maxDifficulty} (od najłatwiejszych)` : ""}${g.dueDate ? " · termin: " + esc(g.dueDate) : ""}</div>
         <div class="bar"><i style="width:${v.progressPct}%"></i></div>
-        <div><b>${v.progressPct}%</b> drogi do celu${v.achieved ? ' — <b class="ok">cel osiągnięty 🎉</b>' : ""}</div>
-        <div class="soft">Poznane w trybie nauki: <b>${v.learned || 0} z ${v.poolSize}</b> · test ${g.learnFirst === false ? "dostępny od razu (bez wymogu nauki)" : v.testUnlocked ? "odblokowany 🔓" : "zablokowany 🔒 (najpierw cały materiał w nauce)"}</div>
-        <table><tr><th>Wskaźnik</th><th>Teraz</th><th>Cel</th><th></th></tr>${v.metrics.map(m =>
-          `<tr><td>${esc(m.label)}</td><td>${m.value == null ? "—" : m.value + m.unit}</td><td>${m.id === "bledy" ? "≤ " : "≥ "}${m.target}${m.unit}</td><td>${m.met ? "✅" : ""}</td></tr>`).join("")}</table>
+        <div><b>${v.progressPct}%</b> drogi do celu${v.achieved ? ' — <b class="ok">cel osiągnięty 🎉</b>' : ""} <span class="soft">· poznane ${v.learned || 0} z ${v.poolSize} · test ${g.learnFirst === false ? "od razu" : v.testUnlocked ? "🔓" : "🔒"} · wskaźniki ${v.metrics.filter(m => m.met).length}/${v.metrics.length} ✅</span></div>
         <div class="row">${g.status !== "aktywny" ? `<button data-st="aktywny" data-id="${g.id}">Ustaw jako bieżący</button>` : ""}
-          ${g.areaId === "angielski" ? `<span class="inline" style="margin:0"><label class="chk" style="margin:0"><input type="checkbox" data-sayon="${g.id}" ${g.sayTries ? "checked" : ""}>Wymagaj wymowy</label>${g.sayTries ? `<span class="slider"><input type="range" min="1" max="10" step="1" value="${g.sayTries}" data-say="${g.id}" aria-label="Najwięcej prób wymowy" oninput="this.nextElementSibling.textContent='maks. '+this.value+' prób'"><output>maks. ${g.sayTries} prób</output></span>` : ""}</span>` : ""}
           ${g.status === "aktywny" ? `<button data-st="osiągnięty" data-id="${g.id}">Oznacz jako osiągnięty</button><button class="warn" data-st="zakończony" data-id="${g.id}">Zakończ</button>` : ""}</div>
-        <div class="row odp">✍️ Odpowiadanie (zmiana bez utraty postępu): ${odpSelect(g, "answerLearn", "nauka")} ${odpSelect(g, "answerTest", "test")}</div>
+        <details class="szcz" data-szcz="${g.id}" ${szczOtwarte.has(g.id) || words.length ? "open" : ""}><summary>Szczegóły: wskaźniki, zestawy, odpowiadanie</summary>
+          <div class="soft">Zestawy: ${g.setIds.map(id => hl(setName(id))).join(", ")} · powtórki: ${g.need} · opanowane od ${"★".repeat(g.masteredLevel || 3)}${optSummary(g.options)}${g.areaId === "angielski" ? " · wymowa: " + (g.sayTries ? "wymagana (maks. " + g.sayTries + " prób)" : "nie wymagana") : ""}</div>
+          <div class="soft">Poznane w trybie nauki: <b>${v.learned || 0} z ${v.poolSize}</b> · test ${g.learnFirst === false ? "dostępny od razu (bez wymogu nauki)" : v.testUnlocked ? "odblokowany 🔓" : "zablokowany 🔒 (najpierw cały materiał w nauce)"}</div>
+          <table><tr><th>Wskaźnik</th><th>Teraz</th><th>Cel</th><th></th></tr>${v.metrics.map(m =>
+            `<tr><td>${esc(m.label)}</td><td>${m.value == null ? "—" : m.value + m.unit}</td><td>${m.id === "bledy" ? "≤ " : "≥ "}${m.target}${m.unit}</td><td>${m.met ? "✅" : ""}</td></tr>`).join("")}</table>
+          ${g.areaId === "angielski" ? `<div class="row"><span class="inline" style="margin:0"><label class="chk" style="margin:0"><input type="checkbox" data-sayon="${g.id}" ${g.sayTries ? "checked" : ""}>Wymagaj wymowy</label>${g.sayTries ? `<span class="slider"><input type="range" min="1" max="10" step="1" value="${g.sayTries}" data-say="${g.id}" aria-label="Najwięcej prób wymowy" oninput="this.nextElementSibling.textContent='maks. '+this.value+' prób'"><output>maks. ${g.sayTries} prób</output></span>` : ""}</span></div>` : ""}
+          <div class="row odp">✍️ Odpowiadanie (zmiana bez utraty postępu): ${odpSelect(g, "answerLearn", "nauka")} ${odpSelect(g, "answerTest", "test")}</div>
+        </details>
         ${ustawieniaHtml(g)}
       </div>`;
     }).join("");
   } catch (e) { $("goalList").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+/** R-109: które „Szczegóły” są rozwinięte — lista celów przerysowuje się po każdej zmianie, a rozwinięcie zostaje. */
+const szczOtwarte = new Set();
+$("goalList").addEventListener("toggle", e => {
+  const d = e.target; if (!d.dataset || !d.dataset.szcz) return;
+  d.open ? szczOtwarte.add(+d.dataset.szcz) : szczOtwarte.delete(+d.dataset.szcz);
+}, true);
+/** R-109: przejście z „Przeglądu” do jednego celu — rozwinięty i podświetlony. */
+function pokazCel(id) {
+  szczOtwarte.add(+id);
+  const pokaz = () => {
+    let k = $("goalList").querySelector(`.goal[data-goal="${id}"]`);
+    if (!k && ($("gQ").value || $("gFStatus").value !== "" || $("gFArea").value)) { $("gQ").value = ""; $("gFStatus").value = ""; $("gFArea").value = ""; renderGoals(); k = $("goalList").querySelector(`.goal[data-goal="${id}"]`); }
+    if (!k) return;
+    k.querySelector("details.szcz").open = true;
+    k.classList.add("wskaz"); setTimeout(() => k.classList.remove("wskaz"), 2500);
+    k.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  goalsAll.length ? pokaz() : loadGoals().then(pokaz);
 }
 $("gQ").oninput = renderGoals; $("gFStatus").onchange = renderGoals; $("gFArea").onchange = renderGoals;
 $("goalList").onclick = async e => {
@@ -508,10 +581,26 @@ function optSummary(o) {
 const alertMsg = err => { $("goalList").insertAdjacentHTML("afterbegin", `<p class="err">${esc(err.message)}</p>`); };
 
 /* ---------- materiał ---------- */
+/** R-109: obszary zwinięte (stan zapamiętany), wyszukiwarka po nazwie zestawu, tematu i identyfikatorze. */
+const obszaryOtwarte = new Set();
 function renderTree() {
-  $("setTree").innerHTML = tree.map(a => `<h3 style="margin-top:12px">${esc(a.name)}</h3>` + a.topics.map(t =>
-    `<div class="soft" style="margin-top:6px">${esc(t.name)}</div>` + t.sets.map(s =>
-      `<button data-set="${esc(s.id)}">${esc(s.name)} <span class="soft">— ${ile(s.items, SLOWA.pytanie)}${s.generated ? ", generowany" : s.paczka ? ", z paczki" : ""}</span></button>`).join("")).join("")).join("");
+  const words = fold($("setSzukaj").value).split(/\s+/).filter(Boolean);
+  const pasuje = (a, t, x) => words.every(w => fold([x.name, x.id, t.name, a.name].join(" ")).includes(w));
+  const btn = x => `<button data-set="${esc(x.id)}">${esc(x.name)} <span class="soft">— ${ile(x.items, SLOWA.pytanie)}${x.generated ? ", generowany" : x.paczka ? ", z paczki" : ""}</span></button>`;
+  let wszystkie = 0, pokazane = 0;
+  $("setTree").innerHTML = tree.map(a => {
+    let n = 0;
+    const tematy = a.topics.map(t => {
+      const sets = t.sets.filter(x => !words.length || pasuje(a, t, x));
+      wszystkie += t.sets.length; n += sets.length;
+      return sets.length ? `<div class="tem">${esc(t.name)}</div>` + sets.map(btn).join("") : "";
+    }).join("");
+    pokazane += n;
+    if (!n) return "";
+    const otw = words.length || obszaryOtwarte.has(a.id);
+    return `<details data-obszar="${esc(a.id)}" ${otw ? "open" : ""}><summary><b>${esc(a.name)}</b><span class="soft">${ile(a.topics.length, ["temat", "tematy", "tematów"])} · ${ile(n, ["zestaw", "zestawy", "zestawów"])}</span></summary>${tematy}</details>`;
+  }).join("") || `<p class="soft">Żaden zestaw nie pasuje do „${esc($("setSzukaj").value)}”.</p>`;
+  $("setLicz").textContent = words.length ? `Pasuje ${pokazane} z ${wszystkie} zestawów` : `Zestawów: ${wszystkie} — rozwiń obszar albo wyszukaj`;
   $("seTopic").innerHTML = tree.map(a => `<optgroup label="${esc(a.name)}">${a.topics.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</optgroup>`).join("");
 }
 function openEditor(d) {
@@ -529,6 +618,11 @@ function openEditor(d) {
   $("seMsg").textContent = ""; $("seErrors").innerHTML = "";
   $("setEditor").scrollIntoView({ behavior: "smooth" });
 }
+$("setSzukaj").oninput = () => renderTree();
+$("setTree").addEventListener("toggle", e => {
+  const d = e.target; if (!d.dataset || !d.dataset.obszar || $("setSzukaj").value.trim()) return;
+  d.open ? obszaryOtwarte.add(d.dataset.obszar) : obszaryOtwarte.delete(d.dataset.obszar);
+}, true);
 $("setTree").onclick = async e => {
   const b = e.target.closest("button[data-set]"); if (!b) return;
   try { openEditor(await api("GET", "/api/sets/" + encodeURIComponent(b.dataset.set))); } catch (err) { msg("seMsg", err.message, false); }
@@ -542,6 +636,8 @@ $("seSave").onclick = async () => {
     msg("seMsg", `Zapisano: ${ile(r.set.items, SLOWA.pytanie)}`, true);
     $("seErrors").innerHTML = r.errors.length ? "Pominięte linijki:<br>" + r.errors.map(x => `linia ${x.line}: ${esc(x.text)} — ${esc(x.why)}`).join("<br>") : "";
     $("seId").disabled = true;
+    const ob = tree.find(a => a.topics.some(t => t.id === $("seTopic").value));
+    if (ob) obszaryOtwarte.add(ob.id);   // R-109: zapisany zestaw od razu widoczny na liście
     await loadTree();
     loadImages().catch(() => {});   // nowy znacznik bez pliku → od razu na liście brakujących
   } catch (e) { msg("seMsg", e.message, false); }
@@ -765,7 +861,8 @@ $("stList").addEventListener("change", async e => {
 });
 $("who").onchange = () => {
   localStorage.setItem(WHO_KEY, $("who").value);
-  loadStudents(); loadGoals();
+  loadStudents().then(() => { if (biezacaZakladka() === "przeglad") showPrzeglad(); });
+  loadGoals();
   if (!$("tab-stats").classList.contains("hide")) loadStats();
 };
 $("stList").onclick = async e => {
@@ -807,7 +904,7 @@ $("stAdd").onclick = async () => {
   } catch (x) { msg("stMsg", x.message, false); }
 };
 // start: najpierw uczniowie (wybór w nagłówku), potem materiał i cele wybranego ucznia
-loadStudents().catch(() => {}).then(loadTree).then(loadGoals)
+loadStudents().catch(() => {}).then(loadTree).then(() => { pokazZakladke(tabZHasha()); return loadGoals(); })
   .catch(e => { $("goalList").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
 api("GET", "/api/version").then(v => { $("appVer").innerHTML = `wersja ${esc(v.version)} · <a href="/apps/info/">co nowego</a>`; }).catch(() => {});
 }
