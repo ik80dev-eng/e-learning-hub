@@ -200,6 +200,27 @@ details.szcz>summary,details.ust>summary{cursor:pointer;font-weight:600;padding:
 details.szcz table{margin-top:8px}
 .goal.wskaz{box-shadow:0 0 0 3px var(--blu)}
 #setSzukaj{margin:0 0 8px}
+/* R-110: karta ucznia, okienko PIN, komunikat „Zapisano”, podgląd zestawu */
+.stud{display:block;padding:12px 14px}
+.stud .r1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stud .r1 input{flex:1;min-width:140px;max-width:none;font-weight:700;font-size:18px}
+.stud .r2{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.stud .r2 label{margin:0;font-weight:600}
+.stud .teraz{color:var(--blu);font-weight:700}
+.stud details.usun{margin-top:8px}
+.stud details.usun summary{cursor:pointer;color:var(--soft);font-size:14px}
+.stud details.usun p{margin:6px 0}
+dialog#pinDlg{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(420px,92vw)}
+dialog#pinDlg::backdrop{background:rgba(10,20,40,.45)}
+#pinIn{font-size:24px;letter-spacing:6px;max-width:14em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--card);border-radius:12px;padding:10px 16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:90vw}
+.toast.err{background:var(--red);color:#fff}
+#sePrev{margin-top:8px}
+#sePrev summary{cursor:pointer;font-weight:600}
+#sePrev table{font-size:14px;margin-top:6px}
+#sePrev td{vertical-align:top}
+#sePrev tr.zla td{color:var(--red)}
+#sePrev .odp{color:var(--grn);font-weight:700}
 .setlist details{border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:0 10px}
 .setlist summary{cursor:pointer;padding:10px 2px;display:flex;gap:8px;align-items:baseline}
 .setlist summary b{flex:1;font-size:17px}
@@ -219,7 +240,7 @@ details.szcz table{margin-top:8px}
       <button data-tab="stats" aria-pressed="false">Statystyki</button>
       <button data-tab="material" aria-pressed="false">Materiał <span class="badge hide" id="zglLicznik" title="Nowe zgłoszenia pytań"></span></button>
       <button data-tab="samouczki" aria-pressed="false">Samouczki</button>
-      <a href="/admin/tokeny.html" class="navlink" title="Laboratorium tokenów JWT (R-73)">🔐 Tokeny</a>
+      <button data-tab="uczniowie" aria-pressed="false">Uczniowie</button>
       <button id="logout" class="warn">Wyloguj</button>
     </nav>
   </header>
@@ -228,20 +249,6 @@ details.szcz table{margin-top:8px}
   <div id="tab-przeglad"></div>
   <!-- R-37: cele i wskaźniki -->
   <div id="tab-goals" class="hide">
-    <!-- R-51: uczniowie -->
-    <section class="card">
-      <h2>Uczniowie</h2>
-      <p class="soft" style="margin-top:0">Każdy uczeń ma swoje cele, postęp i statystyki. Uczeń wybiera siebie na ekranie startowym („Kto się dziś uczy?”) albo dodaje się sam przyciskiem „Jestem tu nowy”.</p>
-      <div id="stList" class="studs"></div>
-      <div class="row"><input id="stNew" maxlength="30" placeholder="Imię nowego ucznia" style="max-width:240px" aria-label="Imię nowego ucznia">
-        <button id="stAdd">+ Dodaj ucznia</button><span class="msg" id="stMsg" aria-live="polite"></span></div>
-    </section>
-    <!-- R-84: baza do apki na Androida (nauka bez internetu) -->
-    <section class="card">
-      <h2>📱 Apka na telefon</h2>
-      <p class="soft" style="margin-top:0">Apka „Nauka” na Androidzie ćwiczy bez internetu na kopii tej bazy: uczniowie, cele, materiał i postęp. Pobierz plik na telefon i zaimportuj go w apce („📥 Importuj”).</p>
-      <div class="row"><a class="go" id="bazaPobierz" href="/api/baza" download>⬇️ Pobierz bazę do telefonu</a></div>
-    </section>
     <section class="card">
       <h2>Nowy cel dla: <span class="whoname" style="color:var(--blu)"></span></h2>
       <p class="soft">Nowy cel od razu staje się bieżący. Poprzedni cel w tym samym obszarze zostanie zakończony. Uczeń zobaczy na starcie tylko bieżące cele (R-38).</p>
@@ -261,6 +268,44 @@ details.szcz table{margin-top:8px}
       <div id="goalList"><p class="soft">Wczytuję…</p></div>
     </section>
   </div>
+
+  <!-- R-110: uczniowie, apka na telefon i narzędzia — osobno od codziennych Celów -->
+  <div id="tab-uczniowie" class="hide">
+    <!-- R-51: uczniowie -->
+    <section class="card">
+      <h2>Uczniowie</h2>
+      <p class="soft" style="margin-top:0">Każdy uczeń ma swoje cele, postęp i statystyki. Uczeń wybiera siebie na ekranie startowym („Kto się dziś uczy?”) albo dodaje się sam przyciskiem „Jestem tu nowy”. PIN chroni ucznia przed wejściem kogoś innego z tego samego urządzenia.</p>
+      <div id="stList" class="studs"></div>
+      <div class="row"><input id="stNew" maxlength="30" placeholder="Imię nowego ucznia" style="max-width:240px" aria-label="Imię nowego ucznia">
+        <button id="stAdd">+ Dodaj ucznia</button><span class="msg" id="stMsg" aria-live="polite"></span></div>
+    </section>
+    <!-- R-84: baza do apki na Androida (nauka bez internetu) -->
+    <section class="card">
+      <h2>📱 Apka na telefon</h2>
+      <p class="soft" style="margin-top:0">Apka „Nauka” na Androidzie ćwiczy bez internetu na kopii tej bazy: uczniowie, cele, materiał i postęp. Pobierz plik na telefon i zaimportuj go w apce („📥 Importuj”).</p>
+      <div class="row"><a class="go" id="bazaPobierz" href="/api/baza" download>⬇️ Pobierz bazę do telefonu</a></div>
+    </section>
+    <section class="card">
+      <h2>🧪 Narzędzia</h2>
+      <div class="row" style="margin-top:0"><a class="go" href="/admin/tokeny.html" title="Laboratorium tokenów JWT (R-73)">🔐 Tokeny</a>
+        <span class="soft">laboratorium tokenów JWT: budowa, weryfikacja, ataki</span></div>
+    </section>
+  </div>
+
+  <!-- R-110: PIN ucznia we własnym okienku (cyfry ukryte, klawiatura numeryczna) -->
+  <dialog id="pinDlg" aria-labelledby="pinTyt">
+    <form method="dialog" id="pinForm" novalidate>
+      <h2 id="pinTyt">PIN ucznia</h2>
+      <p class="soft" id="pinOpis"></p>
+      <label for="pinIn">Nowy PIN (4–8 cyfr)</label>
+      <input id="pinIn" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" pattern="[0-9]{4,8}">
+      <label class="chk"><input type="checkbox" id="pinPokaz">Pokaż cyfry</label>
+      <p class="msg err" id="pinMsg" aria-live="polite"></p>
+      <div class="row"><button class="go" id="pinZapisz" value="zapisz">Zapisz PIN</button><button type="button" id="pinAnuluj">Anuluj</button>
+        <button type="button" class="warn hide" id="pinUsun">Usuń PIN</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 
   <!-- Materiał: zestawy w formacie importu (R-01, R-02) -->
   <!-- R-50: statystyki ucznia dla całego materiału -->
@@ -328,6 +373,7 @@ details.szcz table{margin-top:8px}
       <label class="chk"><input type="checkbox" id="seRev">Także w drugą stronę (słówka: angielski → polski)</label>
       <label for="seText">Pytania — jedna linijka: <code>pytanie = odpowiedź / inna | błędna1, błędna2 ; podpowiedź</code></label>
       <textarea id="seText" spellcheck="false"></textarea>
+      <details id="sePrev" open><summary id="sePrevSum">Podgląd</summary><div id="sePrevBody"></div></details>
       <div id="seGen" class="soft hide">Ten zestaw jest generowany przez aplikację — można go wybrać w celu, ale nie edytować.</div>
       <div class="row"><button class="go" id="seSave">Zapisz zestaw</button><span class="msg" id="seMsg" aria-live="polite"></span></div>
       <div id="seErrors" class="err"></div>
@@ -373,8 +419,8 @@ const api = adminApi;
 let tree = [];
 
 /* ---------- zakładki (R-109: bieżąca zakładka w adresie, np. /admin/#statystyki — odświeżenie jej nie gubi) ---------- */
-const TABS = ["przeglad", "goals", "stats", "material", "samouczki"];
-const HASH = { przeglad: "przeglad", goals: "cele", stats: "statystyki", material: "material", samouczki: "samouczki" };
+const TABS = ["przeglad", "goals", "stats", "material", "samouczki", "uczniowie"];
+const HASH = { przeglad: "przeglad", goals: "cele", stats: "statystyki", material: "material", samouczki: "samouczki", uczniowie: "uczniowie" };
 const tabZHasha = () => TABS.find(t => "#" + HASH[t] === location.hash) || "przeglad";
 const biezacaZakladka = () => TABS.find(t => !$("tab-" + t).classList.contains("hide"));
 /** Pokazuje zakładkę; arg: przy „goals” — id celu do pokazania, przy „stats” — filtr tabeli opanowania. */
@@ -486,16 +532,31 @@ function pokazCel(id) {
   goalsAll.length ? pokaz() : loadGoals().then(pokaz);
 }
 $("gQ").oninput = renderGoals; $("gFStatus").onchange = renderGoals; $("gFArea").onchange = renderGoals;
+/* R-110: krótki komunikat na dole ekranu zamiast przerysowania bez śladu */
+let toastT = 0;
+function toast(t, blad) {
+  const el = $("toast"); el.textContent = t; el.className = "toast" + (blad ? " err" : "");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.add("hide"), blad ? 5000 : 2200);
+}
+/** R-110: odświeża listę celów tak, by karta, na której coś zmieniono, została w tym samym miejscu ekranu. */
+async function odswiezCele(el, komunikat) {
+  const k = el && el.closest(".goal"), id = k && k.dataset.goal, przed = k && k.getBoundingClientRect().top;
+  await loadGoals();
+  const nowa = id && $("goalList").querySelector(`.goal[data-goal="${id}"]`);
+  if (nowa) window.scrollBy(0, nowa.getBoundingClientRect().top - przed);
+  if (komunikat) toast(komunikat);
+}
+const STAN_OPIS = { aktywny: "Cel jest bieżący", "osiągnięty": "Cel oznaczony jako osiągnięty 🎉", "zakończony": "Cel zakończony" };
 $("goalList").onclick = async e => {
   const b = e.target.closest("button[data-st]"); if (!b) return;
-  try { await api("PUT", `/api/goals/${b.dataset.id}/status`, { status: b.dataset.st }); loadGoals(); }
-  catch (err) { alertMsg(err); }
+  try { await api("PUT", `/api/goals/${b.dataset.id}/status`, { status: b.dataset.st }); odswiezCele(b, STAN_OPIS[b.dataset.st]); }
+  catch (err) { toast(err.message, true); }
 };
 $("goalList").onchange = async e => {
   const sel = e.target.closest("select[data-odp]");
   if (sel) {
-    try { await api("PUT", `/api/goals/${sel.dataset.id}/odpowiadanie`, { [sel.dataset.odp]: sel.value }); loadGoals(); }
-    catch (err) { alertMsg(err); }
+    try { await api("PUT", `/api/goals/${sel.dataset.id}/odpowiadanie`, { [sel.dataset.odp]: sel.value }); odswiezCele(sel, "Zapisano ✓ — postęp zostaje"); }
+    catch (err) { toast(err.message, true); }
     return;
   }
   const i = e.target.closest("input[data-say],input[data-sayon]"); if (!i) return;
@@ -503,8 +564,8 @@ $("goalList").onchange = async e => {
   const on = $("goalList").querySelector(`input[data-sayon="${id}"]`).checked;
   const num = $("goalList").querySelector(`input[data-say="${id}"]`);
   const n = (num && +num.value) || 5;
-  try { await api("PUT", `/api/goals/${id}/say`, { sayTries: on ? n : 0 }); loadGoals(); }
-  catch (err) { alertMsg(err); }
+  try { await api("PUT", `/api/goals/${id}/say`, { sayTries: on ? n : 0 }); odswiezCele(i, on ? `Wymowa: maks. ${n} prób` : "Wymowa nie jest wymagana"); }
+  catch (err) { toast(err.message, true); }
 };
 /** R-83: zmiana pozostałych ustawień istniejącego celu — bez zmiany materiału i bez utraty postępu. */
 function ustawieniaHtml(g) {
@@ -556,7 +617,7 @@ $("goalList").addEventListener("submit", async e => {
   try {
     await api("PUT", `/api/goals/${f.dataset.ustForm}/ustawienia`, body);
     m.className = "ust-msg ok"; m.textContent = "Zapisano ✓";
-    setTimeout(loadGoals, 1500);
+    setTimeout(() => odswiezCele(f), 1500);
   } catch (err) { m.className = "ust-msg err"; m.textContent = err.message; }
 });
 
@@ -578,7 +639,6 @@ function optSummary(o) {
     + ` · odpowiedzi: nauka ${ans[o.answerLearn]}, test ${ans[o.answerTest]}`
     + (m.length ? ` · liczą się: ${m.join(", ")}` : "") + (o.allowTypo ? " · literówka dozwolona" : "");
 }
-const alertMsg = err => { $("goalList").insertAdjacentHTML("afterbegin", `<p class="err">${esc(err.message)}</p>`); };
 
 /* ---------- materiał ---------- */
 /** R-109: obszary zwinięte (stan zapamiętany), wyszukiwarka po nazwie zestawu, tematu i identyfikatorze. */
@@ -611,11 +671,12 @@ function openEditor(d) {
   $("seTopic").value = isNew ? ($("seTopic").value || "") : d.set.topicId;
   $("seName").value = isNew ? "" : d.set.name;
   $("seRev").checked = !isNew && d.set.reverse;
-  const gen = !isNew && (d.set.generated || d.set.paczka);
+  const gen = !isNew && !!(d.set.generated || d.set.paczka);
   $("seText").value = isNew ? "" : (d.text || d.items.map(i => `${i.question} = ${i.answers.join(" / ")}`).join("\n"));
   $("seText").readOnly = gen; $("seSave").classList.toggle("hide", gen); $("seGen").classList.toggle("hide", !gen);
   $("seGen").textContent = !isNew && d.set.paczka ? "Ten zestaw pochodzi z paczki materiału — można go wybrać w celu, a zmienia się go kolejną paczką." : "Ten zestaw jest generowany przez aplikację — można go wybrać w celu, ale nie edytować.";
   $("seMsg").textContent = ""; $("seErrors").innerHTML = "";
+  $("sePrev").classList.toggle("hide", gen); if (!gen) podglad();   // R-110
   $("setEditor").scrollIntoView({ behavior: "smooth" });
 }
 $("setSzukaj").oninput = () => renderTree();
@@ -628,6 +689,35 @@ $("setTree").onclick = async e => {
   try { openEditor(await api("GET", "/api/sets/" + encodeURIComponent(b.dataset.set))); } catch (err) { msg("seMsg", err.message, false); }
 };
 $("newSet").onclick = () => openEditor(null);
+/** R-110: podgląd na żywo — te same reguły co SetParser na serwerze: pytanie = odp / inna | błędna, błędna ; podpowiedź. */
+function rozbierz(text) {
+  const out = [];
+  String(text).split(/\r?\n/).forEach((raw, n) => {
+    const line = raw.trim();
+    if (!line || line.startsWith("//") || line.startsWith("#")) return;
+    let i = line.indexOf("="), len = 1;
+    if (i < 0) { const m = /\s[-–—]\s/.exec(line); if (m) { i = m.index; len = m[0].length; } }
+    if (i < 0) { out.push({ n: n + 1, line, why: "brak znaku „=”" }); return; }
+    const q = line.slice(0, i).trim(); let rest = line.slice(i + len).trim(), hint = "", wrong = [];
+    const sc = rest.indexOf(";"); if (sc >= 0) { hint = rest.slice(sc + 1).trim(); rest = rest.slice(0, sc).trim(); }
+    const bar = rest.indexOf("|"); if (bar >= 0) { wrong = rest.slice(bar + 1).split(",").map(x => x.trim()).filter(Boolean); rest = rest.slice(0, bar).trim(); }
+    const ans = rest.split("/").map(x => x.trim()).filter(Boolean);
+    if (!q || !ans.length) { out.push({ n: n + 1, line, why: "puste pytanie albo odpowiedź" }); return; }
+    out.push({ n: n + 1, q, ans, wrong, hint });
+  });
+  return out;
+}
+function podglad() {
+  const r = rozbierz($("seText").value), dobre = r.filter(x => !x.why), zle = r.filter(x => x.why);
+  $("sePrevSum").textContent = !r.length ? "Podgląd: brak pytań" : `Podgląd: ${ile(dobre.length, SLOWA.pytanie)}${zle.length ? ` · ⚠️ pominięte linijki: ${zle.length}` : " ✓"}`;
+  const pokaz = [...zle, ...dobre].slice(0, 60);
+  $("sePrevBody").innerHTML = !r.length ? "" : `<div class="tablewrap"><table><tr><th>Linia</th><th>Pytanie</th><th>Odpowiedź</th><th>Błędne</th><th>Podpowiedź</th></tr>${pokaz.map(x => x.why
+    ? `<tr class="zla"><td class="num">${x.n}</td><td colspan="4">${esc(x.line)} — <b>${esc(x.why)}</b>, zostanie pominięta</td></tr>`
+    : `<tr><td class="num">${x.n}</td><td>${prettyQ(x.q)}</td><td class="odp">${x.ans.map(esc).join(" / ")}</td><td class="soft">${x.wrong.map(esc).join(", ")}</td><td class="soft">${esc(x.hint)}</td></tr>`).join("")}</table></div>${r.length > 60 ? `<p class="soft">…i ${r.length - 60} kolejnych</p>` : ""}`;
+}
+let podgladT = 0;
+$("seText").addEventListener("input", () => { clearTimeout(podgladT); podgladT = setTimeout(podglad, 250); });
+
 $("seSave").onclick = async () => {
   const id = $("seId").value.trim();
   try {
@@ -773,6 +863,7 @@ function renderActivity() {
     tip(e, `<b>${plDay(d.date)}</b><br>${all ? `dobre: ${d.correct} · błędne: ${d.wrong}<br>skuteczność: ${Math.round(100 * d.correct / all)}%` : "bez nauki"}`);
   };
   $("stAct").onmouseleave = e => tip(e);
+  $("stAct").onclick = $("stAct").onmousemove;   // R-110: dotknięcie słupka na telefonie pokazuje podpowiedź
 }
 /** Słupek z zaokrąglonym górnym końcem (4px), płaski u podstawy. */
 function bar(x, y, w, h, roundTop) {
@@ -810,6 +901,9 @@ function renderTable() {
 }
 $("stTable").onmousemove = e => { const s = e.target.closest("[data-tip]"); tip(e, s && esc(s.dataset.tip)); };
 $("stTable").onmouseleave = e => tip(e);
+$("stTable").onclick = $("stTable").onmousemove;   // R-110: podpowiedź także po dotknięciu paska
+// dotknięcie poza wykresem i tabelą chowa podpowiedź
+document.addEventListener("click", e => { if (!e.target.closest("#stAct, #stTable")) tip(e); });
 function renderWeak() {
   const w = stats.weak;
   $("stWeak").innerHTML = !w.length ? `<p class="soft">Nie ma pytań z błędami do powtórki 👍</p>` :
@@ -840,14 +934,17 @@ async function loadStudents() {
   if (!students.some(x => String(x.id) === keep)) keep = students.length ? String(Math.min(...students.map(x => x.id))) : "1";   // domyślnie pierwszy uczeń
   $("who").innerHTML = students.map(x => `<option value="${x.id}">${esc(x.named ? x.name : "Uczeń (bez imienia)")}</option>`).join("");
   $("who").value = keep;
+  // R-110: karta ucznia — imię na górze, ustawienia w drugim wierszu, usuwanie schowane i z ostrzeżeniem
   $("stList").innerHTML = students.map(x => `<div class="stud ${String(x.id) === keep ? "cur" : ""}">
-      <input value="${esc(x.named ? x.name : "")}" placeholder="jeszcze bez imienia" maxlength="30" data-name="${x.id}" aria-label="Imię ucznia">
-      <button data-ren="${x.id}">Zapisz imię</button>
-      <label class="soft" title="Tło z klockami i blokami w aplikacjach ucznia (R-79)"><input type="checkbox" data-motyw="${x.id}" ${x.theme === "klocki" ? "checked" : ""}> 🧱 motyw klocki</label>
-      <button data-pin="${x.id}" title="Bez PIN-u każdy na urządzeniu może wejść na tego ucznia (R-91)">${x.pin ? "🔒 Zmień PIN" : "🔓 Ustaw PIN"}</button>
-      ${x.pin ? `<button data-nopin="${x.id}">Usuń PIN</button>` : ""}
-      <span class="soft">${String(x.id) === keep ? "← jego cele i statystyki widzisz teraz" : `<a href="#" data-show="${x.id}">pokaż cele i statystyki</a>`}</span>
-      ${students.length > 1 ? `<button class="warn" data-del="${x.id}">Usuń</button>` : ""}</div>`).join("");
+      <div class="r1"><input value="${esc(x.named ? x.name : "")}" placeholder="jeszcze bez imienia" maxlength="30" data-name="${x.id}" aria-label="Imię ucznia">
+        <button data-ren="${x.id}">Zapisz imię</button></div>
+      <div class="r2">
+        <button data-pin="${x.id}" title="Bez PIN-u każdy na urządzeniu może wejść na tego ucznia (R-91)">${x.pin ? "🔒 PIN ustawiony — zmień" : "🔓 Ustaw PIN"}</button>
+        <label class="soft" title="Tło z klockami i blokami w aplikacjach ucznia (R-79)"><input type="checkbox" data-motyw="${x.id}" ${x.theme === "klocki" ? "checked" : ""}> 🧱 motyw klocki</label>
+        ${String(x.id) === keep ? `<span class="teraz">● wybrany w panelu</span>` : `<a href="#" data-show="${x.id}">wybierz w panelu</a>`}
+      </div>
+      ${students.length > 1 ? `<details class="usun"><summary>Usuń ucznia…</summary><p class="soft">Znikną też cele, postęp, odpowiedzi i wyniki testów. Tego nie można cofnąć.</p>
+        <button class="warn" data-del="${x.id}">Usuń: ${esc(x.named ? x.name : "uczeń")}</button></details>` : ""}</div>`).join("");
   document.querySelectorAll(".whoname").forEach(x => x.textContent = whoName());
 }
 // R-79: motyw klocki i bloki osobno dla każdego ucznia
@@ -868,20 +965,8 @@ $("who").onchange = () => {
 $("stList").onclick = async e => {
   const show = e.target.closest("[data-show]"), ren = e.target.closest("[data-ren]"), del = e.target.closest("[data-del]");
   // R-91: PIN ucznia — bez niego inny uczeń na tym samym urządzeniu wejdzie na jego cele i testy
-  const pin = e.target.closest("[data-pin]"), nopin = e.target.closest("[data-nopin]");
-  if (pin) {
-    const v = prompt("Nowy PIN ucznia (4–8 cyfr). Uczeń wpisze go przy wyborze siebie na liście.");
-    if (v == null) return;
-    try { const st = await api("PUT", `/api/students/${pin.dataset.pin}/pin`, { pin: v.trim() }); msg("stMsg", `${st.name}: PIN ustawiony`, true); loadStudents(); }
-    catch (x) { msg("stMsg", x.message, false); }
-    return;
-  }
-  if (nopin) {
-    if (!confirm("Usunąć PIN? Każdy na urządzeniu będzie mógł wejść na tego ucznia.")) return;
-    try { const st = await api("PUT", `/api/students/${nopin.dataset.nopin}/pin`, { pin: null }); msg("stMsg", `${st.name}: bez PIN-u`, true); loadStudents(); }
-    catch (x) { msg("stMsg", x.message, false); }
-    return;
-  }
+  const pin = e.target.closest("[data-pin]");
+  if (pin) { otworzPin(students.find(x => String(x.id) === pin.dataset.pin)); return; }
   if (show) { e.preventDefault(); $("who").value = show.dataset.show; $("who").onchange(); }
   if (ren) {
     const v = $("stList").querySelector(`[data-name="${ren.dataset.ren}"]`).value;
@@ -895,6 +980,35 @@ $("stList").onclick = async e => {
     catch (x) { msg("stMsg", x.message, false); }
   }
 };
+/* ---------- R-110: PIN we własnym okienku — cyfry ukryte, klawiatura numeryczna, sprawdzenie przed wysłaniem ---------- */
+let pinUczen = null;
+function otworzPin(st) {
+  pinUczen = st;
+  $("pinTyt").textContent = "PIN: " + (st.named ? st.name : "uczeń");
+  $("pinOpis").textContent = st.pin ? "PIN jest ustawiony. Wpisz nowy, żeby go zmienić, albo usuń." : "Uczeń wpisze go przy wyborze siebie na liście „Kto się dziś uczy?”.";
+  $("pinIn").value = ""; $("pinIn").type = "password"; $("pinPokaz").checked = false; $("pinMsg").textContent = "";
+  $("pinUsun").classList.toggle("hide", !st.pin);
+  $("pinDlg").showModal(); $("pinIn").focus();
+}
+const zamknijPin = () => $("pinDlg").close();
+$("pinPokaz").onchange = () => { $("pinIn").type = $("pinPokaz").checked ? "text" : "password"; };
+$("pinIn").oninput = () => { $("pinIn").value = $("pinIn").value.replace(/\D/g, "").slice(0, 8); $("pinMsg").textContent = ""; };
+$("pinAnuluj").onclick = zamknijPin;
+$("pinForm").onsubmit = async e => {
+  e.preventDefault();
+  const v = $("pinIn").value;
+  if (!/^\d{4,8}$/.test(v)) { $("pinMsg").textContent = "PIN to od 4 do 8 cyfr."; return; }
+  try { const st = await api("PUT", `/api/students/${pinUczen.id}/pin`, { pin: v }); zamknijPin(); toast(`${st.name}: PIN ustawiony ✓`); msg("stMsg", `${st.name}: PIN ustawiony`, true); loadStudents(); }
+  catch (x) { $("pinMsg").textContent = x.message; }
+};
+$("pinUsun").onclick = async () => {
+  if ($("pinUsun").dataset.na !== "1") { $("pinUsun").dataset.na = "1"; $("pinUsun").textContent = "Na pewno? Każdy wejdzie na tego ucznia"; return; }
+  delete $("pinUsun").dataset.na; $("pinUsun").textContent = "Usuń PIN";
+  try { const st = await api("PUT", `/api/students/${pinUczen.id}/pin`, { pin: null }); zamknijPin(); toast(`${st.name}: bez PIN-u`); msg("stMsg", `${st.name}: bez PIN-u`, true); loadStudents(); }
+  catch (x) { $("pinMsg").textContent = x.message; }
+};
+$("pinDlg").addEventListener("close", () => { delete $("pinUsun").dataset.na; $("pinUsun").textContent = "Usuń PIN"; });
+
 $("stAdd").onclick = async () => {
   try {
     const st = await api("POST", "/api/students", { name: $("stNew").value });
