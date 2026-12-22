@@ -125,6 +125,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-109](#r-109) | Rodzic | Panel rodzica czytelny na co dzień: „Przegląd” na start, zwięzła karta celu, wyszukiwarka zestawów, zakładka w adresie | POWINNO | E2 | zrobione |
 | [R-110](#r-110) | Rodzic | Panel rodzica, część 2: zakładka „Uczniowie”, PIN w okienku, komunikaty „Zapisano”, podgląd zestawu, podpowiedzi dotykiem | POWINNO | E2 | zrobione |
 | [R-111](#r-111) | Rodzic, Uczeń | Ścieżka nauki: materiał etapami, porcja dnia (nowe + powtórki), samoczynne przejście do kolejnego etapu, obok zwykłego celu | POWINNO | E2 | zrobione |
+| [R-112](#r-112) | Matematyka | Dodawanie sposobami (do 100): trzy sposoby z książki, krok po kroku | POWINNA | E2 | zrobione |
 
 ## Szczegóły
 
@@ -2001,6 +2002,28 @@ Historia:
 
 Historia:
 - 2026-12-22: utworzone na prośbę o mechanizm celu do sukcesywnej nauki dużych tematów (architekt, PQC, kwantowe). Zrobione w wersji 1.48.0; testy `[R-111]` (SciezkaTest, e2e sciezka.spec.js).
+
+### R-112
+
+**Dodawanie sposobami (do 100)**
+
+- Obszar: Matematyka (aplikacja „Ćwicz”)
+- Priorytet: POWINNA
+- Etap: E2
+- Status: zrobione
+- Zależy od: R-40, R-70
+
+Temat „Dodawanie sposobami (do 100)” w matematyce — trzy sposoby dodawania liczb dwucyfrowych tak jak w książce Sebastiana (przykład 25 + 47 i zadania z karty pracy):
+
+- **Sposób 1** (`ds-sposob1`, 24 pytania): dziesiątki do dziesiątek, jedności do jedności, na końcu łączę (25 + 47 = 60 + 12 = 72).
+- **Sposób 2** (`ds-sposob2`, 16 pytań): do pierwszej liczby dodaję dziesiątki, potem jedności drugiej (25 + 47 = 65 + 7 = 72).
+- **Sposób 3** (`ds-sposob3`, 24 pytania): dopełniam do pełnej dziesiątki i odejmuję nadmiar (25 + 47 = 25 + 50 − 3 = 75 − 3 = 72).
+- **Policz dowolnym sposobem** (`ds-wynik`, 10 pytań): sam wynik; podpowiedź pokazuje rachunek każdym sposobem.
+
+Każdy krok sposobu to osobne pytanie z pełnym kontekstem („Sposób 1 · 24 + 56. Dziesiątki: 20 + 50 → ___”), więc działa w każdej kolejności. Błędne odpowiedzi to typowe pomyłki (o dziesiątkę, o jeden, dodanie cyfry zamiast dziesiątek, dodanie nadmiaru zamiast odjęcia). Materiał generuje `tools/dodawanie-sposobami.py` (materials.json i trudnosc.json).
+
+Historia:
+- 2026-12-22: utworzone na prośbę rodzica („dodawanie na 3 sposoby jak w książce”). Zrobione w wersji 1.49.0; testy `[R-112]` (MaterialGoalTest, e2e dodawanie.spec.js).
 
 ## Analizy
 
