@@ -1,6 +1,18 @@
 {
   "versions": [
     {
+      "version": "1.47.0",
+      "date": "2026-12-22",
+      "title": "Panel rodzica: uczniowie i wygodniejsze zmiany",
+      "changes": [
+        "Nowa zakładka „Uczniowie”: uczniowie, apka na telefon i narzędzia w jednym miejscu",
+        "PIN ustawia się w okienku z ukrytymi cyframi i klawiaturą numeryczną",
+        "Po zmianie w celu widać „Zapisano ✓”, a lista nie przeskakuje",
+        "Edytor zestawu pokazuje na żywo, jak pytania zostaną odczytane",
+        "Podpowiedzi na wykresach działają po dotknięciu na telefonie"
+      ]
+    },
+    {
       "version": "1.46.0",
       "date": "2026-12-22",
       "title": "Panel rodzica: Przegląd na start",

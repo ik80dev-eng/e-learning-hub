@@ -93,7 +93,7 @@ test("[R-43] obrazki: rodzic wgrywa w panelu, kopiuje znacznik, usuwa", async ({
 
 test("[R-51][R-49] kilku uczniów: rodzic dodaje ucznia, start pyta „kto się uczy”, uczeń zmienia imię", async ({ browser }) => {
   const rodzic = await (await browser.newContext()).newPage();
-  await h.zalogujRodzica(rodzic);
+  await h.zalogujRodzica(rodzic, "uczniowie");
   await rodzic.fill("#stNew", "Ola");
   await rodzic.click("#stAdd");
   await expect(rodzic.locator("#stMsg")).toHaveText("Dodano: Ola");
@@ -125,6 +125,7 @@ test("[R-51][R-49] kilku uczniów: rodzic dodaje ucznia, start pyta „kto się 
     // jeden uczeń, jak w pozostałych testach
     rodzic.once("dialog", d => d.accept());
     await rodzic.reload();
+    await rodzic.locator(".stud", { has: rodzic.locator(`button[data-del="${ola.id}"]`) }).locator("summary", { hasText: "Usuń ucznia" }).click();
     await rodzic.locator(`#stList button[data-del="${ola.id}"]`).click();
     await expect(rodzic.locator("#stMsg")).toContainText("Usunięto");
   }
@@ -156,7 +157,7 @@ test("[R-48] wersja: stopka, „Nowa wersja” raz po aktualizacji, strona „O 
 });
 
 test("[R-73] laboratorium tokenów: token w kolorach, rozbiór z opisami, kroki weryfikacji, ataki odrzucone, JWKS", async ({ page }) => {
-  await h.zalogujRodzica(page);
+  await h.zalogujRodzica(page, "uczniowie");
   await page.getByRole("link", { name: "🔐 Tokeny" }).click();
   await expect(page).toHaveURL(/\/admin\/tokeny\.html$/);
   await page.click("#wydaj");
@@ -212,7 +213,7 @@ test("[R-83] rodzic zmienia ustawienia istniejącego celu: powtórki, runda, tes
 });
 
 test("[R-84] panel: pobranie bazy do apki na Androida", async ({ page }) => {
-  await h.zalogujRodzica(page);
+  await h.zalogujRodzica(page, "uczniowie");
   const link = page.locator("#bazaPobierz");
   await expect(link).toHaveText("⬇️ Pobierz bazę do telefonu");
   const [plik] = await Promise.all([page.waitForEvent("download"), link.click()]);

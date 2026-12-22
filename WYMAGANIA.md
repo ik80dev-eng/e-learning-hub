@@ -123,6 +123,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-107](#r-107) | Rodzic | Cel wg trudności z pytań z paczek | MUSI | E2 | zrobione |
 | [R-108](#r-108) | Materiał | Nowa grupa „Tożsamość i podpis” (7 tematów, 672 pytania): eIDAS 2.0 i ARF, OpenID4VCI/VP i HAIP, mdoc/SD-JWT VC/BBS, formaty ETSI, walidacja i listy zaufania, podpis zdalny, PKI i ASN.1 | MOŻE | E2 | zrobione |
 | [R-109](#r-109) | Rodzic | Panel rodzica czytelny na co dzień: „Przegląd” na start, zwięzła karta celu, wyszukiwarka zestawów, zakładka w adresie | POWINNO | E2 | zrobione |
+| [R-110](#r-110) | Rodzic | Panel rodzica, część 2: zakładka „Uczniowie”, PIN w okienku, komunikaty „Zapisano”, podgląd zestawu, podpowiedzi dotykiem | POWINNO | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1960,6 +1961,25 @@ Rodzic zagląda do panelu głównie po to, żeby zobaczyć, jak idzie nauka; kon
 
 Historia:
 - 2026-12-22: utworzone po przeglądzie UX panelu (część 1 z 2: Przegląd, karta celu, lista zestawów, zakładka w adresie). Zrobione w wersji 1.46.0; testy e2e `[R-109]`. Dalej: zakładka „Uczniowie” (uczniowie, PIN we własnym okienku, apka), podpowiedzi wykresów dotykiem, zapis zmian w celu bez przerysowania listy, podgląd pytań w edytorze zestawu.
+
+### R-110
+
+**Panel rodzica, część 2: uczniowie, PIN, zapis bez przeskoku**
+
+- Obszar: Rodzic (R-51, R-91, R-73, R-84, R-01)
+- Priorytet: POWINNO
+- Etap: E2
+- Status: zrobione
+- Zależy od: R-109
+
+- **Zakładka „Uczniowie”** (`#uczniowie`): lista uczniów, apka na telefon i narzędzia (🔐 Tokeny) — poza codziennymi „Celami” i poza głównym menu. Karta ucznia: imię na górze, w drugim wierszu PIN, motyw i wybór w panelu; usuwanie schowane pod „Usuń ucznia…” z opisem skutków.
+- **PIN we własnym okienku**: pole ukryte (z „Pokaż cyfry”), klawiatura numeryczna, tylko cyfry, sprawdzenie 4–8 cyfr przed wysłaniem; usunięcie PIN-u w dwóch kliknięciach w tym samym okienku.
+- **Zmiany w celu** (stan, odpowiadanie, wymowa, ustawienia): krótki komunikat na dole ekranu („Zapisano ✓ — postęp zostaje”), a karta celu zostaje w tym samym miejscu ekranu po odświeżeniu listy; błąd także jako komunikat.
+- **Podgląd zestawu na żywo** w edytorze: te same reguły co parser na serwerze (R-02), liczba pytań i linijki, które zostaną pominięte, na górze.
+- **Podpowiedzi na wykresie aktywności i w tabeli opanowania** pokazują się także po dotknięciu (telefon); dotknięcie obok je chowa.
+
+Historia:
+- 2026-12-22: utworzone jako część 2 przeglądu UX panelu (po R-109). Zrobione w wersji 1.47.0; testy e2e `[R-110]`.
 
 ## Analizy
 
