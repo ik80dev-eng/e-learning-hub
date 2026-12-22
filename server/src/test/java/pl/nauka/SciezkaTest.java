@@ -40,7 +40,7 @@ class SciezkaTest {
     @Autowired
     MaterialService material;
 
-    String post(String url, String body) throws Exception {
+    String wyslij(String url, String body) throws Exception {
         return mvc.perform(post(url).with(csrf()).with(user("rodzic").roles("ADMIN")).contentType(MediaType.APPLICATION_JSON).content(body))
             .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
     }
@@ -61,11 +61,11 @@ class SciezkaTest {
     void sciezka() throws Exception {
         List<String> z = dwaZestawy();
         assertThat(z).hasSize(2);
-        long zwykly = ((Number) JsonPath.read(post("/api/goals", "{\"areaId\":\"angielski\",\"name\":\"Zwykły\",\"setIds\":[\"" + z.get(0) + "\"]}"),
+        long zwykly = ((Number) JsonPath.read(wyslij("/api/goals", "{\"areaId\":\"angielski\",\"name\":\"Zwykły\",\"setIds\":[\"" + z.get(0) + "\"]}"),
             "$.goal.id")).longValue();
         String body = "{\"areaId\":\"angielski\",\"name\":\"Ścieżka\",\"path\":{\"newPerDay\":3,\"maxReviews\":5,\"advancePct\":80,"
             + "\"stages\":[{\"name\":\"E1\",\"setIds\":[\"" + z.get(0) + "\"]},{\"name\":\"E2\",\"setIds\":[\"" + z.get(1) + "\"]}]}}";
-        String v = post("/api/goals", body);
+        String v = wyslij("/api/goals", body);
         long id = ((Number) JsonPath.read(v, "$.goal.id")).longValue();
         assertThat((Integer) JsonPath.read(v, "$.path.stage")).isEqualTo(1);
         assertThat((Integer) JsonPath.read(v, "$.path.stages")).isEqualTo(2);
