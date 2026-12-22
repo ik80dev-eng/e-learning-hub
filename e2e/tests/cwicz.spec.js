@@ -307,6 +307,7 @@ test("[R-82] rodzic zmienia w bieżącym celu sposób odpowiadania — bez wpisy
   await h.ustawCel(rodzic, { nazwa: "E2E odpowiadanie", obszar: "it", zestawy: ["e2e-odpowiadanie"], powtorek: 1, nauka: "wpisywanie" });
   const wiersz = rodzic.locator("#goalList .goal", { hasText: "E2E odpowiadanie" });
   await expect(wiersz.locator('select[data-odp="answerLearn"]')).toHaveValue("wpisywanie");
+  await wiersz.locator("details.szcz > summary").click();   // R-109: odpowiadanie jest w zwijanych „Szczegółach”
   await wiersz.locator('select[data-odp="answerLearn"]').selectOption("wybor");
   await expect(rodzic.locator("#goalList .goal", { hasText: "E2E odpowiadanie" }).locator('select[data-odp="answerLearn"]')).toHaveValue("wybor");
   const u = await uczen(browser);

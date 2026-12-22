@@ -3,14 +3,18 @@ const { expect } = require("@playwright/test");
 
 const ADMIN = { user: process.env.ADMIN_USERNAME || "rodzic", pass: process.env.ADMIN_PASSWORD || "ci-haslo-123" };
 
-/** Loguje rodzica i otwiera panel. */
-async function zalogujRodzica(page) {
+/** Loguje rodzica i otwiera panel; domyślnie od razu zakładka „Cele” (R-109: panel startuje od „Przeglądu”). */
+async function zalogujRodzica(page, zakladka = "goals") {
   await page.goto("/admin");
   await page.fill("#username", ADMIN.user);
   await page.fill("#password", ADMIN.pass);
   await page.locator("button[type=submit]").click();
   await expect(page).toHaveURL(/\/admin/);
   await expect(page.locator("#gArea option").first()).toBeAttached();
+  if (zakladka) {
+    await page.click(`nav [data-tab="${zakladka}"]`);
+    await expect(page.locator("#tab-" + zakladka)).toBeVisible();
+  }
 }
 
 /** Suwak (input type=range): Playwright nie umie go „wypełnić”, więc ustawiamy wartość jak przeciągnięcie. */
