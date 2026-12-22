@@ -124,6 +124,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-108](#r-108) | Materiał | Nowa grupa „Tożsamość i podpis” (7 tematów, 672 pytania): eIDAS 2.0 i ARF, OpenID4VCI/VP i HAIP, mdoc/SD-JWT VC/BBS, formaty ETSI, walidacja i listy zaufania, podpis zdalny, PKI i ASN.1 | MOŻE | E2 | zrobione |
 | [R-109](#r-109) | Rodzic | Panel rodzica czytelny na co dzień: „Przegląd” na start, zwięzła karta celu, wyszukiwarka zestawów, zakładka w adresie | POWINNO | E2 | zrobione |
 | [R-110](#r-110) | Rodzic | Panel rodzica, część 2: zakładka „Uczniowie”, PIN w okienku, komunikaty „Zapisano”, podgląd zestawu, podpowiedzi dotykiem | POWINNO | E2 | zrobione |
+| [R-111](#r-111) | Rodzic, Uczeń | Ścieżka nauki: materiał etapami, porcja dnia (nowe + powtórki), samoczynne przejście do kolejnego etapu, obok zwykłego celu | POWINNO | E2 | zrobione |
 
 ## Szczegóły
 
@@ -1980,6 +1981,26 @@ Historia:
 
 Historia:
 - 2026-12-22: utworzone jako część 2 przeglądu UX panelu (po R-109). Zrobione w wersji 1.47.0; testy e2e `[R-110]`.
+
+### R-111
+
+**Ścieżka nauki — sukcesywne przerabianie dużego materiału**
+
+- Obszar: Rodzic, Uczeń (R-37, R-38, R-54, R-55)
+- Priorytet: POWINNO
+- Etap: E2
+- Status: zrobione
+- Zależy od: R-109
+
+- **Cel typu „ścieżka”**: rodzic w zakładce „Cele” (karta „🧭 Nowa ścieżka nauki”) wybiera obszar i tematy; każdy zestaw z pytaniami staje się etapem, w kolejności z materiału (od podstaw do zaawansowanego). Formularz pokazuje prognozę: liczba etapów i pytań, ile dni przy danym tempie, a z terminem — ile nowych pytań dziennie potrzeba.
+- **Porcja dnia**: N nowych pytań z bieżącego etapu (domyślnie 10, 1–50) plus powtórki **ponad porcją** (domyślnie najwyżej 20, 0–200): pytania poznane wcześniej, które mają mniej gwiazdek niż próg opanowania, dawno (21 dni) nie były ćwiczone albo już były ćwiczone dziś. Poznane dziś pytania zostają w porcji do końca dnia (dzień wg strefy Europe/Warsaw), więc porcja się nie przesuwa w trakcie nauki. Gdy na dziś nic nie zostało — dodatkowe utrwalanie najdawniej ćwiczonych.
+- **Przejście etapu**: etap jest przerobiony, gdy próg % jego pytań (domyślnie 80%, 50–100) ma tyle gwiazdek, ile wymaga cel; wtedy bieżącym staje się następny — bez udziału rodzica.
+- **Równolegle**: ścieżka nie kończy zwykłego celu w obszarze i zwykły cel nie kończy ścieżki. Uczeń widzi osobną kartę: etap X z Y, dziś nowe a/b i powtórki, „do końca ok. N dni”; przycisk „Dzisiejsza porcja”, test z porcji po jej poznaniu (tryb „najpierw nauka”).
+- Panel (lista celów, Przegląd) pokazuje znaczek „ścieżka” i ten sam opis postępu.
+- Ograniczenie: aplikacja na telefon z kopią bazy (R-84) traktuje ścieżkę jak zwykły cel ze wszystkimi zestawami.
+
+Historia:
+- 2026-12-22: utworzone na prośbę o mechanizm celu do sukcesywnej nauki dużych tematów (architekt, PQC, kwantowe). Zrobione w wersji 1.48.0; testy `[R-111]` (SciezkaTest, e2e sciezka.spec.js).
 
 ## Analizy
 

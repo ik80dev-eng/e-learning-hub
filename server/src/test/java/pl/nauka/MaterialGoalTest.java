@@ -117,11 +117,14 @@ class MaterialGoalTest {
 
         String goal = "{\"areaId\":\"angielski\",\"name\":\"Sprawdzian: be\",\"setIds\":[\"be\"],\"need\":2,"
             + "\"targets\":{\"masteredPct\":50,\"practiceDays\":1}}";
-        mvc.perform(post("/api/goals").with(csrf()).with(user("rodzic").roles("ADMIN"))
+        String created = mvc.perform(post("/api/goals").with(csrf()).with(user("rodzic").roles("ADMIN"))
                 .contentType(MediaType.APPLICATION_JSON).content(goal))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.poolSize").value(12))
-            .andExpect(jsonPath("$.achieved").value(false));
+            .andExpect(jsonPath("$.achieved").value(false))
+            .andReturn().getResponse().getContentAsString();
+        // id z odpowiedzi, nie „1” — inne testy w tym samym kontekście mogły już założyć cele (task: niestabilny test)
+        long id = ((Number) com.jayway.jsonpath.JsonPath.read(created, "$.goal.id")).longValue();
 
         mvc.perform(post("/api/goals").with(csrf()).with(user("rodzic").roles("ADMIN"))
                 .contentType(MediaType.APPLICATION_JSON)
@@ -129,17 +132,17 @@ class MaterialGoalTest {
             .andExpect(status().isBadRequest());
 
         // wymóg wymowy (R-27): domyślnie 0 = bez wymogu, rodzic zmienia maks. liczbę prób w istniejącym celu, zakres 0–10
-        mvc.perform(get("/api/home")).andExpect(jsonPath("$[0].goal.goal.sayTries").value(0));
-        mvc.perform(put("/api/goals/1/say").with(csrf()).with(user("rodzic").roles("ADMIN"))
+        mvc.perform(get("/api/home")).andExpect(jsonPath("$[?(@.goal.goal.id == " + id + ")].goal.goal.sayTries").value(hasItem(0)));
+        mvc.perform(put("/api/goals/" + id + "/say").with(csrf()).with(user("rodzic").roles("ADMIN"))
                 .contentType(MediaType.APPLICATION_JSON).content("{\"sayTries\":5}"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.goal.sayTries").value(5));
-        mvc.perform(put("/api/goals/1/say").with(csrf()).with(user("rodzic").roles("ADMIN"))
+        mvc.perform(put("/api/goals/" + id + "/say").with(csrf()).with(user("rodzic").roles("ADMIN"))
                 .contentType(MediaType.APPLICATION_JSON).content("{\"sayTries\":11}"))
             .andExpect(status().isBadRequest());
-        mvc.perform(put("/api/goals/1/say").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"sayTries\":1}"))
+        mvc.perform(put("/api/goals/" + id + "/say").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"sayTries\":1}"))
             .andExpect(status().is3xxRedirection());
-        mvc.perform(get("/api/home")).andExpect(jsonPath("$[0].goal.goal.sayTries").value(5));
+        mvc.perform(get("/api/home")).andExpect(jsonPath("$[?(@.goal.goal.id == " + id + ")].goal.goal.sayTries").value(hasItem(5)));
 
         mvc.perform(get("/api/home"))
             .andExpect(status().isOk())
@@ -165,7 +168,7 @@ class MaterialGoalTest {
             .andExpect(jsonPath("$[0].goal.metrics[?(@.id == 'opanowane')].value", hasItem(8)))
             .andExpect(jsonPath("$[0].goal.metrics[?(@.id == 'dni')].met", hasItem(true)));
 
-        mvc.perform(get("/api/goals/1/items")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(12)));
+        mvc.perform(get("/api/goals/" + id + "/items")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(12)));
 
         // nowy cel w tym samym obszarze zastępuje poprzedni (jeden bieżący cel na obszar)
         mvc.perform(post("/api/goals").with(csrf()).with(user("rodzic").roles("ADMIN"))

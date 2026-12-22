@@ -39,7 +39,32 @@ public class GoalService {
      */
     public record GoalInput(String areaId, String name, List<String> setIds, Integer poolSize, Integer need, Targets targets, String dueDate,
                             Integer sayTries, Long studentId, Integer masteredLevel, Boolean learnFirst, Options options,
-                            List<String> topicIds, Integer minDifficulty, Integer maxDifficulty) {}
+                            List<String> topicIds, Integer minDifficulty, Integer maxDifficulty, Path path) {}
+
+    /**
+     * R-111: ścieżka nauki — etapy po kolei (zwykle jeden zestaw na etap). Codziennie porcja: newPerDay nowych pytań z bieżącego
+     * etapu plus powtórki (ponad porcją, najwyżej maxReviews). Etap jest przerobiony, gdy advancePct% jego pytań ma
+     * co najmniej masteredLevel gwiazdek — wtedy bieżącym staje się następny. Ścieżka działa obok zwykłego celu w obszarze.
+     */
+    public record Path(List<Stage> stages, Integer newPerDay, Integer maxReviews, Integer advancePct) {
+        public static final int NEW_PER_DAY = 10, MAX_REVIEWS = 20, ADVANCE_PCT = 80;
+
+        Path withDefaults() {
+            return new Path(stages, newPerDay == null ? NEW_PER_DAY : newPerDay, maxReviews == null ? MAX_REVIEWS : maxReviews,
+                advancePct == null ? ADVANCE_PCT : advancePct);
+        }
+    }
+
+    public record Stage(String name, List<String> setIds) {}
+
+    /**
+     * R-111: stan ścieżki dziś. stage — bieżący etap (od 1); stageMasteredPct — ile % pytań etapu opanowane (próg advancePct);
+     * newToday — nowe pytania poznane dziś w bieżącym etapie, newLeft — ile nowych jeszcze w dzisiejszej porcji; reviews — powtórki w porcji;
+     * remainingNew — pytania całej ścieżki jeszcze nie poznane; daysLeft — tyle dni przy obecnym tempie (null, gdy koniec).
+     */
+    public record PathView(int stage, int stages, String stageName, int stageSize, int stageLearned, int stageMasteredPct, int advancePct,
+                           int newToday, int newLeft, int newPerDay, int reviews, int portion, int remainingNew, Integer daysLeft,
+                           boolean finished, boolean extra) {}
 
     /** Wybór pytań wg trudności (R-70): tematy (null = wszystkie) i przedział; pula ustalona przy tworzeniu celu. */
     public record Selection(List<String> topicIds, int minDifficulty, int maxDifficulty) {}
@@ -73,7 +98,7 @@ public class GoalService {
     public record Goal(long id, long studentId, String areaId, String name, List<String> setIds, Integer poolSize, int need,
                        Targets targets, String dueDate, String status, String createdAt, int sayTries,
                        int masteredLevel, boolean learnFirst, Options options, Selection selection,
-                       @JsonIgnore List<String> poolKeys) {}
+                       @JsonIgnore List<String> poolKeys, Path path) {}
 
     public static final int DEFAULT_MASTERED_LEVEL = ProgressService.MASTERED_LEVEL;
 
@@ -82,7 +107,7 @@ public class GoalService {
 
     /** learned = pytania z puli poznane w trybie nauki; testUnlocked = cała pula poznana (R-39) albo cel bez tego wymogu (R-54). */
     public record GoalView(Goal goal, int poolSize, int progressPct, boolean achieved, List<Metric> metrics,
-                           int learned, boolean testUnlocked) {}
+                           int learned, boolean testUnlocked, PathView path) {}
 
     public record HomeCard(String areaId, String areaName, String app, GoalView goal) {}
 
@@ -107,17 +132,18 @@ public class GoalService {
     /** Cel z pulą ustaloną z góry (R-70): poolKeys = „zestaw\0klucz” w kolejności od najłatwiejszych. */
     @Transactional
     public long create(long studentId, GoalInput in, List<String> setIds, Selection selection, List<String> poolKeys) {
-        endActive(studentId, in.areaId());
+        if (in.path() == null) endActive(studentId, in.areaId());   // R-111: ścieżka nie kończy zwykłego celu i odwrotnie
         jdbc.update(
-            "INSERT INTO goal(student_id, area_id, name, set_ids, pool_size, need, targets, due_date, status, created_at, say_tries, mastered_level, learn_first, options, selection, pool_keys) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'aktywny', ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO goal(student_id, area_id, name, set_ids, pool_size, need, targets, due_date, status, created_at, say_tries, mastered_level, learn_first, options, selection, pool_keys, path) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'aktywny', ?, ?, ?, ?, ?, ?, ?, ?)",
             studentId, in.areaId(), in.name(), write(setIds), in.poolSize(), in.need() == null ? 3 : in.need(),
             write(in.targets() == null ? new Targets(80, null, null, null, null) : in.targets()), in.dueDate(), Instant.now().toString(),
             in.sayTries() == null ? 0 : in.sayTries(),
             in.masteredLevel() == null ? DEFAULT_MASTERED_LEVEL : in.masteredLevel(),
             in.learnFirst() == null || in.learnFirst() ? 1 : 0,
             write(in.options() == null ? Options.DEFAULT : in.options().withDefaults()),
-            selection == null ? null : write(selection), poolKeys == null ? null : write(poolKeys));
+            selection == null ? null : write(selection), poolKeys == null ? null : write(poolKeys),
+            in.path() == null ? null : write(in.path().withDefaults()));
         return jdbc.queryForObject("SELECT last_insert_rowid()", Long.class);
     }
 
@@ -126,14 +152,15 @@ public class GoalService {
     public boolean update(long id, GoalInput in, List<String> setIds, Selection selection, List<String> poolKeys) {
         int n = jdbc.update(
             "UPDATE goal SET area_id = ?, name = ?, set_ids = ?, pool_size = ?, need = ?, targets = ?, due_date = ?, say_tries = ?, "
-                + "mastered_level = ?, learn_first = ?, options = ?, selection = ?, pool_keys = ? WHERE id = ?",
+                + "mastered_level = ?, learn_first = ?, options = ?, selection = ?, pool_keys = ?, path = COALESCE(?, path) WHERE id = ?",   // R-111: edycja bez "path" zostawia ścieżkę
             in.areaId(), in.name(), write(setIds), in.poolSize(), in.need() == null ? 3 : in.need(),
             write(in.targets() == null ? new Targets(80, null, null, null, null) : in.targets()), in.dueDate(),
             in.sayTries() == null ? 0 : in.sayTries(),
             in.masteredLevel() == null ? DEFAULT_MASTERED_LEVEL : in.masteredLevel(),
             in.learnFirst() == null || in.learnFirst() ? 1 : 0,
             write(in.options() == null ? Options.DEFAULT : in.options().withDefaults()),
-            selection == null ? null : write(selection), poolKeys == null ? null : write(poolKeys), id);
+            selection == null ? null : write(selection), poolKeys == null ? null : write(poolKeys),
+            in.path() == null ? null : write(in.path().withDefaults()), id);
         jdbc.update("DELETE FROM resume_state WHERE goal_id = ?", id);
         return n > 0;
     }
@@ -159,6 +186,7 @@ public class GoalService {
 
     /** Pytania puli celu: w kolejności zestawów, a w celu wg trudności (R-70) — w kolejności puli (od najłatwiejszych). */
     public List<PoolItem> items(Goal g) {
+        if (g.path() != null) return portionItems(g);   // R-111: ścieżka — porcja dnia
         List<String> order = pool(g);
         java.util.Map<String, PoolItem> byKey = new java.util.HashMap<>();
         for (String setId : g.setIds())
@@ -176,7 +204,7 @@ public class GoalService {
     @Transactional
     public boolean setStatus(long id, String status) {
         if ("aktywny".equals(status)) {
-            list(null, null).stream().filter(g -> g.id() == id).findFirst()
+            list(null, null).stream().filter(g -> g.id() == id && g.path() == null).findFirst()
                 .ifPresent(g -> endActive(g.studentId(), g.areaId()));
         }
         return jdbc.update("UPDATE goal SET status = ? WHERE id = ?", status, id) > 0;
@@ -223,18 +251,20 @@ public class GoalService {
     }
 
     private void endActive(long studentId, String areaId) {
-        jdbc.update("UPDATE goal SET status = 'zakończony' WHERE student_id = ? AND area_id = ? AND status = 'aktywny'", studentId, areaId);
+        jdbc.update("UPDATE goal SET status = 'zakończony' WHERE student_id = ? AND area_id = ? AND status = 'aktywny' AND path IS NULL",
+            studentId, areaId);
     }
 
     public List<Goal> list(Long studentId, String status) {
         return jdbc.query(
             "SELECT id, student_id, area_id, name, set_ids, pool_size, need, targets, due_date, status, created_at, say_tries, mastered_level, learn_first, options, "
-                + "selection, pool_keys FROM goal "
+                + "selection, pool_keys, path FROM goal "
                 + "WHERE (? IS NULL OR student_id = ?) AND (? IS NULL OR status = ?) ORDER BY id DESC",
             (rs, n) -> new Goal(rs.getLong(1), rs.getLong(2), rs.getString(3), rs.getString(4), read(rs.getString(5)),
                 rs.getObject(6) == null ? null : Integer.valueOf(rs.getInt(6)), rs.getInt(7), readTargets(rs.getString(8)),
                 rs.getString(9), rs.getString(10), rs.getString(11), rs.getInt(12), rs.getInt(13), rs.getInt(14) != 0,
-                readOptions(rs.getString(15)), readSelection(rs.getString(16)), rs.getString(17) == null ? null : read(rs.getString(17))),
+                readOptions(rs.getString(15)), readSelection(rs.getString(16)), rs.getString(17) == null ? null : read(rs.getString(17)),
+                readPath(rs.getString(18))),
             studentId, studentId, status, status);
     }
 
@@ -286,21 +316,134 @@ public class GoalService {
         boolean achieved = !metrics.isEmpty() && metrics.stream().allMatch(Metric::met);
         int progressPct = metrics.isEmpty() ? 0
             : (int) Math.round(100 * metrics.stream().mapToDouble(Metric::fraction).average().orElse(0));
-        return new GoalView(g, size, progressPct, achieved, metrics, learned, !g.learnFirst() || (size > 0 && learned >= size));
+        if (g.path() != null) {
+            // R-111: test i „poznane” w ścieżce dotyczą dzisiejszej porcji — tak samo liczy je tryb nauki
+            PathState st = pathState(g);
+            List<String> por = st.portion();
+            int learnedPortion = (int) por.stream().filter(st.learnedAt()::containsKey).count();
+            return new GoalView(g, size, progressPct, achieved, metrics, learned,
+                !g.learnFirst() || (!por.isEmpty() && learnedPortion >= por.size()), st.view());
+        }
+        return new GoalView(g, size, progressPct, achieved, metrics, learned, !g.learnFirst() || (size > 0 && learned >= size), null);
     }
 
-    /** R-38: tylko obszary z aktywnym celem; przy kilku celach w obszarze — najnowszy. */
+    /* ---------- R-111: ścieżka nauki ---------- */
+
+    static final java.time.ZoneId STREFA = java.time.ZoneId.of("Europe/Warsaw");
+    static final int ODSWIEZ_DNI = 21, DODATKOWE = 10;
+
+    /** Stan ścieżki: klucze etapów, poznane (z czasem), poziomy, dzisiejsza porcja i widok dla panelu i ucznia. */
+    record PathState(List<List<String>> stageKeys, Map<String, String> learnedAt, List<String> portion, PathView view) {}
+
+    PathState pathState(Goal g) {
+        Path p = g.path().withDefaults();
+        List<List<String>> stageKeys = new ArrayList<>();
+        for (Stage s : p.stages()) {
+            List<String> keys = new ArrayList<>();
+            for (String setId : s.setIds())
+                for (MaterialService.ItemDto i : material.items(List.of(setId))) keys.add(setId + "\u0000" + i.key());
+            stageKeys.add(keys);
+        }
+        Map<String, String> learnedAt = new HashMap<>();
+        jdbc.query("SELECT set_id, item_key, at FROM learned WHERE student_id = ?",
+            rs -> { learnedAt.put(rs.getString(1) + "\u0000" + rs.getString(2), rs.getString(3)); }, g.studentId());
+        Map<String, Integer> level = new HashMap<>();
+        Map<String, String> lastAt = new HashMap<>();
+        jdbc.query("SELECT set_id, item_key, level, last_at FROM progress WHERE student_id = ?", rs -> {
+            String k = rs.getString(1) + "\u0000" + rs.getString(2);
+            level.put(k, rs.getInt(3));
+            lastAt.put(k, rs.getString(4));
+        }, g.studentId());
+        // bieżący etap: pierwszy, w którym mniej niż advancePct% pytań ma masteredLevel gwiazdek
+        int cur = -1, curPct = 0;
+        for (int i = 0; i < stageKeys.size(); i++) {
+            List<String> ks = stageKeys.get(i);
+            int m = (int) ks.stream().filter(k -> level.getOrDefault(k, 0) >= g.masteredLevel()).count();
+            int pct = pct(m, ks.size());
+            if (ks.isEmpty() || pct < p.advancePct()) { cur = i; curPct = pct; break; }
+        }
+        boolean finished = cur < 0;
+        if (finished) { cur = stageKeys.size() - 1; curPct = 100; }
+        String dzis = java.time.LocalDate.now(STREFA).atStartOfDay(STREFA).toInstant().toString();
+        String odswiez = Instant.now().minus(ODSWIEZ_DNI, ChronoUnit.DAYS).toString();
+        List<String> stage = stageKeys.isEmpty() ? List.of() : stageKeys.get(cur);
+        // nowe: poznane dziś w tym etapie (zostają w porcji do końca dnia) + kolejne niepoznane do limitu
+        List<String> nowe = new ArrayList<>();
+        int newToday = 0;
+        if (!finished) {
+            for (String k : stage) {
+                String at = learnedAt.get(k);
+                if (at != null && at.compareTo(dzis) >= 0) { nowe.add(k); newToday++; }
+            }
+            int wolne = Math.max(0, p.newPerDay() - newToday);
+            for (String k : stage) {
+                if (wolne == 0) break;
+                if (!learnedAt.containsKey(k)) { nowe.add(k); wolne--; }
+            }
+        }
+        // powtórki (ponad porcją): poznane przed dziś w etapach do bieżącego — słabe, dawno ćwiczone albo już ćwiczone dziś
+        List<String> kandydaci = new ArrayList<>();
+        for (int i = 0; i <= cur && i < stageKeys.size(); i++)
+            for (String k : stageKeys.get(i)) {
+                String at = learnedAt.get(k);
+                if (at == null || at.compareTo(dzis) >= 0) continue;
+                String last = lastAt.get(k);
+                boolean dzisCwiczone = last != null && last.compareTo(dzis) >= 0;
+                if (dzisCwiczone || level.getOrDefault(k, 0) < g.masteredLevel() || last == null || last.compareTo(odswiez) < 0) kandydaci.add(k);
+            }
+        kandydaci.sort(java.util.Comparator
+            .comparing((String k) -> { String l = lastAt.get(k); return l != null && l.compareTo(dzis) >= 0 ? 0 : 1; })
+            .thenComparing(k -> level.getOrDefault(k, 0))
+            .thenComparing(k -> lastAt.getOrDefault(k, "")));
+        List<String> powtorki = kandydaci.subList(0, Math.min(p.maxReviews(), kandydaci.size()));
+        List<String> portion = new ArrayList<>(nowe);
+        portion.addAll(powtorki);
+        boolean extra = false;
+        if (portion.isEmpty()) {
+            // nic na dziś: dodatkowe utrwalanie najdawniej ćwiczonych pytań (żeby „Ćwicz” zawsze coś dawało)
+            List<String> poznane = new ArrayList<>();
+            for (int i = 0; i <= cur && i < stageKeys.size(); i++) for (String k : stageKeys.get(i)) if (learnedAt.containsKey(k)) poznane.add(k);
+            poznane.sort(java.util.Comparator.comparing(k -> lastAt.getOrDefault(k, "")));
+            portion.addAll(poznane.subList(0, Math.min(DODATKOWE, poznane.size())));
+            extra = !portion.isEmpty();
+        }
+        int remaining = 0;
+        for (List<String> ks : stageKeys) for (String k : ks) if (!learnedAt.containsKey(k)) remaining++;
+        int stageLearned = (int) stage.stream().filter(learnedAt::containsKey).count();
+        PathView v = new PathView(cur + 1, stageKeys.size(), p.stages().isEmpty() ? "" : p.stages().get(cur).name(), stage.size(), stageLearned,
+            curPct, p.advancePct(), newToday, Math.max(0, nowe.size() - newToday), p.newPerDay(), powtorki.size(), portion.size(), remaining,
+            finished ? null : (int) Math.ceil(remaining / (double) p.newPerDay()), finished, extra);
+        return new PathState(stageKeys, learnedAt, portion, v);
+    }
+
+    private List<PoolItem> portionItems(Goal g) {
+        List<String> keys = pathState(g).portion();
+        Map<String, PoolItem> byKey = new HashMap<>();
+        for (String setId : g.setIds())
+            for (MaterialService.ItemDto i : material.items(List.of(setId)))
+                byKey.put(setId + "\u0000" + i.key(), new PoolItem(setId, i.key(), i.question(), i.answers(), i.wrong(), i.hint(), i.reversed(), i.kod()));
+        return keys.stream().map(byKey::get).filter(java.util.Objects::nonNull).toList();
+    }
+
+    /** R-38: tylko obszary z aktywnym celem; przy kilku celach w obszarze — najnowszy. R-111: aktywne ścieżki mają własne karty. */
     public List<HomeCard> home(long studentId) {
         Map<String, Goal> byArea = new LinkedHashMap<>();
-        for (Goal g : list(studentId, "aktywny")) byArea.putIfAbsent(g.areaId(), g);
+        Map<String, List<Goal>> paths = new HashMap<>();
+        for (Goal g : list(studentId, "aktywny")) {
+            if (g.path() != null) paths.computeIfAbsent(g.areaId(), k -> new ArrayList<>()).add(g);
+            else byArea.putIfAbsent(g.areaId(), g);
+        }
         List<HomeCard> cards = new ArrayList<>();
         for (MaterialService.AreaInfo a : material.tree()) {
-            Goal g = byArea.get(a.id());
-            if (g == null) continue;
-            String app = a.topics().stream()
-                .filter(t -> t.sets().stream().anyMatch(s -> g.setIds().contains(s.id())))
-                .map(MaterialService.TopicInfo::app).findFirst().orElse(null);
-            cards.add(new HomeCard(a.id(), a.name(), app, view(g)));
+            List<Goal> gs = new ArrayList<>();
+            if (byArea.containsKey(a.id())) gs.add(byArea.get(a.id()));
+            gs.addAll(paths.getOrDefault(a.id(), List.of()));
+            for (Goal g : gs) {
+                String app = a.topics().stream()
+                    .filter(t -> t.sets().stream().anyMatch(s -> g.setIds().contains(s.id())))
+                    .map(MaterialService.TopicInfo::app).findFirst().orElse(null);
+                cards.add(new HomeCard(a.id(), a.name(), app, view(g)));
+            }
         }
         return cards;
     }
@@ -393,6 +536,14 @@ public class GoalService {
     private Selection readSelection(String json) {
         try {
             return json == null || json.isBlank() ? null : mapper.readValue(json, Selection.class);
+        } catch (JsonProcessingException e) {
+            return null;
+        }
+    }
+
+    private Path readPath(String json) {
+        try {
+            return json == null || json.isBlank() ? null : mapper.readValue(json, Path.class).withDefaults();
         } catch (JsonProcessingException e) {
             return null;
         }

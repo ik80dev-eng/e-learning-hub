@@ -130,11 +130,11 @@ function render(cards, offline) {
           <p class="m">Postęp do celu: <b>${g.progressPct}%</b>${g.goal.dueDate ? ` · termin: ${esc(g.goal.dueDate)}` : ""}</p>
           ${g.achieved ? '<div class="done">Cel osiągnięty! 🎉 Pochwal się rodzicowi.</div>' : ""}
           ${g.metrics.map(metric).join("")}
-          <p class="m">${g.testUnlocked ? "✅" : "📘"} Poznane w trybie nauki: <b>${g.learned || 0} z ${g.poolSize}</b></p>
-          <a class="go" href="${link}">Ćwicz</a>
+          ${g.path ? sciezka(g.path) : `<p class="m">${g.testUnlocked ? "✅" : "📘"} Poznane w trybie nauki: <b>${g.learned || 0} z ${g.poolSize}</b></p>`}
+          <a class="go" href="${link}">${g.path ? "Dzisiejsza porcja" : "Ćwicz"}</a>
           ${g.testUnlocked
-            ? `<a class="small" data-test-goal="${esc(g.goal.id)}" href="${link}&tryb=test">Zrób test</a>`
-            : `<span class="small locked">🔒 Test po przejściu całego materiału w nauce</span>`}
+            ? `<a class="small" data-test-goal="${esc(g.goal.id)}" href="${link}&tryb=test">${g.path ? "Test z porcji" : "Zrób test"}</a>`
+            : `<span class="small locked">🔒 Test po przejściu ${g.path ? "dzisiejszej porcji" : "całego materiału"} w nauce</span>`}
         </section>`;
       }).join("");
   }
@@ -142,6 +142,15 @@ function render(cards, offline) {
   $("foot").classList.remove("hide");
   scratchTile();
   testTiles();
+}
+/** R-111: ścieżka nauki — bieżący etap, dzisiejsza porcja i ile jeszcze dni. */
+function sciezka(p) {
+  if (p.finished) return '<p class="m sciezka">🏁 Cała ścieżka przerobiona! Zostały powtórki dla utrwalenia.</p>';
+  const dni = p.daysLeft == null ? "" : ` · do końca ok. <b>${p.daysLeft}</b> ${p.daysLeft === 1 ? "dzień" : "dni"}`;
+  const dzis = p.extra ? "na dziś zrobione ✓ — możesz dodatkowo utrwalić"
+    : `nowe <b>${p.newToday}/${p.newPerDay}</b> · powtórki <b>${p.reviews}</b>`;
+  return `<p class="m sciezka">🧭 Etap <b>${p.stage} z ${p.stages}</b>: ${esc(p.stageName)} · opanowane ${p.stageMasteredPct}% (próg ${p.advancePct}%)</p>
+    <p class="m sciezka">Dziś: ${dzis}${dni}</p>`;
 }
 /** R-66: przerwany dziś test (na tym albo innym urządzeniu) — link „Dokończ test”. */
 function testTiles() {
