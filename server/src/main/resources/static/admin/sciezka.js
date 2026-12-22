@@ -40,7 +40,7 @@ export function pokazSciezke(el, o) {
   function tematy() {
     $("pTopics").innerHTML = area().topics.filter(t => t.sets.some(s => s.items > 0)).map(t => {
       const n = t.sets.filter(s => s.items > 0), p = n.reduce((a, s) => a + s.items, 0);
-      return `<label class="chk"><input type="checkbox" value="${esc(t.id)}"> ${esc(t.name)} <span class="soft">— ${ile(n.length, ["etap", "etapy", "etapów"])}, ${ile(p, SLOWA.pytanie)}</span></label>`;
+      return `<label class="chk"><input type="checkbox" value="${esc(t.id)}"> ${esc(t.name)}&nbsp;<span class="soft">— ${ile(n.length, ["etap", "etapy", "etapów"])}, ${ile(p, SLOWA.pytanie)}</span></label>`;
     }).join("");
     prognoza();
   }
