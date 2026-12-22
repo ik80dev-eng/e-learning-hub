@@ -29,6 +29,7 @@ import java.util.Set;
  * POST /api/goals                — admin: nowy cel (staje się aktywny)
  * PUT  /api/goals/{id}/status    — admin: aktywny / osiągnięty / zakończony
  * PUT  /api/goals/{id}/say       — admin: wymóg wymowy, maks. liczba prób (0 = bez wymogu, 1–10, R-27)
+ * R-111: cel z polem "path" to ścieżka nauki — etapy (zestawy po kolei), porcja dnia; /items zwraca dzisiejszą porcję.
  */
 @RestController
 @RequestMapping("/api")
@@ -98,7 +99,25 @@ public class GoalController {
             .orElseThrow(() -> bad("Nieznany obszar"));
         List<String> setIds = in.setIds(), poolKeys = null;
         GoalService.Selection selection = null;
-        if (in.minDifficulty() != null || in.maxDifficulty() != null) {
+        if (in.path() != null) {
+            // R-111: ścieżka — etapy z zestawów obszaru; zestawy celu = wszystkie etapy po kolei
+            GoalService.Path pa = in.path();
+            if (pa.stages() == null || pa.stages().isEmpty()) throw bad("Ścieżka musi mieć co najmniej jeden etap");
+            if (pa.stages().size() > 200) throw bad("Ścieżka: najwyżej 200 etapów");
+            if (pa.newPerDay() != null && (pa.newPerDay() < 1 || pa.newPerDay() > 50)) throw bad("Nowe pytania dziennie: 1–50");
+            if (pa.maxReviews() != null && (pa.maxReviews() < 0 || pa.maxReviews() > 200)) throw bad("Powtórki dziennie: 0–200");
+            if (pa.advancePct() != null && (pa.advancePct() < 50 || pa.advancePct() > 100)) throw bad("Próg przejścia etapu: 50–100%");
+            Set<String> areaSets = new HashSet<>();
+            area.topics().forEach(t -> t.sets().forEach(s -> areaSets.add(s.id())));
+            java.util.LinkedHashSet<String> all = new java.util.LinkedHashSet<>();
+            for (GoalService.Stage st : pa.stages()) {
+                if (st.setIds() == null || st.setIds().isEmpty()) throw bad("Każdy etap musi mieć zestaw");
+                for (String sid : st.setIds()) if (!areaSets.contains(sid)) throw bad("Zestaw " + sid + " nie należy do obszaru " + area.name());
+                all.addAll(st.setIds());
+            }
+            setIds = List.copyOf(all);
+            if (in.minDifficulty() != null || in.maxDifficulty() != null) throw bad("Ścieżka nie łączy się z wyborem wg trudności");
+        } else if (in.minDifficulty() != null || in.maxDifficulty() != null) {
             // R-70: pytania wg trudności z wybranych tematów; pula ustalona teraz, od najłatwiejszych
             int min = in.minDifficulty() == null ? 1 : in.minDifficulty(), max = in.maxDifficulty() == null ? 100 : in.maxDifficulty();
             DifficultyService.Pick p;

@@ -200,6 +200,10 @@ details.szcz>summary,details.ust>summary{cursor:pointer;font-weight:600;padding:
 details.szcz table{margin-top:8px}
 .goal.wskaz{box-shadow:0 0 0 3px var(--blu)}
 #setSzukaj{margin:0 0 8px}
+/* R-111: ścieżka nauki */
+.ptopics{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.badge.sciezka{background:#8E44AD;color:#fff}
+.sciezka-op{margin:6px 0;font-weight:600;color:var(--blu)}
 /* R-110: karta ucznia, okienko PIN, komunikat „Zapisano”, podgląd zestawu */
 .stud{display:block;padding:12px 14px}
 .stud .r1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -254,6 +258,11 @@ dialog#pinDlg::backdrop{background:rgba(10,20,40,.45)}
       <p class="soft">Nowy cel od razu staje się bieżący. Poprzedni cel w tym samym obszarze zostanie zakończony. Uczeń zobaczy na starcie tylko bieżące cele (R-38).</p>
       <!-- R-59: formularz celu jako komponenty Preact (admin/formularz-celu.js) -->
       <div id="goalForm"></div>
+    </section>
+    <!-- R-111: ścieżka nauki (admin/sciezka.js) -->
+    <section class="card" id="pathCard">
+      <h2>🧭 Nowa ścieżka nauki dla: <span class="whoname" style="color:var(--blu)"></span></h2>
+      <div id="pathForm"></div>
     </section>
     <section class="card">
       <h2>Cele: <span class="whoname" style="color:var(--blu)"></span></h2>
@@ -412,6 +421,7 @@ import { pokazSamouczki } from "/admin/samouczki.js";
 import { pokazPaczki } from "/admin/paczki.js";
 import { pokazZgloszenia } from "/admin/zgloszenia.js";
 import { pokazPrzeglad } from "/admin/przeglad.js";
+import { pokazSciezke, opisSciezki } from "/admin/sciezka.js";
 {
 const msg = (el, t, ok) => { $(el).textContent = t; $(el).className = "msg " + (ok ? "ok" : "err"); };
 const api = adminApi;
@@ -450,7 +460,10 @@ api("GET", "/api/zgloszenia/licznik").then(r => zglLicznik(r.nowe)).catch(() => 
 const showPaczki = () => pokazPaczki($("paczki"), { api, obszary: tree.map(a => ({ id: a.id, name: a.name })), poZmianie: () => loadTree() });
 
 /* ---------- formularz celu (R-59): Preact, admin/formularz-celu.js ---------- */
-const showGoalForm = () => pokazFormularzCelu($("goalForm"), { tree, studentId: curStudent, api, poZapisie: () => loadGoals() });
+const showGoalForm = () => {
+  pokazFormularzCelu($("goalForm"), { tree, studentId: curStudent, api, poZapisie: () => loadGoals() });
+  pokazSciezke($("pathForm"), { tree, studentId: curStudent, api, poZapisie: () => loadGoals() });   // R-111
+};
 
 /* ---------- lista celów ---------- */
 /* ---------- wyszukiwarka celów ---------- */
@@ -493,8 +506,9 @@ function renderGoals() {
       const g = v.goal, n = g.setIds.length;
       // R-109: na wierzchu to, co ważne na co dzień; parametry, wskaźniki i odpowiadanie — w zwijanych „Szczegółach”
       return `<div class="goal ${g.status === "aktywny" ? "aktywny" : ""}" data-goal="${g.id}">
-        <div class="row" style="margin:0;justify-content:space-between"><h3>${hl(g.name)}</h3><span class="badge ${g.status === "aktywny" ? "aktywny" : ""}">${esc(g.status)}</span></div>
+        <div class="row" style="margin:0;justify-content:space-between"><h3>${hl(g.name)}</h3><span>${g.path ? '<span class="badge sciezka">ścieżka</span> ' : ""}<span class="badge ${g.status === "aktywny" ? "aktywny" : ""}">${esc(g.status)}</span></span></div>
         <div class="soft krotko">${hl(areaName(g.areaId))} · ${n} ${n === 1 ? "zestaw" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "zestawy" : "zestawów"} · pytań: ${v.poolSize}${g.selection ? ` · trudność ${g.selection.minDifficulty}–${g.selection.maxDifficulty} (od najłatwiejszych)` : ""}${g.dueDate ? " · termin: " + esc(g.dueDate) : ""}</div>
+        ${v.path ? `<div class="sciezka-op">${opisSciezki(v.path)}</div>` : ""}
         <div class="bar"><i style="width:${v.progressPct}%"></i></div>
         <div><b>${v.progressPct}%</b> drogi do celu${v.achieved ? ' — <b class="ok">cel osiągnięty 🎉</b>' : ""} <span class="soft">· poznane ${v.learned || 0} z ${v.poolSize} · test ${g.learnFirst === false ? "od razu" : v.testUnlocked ? "🔓" : "🔒"} · wskaźniki ${v.metrics.filter(m => m.met).length}/${v.metrics.length} ✅</span></div>
         <div class="row">${g.status !== "aktywny" ? `<button data-st="aktywny" data-id="${g.id}">Ustaw jako bieżący</button>` : ""}

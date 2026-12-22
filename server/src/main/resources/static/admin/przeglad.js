@@ -4,6 +4,7 @@
  * /api/zgloszenia/licznik. Każdy wiersz „Do zrobienia” prowadzi do miejsca, w którym rodzic to załatwi.
  */
 import { esc } from "/apps/wspolne/ui.js";
+import { opisSciezki } from "/admin/sciezka.js";
 
 const DZIEN = 864e5;
 const ago = iso => {
@@ -84,6 +85,7 @@ export async function pokazPrzeglad(el, o) {
     const g = v.goal;
     return `<div class="pzc">
       <div class="row" style="margin:0;justify-content:space-between"><b>${esc(g.name)}</b><span class="soft">${esc(o.nazwaObszaru(g.areaId))}</span></div>
+      ${v.path ? `<div class="sciezka-op">${opisSciezki(v.path)}</div>` : ""}
       <div class="bar"><i style="width:${v.progressPct}%"></i></div>
       <div class="soft"><b style="color:var(--ink)">${v.progressPct}%</b> drogi do celu · poznane ${v.learned || 0} z ${v.poolSize}
         · test ${g.learnFirst === false || v.testUnlocked ? "🔓" : "🔒"}${g.dueDate ? ` · termin ${esc(g.dueDate)}` : ""}${v.achieved ? ' · <b class="ok">osiągnięty 🎉</b>' : ""}</div>
