@@ -20,6 +20,8 @@ RUN useradd --system --uid 10001 nauka && mkdir -p /data /srv/static && chown na
 COPY --from=build /build/target/nauka-server.jar app.jar
 # Aplikacje dla ucznia: strona startowa + moduły
 COPY index.html /srv/static/index.html
+# R-101: PWA — manifest i Service Worker w katalogu głównym (zasięg całej aplikacji)
+COPY manifest.webmanifest sw.js /srv/static/
 COPY apps /srv/static/apps
 ENV DB_PATH=/data/nauka.db
 ENV IMAGES_DIR=/data/obrazy

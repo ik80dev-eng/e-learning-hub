@@ -114,7 +114,7 @@ Wersja: **0.36** (2026-12-20) · implementacja E1: `apps/angielski/`, `apps/podz
 | [R-98](#r-98) | Jakość | Kontrole jakości materiału w CI | MUSI | E2 | zrobione |
 | [R-99](#r-99) | Rodzic | Raport braków materiału | POWINNA | E2 | zrobione |
 | [R-100](#r-100) | Platforma | Synchronizacja apki na Androida przez API i dziennik zdarzeń | MUSI | E2 | zatwierdzone |
-| [R-101](#r-101) | Platforma | Web jako PWA działająca bez internetu | POWINNA | E2 | zatwierdzone |
+| [R-101](#r-101) | Platforma | Web jako PWA działająca bez internetu | POWINNA | E2 | w toku |
 | [R-102](#r-102) | Platforma | Dostęp spoza domu bez wystawiania malinki do internetu | POWINNA | E2 | zatwierdzone |
 | [R-103](#r-103) | Jakość | Zgłaszanie pytania z aplikacji | POWINNA | E2 | w toku |
 | [R-104](#r-104) | Rodzic | Wyszukiwanie i filtry materiału w panelu | POWINNA | E2 | zatwierdzone |
@@ -1822,12 +1822,13 @@ Historia:
 - Obszar: Platforma (A-03)
 - Priorytet: POWINNA
 - Etap: E2
-- Status: zatwierdzone
+- Status: w toku
 
 Service Worker zapisuje stronę, materiał aktywnego celu i obrazki w urządzeniu; odpowiedzi czekają w kolejce (R-36) do powrotu sieci. Aplikacja uruchamia się z ekranu głównego także bez połączenia.
 
 Historia:
 - 2026-12-20: utworzone i zatwierdzone z rozpisania analizy A-03 na prośbę rodzica („rozpocznij realizować”)
+- 2026-12-25: w toku — manifest (`manifest.webmanifest`, ikony w `apps/wspolne/ikony/`) i Service Worker (`sw.js`): strona startowa, wszystkie aplikacje ucznia i wspólne moduły w pamięci urządzenia; strony i skrypty najpierw z sieci (limit 3 s), obrazki najpierw z pamięci; `/api/` i `/admin` bez Service Workera (offline: kolejka i kopia odpowiedzi z R-36). Instalacja z Chrome („Zainstaluj aplikację”). Testy end-to-end: instalowalność i otwieranie bez sieci. Zostaje: pobranie z góry obrazków aktywnego celu (teraz obrazek trafia do pamięci przy pierwszym wyświetleniu)
 
 ### R-102
 
