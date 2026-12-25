@@ -19,6 +19,7 @@
     "apps/wspolne/ui.js",
     "apps/wspolne/api.js",
     "apps/wspolne/sync.js",
-    "apps/wspolne/skroty.js"
+    "apps/wspolne/skroty.js",
+    "apps/wspolne/pwa.js"
   ]
 }

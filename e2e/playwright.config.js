@@ -17,6 +17,8 @@ module.exports = defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     ...devices["Pixel 7"],   // telefon, jak u Sebastiana; panel rodzica też musi się na nim obsługiwać
+    // R-101: Service Worker tylko w teście PWA — w pozostałych przeszkadzałby page.route() (żądania szłyby przez SW)
+    serviceWorkers: "block",
     // lokalnie można wskazać zainstalowaną przeglądarkę: CHROME=/usr/bin/google-chrome
     launchOptions: process.env.CHROME ? { executablePath: process.env.CHROME } : {},
   },

@@ -43,6 +43,12 @@ jobs:
           curl -fs http://localhost:8080/apps/wspolne/ui.js | grep -q "export const esc"
           curl -fs http://localhost:8080/api/home | grep -q "^\[\]$"
           curl -fs http://localhost:8080/api/sets/be | grep -q "happy"
+          # R-101: PWA — manifest z typem, Service Worker bez długiego cache
+          curl -fsI http://localhost:8080/manifest.webmanifest | grep -qi "^content-type: application/manifest+json"
+          curl -fs http://localhost:8080/manifest.webmanifest | grep -q '"display": "standalone"'
+          curl -fs http://localhost:8080/sw.js | grep -q "nauka-pwa-"
+          curl -fsI http://localhost:8080/sw.js | grep -qi "^cache-control:.*no-cache"
+          curl -fsI http://localhost:8080/apps/wspolne/ikony/ikona-512.png | grep -qi "^content-type: image/png"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/admin/index.html)" = "302"
       - name: Logi przy błędzie
         if: failure()
